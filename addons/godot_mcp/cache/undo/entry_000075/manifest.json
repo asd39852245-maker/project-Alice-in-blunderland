@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scenes/rooms/shadow_family.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scenes/rooms/shadow_family.tscn"
+    }
+  ],
+  "id": "000075",
+  "timestamp": 1795922763.0,
+  "tool": "write_file"
+}

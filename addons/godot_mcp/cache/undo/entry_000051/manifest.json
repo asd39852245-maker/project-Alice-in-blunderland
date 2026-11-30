@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scenes/player/player.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scenes/player/player.tscn"
+    }
+  ],
+  "id": "000051",
+  "timestamp": 1795170896.0,
+  "tool": "write_file"
+}

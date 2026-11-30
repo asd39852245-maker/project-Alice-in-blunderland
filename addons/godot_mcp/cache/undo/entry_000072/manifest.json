@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://scripts/interactable.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000072/files/scripts/interactable.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/interactable.gd"
+    }
+  ],
+  "id": "000072",
+  "timestamp": 1795870636.0,
+  "tool": "write_file"
+}

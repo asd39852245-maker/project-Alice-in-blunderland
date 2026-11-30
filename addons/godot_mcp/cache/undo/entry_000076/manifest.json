@@ -1,0 +1,13 @@
+{
+  "args_summary": "instance_scene(scene_path=res://scenes/rooms/kitchen_room.tscn, node_name=ShadowFamily)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000076/files/scenes/rooms/kitchen_room.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/rooms/kitchen_room.tscn"
+    }
+  ],
+  "id": "000076",
+  "timestamp": 1795922766.0,
+  "tool": "instance_scene"
+}

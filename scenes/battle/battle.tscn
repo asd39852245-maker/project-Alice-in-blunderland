@@ -1,0 +1,191 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/battle.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.1, 0.1, 0.18, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.85, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_hp"]
+bg_color = Color(0.35, 0.8, 0.4, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_mp"]
+bg_color = Color(0.35, 0.55, 0.95, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_bar_bg"]
+bg_color = Color(0.04, 0.04, 0.09, 1)
+
+[node name="Battle" type="CanvasLayer"]
+process_mode = 3
+layer = 80
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Backdrop" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.04, 0.09, 1)
+
+[node name="Floor" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 0.62
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.11, 0.1, 0.18, 1)
+
+[node name="Enemies" type="HBoxContainer" parent="Root"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 70.0
+offset_right = 880.0
+offset_bottom = 350.0
+theme_override_constants/separation = 80
+alignment = 1
+
+[node name="Message" type="Label" parent="Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 14.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="MenuPanel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -200.0
+offset_right = 270.0
+offset_bottom = -20.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Margin" type="MarginContainer" parent="Root/MenuPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="MenuBox" type="VBoxContainer" parent="Root/MenuPanel/Margin"]
+layout_mode = 2
+
+[node name="StatusPanel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -290.0
+offset_top = -140.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Margin" type="MarginContainer" parent="Root/StatusPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Root/StatusPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Name" type="Label" parent="Root/StatusPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.78, 0.35, 1)
+theme_override_font_sizes/font_size = 18
+text = "อลิซ"
+
+[node name="HpRow" type="HBoxContainer" parent="Root/StatusPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Root/StatusPanel/Margin/VBox/HpRow"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "HP"
+
+[node name="Bar" type="ProgressBar" parent="Root/StatusPanel/Margin/VBox/HpRow"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("Style_bar_bg")
+theme_override_styles/fill = SubResource("Style_hp")
+show_percentage = false
+
+[node name="Value" type="Label" parent="Root/StatusPanel/Margin/VBox/HpRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "80/80"
+horizontal_alignment = 2
+
+[node name="MpRow" type="HBoxContainer" parent="Root/StatusPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Root/StatusPanel/Margin/VBox/MpRow"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "MP"
+
+[node name="Bar" type="ProgressBar" parent="Root/StatusPanel/Margin/VBox/MpRow"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("Style_bar_bg")
+theme_override_styles/fill = SubResource("Style_mp")
+show_percentage = false
+
+[node name="Value" type="Label" parent="Root/StatusPanel/Margin/VBox/MpRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "12/12"
+horizontal_alignment = 2
+
+[node name="Banner" type="Label" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 64
+text = "VICTORY"
+horizontal_alignment = 1
+vertical_alignment = 1

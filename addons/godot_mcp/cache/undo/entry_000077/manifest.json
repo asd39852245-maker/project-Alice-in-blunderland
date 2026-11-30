@@ -1,0 +1,13 @@
+{
+  "args_summary": "set_node_properties(scene_path=res://scenes/rooms/kitchen_room.tscn, node_path=ShadowFamily)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000077/files/scenes/rooms/kitchen_room.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/rooms/kitchen_room.tscn"
+    }
+  ],
+  "id": "000077",
+  "timestamp": 1795922768.0,
+  "tool": "set_node_properties"
+}

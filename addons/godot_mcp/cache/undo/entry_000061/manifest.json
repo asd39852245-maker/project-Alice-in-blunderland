@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scripts/battle.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scripts/battle.gd"
+    }
+  ],
+  "id": "000061",
+  "timestamp": 1795497620.0,
+  "tool": "write_file"
+}

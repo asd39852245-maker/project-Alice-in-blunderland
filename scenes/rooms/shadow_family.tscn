@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/shadow_family.gd" id="1_script"]
+
+[node name="ShadowFamily" type="Node2D"]
+z_index = -5
+script = ExtResource("1_script")
+
+[node name="Father" type="Polygon2D" parent="."]
+position = Vector2(-85, -20)
+scale = Vector2(1.5, 1.5)
+color = Color(0.03, 0.02, 0.07, 0.82)
+polygon = PackedVector2Array(-34, 0, -34, -34, -26, -48, -12, -54, -10, -62, -14, -74, -8, -86, 6, -86, 12, -74, 8, -62, 10, -54, 24, -48, 32, -34, 32, 0)
+
+[node name="Mother" type="Polygon2D" parent="."]
+position = Vector2(85, -20)
+scale = Vector2(1.5, 1.5)
+color = Color(0.03, 0.02, 0.07, 0.82)
+polygon = PackedVector2Array(-28, 0, -28, -32, -21, -45, -10, -51, -9, -60, -13, -72, -10, -86, -2, -96, 8, -92, 12, -78, 10, -62, 9, -51, 20, -45, 27, -32, 27, 0)
+
+[node name="Table" type="Polygon2D" parent="."]
+scale = Vector2(1.7, 1.7)
+color = Color(0.02, 0.015, 0.05, 0.88)
+polygon = PackedVector2Array(-120, 0, 0, -46, 120, 0, 0, 46)
+
+[node name="TableEdge" type="Polygon2D" parent="."]
+scale = Vector2(1.7, 1.7)
+color = Color(0.01, 0.01, 0.03, 0.9)
+polygon = PackedVector2Array(-120, 0, 0, 46, 120, 0, 120, 14, 0, 60, -120, 14)

@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scripts/enemy_unit.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scripts/enemy_unit.gd"
+    }
+  ],
+  "id": "000059",
+  "timestamp": 1795497588.0,
+  "tool": "write_file"
+}

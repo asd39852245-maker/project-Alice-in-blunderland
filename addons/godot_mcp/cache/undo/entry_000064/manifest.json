@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://scenes/rooms/kitchen_room.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000064/files/scenes/rooms/kitchen_room.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/rooms/kitchen_room.tscn"
+    }
+  ],
+  "id": "000064",
+  "timestamp": 1795497649.0,
+  "tool": "write_file"
+}

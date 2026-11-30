@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scenes/rooms/kitchen_room.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scenes/rooms/kitchen_room.tscn"
+    }
+  ],
+  "id": "000055",
+  "timestamp": 1795170924.0,
+  "tool": "write_file"
+}

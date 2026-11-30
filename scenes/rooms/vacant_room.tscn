@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://qhm864ii4xx3"]
+
+[ext_resource type="Texture2D" uid="uid://bk2a8oyy3yqla" path="res://assets/maps/vacant_room.png" id="1_bg"]
+[ext_resource type="Script" uid="uid://bn1u7bycjlu0p" path="res://scripts/room_base.gd" id="2_room"]
+[ext_resource type="Script" uid="uid://7yn3mrsxjufn" path="res://scripts/room_exit.gd" id="3_exit"]
+[ext_resource type="PackedScene" uid="uid://fnbeoqfp2w4" path="res://scenes/player/player.tscn" id="4_player"]
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_h"]
+size = Vector2(1254, 80)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_v"]
+size = Vector2(80, 1254)
+
+[sub_resource type="CircleShape2D" id="Shape_exit_checker"]
+radius = 60.0
+
+[sub_resource type="CircleShape2D" id="Shape_exit_kitchen"]
+radius = 60.0
+
+[node name="VacantRoom" type="Node2D" unique_id=591074682]
+script = ExtResource("2_room")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1454382867]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=288509936]
+
+[node name="Wall_Top" type="CollisionShape2D" parent="Walls" unique_id=185585543]
+position = Vector2(658, 348)
+shape = SubResource("Shape_wall_h")
+
+[node name="Wall_Bottom" type="CollisionShape2D" parent="Walls" unique_id=699262249]
+position = Vector2(628, 1093)
+shape = SubResource("Shape_wall_h")
+
+[node name="Wall_Left" type="CollisionShape2D" parent="Walls" unique_id=1489750303]
+position = Vector2(124, 629)
+rotation = 0.20198403
+shape = SubResource("Shape_wall_v")
+
+[node name="Wall_Right" type="CollisionShape2D" parent="Walls" unique_id=2055304580]
+position = Vector2(1140, 608.00006)
+rotation = -0.18141516
+shape = SubResource("Shape_wall_v")
+
+[node name="Spawns" type="Node2D" parent="." unique_id=215416203]
+
+[node name="Spawn_Default" type="Marker2D" parent="Spawns" unique_id=1562458549]
+position = Vector2(628, 416)
+
+[node name="Spawn_FromKitchen" type="Marker2D" parent="Spawns" unique_id=1217434052]
+position = Vector2(1000, 627)
+
+[node name="Exits" type="Node2D" parent="." unique_id=1422285849]
+
+[node name="Exit_ToChecker" type="Area2D" parent="Exits" unique_id=177452690 groups=["interactable"]]
+position = Vector2(627, 150)
+script = ExtResource("3_exit")
+destination = "res://scenes/part2/checker_room.tscn"
+exit_name = "ห้องหมากรุก"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/Exit_ToChecker" unique_id=211962573]
+position = Vector2(0, 248)
+shape = SubResource("Shape_exit_checker")
+
+[node name="Exit_ToKitchen" type="Area2D" parent="Exits" unique_id=221251398 groups=["interactable"]]
+position = Vector2(1130, 627)
+script = ExtResource("3_exit")
+destination = "res://scenes/rooms/kitchen_room.tscn"
+exit_name = "ห้องครัว"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/Exit_ToKitchen" unique_id=1940668245]
+position = Vector2(-25, 54)
+shape = SubResource("Shape_exit_kitchen")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=316016606]
+position = Vector2(660, 594)
+zoom = Vector2(0.5, 0.5)
+
+[node name="Player" parent="." unique_id=998323892 instance=ExtResource("4_player")]
+position = Vector2(617, 499)

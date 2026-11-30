@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://scripts/battle_trigger.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000066/files/scripts/battle_trigger.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/battle_trigger.gd"
+    }
+  ],
+  "id": "000066",
+  "timestamp": 1795517985.0,
+  "tool": "write_file"
+}

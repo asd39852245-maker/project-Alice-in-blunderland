@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scripts/room_base.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scripts/room_base.gd"
+    }
+  ],
+  "id": "000052",
+  "timestamp": 1795170902.0,
+  "tool": "write_file"
+}

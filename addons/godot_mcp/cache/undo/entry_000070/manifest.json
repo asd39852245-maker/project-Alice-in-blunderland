@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://data/portraits.json)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://data/portraits.json"
+    }
+  ],
+  "id": "000070",
+  "timestamp": 1795690200.0,
+  "tool": "write_file"
+}

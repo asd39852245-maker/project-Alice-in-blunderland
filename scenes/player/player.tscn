@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://fnbeoqfp2w4"]
+
+[ext_resource type="Script" uid="uid://7odh6m5c5og" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/player/alice_sprite.tscn" id="2_sprite"]
+
+[sub_resource type="CircleShape2D" id="Shape_body"]
+
+[sub_resource type="CircleShape2D" id="Shape_interact"]
+radius = 48.0
+
+[node name="Player" type="CharacterBody2D" unique_id=905157481]
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1157625698]
+shape = SubResource("Shape_body")
+
+[node name="InteractArea" type="Area2D" parent="." unique_id=2059925997]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=1226165088]
+shape = SubResource("Shape_interact")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1268824997]
+position = Vector2(0, -20)
+zoom = Vector2(0.5, 0.5)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="Sprite" parent="." unique_id=182469170 instance=ExtResource("2_sprite")]
+position = Vector2(-1, -2)
+scale = Vector2(2.2343745, 2.2343745)
+
+[node name="PromptLabel" type="Label" parent="." unique_id=1577450979]
+offset_left = -193.0
+offset_top = -146.0
+offset_right = 50.0
+offset_bottom = -59.0
+scale = Vector2(2, 2)
+text = "[E]"

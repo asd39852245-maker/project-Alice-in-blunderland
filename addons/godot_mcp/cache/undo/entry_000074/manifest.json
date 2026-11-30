@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scripts/shadow_family.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scripts/shadow_family.gd"
+    }
+  ],
+  "id": "000074",
+  "timestamp": 1795922757.0,
+  "tool": "write_file"
+}

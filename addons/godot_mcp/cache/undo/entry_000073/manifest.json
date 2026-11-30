@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://data/dialogues.json)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000073/files/data/dialogues.json",
+      "kind": "snapshot",
+      "path": "res://data/dialogues.json"
+    }
+  ],
+  "id": "000073",
+  "timestamp": 1795870647.0,
+  "tool": "write_file"
+}

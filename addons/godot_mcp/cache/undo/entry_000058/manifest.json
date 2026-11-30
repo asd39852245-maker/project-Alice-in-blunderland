@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://data/battle.json)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://data/battle.json"
+    }
+  ],
+  "id": "000058",
+  "timestamp": 1795497581.0,
+  "tool": "write_file"
+}

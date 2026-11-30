@@ -1,0 +1,17 @@
+{
+  "args_summary": "rename_file(old_path=res://assets/maps/Vacant room.png, new_path=res://assets/maps/vacant_room.png)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000057/files/assets/maps/Vacant room.png",
+      "kind": "deleted",
+      "path": "res://assets/maps/Vacant room.png"
+    },
+    {
+      "kind": "created",
+      "path": "res://assets/maps/vacant_room.png"
+    }
+  ],
+  "id": "000057",
+  "timestamp": 1795170952.0,
+  "tool": "rename_file"
+}

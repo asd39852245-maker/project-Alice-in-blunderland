@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://scenes/ui/dialogue_box.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000069/files/scenes/ui/dialogue_box.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/ui/dialogue_box.tscn"
+    }
+  ],
+  "id": "000069",
+  "timestamp": 1795690183.0,
+  "tool": "write_file"
+}

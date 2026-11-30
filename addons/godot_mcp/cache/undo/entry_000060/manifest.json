@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scenes/battle/enemy_unit.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scenes/battle/enemy_unit.tscn"
+    }
+  ],
+  "id": "000060",
+  "timestamp": 1795497594.0,
+  "tool": "write_file"
+}
