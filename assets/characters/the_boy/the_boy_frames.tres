@@ -1,0 +1,38 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/the_boy/south_0.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters/the_boy/south_1.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/characters/the_boy/south_2.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/characters/the_boy/south_3.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/characters/the_boy/south_4.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/characters/the_boy/south_5.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/characters/the_boy/east_0.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/characters/the_boy/east_1.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/characters/the_boy/east_2.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/characters/the_boy/east_3.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/characters/the_boy/east_4.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/characters/the_boy/east_5.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/characters/the_boy/rabbit_pl_stand_0.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/characters/the_boy/rabbit_pl_stand_1.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/characters/the_boy/rabbit_pl_stand_2.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/characters/the_boy/rabbit_pl_stand_3.png" id="16"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 2.0, "texture": ExtResource("13")}, {"duration": 1.0, "texture": ExtResource("14")}, {"duration": 1.0, "texture": ExtResource("15")}, {"duration": 1.0, "texture": ExtResource("16")}],
+"loop": true,
+"name": &"rabbit_pl_stand",
+"speed": 4.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("1")}, {"duration": 1.0, "texture": ExtResource("2")}, {"duration": 1.0, "texture": ExtResource("3")}, {"duration": 1.0, "texture": ExtResource("4")}, {"duration": 1.0, "texture": ExtResource("5")}, {"duration": 1.0, "texture": ExtResource("6")}],
+"loop": true,
+"name": &"walk_down",
+"speed": 8.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("7")}, {"duration": 1.0, "texture": ExtResource("8")}, {"duration": 1.0, "texture": ExtResource("9")}, {"duration": 1.0, "texture": ExtResource("10")}, {"duration": 1.0, "texture": ExtResource("11")}, {"duration": 1.0, "texture": ExtResource("12")}],
+"loop": true,
+"name": &"walk_right",
+"speed": 8.0
+}]

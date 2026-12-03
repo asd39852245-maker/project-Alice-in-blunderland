@@ -1,0 +1,73 @@
+extends Area2D
+## กระต่าย "The boy" ในห้องว่าง (vacant_room)
+## - โผล่มาเฉพาะเมื่อมี flag ที่ต้องการ (อ่านโน้ตแล้ว) และยังไม่เคยคุยกัน
+## - กด E คุย: เล่นบทพูดจาก res://data/dialogues.json ตาม Dialogue Id
+##   บทพูดแบ่งเป็นช่วง ๆ ("blocks") แต่ละช่วงมีชื่อผู้พูดและรูปของตัวเอง
+## - คุยจบ: ตั้ง flag แล้วเดินไปตามจุด Exit Path (พิกัดในห้อง) จนถึงประตู แล้วหายไป
+##   จากนั้นเล่นบทพูดช่วง "after_exit" (ถ้ามี)
+## โหนดลูกที่ต้องมี: Sprite (AnimatedSprite2D ท่า rabbit_pl_stand / walk_down / walk_right), Body (StaticBody2D กันเดินทะลุ)
+
+@export var dialogue_id := "the_boy_meet"
+@export var required_flag := "read_note"
+@export var done_flag := "met_the_boy"
+@export var exit_path := PackedVector2Array()
+@export var walk_speed := 120.0
+@export var player_path := NodePath("../Player")
+
+@onready var sprite: AnimatedSprite2D = $Sprite
+@onready var body: StaticBody2D = $Body
+
+var _player: Node2D
+var _busy := false
+
+func _ready() -> void:
+	if (required_flag != "" and not GameState.has_flag(required_flag)) or GameState.has_flag(done_flag):
+		queue_free()
+		return
+	_player = get_node_or_null(player_path) as Node2D
+	sprite.play("rabbit_pl_stand")
+
+func _process(_delta: float) -> void:
+	# วาดทับอลิซเมื่ออลิซอยู่ข้างหลัง (เท้าอลิซสูงกว่าเท้ากระต่าย)
+	if _player:
+		sprite.z_index = 1 if _player.global_position.y < global_position.y else -1
+
+func get_prompt() -> String:
+	return str(DialogueBox.get_entry(dialogue_id).get("prompt", "คุย"))
+
+func interact(_by: Node) -> void:
+	if _busy:
+		return
+	_busy = true
+	remove_from_group("interactable")
+	var entry := DialogueBox.get_entry(dialogue_id)
+	await _play_blocks(entry.get("blocks", []))
+	GameState.set_flag(done_flag)
+	await _walk_out()
+	await _play_blocks(entry.get("after_exit", []))
+	queue_free()
+
+func _play_blocks(blocks: Array) -> void:
+	for block in blocks:
+		DialogueBox.start(str(block.get("speaker", "")), block.get("lines", []), str(block.get("portrait", "")))
+		await DialogueBox.finished
+
+func _walk_out() -> void:
+	for shape in body.get_children():
+		if shape is CollisionShape2D or shape is CollisionPolygon2D:
+			shape.set_deferred("disabled", true)
+	for target in exit_path:
+		var diff := target - global_position
+		if absf(diff.x) >= absf(diff.y):
+			sprite.play("walk_right")
+			sprite.flip_h = diff.x < 0.0
+		else:
+			sprite.play("walk_down")
+			sprite.flip_h = false
+		var tween := create_tween()
+		tween.tween_property(self, "global_position", target, diff.length() / walk_speed)
+		await tween.finished
+	var fade := create_tween()
+	fade.tween_property(sprite, "modulate:a", 0.0, 0.35)
+	await fade.finished
+	hide()

@@ -5,7 +5,8 @@
 [ext_resource type="Script" uid="uid://7yn3mrsxjufn" path="res://scripts/room_exit.gd" id="3_exit"]
 [ext_resource type="PackedScene" uid="uid://fnbeoqfp2w4" path="res://scenes/player/player.tscn" id="4_player"]
 [ext_resource type="Script" uid="uid://bodui0qpcbgw2" path="res://scripts/battle_trigger.gd" id="5_battle"]
-[ext_resource type="PackedScene" path="res://scenes/rooms/shadow_family.tscn" id="6_caoi4"]
+[ext_resource type="PackedScene" uid="uid://dbf7rna3fhlew" path="res://scenes/rooms/shadow_family.tscn" id="6_caoi4"]
+[ext_resource type="Script" uid="uid://cc1do6cucsvmh" path="res://scripts/gloom.gd" id="7_gloom"]
 
 [sub_resource type="RectangleShape2D" id="Shape_wall_h"]
 size = Vector2(1254, 80)
@@ -35,7 +36,7 @@ position = Vector2(641, 396)
 shape = SubResource("Shape_wall_h")
 
 [node name="Wall_Bottom" type="CollisionShape2D" parent="Walls" unique_id=1502080934]
-position = Vector2(627, 974)
+position = Vector2(627, 1007)
 shape = SubResource("Shape_wall_h")
 
 [node name="Wall_Left" type="CollisionShape2D" parent="Walls" unique_id=351973426]
@@ -70,17 +71,23 @@ position = Vector2(627, 627)
 script = ExtResource("5_battle")
 encounter_id = "kitchen_parents"
 done_flag = "kitchen_battle_done"
+intro_dialogue = "kitchen_parents_intro"
+after_dialogue = "kitchen_parents_after"
+vanish_target = NodePath("../ShadowFamily")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BattleTrigger" unique_id=248748599]
+position = Vector2(90, -153)
 shape = SubResource("Shape_battle")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=2140174616]
-position = Vector2(643, 598)
-zoom = Vector2(0.5, 0.5)
-
 [node name="Player" parent="." unique_id=754341578 instance=ExtResource("4_player")]
-position = Vector2(260, 627)
+position = Vector2(301, 623)
 scale = Vector2(1.7, 1.7)
 
 [node name="ShadowFamily" parent="." unique_id=2012450987 instance=ExtResource("6_caoi4")]
-position = Vector2(627, 640)
+position = Vector2(649, 366)
+
+[node name="Gloom" type="Node2D" parent="." unique_id=1145177791]
+script = ExtResource("7_gloom")
+light_positions = PackedVector2Array(1110, 262, 620, 330, 110, 420)
+light_colors = PackedColorArray(1, 0.68, 0.38, 1, 1, 0.5, 0.25, 1, 0.55, 0.65, 1, 1)
+dust_area = Rect2(120, 430, 1020, 500)

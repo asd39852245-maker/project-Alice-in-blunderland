@@ -1,1 +1,75 @@
-{ "player": { "name": "อลิซ", "max_hp": 80.0, "max_mp": 12.0, "attack": 10.0, "mp_on_attack": 1.0 }, "items": [{ "id": "potion", "name": "ยาฟื้นพลัง", "hp": 25.0, "count": 4.0 }, { "id": "ether", "name": "น้ำยามานา", "mp": 4.0, "count": 1.0 }], "skills": [{ "name": "ฟันหนัก", "cost": 4.0, "power": 18.0, "target": "enemy" }, { "name": "ฟื้นฟู", "cost": 5.0, "heal": 20.0, "target": "self" }], "enemies": { "father": { "name": "พ่อ", "hp": 60.0, "attack": 9.0, "color": "#6b8fb5", "sprite": "" }, "mother": { "name": "แม่", "hp": 45.0, "attack": 11.0, "color": "#b56b8f", "sprite": "" } }, "encounters": { "kitchen_parents": { "intro": "การต่อสู้เริ่มขึ้น!", "enemies": ["father", "mother"], "flag": "kitchen_battle_done", "can_escape": false } } }
+{
+ "player": {
+  "name": "อลิซ",
+  "max_hp": 80.0,
+  "max_mp": 12.0,
+  "attack": 10.0,
+  "mp_on_attack": 1.0
+ },
+ "items": [
+  {
+   "id": "potion",
+   "name": "ยาฟื้นพลัง",
+   "hp": 25.0,
+   "count": 4.0
+  },
+  {
+   "id": "ether",
+   "name": "น้ำยามานา",
+   "mp": 4.0,
+   "count": 1.0
+  }
+ ],
+ "skills": [
+  {
+   "name": "ฟันหนัก",
+   "cost": 4.0,
+   "power": 18.0,
+   "target": "enemy"
+  },
+  {
+   "name": "ฟื้นฟู",
+   "cost": 5.0,
+   "heal": 20.0,
+   "target": "self"
+  }
+ ],
+ "enemies": {
+  "father": {
+   "name": "พ่อ",
+   "hp": 60.0,
+   "attack": 9.0,
+   "color": "#6b8fb5",
+   "sprite": "",
+   "frames": "res://enemy/daddy/daddy_frames.tres",
+   "animation": "idle"
+  },
+  "mother": {
+   "name": "แม่",
+   "hp": 45.0,
+   "attack": 11.0,
+   "color": "#b56b8f",
+   "sprite": "",
+   "frames": "res://enemy/mommy/mommy_frames.tres",
+   "animation": "idle"
+  }
+ },
+ "encounters": {
+  "kitchen_parents": {
+   "intro": "การต่อสู้เริ่มขึ้น!",
+   "enemies": [
+	"father",
+    "mother"
+   ],
+   "flag": "kitchen_battle_done",
+   "can_escape": false,
+   "backdrop": "res://assets/maps/kitchen_room.png",
+   "backdrop_region": [
+	0,
+	60,
+	1254,
+	705
+   ]
+  }
+ }
+}

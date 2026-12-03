@@ -1,0 +1,514 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/save_panel.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="Btn_normal"]
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+bg_color = Color(0.09, 0.08, 0.16, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.56, 0.26, 1)
+
+[sub_resource type="StyleBoxFlat" id="Btn_hover"]
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+bg_color = Color(0.2, 0.15, 0.3, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.86, 0.45, 1)
+
+[sub_resource type="StyleBoxFlat" id="Btn_focus"]
+bg_color = Color(0.55, 0.4, 0.8, 0.22)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.88, 0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="Btn_disabled"]
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+bg_color = Color(0.07, 0.07, 0.1, 0.75)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.29, 0.36, 1)
+
+[sub_resource type="StyleBoxFlat" id="Panel_style"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+bg_color = Color(0.06, 0.045, 0.11, 0.97)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.85, 0.68, 0.3, 1)
+
+[sub_resource type="StyleBoxFlat" id="Bar_style"]
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+bg_color = Color(0.03, 0.02, 0.07, 0.78)
+
+[sub_resource type="Theme" id="Panel_theme"]
+Button/colors/font_color = Color(0.95, 0.9, 0.8, 1)
+Button/colors/font_focus_color = Color(1, 0.88, 0.5, 1)
+Button/colors/font_hover_color = Color(1, 0.88, 0.5, 1)
+Button/colors/font_pressed_color = Color(1, 0.88, 0.5, 1)
+Button/colors/font_disabled_color = Color(0.42, 0.41, 0.48, 1)
+Button/font_sizes/font_size = 16
+Button/styles/normal = SubResource("Btn_normal")
+Button/styles/hover = SubResource("Btn_hover")
+Button/styles/pressed = SubResource("Btn_hover")
+Button/styles/focus = SubResource("Btn_focus")
+Button/styles/disabled = SubResource("Btn_disabled")
+
+[node name="SavePanel" type="CanvasLayer"]
+process_mode = 3
+layer = 95
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Panel_theme")
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0, 0.03, 0.72)
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -240.0
+offset_right = 380.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Panel_style")
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Top" type="HBoxContainer" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="Label" parent="Root/Panel/Margin/VBox/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.98, 0.82, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.05, 0.18, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "บันทึกเกม"
+
+[node name="SaveTab" type="Button" parent="Root/Panel/Margin/VBox/Top"]
+custom_minimum_size = Vector2(100, 36)
+layout_mode = 2
+text = "บันทึก"
+
+[node name="LoadTab" type="Button" parent="Root/Panel/Margin/VBox/Top"]
+custom_minimum_size = Vector2(100, 36)
+layout_mode = 2
+text = "โหลด"
+
+[node name="Ornament" type="Label" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.48, 0.26, 1)
+theme_override_font_sizes/font_size = 12
+text = "✦ ──────────────── ♠ ♥ ♦ ♣ ──────────────── ✦"
+horizontal_alignment = 1
+
+[node name="Grid" type="GridContainer" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="Slot1" type="Button" parent="Root/Panel/Margin/VBox/Grid"]
+clip_contents = true
+custom_minimum_size = Vector2(346, 130)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Bg" type="ColorRect" parent="Root/Panel/Margin/VBox/Grid/Slot1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.06, 1)
+
+[node name="Thumb" type="TextureRect" parent="Root/Panel/Margin/VBox/Grid/Slot1"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Empty" type="Label" parent="Root/Panel/Margin/VBox/Grid/Slot1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.5, 0.48, 0.58, 1)
+theme_override_font_sizes/font_size = 18
+text = "— ว่าง —"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bar" type="PanelContainer" parent="Root/Panel/Margin/VBox/Grid/Slot1"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -28.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Bar_style")
+
+[node name="HBox" type="HBoxContainer" parent="Root/Panel/Margin/VBox/Grid/Slot1/Bar"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Root/Panel/Margin/VBox/Grid/Slot1/Bar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.98, 0.82, 0.42, 1)
+theme_override_font_sizes/font_size = 14
+text = "ช่อง 1"
+
+[node name="Time" type="Label" parent="Root/Panel/Margin/VBox/Grid/Slot1/Bar/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.83, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 2
+
+[node name="Slot2" type="Button" parent="Root/Panel/Margin/VBox/Grid"]
+clip_contents = true
+custom_minimum_size = Vector2(346, 130)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Bg" type="ColorRect" parent="Root/Panel/Margin/VBox/Grid/Slot2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.06, 1)
+
+[node name="Thumb" type="TextureRect" parent="Root/Panel/Margin/VBox/Grid/Slot2"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Empty" type="Label" parent="Root/Panel/Margin/VBox/Grid/Slot2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.5, 0.48, 0.58, 1)
+theme_override_font_sizes/font_size = 18
+text = "— ว่าง —"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bar" type="PanelContainer" parent="Root/Panel/Margin/VBox/Grid/Slot2"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -28.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Bar_style")
+
+[node name="HBox" type="HBoxContainer" parent="Root/Panel/Margin/VBox/Grid/Slot2/Bar"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Root/Panel/Margin/VBox/Grid/Slot2/Bar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.98, 0.82, 0.42, 1)
+theme_override_font_sizes/font_size = 14
+text = "ช่อง 2"
+
+[node name="Time" type="Label" parent="Root/Panel/Margin/VBox/Grid/Slot2/Bar/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.83, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 2
+
+[node name="Slot3" type="Button" parent="Root/Panel/Margin/VBox/Grid"]
+clip_contents = true
+custom_minimum_size = Vector2(346, 130)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Bg" type="ColorRect" parent="Root/Panel/Margin/VBox/Grid/Slot3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.06, 1)
+
+[node name="Thumb" type="TextureRect" parent="Root/Panel/Margin/VBox/Grid/Slot3"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Empty" type="Label" parent="Root/Panel/Margin/VBox/Grid/Slot3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.5, 0.48, 0.58, 1)
+theme_override_font_sizes/font_size = 18
+text = "— ว่าง —"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bar" type="PanelContainer" parent="Root/Panel/Margin/VBox/Grid/Slot3"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -28.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Bar_style")
+
+[node name="HBox" type="HBoxContainer" parent="Root/Panel/Margin/VBox/Grid/Slot3/Bar"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Root/Panel/Margin/VBox/Grid/Slot3/Bar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.98, 0.82, 0.42, 1)
+theme_override_font_sizes/font_size = 14
+text = "ช่อง 3"
+
+[node name="Time" type="Label" parent="Root/Panel/Margin/VBox/Grid/Slot3/Bar/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.83, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 2
+
+[node name="Slot4" type="Button" parent="Root/Panel/Margin/VBox/Grid"]
+clip_contents = true
+custom_minimum_size = Vector2(346, 130)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Bg" type="ColorRect" parent="Root/Panel/Margin/VBox/Grid/Slot4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.06, 1)
+
+[node name="Thumb" type="TextureRect" parent="Root/Panel/Margin/VBox/Grid/Slot4"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Empty" type="Label" parent="Root/Panel/Margin/VBox/Grid/Slot4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.5, 0.48, 0.58, 1)
+theme_override_font_sizes/font_size = 18
+text = "— ว่าง —"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bar" type="PanelContainer" parent="Root/Panel/Margin/VBox/Grid/Slot4"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -28.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Bar_style")
+
+[node name="HBox" type="HBoxContainer" parent="Root/Panel/Margin/VBox/Grid/Slot4/Bar"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Root/Panel/Margin/VBox/Grid/Slot4/Bar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.98, 0.82, 0.42, 1)
+theme_override_font_sizes/font_size = 14
+text = "ช่อง 4"
+
+[node name="Time" type="Label" parent="Root/Panel/Margin/VBox/Grid/Slot4/Bar/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.83, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 2
+
+[node name="Bottom" type="HBoxContainer" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Toast" type="Label" parent="Root/Panel/Margin/VBox/Bottom"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.86, 0.45, 1)
+theme_override_font_sizes/font_size = 14
+vertical_alignment = 1
+
+[node name="MenuButton" type="Button" parent="Root/Panel/Margin/VBox/Bottom"]
+custom_minimum_size = Vector2(150, 38)
+layout_mode = 2
+text = "กลับหน้าหลัก"
+
+[node name="CloseButton" type="Button" parent="Root/Panel/Margin/VBox/Bottom"]
+custom_minimum_size = Vector2(110, 38)
+layout_mode = 2
+text = "ปิด (Esc)"

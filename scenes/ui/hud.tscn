@@ -1,6 +1,76 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="2_pause"]
+
+[sub_resource type="StyleBoxFlat" id="Save_normal"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.09, 0.08, 0.16, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.68, 0.3, 1)
+
+[sub_resource type="StyleBoxFlat" id="Save_hover"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.2, 0.15, 0.3, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.86, 0.45, 1)
+
+[sub_resource type="StyleBoxFlat" id="Save_disabled"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.08, 0.08, 0.1, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.33, 0.4, 1)
+
+[sub_resource type="StyleBoxFlat" id="Btn_focus"]
+bg_color = Color(0.55, 0.4, 0.8, 0.22)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.88, 0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="Pause_panel"]
+content_margin_left = 24.0
+content_margin_top = 18.0
+content_margin_right = 24.0
+content_margin_bottom = 18.0
+bg_color = Color(0.06, 0.045, 0.11, 0.97)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.85, 0.68, 0.3, 1)
+
+[sub_resource type="Theme" id="Hud_theme"]
+Button/colors/font_color = Color(0.95, 0.9, 0.8, 1)
+Button/colors/font_focus_color = Color(1, 0.88, 0.5, 1)
+Button/colors/font_hover_color = Color(1, 0.88, 0.5, 1)
+Button/colors/font_pressed_color = Color(1, 0.88, 0.5, 1)
+Button/colors/font_disabled_color = Color(0.5, 0.5, 0.55, 1)
+Button/font_sizes/font_size = 18
+Button/styles/normal = SubResource("Save_normal")
+Button/styles/hover = SubResource("Save_hover")
+Button/styles/pressed = SubResource("Save_hover")
+Button/styles/focus = SubResource("Btn_focus")
+Button/styles/disabled = SubResource("Save_disabled")
 
 [node name="Hud" type="CanvasLayer"]
 layer = 90
@@ -16,3 +86,109 @@ theme_override_constants/margin_top = 12
 [node name="Row" type="HBoxContainer" parent="Margin"]
 layout_mode = 2
 theme_override_constants/separation = 8
+
+[node name="SaveArea" type="VBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -172.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 80.0
+grow_horizontal = 0
+theme = SubResource("Hud_theme")
+theme_override_constants/separation = 4
+
+[node name="SaveButton" type="Button" parent="SaveArea"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 16
+text = "✦ บันทึก"
+
+[node name="Hint" type="Label" parent="SaveArea"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.72, 0.82, 0.8)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Esc = เมนู"
+horizontal_alignment = 2
+
+[node name="PauseLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 94
+
+[node name="PauseMenu" type="Control" parent="PauseLayer"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Hud_theme")
+script = ExtResource("2_pause")
+
+[node name="Dim" type="ColorRect" parent="PauseLayer/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0, 0.03, 0.65)
+
+[node name="Panel" type="PanelContainer" parent="PauseLayer/PauseMenu"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 56.0
+offset_top = -140.0
+offset_right = 356.0
+offset_bottom = 140.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Pause_panel")
+
+[node name="Margin" type="MarginContainer" parent="PauseLayer/PauseMenu/Panel"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="PauseLayer/PauseMenu/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="Label" parent="PauseLayer/PauseMenu/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.82, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.05, 0.18, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "หยุดเกม"
+
+[node name="Ornament" type="Label" parent="PauseLayer/PauseMenu/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.48, 0.26, 1)
+theme_override_font_sizes/font_size = 12
+text = "✦ ──── ♠ ♥ ♦ ♣ ──── ✦"
+
+[node name="Buttons" type="VBoxContainer" parent="PauseLayer/PauseMenu/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Resume" type="Button" parent="PauseLayer/PauseMenu/Panel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(240, 42)
+layout_mode = 2
+text = "เล่นต่อ"
+alignment = 0
+
+[node name="SaveLoad" type="Button" parent="PauseLayer/PauseMenu/Panel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(240, 42)
+layout_mode = 2
+text = "บันทึก / โหลด"
+alignment = 0
+
+[node name="MainMenu" type="Button" parent="PauseLayer/PauseMenu/Panel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(240, 42)
+layout_mode = 2
+text = "กลับหน้าหลัก"
+alignment = 0

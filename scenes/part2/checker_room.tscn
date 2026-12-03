@@ -5,9 +5,7 @@
 [ext_resource type="Script" uid="uid://c3kkvth13qu50" path="res://scripts/door.gd" id="2_mw4wq"]
 [ext_resource type="Script" uid="uid://7odh6m5c5og" path="res://scripts/player.gd" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/player/alice_sprite.tscn" id="3_cfnmq"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_d6xm6"]
-size = Vector2(175.49438, 65.13882)
+[ext_resource type="Script" uid="uid://503jqv0uijky" path="res://scripts/occluder.gd" id="4_occ"]
 
 [sub_resource type="CircleShape2D" id="Shape_door_n"]
 radius = 50.0
@@ -56,11 +54,17 @@ polygon = PackedVector2Array(702, 312, 780, 316, 857, 327, 929, 345, 996, 369, 1
 [node name="TableBody" type="StaticBody2D" parent="." unique_id=1896427241]
 position = Vector2(702, 610)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TableBody" unique_id=1290091625]
-position = Vector2(2.999997, -34.000004)
-rotation = -0.44879678
-scale = Vector2(0.9999997, 0.9999997)
-shape = SubResource("RectangleShape2D_d6xm6")
+[node name="Footprint" type="CollisionPolygon2D" parent="TableBody" unique_id=473164029]
+polygon = PackedVector2Array(-116, -10, -104, -62, -80, -65, -58, -75, -34, -88, -12, -70, 33, -85, 48, -90, 76, -66, 82, -58, 110, -38, 110, 22, 80, 30, 66, 80, 38, 82, -34, 85, -62, 80, -106, 45, -118, 30)
+
+[node name="TableFront" type="Sprite2D" parent="." unique_id=478026933]
+z_index = -9
+texture_filter = 1
+position = Vector2(575, 485)
+centered = false
+script = ExtResource("4_occ")
+texture_file = "res://assets/maps/table_front.png"
+front_line = PackedVector2Array(586, 640, 660, 690, 712, 668, 745, 690, 775, 680, 812, 628)
 
 [node name="Interactables" type="Node2D" parent="." unique_id=1505335237]
 
@@ -91,7 +95,7 @@ door_id = "west"
 door_name = "ประตูทิศตะวันตก"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Door_West" unique_id=1093438796]
-position = Vector2(0, -78)
+position = Vector2(0, -77)
 shape = SubResource("Shape_door_w")
 
 [node name="Door_East" type="Area2D" parent="Interactables" unique_id=613042761 groups=["interactable"]]
@@ -114,10 +118,10 @@ shape = SubResource("Shape_note")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=142039293]
 position = Vector2(702, 780)
-scale = Vector2(1.2, 1.2)
 script = ExtResource("2_player")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=364747117]
+rotation = 1.5708
 shape = SubResource("Shape_player")
 
 [node name="InteractArea" type="Area2D" parent="Player" unique_id=1684785480]
@@ -127,7 +131,7 @@ shape = SubResource("Shape_interact")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1351394959]
 position = Vector2(0, -20)
-zoom = Vector2(1.6, 1.6)
+zoom = Vector2(0.8, 0.8)
 limit_left = 0
 limit_top = 0
 limit_right = 1402
@@ -136,12 +140,12 @@ position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
 [node name="Sprite" parent="Player" unique_id=1427700979 instance=ExtResource("3_cfnmq")]
-position = Vector2(-0.99998474, -1.9999847)
+position = Vector2(-1, -32)
 scale = Vector2(2.2343745, 2.2343745)
 
 [node name="PromptLabel" type="Label" parent="Player" unique_id=1705780805]
 offset_left = -80.0
-offset_top = -172.0
+offset_top = -202.0
 offset_right = 80.0
-offset_bottom = -150.0
+offset_bottom = -180.0
 text = "[E]"

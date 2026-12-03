@@ -9,6 +9,11 @@ extends CanvasLayer
 ## - กด E หรือ Enter: ถ้าข้อความยังพิมพ์ไม่จบ จะแสดงเต็มทันที ถ้าจบแล้วไปประโยคถัดไป
 ## - ส่งสัญญาณ finished เมื่อจบทุกประโยค
 ## - ข้อมูลบทพูดอยู่ที่ res://data/dialogues.json
+## - await DialogueBox.play_blocks(blocks) เล่นบทพูดหลายช่วงต่อกัน ผู้พูดสลับกันได้
+##   แต่ละช่วง: {"speaker": "...", "portrait": "alice", "lines": [...]}
+##   หรือเอฟเฟกต์: {"effect": "jumpscare", "image": "res://...png"}  ภาพเด้งเต็มจอ + จอสั่น
+##                {"effect": "wait", "seconds": 0.5}
+##   เอฟเฟกต์ชื่ออื่นจะส่งต่อให้ on_effect (Callable) ที่ส่งมา เช่น ให้ฉากทำอะไรต่อ
 
 signal finished
 signal choice_made(index: int)
@@ -33,6 +38,7 @@ var _tween: Tween
 var _choosing := false
 var _options: Array = []
 var _choice := 0
+var _effect_running := false
 
 @onready var portrait: TextureRect = $Portrait
 @onready var panel: PanelContainer = $Panel
@@ -162,7 +168,7 @@ func _show_line() -> void:
 	_tween.tween_property(text_label, "visible_ratio", 1.0, duration)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not active:
+	if not active or _effect_running:
 		return
 	# ข้ามการกดที่เป็นครั้งเดียวกับที่เปิดกล่องข้อความ
 	if Engine.get_process_frames() == _start_frame:
@@ -199,3 +205,69 @@ func _close() -> void:
 	panel.hide()
 	portrait.hide()
 	finished.emit()
+
+# ---------------------------------------------------------------- บทพูดหลายช่วง + เอฟเฟกต์
+
+func play_blocks(blocks: Array, on_effect: Callable = Callable()) -> void:
+	for block in blocks:
+		if not block is Dictionary:
+			continue
+		if block.has("effect"):
+			var effect := str(block["effect"])
+			match effect:
+				"jumpscare":
+					await jumpscare(str(block.get("image", "")))
+				"wait":
+					await get_tree().create_timer(float(block.get("seconds", 0.5)), true).timeout
+				_:
+					if on_effect.is_valid():
+						await on_effect.call(effect, block)
+			continue
+		start(str(block.get("speaker", "")), block.get("lines", []), str(block.get("portrait", "")))
+		await finished
+
+## ภาพเด้งเต็มจอ แฟลชแดง + จอสั่น แล้วค่อย ๆ จางหาย (ระหว่างนี้กดข้ามไม่ได้ และตัวละครเดินไม่ได้)
+func jumpscare(path: String) -> void:
+	if path == "" or not ResourceLoader.exists(path):
+		push_warning("jumpscare: ไม่พบภาพ " + path)
+		return
+	_effect_running = true
+	active = true
+	var view := get_viewport().get_visible_rect().size
+	var fx_layer := CanvasLayer.new()
+	fx_layer.layer = 110
+	add_child(fx_layer)
+	var black := ColorRect.new()
+	black.color = Color(0, 0, 0, 1)
+	black.size = view
+	fx_layer.add_child(black)
+	var img := TextureRect.new()
+	img.texture = load(path)
+	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	img.stretch_mode = TextureRect.STRETCH_SCALE
+	# ซูมเข้าที่ใบหน้า (ภาพสัดส่วน 3:4 หน้าอยู่ราว 47% ตามแนวนอน 33% ตามแนวตั้ง)
+	var w := view.x * 1.35
+	var h := w * img.texture.get_height() / img.texture.get_width()
+	img.size = Vector2(w, h)
+	var base := Vector2(view.x * 0.5 - w * 0.47, view.y * 0.5 - h * 0.33)
+	img.position = base
+	img.pivot_offset = Vector2(w * 0.47, h * 0.33)
+	img.scale = Vector2(1.3, 1.3)
+	fx_layer.add_child(img)
+	var flash := ColorRect.new()
+	flash.color = Color(0.85, 0.05, 0.05, 1)
+	flash.size = view
+	fx_layer.add_child(flash)
+	var tw := create_tween()
+	tw.tween_property(flash, "modulate:a", 0.0, 0.25)
+	tw.parallel().tween_property(img, "scale", Vector2(1.0, 1.0), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	for i in 12:
+		tw.tween_property(img, "position", base + Vector2(randf_range(-16, 16), randf_range(-16, 16)), 0.035)
+	tw.tween_property(img, "position", base, 0.03)
+	tw.tween_interval(0.45)
+	tw.tween_property(img, "modulate:a", 0.0, 0.6)
+	tw.parallel().tween_property(black, "modulate:a", 0.0, 0.6)
+	await tw.finished
+	fx_layer.queue_free()
+	active = false
+	_effect_running = false

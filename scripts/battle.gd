@@ -5,6 +5,9 @@ extends CanvasLayer
 ## ลำดับ: เรา 1 คำสั่ง -> ศัตรูทุกตัวที่ยังมีชีวิตโจมตีทีละตัว -> วนซ้ำ
 ## ได้ MP คืน: โจมตีปกติ (mp_on_attack) หรือใช้ไอเท็มที่มี "mp"
 ## แพ้แล้วเริ่มใหม่: HP/MP เต็ม และไอเท็มกลับไปเท่ากับตอนเริ่มสู้
+## ฉากหลัง: ใส่ "backdrop" (ภาพห้อง) และ "backdrop_region" [x, y, กว้าง, สูง] ใน encounter ของ battle.json
+## รูปหน้าอลิซในช่องสถานะ: ใช้ภาพจาก data/portraits.json เปลี่ยนท่าตามสถานการณ์ (FACE_* ด้านล่าง)
+## ระหว่างต่อสู้จะซ่อน HUD (ปุ่มบันทึก/ไอเท็ม)
 
 signal finished(won: bool)
 signal menu_done(index: int)
@@ -12,6 +15,16 @@ signal menu_done(index: int)
 const DATA_PATH := "res://data/battle.json"
 const ENEMY_UNIT: PackedScene = preload("res://scenes/battle/enemy_unit.tscn")
 const GOLD := Color(0.95, 0.78, 0.35, 1)
+const PORTRAITS_PATH := "res://data/portraits.json"
+const COMMANDS := ["โจมตี", "ทักษะ", "ไอเท็ม", "หนี"]
+## ท่าหน้าอลิซ: ปกติ / HP ต่ำกว่าครึ่ง / ตอนโดนตี / ชนะ / แพ้
+const FACE_NORMAL := "fear"
+const FACE_LOW_HP := "scared"
+const FACE_HURT := "shock"
+const FACE_WIN := "smile2"
+const FACE_LOSE := "cry"
+## ภาพ jumpscare ที่เด้งขึ้นตอนแพ้
+const LOSE_JUMPSCARE := "res://player/manner/alice_jumpscare.png"
 
 var _db: Dictionary = {}
 var _encounter: Dictionary = {}
@@ -26,24 +39,45 @@ var _menu_labels: Array = []
 var _menu_enabled: Array = []
 var _sel := 0
 var _target_candidates: Array = []
+var _faces: Dictionary = {}
+var _bar_tween: Tween
+var _sel_style: StyleBoxFlat
+var _plain_style: StyleBoxEmpty
 
 @onready var root: Control = $Root
 @onready var enemies_box: HBoxContainer = $Root/Enemies
-@onready var message: Label = $Root/Message
+@onready var message: Label = $Root/Ribbon/Message
 @onready var menu_panel: PanelContainer = $Root/MenuPanel
-@onready var menu_box: VBoxContainer = $Root/MenuPanel/Margin/MenuBox
-@onready var name_label: Label = $Root/StatusPanel/Margin/VBox/Name
-@onready var hp_bar: ProgressBar = $Root/StatusPanel/Margin/VBox/HpRow/Bar
-@onready var hp_value: Label = $Root/StatusPanel/Margin/VBox/HpRow/Value
-@onready var mp_bar: ProgressBar = $Root/StatusPanel/Margin/VBox/MpRow/Bar
-@onready var mp_value: Label = $Root/StatusPanel/Margin/VBox/MpRow/Value
+@onready var menu_box: VBoxContainer = $Root/MenuPanel/Margin/VBox/MenuBox
+@onready var name_label: Label = $Root/StatusPanel/Margin/HBox/VBox/Name
+@onready var hp_bar: ProgressBar = $Root/StatusPanel/Margin/HBox/VBox/HpRow/Bar
+@onready var hp_value: Label = $Root/StatusPanel/Margin/HBox/VBox/HpRow/Value
+@onready var mp_bar: ProgressBar = $Root/StatusPanel/Margin/HBox/VBox/MpRow/Bar
+@onready var mp_value: Label = $Root/StatusPanel/Margin/HBox/VBox/MpRow/Value
 @onready var status_panel: PanelContainer = $Root/StatusPanel
 @onready var banner: Label = $Root/Banner
+@onready var room_image: TextureRect = $Root/RoomImage
+@onready var portrait: TextureRect = $Root/StatusPanel/Margin/HBox/PortraitFrame/Portrait
 
 func _ready() -> void:
 	menu_panel.hide()
 	banner.hide()
 	message.text = ""
+	_sel_style = StyleBoxFlat.new()
+	_sel_style.bg_color = Color(0.85, 0.68, 0.3, 0.16)
+	_sel_style.border_width_left = 3
+	_sel_style.border_color = GOLD
+	_sel_style.content_margin_left = 6
+	_sel_style.content_margin_top = 2
+	_sel_style.content_margin_bottom = 2
+	_plain_style = StyleBoxEmpty.new()
+	_plain_style.content_margin_left = 9
+	_plain_style.content_margin_top = 2
+	_plain_style.content_margin_bottom = 2
+	if FileAccess.file_exists(PORTRAITS_PATH):
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string(PORTRAITS_PATH))
+		if parsed is Dictionary:
+			_faces = parsed.get("alice", {})
 
 # ---------------------------------------------------------------- เริ่มต้น
 
@@ -86,8 +120,11 @@ func start(encounter_id: String) -> void:
 		enemies_box.add_child(unit)
 		unit.setup(_db["enemies"][enemy_id])
 		_enemies.append(unit)
+	_setup_backdrop()
+	_set_hud(false)
 	get_tree().paused = true
-	_refresh_status()
+	_refresh_status(false)
+	_set_face(_default_face())
 	await _say(str(_encounter.get("intro", "")), 1.5)
 	await _battle_loop()
 
@@ -107,7 +144,7 @@ func _battle_loop() -> void:
 func _player_turn() -> void:
 	while true:
 		message.text = "เลือกคำสั่ง"
-		var cmd: int = await _menu(["ATTACK", "SKILLS", "ITEM", "ESCAPE"])
+		var cmd: int = await _menu(COMMANDS)
 		match cmd:
 			0:
 				var target = await _pick_target()
@@ -228,7 +265,8 @@ func _enemy_turn() -> void:
 		var dmg := _roll(e.attack)
 		_hp = maxi(0, _hp - dmg)
 		_refresh_status()
-		_float_text(str(dmg), status_panel.global_position + Vector2(120, 0), Color(1, 0.4, 0.4, 1))
+		_flash_face(FACE_HURT)
+		_float_text(str(dmg), status_panel.global_position + Vector2(160, 0), Color(1, 0.4, 0.4, 1))
 		await _shake(9.0)
 		await _wait(0.4)
 		if _hp <= 0:
@@ -237,8 +275,9 @@ func _enemy_turn() -> void:
 # ---------------------------------------------------------------- จบการต่อสู้
 
 func _win() -> void:
-	banner.text = "VICTORY"
-	banner.show()
+	banner.text = "ชัยชนะ"
+	_show_banner()
+	_set_face(FACE_WIN)
 	GameState.set_value("hp", _hp)
 	GameState.set_value("mp", _mp)
 	var flag := str(_encounter.get("flag", ""))
@@ -248,19 +287,25 @@ func _win() -> void:
 	_end(true)
 
 func _lose() -> void:
-	banner.text = "DEFEAT"
-	banner.show()
+	banner.text = "พ่ายแพ้"
+	banner.add_theme_color_override("font_color", Color(0.85, 0.25, 0.3, 1))
+	_show_banner()
+	_set_face(FACE_LOSE)
 	GameState.set_value("hp", _max_hp)
 	GameState.set_value("mp", _max_mp)
 	for key in _items_at_start:
 		GameState.set_value(key, _items_at_start[key])
-	await _wait(2.0)
+	await _wait(1.4)
+	# แพ้: หน้า jumpscare เด้งเต็มจอก่อนเริ่มใหม่
+	await DialogueBox.jumpscare(LOSE_JUMPSCARE)
 	get_tree().paused = false
+	_set_hud(true)
 	finished.emit(false)
 	get_tree().reload_current_scene()
 
 func _end(won: bool) -> void:
 	get_tree().paused = false
+	_set_hud(true)
 	finished.emit(won)
 	queue_free()
 
@@ -275,7 +320,7 @@ func _menu(labels: Array, enabled: Array = []) -> int:
 	for i in labels.size():
 		var l := Label.new()
 		l.text = str(labels[i])
-		l.add_theme_font_size_override("font_size", 20)
+		l.add_theme_font_size_override("font_size", 19)
 		menu_box.add_child(l)
 		_menu_labels.append(l)
 		_menu_enabled.append(enabled[i] if i < enabled.size() else true)
@@ -292,8 +337,12 @@ func _refresh_menu() -> void:
 	for i in _menu_labels.size():
 		var l: Label = _menu_labels[i]
 		var selected := i == _sel
-		var txt := str(l.text).trim_prefix("▶ ")
-		l.text = ("▶ " if selected else "") + txt
+		var txt := str(l.text).trim_prefix("▸ ")
+		l.text = ("▸ " if selected else "") + txt
+		var style: StyleBox = _plain_style
+		if selected:
+			style = _sel_style
+		l.add_theme_stylebox_override("normal", style)
 		if not _menu_enabled[i]:
 			l.add_theme_color_override("font_color", Color(0.45, 0.45, 0.5, 1))
 		elif selected:
@@ -346,13 +395,74 @@ func _say(text: String, seconds: float) -> void:
 func _wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds, true).timeout
 
-func _refresh_status() -> void:
+func _refresh_status(animate := true) -> void:
 	hp_bar.max_value = _max_hp
-	hp_bar.value = _hp
-	hp_value.text = "%d/%d" % [_hp, _max_hp]
 	mp_bar.max_value = _max_mp
-	mp_bar.value = _mp
+	hp_value.text = "%d/%d" % [_hp, _max_hp]
 	mp_value.text = "%d/%d" % [_mp, _max_mp]
+	if _bar_tween:
+		_bar_tween.kill()
+	if not animate:
+		hp_bar.value = _hp
+		mp_bar.value = _mp
+	else:
+		_bar_tween = create_tween().set_parallel()
+		_bar_tween.tween_property(hp_bar, "value", float(_hp), 0.35).set_trans(Tween.TRANS_SINE)
+		_bar_tween.tween_property(mp_bar, "value", float(_mp), 0.35).set_trans(Tween.TRANS_SINE)
+	if portrait.texture != null and not banner.visible:
+		_set_face(_default_face())
+
+# ---------------------------------------------------------------- หน้าตา
+
+func _setup_backdrop() -> void:
+	var path := str(_encounter.get("backdrop", ""))
+	if path == "" or not ResourceLoader.exists(path):
+		room_image.hide()
+		return
+	var tex: Texture2D = load(path)
+	var region: Array = _encounter.get("backdrop_region", [])
+	if region.size() == 4:
+		var atlas := AtlasTexture.new()
+		atlas.atlas = tex
+		atlas.region = Rect2(float(region[0]), float(region[1]), float(region[2]), float(region[3]))
+		tex = atlas
+	room_image.texture = tex
+
+func _set_hud(on: bool) -> void:
+	var hud := get_node_or_null("/root/Hud") as CanvasLayer
+	if hud:
+		hud.visible = on
+
+func _default_face() -> String:
+	return FACE_LOW_HP if _hp * 2 < _max_hp else FACE_NORMAL
+
+func _set_face(face: String) -> void:
+	var path := str(_faces.get(face, _faces.get("talk", "")))
+	if path == "" or not ResourceLoader.exists(path):
+		return
+	var tex: Texture2D = load(path)
+	# ครอปเฉพาะใบหน้า (ภาพหน้าตาอลิซทุกภาพจัดวางเหมือนกัน)
+	var w := float(tex.get_width())
+	var h := float(tex.get_height())
+	var atlas := AtlasTexture.new()
+	atlas.atlas = tex
+	atlas.region = Rect2(w * 0.29, h * 0.19, w * 0.36, w * 0.36)
+	portrait.texture = atlas
+
+func _flash_face(face: String) -> void:
+	_set_face(face)
+	await _wait(0.8)
+	if not banner.visible:
+		_set_face(_default_face())
+
+func _show_banner() -> void:
+	banner.pivot_offset = banner.size / 2.0
+	banner.scale = Vector2(1.6, 1.6)
+	banner.modulate.a = 0.0
+	banner.show()
+	var tw := create_tween().set_parallel()
+	tw.tween_property(banner, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(banner, "modulate:a", 1.0, 0.25)
 
 func _float_text(text: String, pos: Vector2, color: Color) -> void:
 	var l := Label.new()

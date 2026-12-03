@@ -4,6 +4,17 @@
 [ext_resource type="Script" uid="uid://bn1u7bycjlu0p" path="res://scripts/room_base.gd" id="2_room"]
 [ext_resource type="Script" uid="uid://7yn3mrsxjufn" path="res://scripts/room_exit.gd" id="3_exit"]
 [ext_resource type="PackedScene" uid="uid://fnbeoqfp2w4" path="res://scenes/player/player.tscn" id="4_player"]
+[ext_resource type="Texture2D" uid="uid://d1d1uw1nm0txt" path="res://assets/props/vacant/rug.png" id="5_rug"]
+[ext_resource type="Texture2D" uid="uid://bg8kqt4jg145q" path="res://assets/props/vacant/clock.png" id="6_clock"]
+[ext_resource type="Texture2D" uid="uid://ckt8hrbkqbqtv" path="res://assets/props/vacant/sofa.png" id="7_sofa"]
+[ext_resource type="Texture2D" uid="uid://bxl3x15xbdgvk" path="res://assets/props/vacant/books.png" id="8_books"]
+[ext_resource type="Script" uid="uid://503jqv0uijky" path="res://scripts/occluder.gd" id="9_occ"]
+[ext_resource type="Script" uid="uid://denv0fddb74nh" path="res://scripts/the_boy.gd" id="10_boy"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/the_boy/the_boy_frames.tres" id="11_boyframes"]
+[ext_resource type="Texture2D" uid="uid://c82qer5hqnyg" path="res://assets/props/vacant/tea_table.png" id="12_table"]
+[ext_resource type="Texture2D" uid="uid://dkqwjmp1cmvr2" path="res://assets/props/vacant/chair_left.png" id="13_chairl"]
+[ext_resource type="Texture2D" uid="uid://7frr1ugnrdi6" path="res://assets/props/vacant/chair_right.png" id="14_chairr"]
+[ext_resource type="Script" uid="uid://cc1do6cucsvmh" path="res://scripts/gloom.gd" id="15_gloom"]
 
 [sub_resource type="RectangleShape2D" id="Shape_wall_h"]
 size = Vector2(1254, 80)
@@ -17,6 +28,12 @@ radius = 60.0
 [sub_resource type="CircleShape2D" id="Shape_exit_kitchen"]
 radius = 60.0
 
+[sub_resource type="CircleShape2D" id="Shape_boy_talk"]
+radius = 70.0
+
+[sub_resource type="RectangleShape2D" id="Shape_boy_body"]
+size = Vector2(30, 14)
+
 [node name="VacantRoom" type="Node2D" unique_id=591074682]
 script = ExtResource("2_room")
 
@@ -25,6 +42,85 @@ z_index = -10
 texture_filter = 1
 texture = ExtResource("1_bg")
 centered = false
+
+[node name="Props" type="Node2D" parent="." unique_id=1678041928]
+
+[node name="Rug" type="Sprite2D" parent="Props" unique_id=685980532]
+z_index = -9
+texture_filter = 1
+position = Vector2(640, 700)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("5_rug")
+
+[node name="Clock" type="Sprite2D" parent="Props" unique_id=1627455107]
+z_index = -9
+texture_filter = 1
+position = Vector2(300, 322)
+texture = ExtResource("6_clock")
+
+[node name="Sofa" type="Sprite2D" parent="Props" unique_id=397820929]
+z_index = -9
+texture_filter = 1
+position = Vector2(891, 438)
+scale = Vector2(2, 2)
+texture = ExtResource("7_sofa")
+
+[node name="Books" type="Sprite2D" parent="Props" unique_id=1669498024]
+z_index = -9
+texture_filter = 1
+position = Vector2(1014, 907)
+scale = Vector2(2, 2)
+texture = ExtResource("8_books")
+script = ExtResource("9_occ")
+front_line = PackedVector2Array(995, 940, 1060, 940)
+player_path = NodePath("../../Player")
+
+[node name="ChairLeft" type="Sprite2D" parent="Props" unique_id=2134676756]
+z_index = -9
+texture_filter = 1
+position = Vector2(742, 689)
+texture = ExtResource("13_chairl")
+script = ExtResource("9_occ")
+front_line = PackedVector2Array(488, 738, 555, 738)
+player_path = NodePath("../../Player")
+
+[node name="TeaTable" type="Sprite2D" parent="Props" unique_id=377212010]
+z_index = -9
+texture_filter = 1
+position = Vector2(630, 702)
+texture = ExtResource("12_table")
+script = ExtResource("9_occ")
+front_line = PackedVector2Array(568, 745, 692, 745)
+player_path = NodePath("../../Player")
+
+[node name="ChairRight" type="Sprite2D" parent="Props" unique_id=878987192]
+z_index = -9
+texture_filter = 1
+position = Vector2(518, 687)
+texture = ExtResource("14_chairr")
+script = ExtResource("9_occ")
+front_line = PackedVector2Array(706, 738, 777, 738)
+player_path = NodePath("../../Player")
+
+[node name="PropBodies" type="StaticBody2D" parent="." unique_id=354921189]
+
+[node name="Clock_Footprint" type="CollisionPolygon2D" parent="PropBodies" unique_id=871434340]
+polygon = PackedVector2Array(268, 388, 332, 388, 332, 428, 268, 428)
+
+[node name="Sofa_Footprint" type="CollisionPolygon2D" parent="PropBodies" unique_id=1556527892]
+polygon = PackedVector2Array(830, 388, 945, 388, 945, 466, 912, 482, 830, 452)
+
+[node name="Books_Footprint" type="CollisionPolygon2D" parent="PropBodies" unique_id=1074369949]
+polygon = PackedVector2Array(1000, 925, 1054, 925, 1054, 948, 1000, 948)
+
+[node name="Table_Footprint" type="CollisionPolygon2D" parent="PropBodies" unique_id=1191254449]
+polygon = PackedVector2Array(580, 735, 630, 712, 680, 735, 630, 758)
+
+[node name="ChairLeft_Footprint" type="CollisionPolygon2D" parent="PropBodies" unique_id=551791953]
+polygon = PackedVector2Array(497, 720, 548, 720, 548, 744, 497, 744)
+
+[node name="ChairRight_Footprint" type="CollisionPolygon2D" parent="PropBodies" unique_id=46541842]
+polygon = PackedVector2Array(712, 720, 770, 720, 770, 744, 712, 744)
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=288509936]
 
@@ -73,12 +169,36 @@ destination = "res://scenes/rooms/kitchen_room.tscn"
 exit_name = "ห้องครัว"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/Exit_ToKitchen" unique_id=1940668245]
-position = Vector2(-25, 54)
 shape = SubResource("Shape_exit_kitchen")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=316016606]
-position = Vector2(660, 594)
-zoom = Vector2(0.5, 0.5)
+[node name="TheBoy" type="Area2D" parent="." unique_id=1164868447 groups=["interactable"]]
+position = Vector2(700, 812)
+script = ExtResource("10_boy")
+exit_path = PackedVector2Array(1000, 650, 1140, 630)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="TheBoy" unique_id=1067556466]
+texture_filter = 1
+position = Vector2(33, -102)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("11_boyframes")
+animation = &"rabbit_pl_stand"
+offset = Vector2(0, -11)
+
+[node name="TalkArea" type="CollisionShape2D" parent="TheBoy" unique_id=2107978517]
+position = Vector2(33, -139)
+shape = SubResource("Shape_boy_talk")
+
+[node name="Body" type="StaticBody2D" parent="TheBoy" unique_id=1799591102]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TheBoy/Body" unique_id=1993470045]
+position = Vector2(33, -114)
+shape = SubResource("Shape_boy_body")
+
+[node name="Gloom" type="Node2D" parent="." unique_id=1469409375]
+script = ExtResource("15_gloom")
+light_positions = PackedVector2Array(200, 245, 517, 222, 743, 222, 1068, 250)
+dust_area = Rect2(120, 380, 1020, 650)
 
 [node name="Player" parent="." unique_id=998323892 instance=ExtResource("4_player")]
-position = Vector2(617, 499)
+position = Vector2(629, 477)
+scale = Vector2(1.5, 1.5)
