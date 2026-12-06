@@ -1,0 +1,66 @@
+{
+ "next_scene": "res://scenes/part2/checker_room.tscn",
+ "done_flag": "prologue_seen",
+ "steps": [
+  {"type": "wait", "seconds": 0.6},
+  {"type": "anim", "node": "Actors/Alice", "name": "stand_side"},
+  {"type": "fade", "to": 0.0, "seconds": 1.5},
+
+  {"id": "beat1", "type": "walk", "node": "Actors/Alice", "to_x": 440, "seconds": 8.0, "anim": "walk_side", "camera_x": 560, "footstep": 0.48},
+  {"type": "dialogue", "entry": "prologue_beat1"},
+  {"type": "wait", "seconds": 0.5},
+
+  {"id": "beat2", "type": "walk", "node": "Actors/Alice", "to_x": 680, "seconds": 9.0, "anim": "walk_side", "camera_x": 680, "footstep": 0.5},
+  {"type": "dialogue", "entry": "prologue_beat2"},
+  {"type": "wait", "seconds": 0.8},
+
+  {"id": "beat3", "type": "tween", "seconds": 0.08, "tracks": [{"node": "World/Streetlight/Light", "property": "energy", "to": 0.15}]},
+  {"type": "tween", "seconds": 0.1, "tracks": [{"node": "World/Streetlight/Light", "property": "energy", "to": 1.0}]},
+  {"type": "tween", "seconds": 0.08, "tracks": [{"node": "World/Streetlight/Light", "property": "energy", "to": 0.1}]},
+  {"type": "tween", "seconds": 0.1, "tracks": [{"node": "World/Streetlight/Light", "property": "energy", "to": 1.0}]},
+  {"type": "tween", "seconds": 0.25, "tracks": [{"node": "World/Streetlight/Light", "property": "energy", "to": 0.0}]},
+  {"type": "tween", "seconds": 2.5, "tracks": [{"node": "CanvasModulate", "property": "color", "to": [0.58, 0.56, 0.72, 1]}]},
+  {"type": "dialogue", "entry": "prologue_beat3"},
+  {"type": "wait", "seconds": 0.6},
+
+  {"id": "beat4", "type": "tween", "seconds": 3.0, "tracks": [{"node": "Camera2D", "property": "position", "to": [760, 270]}]},
+  {"type": "walk", "node": "Actors/Alice", "to_x": 760, "seconds": 5.0, "anim": "walk_side", "camera_x": 760, "footstep": 0.95},
+  {"type": "wait", "seconds": 0.4},
+  {"type": "flip", "node": "Actors/Alice", "flip_h": true},
+  {"type": "wait", "seconds": 0.8},
+  {"type": "flip", "node": "Actors/Alice", "flip_h": false},
+  {"type": "sfx", "name": "footstep"},
+  {"type": "wait", "seconds": 0.4},
+  {"type": "dialogue", "entry": "prologue_beat4"},
+  {"type": "wait", "seconds": 0.5},
+
+  {"id": "beat5", "type": "tween", "seconds": 2.0, "tracks": [{"node": "Camera2D", "property": "position", "to": [860, 270]}]},
+  {"type": "tween", "seconds": 0.5, "tracks": [{"node": "Actors/Rabbit", "property": "modulate", "to": [1, 1, 1, 1]}]},
+  {"type": "sfx", "name": "horror_reveal", "volume_db": -8.0},
+  {"type": "wait", "seconds": 2.0},
+  {"type": "dialogue", "entry": "prologue_beat5"},
+  {"type": "wait", "seconds": 1.0},
+
+  {"id": "beat6", "type": "walk", "node": "Actors/Alice", "to_x": 870, "seconds": 4.5, "anim": "walk_side", "footstep": 0.6},
+  {"type": "wait", "seconds": 1.5},
+  {"type": "anim", "node": "Actors/Rabbit", "name": "walk_right"},
+  {"type": "tween", "seconds": 1.2, "tracks": [{"node": "Actors/Rabbit", "property": "position", "to": [920, 379]}]},
+  {"type": "sfx", "name": "note_read"},
+  {"type": "dialogue", "entry": "prologue_beat6"},
+  {"type": "wait", "seconds": 0.5},
+
+  {"id": "beat7", "type": "dialogue", "entry": "prologue_beat7"},
+  {"type": "shake", "strength": 12.0, "seconds": 0.35},
+  {"type": "tween", "seconds": 0.22, "tracks": [{"node": "Camera2D", "property": "zoom", "to": [1.18, 1.18]}, {"node": "Actors/Lunge", "property": "scale", "to": [1.9, 1.9]}, {"node": "Actors/Lunge", "property": "modulate", "to": [1, 1, 1, 1]}, {"node": "Actors/Rabbit", "property": "modulate", "to": [1, 1, 1, 0]}]},
+  {"type": "wait", "seconds": 0.45},
+  {"type": "flash", "color": [0.95, 0.25, 0.25], "alpha": 0.7, "seconds": 0.22},
+  {"type": "sfx", "name": "jumpscare"},
+  {"type": "wait", "seconds": 0.5},
+  {"type": "fade", "to": 1.0, "seconds": 0.6},
+
+  {"id": "beat8", "type": "sfx", "name": "vanish"},
+  {"type": "wait", "seconds": 0.8},
+  {"type": "dialogue", "entry": "prologue_beat8"},
+  {"type": "wait", "seconds": 1.5}
+ ]
+}

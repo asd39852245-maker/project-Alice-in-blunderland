@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://7odh6m5c5og" path="res://scripts/player.gd" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/player/alice_sprite.tscn" id="3_cfnmq"]
 [ext_resource type="Script" uid="uid://503jqv0uijky" path="res://scripts/occluder.gd" id="4_occ"]
+[ext_resource type="Script" path="res://scripts/checker_room_spawn.gd" id="5_spawn"]
 
 [sub_resource type="CircleShape2D" id="Shape_door_n"]
 radius = 50.0
@@ -28,12 +29,18 @@ radius = 70.0
 radius = 48.0
 
 [node name="CheckerRoom" type="Node2D" unique_id=276159973]
+script = ExtResource("5_spawn")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=149626484]
 z_index = -10
 texture_filter = 1
 texture = ExtResource("1_map")
 centered = false
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Spawn_FromSouthClear" type="Marker2D" parent="Spawns"]
+position = Vector2(702, 780)
 
 [node name="Boundary" type="StaticBody2D" parent="." unique_id=1404698593]
 

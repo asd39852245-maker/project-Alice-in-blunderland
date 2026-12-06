@@ -18,12 +18,13 @@ const SLOT_COUNT := 4
 const MAIN_MENU := "res://scenes/ui/main_menu.tscn"
 const LEGACY_SAVE := "user://save.json"
 const SETTINGS_PATH := "user://settings.json"
-const BUSES := ["Master", "Music", "SFX"]
+const BUSES := ["Master", "Music", "SFX", "Voice"]
 const THUMB_SIZE := Vector2i(480, 270)
 const ROOM_NAMES := {
 	"res://scenes/part2/checker_room.tscn": "ห้องหมากรุก",
 	"res://scenes/rooms/vacant_room.tscn": "ห้องว่าง",
 	"res://scenes/rooms/kitchen_room.tscn": "ห้องครัว",
+	"res://scenes/rooms/memory_parlor.tscn": "ห้องรับแขกแห่งความทรงจำ",
 }
 
 var _pending_position = null
@@ -72,7 +73,7 @@ func can_save() -> bool:
 	var scene := get_tree().current_scene
 	if scene == null or scene.scene_file_path == "" or scene.is_in_group("no_hud"):
 		return false
-	return scene.get_node_or_null("Player") != null
+	return _get_room_player(scene) != null
 
 func get_slot_info(slot: int) -> Dictionary:
 	if not has_save(slot):
@@ -108,7 +109,10 @@ func save_game(slot: int, thumbnail: Image = null) -> bool:
 	if not can_save():
 		return false
 	var scene := get_tree().current_scene
-	var player := scene.get_node("Player") as Node2D
+	var player := _get_room_player(scene)
+	if player == null:
+		push_error("บันทึกไม่สำเร็จ: ไม่พบตัวละครผู้เล่นในฉาก")
+		return false
 	var data := {
 		"version": 2,
 		"scene": scene.scene_file_path,
@@ -161,13 +165,19 @@ func _apply_position_later() -> void:
 	if _pending_position == null:
 		return
 	var scene := get_tree().current_scene
-	var player := scene.get_node_or_null("Player") as Node2D if scene else null
+	var player := _get_room_player(scene) if scene else null
 	if player:
 		player.global_position = _pending_position
 		var cam := player.get_node_or_null("Camera2D") as Camera2D
 		if cam:
 			cam.reset_smoothing()
 	_pending_position = null
+
+func _get_room_player(scene: Node) -> Node2D:
+	var player := scene.get_node_or_null("Player") as Node2D
+	if player == null:
+		player = scene.get_node_or_null("WorldSort/Player") as Node2D
+	return player
 
 # ---------------------------------------------------------------- ตั้งค่าเสียง
 

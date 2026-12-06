@@ -1,0 +1,259 @@
+[gd_scene format=3 uid="uid://bxfv44ov85u8g"]
+
+[ext_resource type="Script" uid="uid://nwicxudfphbt" path="res://scripts/memory_parlor.gd" id="1_room"]
+[ext_resource type="PackedScene" uid="uid://fnbeoqfp2w4" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="Script" uid="uid://pqw862456isj" path="res://scripts/interactable.gd" id="3_interactable"]
+[ext_resource type="Script" uid="uid://cd6qyyxlr7j4c" path="res://scripts/parlor_interactable.gd" id="4_custom"]
+[ext_resource type="Script" uid="uid://7yn3mrsxjufn" path="res://scripts/room_exit.gd" id="5_exit"]
+[ext_resource type="Script" uid="uid://cc1do6cucsvmh" path="res://scripts/gloom.gd" id="6_gloom"]
+[ext_resource type="Texture2D" uid="uid://doolmlfxra6ms" path="res://assets/maps/memory_parlor.png" id="7_bg"]
+[ext_resource type="Texture2D" uid="uid://d1d1uw1nm0txt" path="res://assets/props/vacant/rug.png" id="8_rug"]
+[ext_resource type="Texture2D" uid="uid://c82qer5hqnyg" path="res://assets/props/vacant/tea_table.png" id="9_table"]
+[ext_resource type="Texture2D" uid="uid://cugevdi47qn5f" path="res://assets/props/parlor/pandora_box.png" id="10_pandora_box"]
+[ext_resource type="Texture2D" uid="uid://icnbn6bkhxfi" path="res://assets/props/parlor/scratched_photo.png" id="11_photo"]
+[ext_resource type="Texture2D" uid="uid://cbfpyaabggio1" path="res://assets/props/parlor/drawer_cabinet.png" id="12_drawer"]
+[ext_resource type="Texture2D" uid="uid://bg8kqt4jg145q" path="res://assets/props/vacant/clock.png" id="13_clock"]
+[ext_resource type="Texture2D" uid="uid://dkqwjmp1cmvr2" path="res://assets/props/vacant/chair_left.png" id="14_chair_left"]
+[ext_resource type="Texture2D" uid="uid://7frr1ugnrdi6" path="res://assets/props/vacant/chair_right.png" id="15_chair_right"]
+[ext_resource type="Texture2D" uid="uid://cf6od8bm0t3df" path="res://assets/props/parlor/return_mirror.png" id="17_mirror"]
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_h"]
+size = Vector2(1254, 80)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_v"]
+size = Vector2(80, 1254)
+
+[sub_resource type="RectangleShape2D" id="Shape_doorway_cap"]
+size = Vector2(214, 36)
+
+[sub_resource type="RectangleShape2D" id="Shape_bottom_half"]
+size = Vector2(520, 80)
+
+[sub_resource type="CircleShape2D" id="Shape_interact_small"]
+radius = 58.0
+
+[sub_resource type="CircleShape2D" id="Shape_interact_large"]
+radius = 72.0
+
+[sub_resource type="CircleShape2D" id="Shape_exit"]
+radius = 60.0
+
+[sub_resource type="CircleShape2D" id="Shape_mirror_exit"]
+radius = 48.0
+
+[node name="MemoryParlor" type="Node2D" unique_id=1439239081]
+script = ExtResource("1_room")
+player_path = NodePath("WorldSort/Player")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1321704205]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("7_bg")
+centered = false
+
+[node name="WorldSort" type="Node2D" parent="." unique_id=2051136742]
+y_sort_enabled = true
+
+[node name="Rug" type="Sprite2D" parent="WorldSort" unique_id=497611180]
+z_index = -8
+texture_filter = 1
+position = Vector2(627, 720)
+texture = ExtResource("8_rug")
+
+[node name="CenterTableAnchor" type="Node2D" parent="WorldSort" unique_id=1561702054]
+position = Vector2(627, 718)
+
+[node name="CenterTable" type="Sprite2D" parent="WorldSort/CenterTableAnchor" unique_id=342605303]
+texture_filter = 1
+texture = ExtResource("9_table")
+offset = Vector2(0, -60)
+
+[node name="PandoraBox" type="Sprite2D" parent="WorldSort/CenterTableAnchor" unique_id=563997302]
+texture_filter = 1
+position = Vector2(3, -98)
+texture = ExtResource("10_pandora_box")
+offset = Vector2(0, -22)
+
+[node name="PhotoTableAnchor" type="Node2D" parent="WorldSort" unique_id=621686731]
+position = Vector2(300, 677)
+
+[node name="PhotoTable" type="Sprite2D" parent="WorldSort/PhotoTableAnchor" unique_id=921165106]
+texture_filter = 1
+texture = ExtResource("9_table")
+offset = Vector2(0, -60)
+
+[node name="ScratchedPhoto" type="Sprite2D" parent="WorldSort/PhotoTableAnchor" unique_id=1791988467]
+texture_filter = 1
+position = Vector2(4, -95)
+texture = ExtResource("11_photo")
+offset = Vector2(0, -28)
+
+[node name="SupplyDrawer" type="Sprite2D" parent="WorldSort" unique_id=1359662194]
+texture_filter = 1
+position = Vector2(1128, 908)
+texture = ExtResource("12_drawer")
+offset = Vector2(0, -40)
+
+[node name="Clock" type="Sprite2D" parent="WorldSort" unique_id=1896646103]
+texture_filter = 1
+position = Vector2(1116, 410)
+texture = ExtResource("13_clock")
+offset = Vector2(0, -100)
+
+[node name="ChairLeft" type="Sprite2D" parent="WorldSort" unique_id=1569306088]
+texture_filter = 1
+position = Vector2(733, 747)
+texture = ExtResource("14_chair_left")
+offset = Vector2(0, -52)
+
+[node name="ChairRight" type="Sprite2D" parent="WorldSort" unique_id=1784120654]
+texture_filter = 1
+position = Vector2(520, 744)
+texture = ExtResource("15_chair_right")
+offset = Vector2(0, -52)
+
+[node name="ReturnMirror" type="Sprite2D" parent="WorldSort" unique_id=1397749077]
+visible = false
+texture_filter = 1
+position = Vector2(627, 276)
+texture = ExtResource("17_mirror")
+offset = Vector2(0, -75)
+
+[node name="Player" parent="WorldSort" unique_id=360429970 instance=ExtResource("2_player")]
+position = Vector2(627, 990)
+
+[node name="PropBodies" type="StaticBody2D" parent="." unique_id=689969853]
+
+[node name="CenterTableFootprint" type="CollisionPolygon2D" parent="PropBodies" unique_id=1836623511]
+polygon = PackedVector2Array(580, 660, 674, 660, 662, 718, 592, 718)
+
+[node name="PhotoTableFootprint" type="CollisionPolygon2D" parent="PropBodies" unique_id=1930469266]
+polygon = PackedVector2Array(270, 638, 330, 638, 330, 677, 270, 677)
+
+[node name="SupplyDrawerFootprint" type="CollisionPolygon2D" parent="PropBodies" unique_id=1498745318]
+position = Vector2(177, 109)
+polygon = PackedVector2Array(914, 780, 986, 780, 986, 800, 914, 800)
+
+[node name="ClockFootprint" type="CollisionPolygon2D" parent="PropBodies" unique_id=679141963]
+position = Vector2(136, -64)
+polygon = PackedVector2Array(946, 454, 1014, 454, 1014, 474, 946, 474)
+
+[node name="ChairLeftFootprint" type="CollisionPolygon2D" parent="PropBodies" unique_id=166553728]
+polygon = PackedVector2Array(490, 724, 550, 724, 550, 744, 490, 744)
+
+[node name="ChairRightFootprint" type="CollisionPolygon2D" parent="PropBodies" unique_id=2011168182]
+polygon = PackedVector2Array(705, 724, 765, 724, 765, 744, 705, 744)
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=52738053]
+
+[node name="Wall_Top" type="CollisionShape2D" parent="Walls" unique_id=788885307]
+position = Vector2(627, 245)
+shape = SubResource("Shape_wall_h")
+
+[node name="Wall_Left" type="CollisionShape2D" parent="Walls" unique_id=951433543]
+position = Vector2(40, 627)
+shape = SubResource("Shape_wall_v")
+
+[node name="Wall_Right" type="CollisionShape2D" parent="Walls" unique_id=1927106196]
+position = Vector2(1214, 627)
+shape = SubResource("Shape_wall_v")
+
+[node name="DoorwayCap" type="CollisionShape2D" parent="Walls" unique_id=677463098]
+position = Vector2(627, 1204)
+shape = SubResource("Shape_doorway_cap")
+
+[node name="Wall_Bottom_Left" type="CollisionShape2D" parent="Walls" unique_id=1005377955]
+position = Vector2(260, 1210)
+shape = SubResource("Shape_bottom_half")
+
+[node name="Wall_Bottom_Right" type="CollisionShape2D" parent="Walls" unique_id=1739443586]
+position = Vector2(994, 1210)
+shape = SubResource("Shape_bottom_half")
+
+[node name="Spawns" type="Node2D" parent="." unique_id=786691539]
+
+[node name="Spawn_Default" type="Marker2D" parent="Spawns" unique_id=19235004]
+position = Vector2(627, 990)
+
+[node name="Spawn_FromKitchen" type="Marker2D" parent="Spawns" unique_id=2030978113]
+position = Vector2(627, 1000)
+
+[node name="Interactables" type="Node2D" parent="." unique_id=1626474789]
+
+[node name="Clue_Window" type="Area2D" parent="Interactables" unique_id=455746902 groups=["interactable"]]
+position = Vector2(260, 310)
+script = ExtResource("3_interactable")
+dialogue_id = "parlor_clue_window"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Clue_Window" unique_id=363925762]
+shape = SubResource("Shape_interact_small")
+
+[node name="Clue_Photo" type="Area2D" parent="Interactables" unique_id=973902205 groups=["interactable"]]
+position = Vector2(300, 645)
+script = ExtResource("3_interactable")
+dialogue_id = "parlor_clue_photo"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Clue_Photo" unique_id=346004587]
+position = Vector2(-2, -18)
+shape = SubResource("Shape_interact_small")
+
+[node name="Clue_Clock" type="Area2D" parent="Interactables" unique_id=1982142568 groups=["interactable"]]
+position = Vector2(873, 395)
+script = ExtResource("3_interactable")
+dialogue_id = "parlor_clue_clock"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Clue_Clock" unique_id=1773756444]
+position = Vector2(242, -11)
+shape = SubResource("Shape_interact_small")
+
+[node name="Drawer_Supply" type="Area2D" parent="Interactables" unique_id=894530741 groups=["interactable"]]
+position = Vector2(950, 760)
+script = ExtResource("4_custom")
+action_id = "supply"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Drawer_Supply" unique_id=1654544403]
+position = Vector2(174, 107)
+shape = SubResource("Shape_interact_small")
+
+[node name="MemoryAltar" type="Area2D" parent="Interactables" unique_id=433998759 groups=["interactable"]]
+position = Vector2(627, 619)
+script = ExtResource("4_custom")
+action_id = "altar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/MemoryAltar" unique_id=244801292]
+position = Vector2(-1, 25)
+shape = SubResource("Shape_interact_large")
+
+[node name="Exits" type="Node2D" parent="." unique_id=1643683721]
+
+[node name="Exit_ToKitchen" type="Area2D" parent="Exits" unique_id=108315866 groups=["interactable"]]
+position = Vector2(627, 1128)
+script = ExtResource("5_exit")
+destination = "res://scenes/rooms/kitchen_room.tscn"
+spawn_name = "Spawn_FromParlor"
+exit_name = "ห้องครัว"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/Exit_ToKitchen" unique_id=1063379872]
+shape = SubResource("Shape_exit")
+
+[node name="Exit_ToCheckerShortcut" type="Area2D" parent="Exits" unique_id=1813652293 groups=["interactable"]]
+position = Vector2(627, 366)
+script = ExtResource("5_exit")
+destination = "res://scenes/part2/checker_room.tscn"
+spawn_name = "Spawn_FromSouthClear"
+exit_name = "ห้องหมากรุก (ทางลับ)"
+required_flag = "parlor_boss_done"
+hide_until_unlocked = true
+dialogue_id = "parlor_return_mirror"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/Exit_ToCheckerShortcut" unique_id=1912936570]
+shape = SubResource("Shape_mirror_exit")
+
+[node name="Gloom" type="Node2D" parent="." unique_id=2092882897]
+script = ExtResource("6_gloom")
+darkness = Color(0.88, 0.79, 0.77, 1)
+vignette_strength = 0.28
+light_positions = PackedVector2Array(260, 330, 627, 330, 990, 330, 627, 590)
+light_colors = PackedColorArray(1, 0.86, 0.7, 1, 1, 0.83, 0.67, 1, 1, 0.86, 0.7, 1, 1, 0.78, 0.62, 1)
+light_energy = 0.45
+dust_area = Rect2(100, 330, 1050, 720)

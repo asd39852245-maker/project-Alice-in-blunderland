@@ -52,6 +52,29 @@
    "sprite": "",
    "frames": "res://enemy/mommy/mommy_frames.tres",
    "animation": "idle"
+  },
+  "memory_phantom": {
+   "name": "เงาแห่งความทรงจำ",
+   "hp": 120.0,
+   "attack": 13.0,
+   "color": "#7b435c",
+   "sprite": "res://enemy/memory_phantom/phantom.png",
+   "frames": "res://enemy/memory_phantom/phantom_frames.tres",
+   "animation": "idle",
+   "low_hp_animation": "idle_low",
+   "low_hp_ratio": 0.5
+  },
+  "memory_phantom_cracked": {
+   "name": "เงาแห่งความทรงจำ (ร่างร้าว)",
+   "hp": 90.0,
+   "attack": 11.0,
+   "color": "#644b6d",
+   "sprite": "res://enemy/memory_phantom/phantom.png",
+   "frames": "res://enemy/memory_phantom/phantom_frames.tres",
+   "animation": "idle",
+   "modulate": "#d6c9e6",
+   "low_hp_animation": "idle_low",
+   "low_hp_ratio": 0.45
   }
  },
  "encounters": {
@@ -70,6 +93,22 @@
 	1254,
 	705
    ]
+  },
+  "parlor_illusion": {
+   "intro": "ความทรงจำจอมปลอมพุ่งเข้าใส่!",
+   "enemies": ["memory_phantom"],
+   "flag": "parlor_boss_done",
+   "can_escape": false,
+   "backdrop": "res://assets/maps/memory_parlor.png",
+   "backdrop_region": [0, 60, 1254, 705]
+  },
+  "parlor_illusion_exposed": {
+   "intro": "ภาพลวงตาแตกร้าว! เงาแห่งความทรงจำเผยร่างจริง!",
+   "enemies": ["memory_phantom_cracked"],
+   "flag": "parlor_boss_done",
+   "can_escape": false,
+   "backdrop": "res://assets/maps/memory_parlor.png",
+   "backdrop_region": [0, 60, 1254, 705]
   }
  }
 }

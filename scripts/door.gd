@@ -14,8 +14,25 @@ extends Area2D
 func _chosen() -> String:
 	return str(GameState.get_value("chosen_door", ""))
 
+func _opened_doors() -> Array:
+	var value: Variant = GameState.get_value("opened_doors", [])
+	return value if value is Array else []
+
+func _migrate_opened_doors() -> Array:
+	var opened := _opened_doors().duplicate()
+	var chosen := _chosen()
+	if chosen != "" and chosen not in opened:
+		opened.append(chosen)
+	if chosen == "south" and GameState.has_flag("south_arc_cleared"):
+		GameState.set_value("chosen_door", "")
+	GameState.set_value("opened_doors", opened)
+	return opened
+
+func _ready() -> void:
+	_migrate_opened_doors()
+
 func get_prompt() -> String:
-	if _chosen() == door_id:
+	if door_id in _opened_doors():
 		return "เข้า" + door_name
 	return "ตรวจ" + door_name
 
@@ -29,9 +46,12 @@ func _say(entry_id: String) -> void:
 
 func interact(_player: Node) -> void:
 	var chosen := _chosen()
-	if chosen == door_id:
+	var opened := _migrate_opened_doors()
+	chosen = _chosen()
+	if door_id in opened:
 		await _enter()
 	elif chosen != "":
+		AudioManager.play_sfx("door_locked")
 		await _say("door_locked_forever")
 	elif GameState.has_item("key"):
 		var entry := DialogueBox.get_entry("door_confirm")
@@ -40,13 +60,18 @@ func interact(_player: Node) -> void:
 		if choice == 0:
 			GameState.remove_item("key")
 			GameState.set_value("chosen_door", door_id)
+			opened.append(door_id)
+			GameState.set_value("opened_doors", opened)
+			AudioManager.play_sfx("door_unlock")
 			await _say("door_unlocked")
 			await _enter()
 	else:
+		AudioManager.play_sfx("door_locked")
 		await _say("door_no_key")
 
 func _enter() -> void:
 	if destination == "" or not ResourceLoader.exists(destination):
 		await _say("door_not_ready")
 		return
+	AudioManager.play_sfx("door_open")
 	get_tree().change_scene_to_file(destination)

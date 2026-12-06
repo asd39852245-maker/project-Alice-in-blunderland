@@ -32,6 +32,8 @@ position = Vector2(-1, -32)
 scale = Vector2(2.2343745, 2.2343745)
 
 [node name="PromptLabel" type="Label" parent="." unique_id=1556172695]
+z_index = 100
+z_as_relative = false
 offset_left = -67.0
 offset_top = -94.0
 offset_right = 93.0

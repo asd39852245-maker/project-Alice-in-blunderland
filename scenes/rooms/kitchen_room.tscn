@@ -2,14 +2,23 @@
 
 [ext_resource type="Texture2D" uid="uid://d2jmib4wyilw2" path="res://assets/maps/kitchen_room.png" id="1_bg"]
 [ext_resource type="Script" uid="uid://bn1u7bycjlu0p" path="res://scripts/room_base.gd" id="2_room"]
-[ext_resource type="Script" uid="uid://7yn3mrsxjufn" path="res://scripts/room_exit.gd" id="3_exit"]
 [ext_resource type="PackedScene" uid="uid://fnbeoqfp2w4" path="res://scenes/player/player.tscn" id="4_player"]
 [ext_resource type="Script" uid="uid://bodui0qpcbgw2" path="res://scripts/battle_trigger.gd" id="5_battle"]
 [ext_resource type="PackedScene" uid="uid://dbf7rna3fhlew" path="res://scenes/rooms/shadow_family.tscn" id="6_caoi4"]
 [ext_resource type="Script" uid="uid://cc1do6cucsvmh" path="res://scripts/gloom.gd" id="7_gloom"]
+[ext_resource type="Script" uid="uid://7yn3mrsxjufn" path="res://scripts/room_exit.gd" id="8_parlor_exit"]
 
 [sub_resource type="RectangleShape2D" id="Shape_wall_h"]
 size = Vector2(1254, 80)
+
+[sub_resource type="RectangleShape2D" id="Shape_doorway_cap"]
+size = Vector2(130, 36)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_bottom_left"]
+size = Vector2(570, 184)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_bottom_right"]
+size = Vector2(554, 184)
 
 [sub_resource type="RectangleShape2D" id="Shape_wall_v"]
 size = Vector2(80, 1077)
@@ -35,9 +44,17 @@ centered = false
 position = Vector2(641, 396)
 shape = SubResource("Shape_wall_h")
 
-[node name="Wall_Bottom" type="CollisionShape2D" parent="Walls" unique_id=1502080934]
-position = Vector2(627, 1007)
-shape = SubResource("Shape_wall_h")
+[node name="DoorwayCap" type="CollisionShape2D" parent="Walls" unique_id=1480758328]
+position = Vector2(627, 1178)
+shape = SubResource("Shape_doorway_cap")
+
+[node name="Wall_Bottom_Left" type="CollisionShape2D" parent="Walls" unique_id=1746041015]
+position = Vector2(285, 1059)
+shape = SubResource("Shape_wall_bottom_left")
+
+[node name="Wall_Bottom_Right" type="CollisionShape2D" parent="Walls" unique_id=411722401]
+position = Vector2(977, 1059)
+shape = SubResource("Shape_wall_bottom_right")
 
 [node name="Wall_Left" type="CollisionShape2D" parent="Walls" unique_id=351973426]
 position = Vector2(114.99998, 536)
@@ -54,16 +71,31 @@ shape = SubResource("Shape_wall_v")
 [node name="Spawn_Default" type="Marker2D" parent="Spawns" unique_id=803986569]
 position = Vector2(260, 627)
 
+[node name="Spawn_FromParlor" type="Marker2D" parent="Spawns" unique_id=527902228]
+position = Vector2(627, 900)
+
 [node name="Exits" type="Node2D" parent="." unique_id=6421203]
 
 [node name="Exit_ToVacant" type="Area2D" parent="Exits" unique_id=815806793 groups=["interactable"]]
 position = Vector2(124, 627)
-script = ExtResource("3_exit")
+script = ExtResource("8_parlor_exit")
 destination = "res://scenes/rooms/vacant_room.tscn"
 spawn_name = "Spawn_FromKitchen"
 exit_name = "ห้องว่าง"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/Exit_ToVacant" unique_id=1179752936]
+shape = SubResource("Shape_exit_vacant")
+
+[node name="Exit_ToParlor" type="Area2D" parent="Exits" unique_id=383429114 groups=["interactable"]]
+position = Vector2(627, 1098)
+script = ExtResource("8_parlor_exit")
+destination = "res://scenes/rooms/memory_parlor.tscn"
+spawn_name = "Spawn_FromKitchen"
+exit_name = "ห้องรับแขก"
+required_flag = "kitchen_battle_done"
+locked_dialogue_id = "kitchen_exit_locked"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/Exit_ToParlor" unique_id=980457342]
 shape = SubResource("Shape_exit_vacant")
 
 [node name="BattleTrigger" type="Area2D" parent="." unique_id=964557933]

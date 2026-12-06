@@ -1,0 +1,202 @@
+{
+ "quests": [
+  {
+   "id": "main_checker_escape",
+   "category": "main",
+   "order": 1,
+   "title": "ประตูทั้งสี่ทิศ",
+   "description": "อลิซตื่นขึ้นในห้องหมากรุกอันแปลกประหลาด มีโน้ตและกุญแจเพียงดอกเดียววางอยู่บนโต๊ะกลางห้อง",
+   "summary_completed": "อ่านโน้ตของ The boy และใช้กุญแจไขประตูบานแรกออกไปแล้ว",
+   "unlock": {},
+   "objectives": [
+    {
+     "id": "read_note",
+     "text": "อ่านโน้ตบนโต๊ะกลางห้อง",
+     "check": {"flag": "read_note"}
+    },
+    {
+     "id": "open_first_door",
+     "text": "ใช้กุญแจไขประตูบานหนึ่ง",
+     "check": {"value_nonempty": "opened_doors"}
+    }
+   ]
+  },
+  {
+   "id": "main_south_vacant",
+   "category": "main",
+   "order": 2,
+   "title": "คำเตือนของกระต่ายขาว",
+   "description": "หลังประตูทิศใต้คือห้องว่างอันเงียบสงัด ดูเหมือนจะมีใครบางคนรออยู่ในความมืด",
+   "summary_completed": "ได้คุยกับ The boy และมุ่งหน้าต่อเข้าไปในห้องครัว",
+   "unlock": {"value_contains": {"key": "opened_doors", "item": "south"}},
+   "objectives": [
+    {
+     "id": "talk_boy",
+     "text": "คุยกับกระต่ายขาว (The boy) ในห้องว่าง",
+     "check": {"flag": "met_the_boy"}
+    },
+    {
+     "id": "enter_kitchen",
+     "text": "ตามเข้าไปสำรวจห้องครัวด้านใน",
+     "check": {
+      "any_of": [
+       {"flag": "visited_kitchen_room"},
+       {"flag": "seen_kitchen_parents_intro"},
+       {"flag": "kitchen_battle_done"}
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "main_south_kitchen",
+   "category": "main",
+   "order": 3,
+   "title": "เงาในห้องครัว",
+   "description": "ร่างไร้ใบหน้าของพ่อและแม่ขวางทางอยู่ The boy เตือนไว้แล้วว่าอย่าเชื่อสิ่งที่เห็น",
+   "summary_completed": "เอาชนะเงาพ่อแม่ในห้องครัวและเปิดทางไปต่อทางประตูด้านล่าง",
+   "unlock": {
+    "any_of": [
+     {"flag": "met_the_boy"},
+     {"flag": "visited_kitchen_room"},
+     {"flag": "kitchen_battle_done"}
+    ]
+   },
+   "objectives": [
+    {
+     "id": "defeat_parents",
+     "text": "เอาชนะเงาพ่อแม่ในห้องครัว",
+     "check": {"flag": "kitchen_battle_done"}
+    },
+    {
+     "id": "enter_parlor",
+     "text": "เข้าสู่ประตูด้านล่างของห้องครัว",
+     "check": {"flag": "parlor_entered"}
+    }
+   ]
+  },
+  {
+   "id": "main_south_parlor",
+   "category": "main",
+   "order": 4,
+   "title": "ภาพลวงตาแห่งบ้าน",
+   "description": "หลังห้องครัวมืดสนิทกลับเป็นห้องรับแขกที่สว่างไสวผิดปกติ ทำลายภาพลวงตานี้เพื่อหาทางออก",
+   "summary_completed": "ทำลายเงาแห่งความทรงจำ คว้ากุญแจดอกใหม่ และเปิดกระจกกลับห้องหมากรุกได้แล้ว",
+   "unlock": {"flag": "parlor_entered"},
+   "objectives": [
+    {
+     "id": "defeat_phantom",
+     "text": "ทำลายเงาแห่งความทรงจำที่โต๊ะกลางห้อง",
+     "check": {"flag": "parlor_boss_done"}
+    },
+    {
+     "id": "clear_south",
+     "text": "รับกุญแจดอกใหม่และเปิดกระจกกลับห้องหมากรุก",
+     "check": {"flag": "south_arc_cleared"}
+    }
+   ]
+  },
+  {
+   "id": "side_parlor_truth",
+   "category": "side",
+   "order": 10,
+   "title": "รอยร้าวในความทรงจำ (ทางเลือก)",
+   "description": "ลองสังเกตสิ่งรอบตัวในห้องรับแขกให้ละเอียด ความจริงอาจช่วยให้อ่อนแรงภาพลวงตาลงได้",
+   "summary_completed": "ตรวจพบความผิดปกติทั้งหมดของห้องรับแขกแล้ว",
+   "unlock": {"flag": "parlor_entered"},
+   "objectives": [
+    {
+     "id": "saw_window",
+     "text": "ตรวจดูหน้าต่างหลังผ้าม่าน",
+     "check": {"flag": "parlor_saw_window"}
+    },
+    {
+     "id": "saw_photo",
+     "text": "ตรวจดูกรอบรูปครอบครัวบนโต๊ะ",
+     "check": {"flag": "parlor_saw_photo"}
+    },
+    {
+     "id": "saw_clock",
+     "text": "ตรวจดูนาฬิกาตั้งพื้น",
+     "check": {"flag": "parlor_saw_clock"}
+    },
+    {
+     "id": "take_supply",
+     "text": "ค้นหาเสบียงที่ซ่อนอยู่ในลิ้นชัก",
+     "optional": true,
+     "check": {"flag": "parlor_supply_taken"}
+    }
+   ]
+  },
+  {
+   "id": "main_hub_next",
+   "category": "main",
+   "order": 5,
+   "title": "สู่ประตูถัดไป",
+   "description": "เส้นทางทิศใต้จบลงแล้ว กลับผ่านกระจกไปยังห้องหมากรุกและใช้กุญแจดอกใหม่เปิดประตูบานอื่น",
+   "summary_completed": "เลือกเปิดเส้นทางถัดไปในห้องหมากรุกแล้ว",
+   "unlock": {"flag": "south_arc_cleared"},
+   "objectives": [
+    {
+     "id": "open_next_door",
+     "text": "เปิดประตูทิศเหนือ ตะวันออก หรือตะวันตก",
+     "check": {
+      "any_of": [
+       {"value_contains": {"key": "opened_doors", "item": "north"}},
+       {"value_contains": {"key": "opened_doors", "item": "east"}},
+       {"value_contains": {"key": "opened_doors", "item": "west"}}
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "hook_north_arc",
+   "category": "main",
+   "order": 6,
+   "title": "ปริศนาทิศเหนือ (ยังไม่เปิด)",
+   "description": "เส้นทางหลังประตูทิศเหนือกำลังรอการสำรวจ",
+   "summary_completed": "",
+   "unlock": {"value_contains": {"key": "opened_doors", "item": "north"}},
+   "objectives": [
+    {
+     "id": "north_placeholder",
+     "text": "สำรวจพื้นที่หลังประตูทิศเหนือ",
+     "check": {"flag": "north_arc_cleared"}
+    }
+   ]
+  },
+  {
+   "id": "hook_east_arc",
+   "category": "main",
+   "order": 7,
+   "title": "ปริศนาทิศตะวันออก (ยังไม่เปิด)",
+   "description": "เส้นทางหลังประตูทิศตะวันออกกำลังรอการสำรวจ",
+   "summary_completed": "",
+   "unlock": {"value_contains": {"key": "opened_doors", "item": "east"}},
+   "objectives": [
+    {
+     "id": "east_placeholder",
+     "text": "สำรวจพื้นที่หลังประตูทิศตะวันออก",
+     "check": {"flag": "east_arc_cleared"}
+    }
+   ]
+  },
+  {
+   "id": "hook_west_arc",
+   "category": "main",
+   "order": 8,
+   "title": "ปริศนาทิศตะวันตก (ยังไม่เปิด)",
+   "description": "เส้นทางหลังประตูทิศตะวันตกกำลังรอการสำรวจ",
+   "summary_completed": "",
+   "unlock": {"value_contains": {"key": "opened_doors", "item": "west"}},
+   "objectives": [
+    {
+     "id": "west_placeholder",
+     "text": "สำรวจพื้นที่หลังประตูทิศตะวันตก",
+     "check": {"flag": "west_arc_cleared"}
+    }
+   ]
+  }
+ ]
+}

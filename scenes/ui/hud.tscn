@@ -144,9 +144,9 @@ anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
 offset_left = 56.0
-offset_top = -140.0
+offset_top = -184.0
 offset_right = 356.0
-offset_bottom = 140.0
+offset_bottom = 184.0
 grow_vertical = 2
 theme_override_styles/panel = SubResource("Pause_panel")
 
@@ -181,6 +181,17 @@ layout_mode = 2
 text = "เล่นต่อ"
 alignment = 0
 
+[node name="Quests" type="Button" parent="PauseLayer/PauseMenu/Panel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(240, 42)
+layout_mode = 2
+text = "ภารกิจ"
+alignment = 0
+
+[node name="Inventory" type="Button" parent="PauseLayer/PauseMenu/Panel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(240, 42)
+layout_mode = 2
+text = "กระเป๋า"
+alignment = 0
 [node name="SaveLoad" type="Button" parent="PauseLayer/PauseMenu/Panel/Margin/VBox/Buttons"]
 custom_minimum_size = Vector2(240, 42)
 layout_mode = 2

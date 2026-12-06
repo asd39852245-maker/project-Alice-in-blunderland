@@ -8,6 +8,7 @@ extends Node
 signal item_added(item_id: String)
 signal item_removed(item_id: String)
 signal flag_changed(flag: String, value: bool)
+signal value_changed(key: String, value: Variant)
 signal state_loaded
 
 var flags: Dictionary = {}
@@ -23,6 +24,7 @@ func has_flag(flag: String) -> bool:
 
 func set_value(key: String, value: Variant) -> void:
 	values[key] = value
+	value_changed.emit(key, value)
 
 func get_value(key: String, default: Variant = null) -> Variant:
 	return values.get(key, default)

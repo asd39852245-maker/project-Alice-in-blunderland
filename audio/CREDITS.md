@@ -1,0 +1,30 @@
+# Audio credits
+
+All audio in this folder is CC0 1.0 (public domain): https://creativecommons.org/publicdomain/zero/1.0/
+Credit is not required. It is given here as thanks.
+
+- UI, item and battle impact sounds, footsteps, doors, note: Kenney — Interface Sounds, RPG Audio, Impact Sounds (https://kenney.nl)
+- Character voice blips: MirceaKitsune — "Dialog vocal samples" (https://opengameart.org/content/dialog-vocal-samples)
+- Jumpscare / reveal hits: psychhead — "Horror Hit Soundpack 1" (https://opengameart.org/content/horror-hit-soundpack-1)
+- Vanish effect: TinyWorlds — "Horror SFX" (https://opengameart.org/content/horror-sfx)
+- Battle win: Fupi — "Win jingle" (https://opengameart.org/content/win-jingle)
+- Battle lose: Kosmo The Cat — "Game over short jingle" (https://opengameart.org/content/game-over-short-jingle)
+- Music, main menu: TinyWorlds — "Horror Loop" (https://opengameart.org/content/horror-loop)
+- Music, checker room: congusbongus — "Abandoned passages" (https://opengameart.org/content/abandoned-passages-horror-ambience-loop)
+- Music, vacant room: Cleyton Kauffman — "Ambient Horror Track 01" (https://opengameart.org/content/ambient-horror-track-01)
+- Music, kitchen: epb9000 — "Creepy Ambient Loop" (https://opengameart.org/content/creepy-ambient-loop)
+- Music, battle: yd — "Insistent" (https://opengameart.org/content/insistent-background-loop)
+- Music, memory parlor: Aureolus_Omicron — "4 Music Box Tracks" (musicbox1_spooky_waltz) (https://opengameart.org/node/136996)
+- Illusion crack: Till Behrend — "Glass Break" (https://opengameart.org/content/glass-break)
+- Music box chime: Kenney — Interface Sounds (glass_002) (https://kenney.nl)
+- Whisper voice blips: MirceaKitsune — "Dialog vocal samples" (whisper_1-4)
+
+## Images
+
+The licence note above covers audio only. Images made for this project:
+
+- AI-generated (2026-12-05): enemy/memory_phantom/phantom.png; assets/props/parlor/scratched_photo.png, return_mirror.png, drawer_cabinet.png, pandora_box.png; enemy/memory_phantom/phantom_idle_1.png through phantom_idle_6.png, phantom_hurt_1.png
+- AI-generated, no longer used in the game: assets/props/parlor/music_box.png (replaced by pandora_box.png)
+- Procedurally drawn by Alice: assets/item/potion.png, assets/item/ether.png, assets/ui/backpack.png
+- Provided by the user (AI-generated, background keyed and resized by Alice): assets/cutscenes/prologue/sky_dusk.png, far_buildings.png, ground_sidewalk.png, foreground_dusk.png, streetlight.png, bush.png, rabbit_lunge.png
+- Provided by the user: enemy/memory_phantom/phantom_low_1.png through phantom_low_8.png

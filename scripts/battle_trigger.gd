@@ -46,6 +46,7 @@ func _on_body_entered(body: Node) -> void:
 func _on_effect(effect: String, _data: Dictionary) -> void:
 	if effect != "vanish":
 		return
+	AudioManager.play_sfx("vanish")
 	var target := get_node_or_null(vanish_target)
 	if target == null:
 		return

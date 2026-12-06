@@ -6,9 +6,14 @@ extends Node2D
 ## โครงที่ต้องมีในฉาก: Background (Sprite2D), Spawns (Node2D ที่มี Marker2D), Player
 
 @export var default_spawn := "Spawn_Default"
+@export var player_path := NodePath("Player")
 
 func _ready() -> void:
-	var player := $Player as CharacterBody2D
+	_mark_room_visited()
+	var player := get_node_or_null(player_path) as CharacterBody2D
+	if player == null:
+		push_error("RoomBase: Player not found at %s" % player_path)
+		return
 	var spawn_name := str(GameState.get_value("spawn", ""))
 	var marker: Node2D = null
 	if spawn_name != "":
@@ -27,3 +32,12 @@ func _ready() -> void:
 		cam.limit_right = bg.texture.get_width()
 		cam.limit_bottom = bg.texture.get_height()
 	cam.reset_smoothing()
+
+func _mark_room_visited() -> void:
+	var scene_path := scene_file_path
+	if scene_path == "":
+		return
+	var room_id := scene_path.get_file().get_basename()
+	var visit_flag := "visited_" + room_id
+	if not GameState.has_flag(visit_flag):
+		GameState.set_flag(visit_flag)

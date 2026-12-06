@@ -6,7 +6,7 @@ extends Control
 ##           และภาพอลิซกระตุกเป็นหน้า jumpscare แว้บ ๆ นาน ๆ ครั้ง (แบบ FNAF)
 ## เปลี่ยนฉากเริ่มเกมได้ที่ช่อง Start Scene ใน Inspector
 
-@export_file("*.tscn") var start_scene := "res://scenes/part2/checker_room.tscn"
+@export_file("*.tscn") var start_scene := "res://scenes/cutscenes/prologue_walk_home.tscn"
 @export var rabbit_min_wait := 6.0
 @export var rabbit_max_wait := 12.0
 @export var rabbit_walk_time := 6.0  ## วินาทีที่กระต่ายใช้เดินผ่านจอ
@@ -39,6 +39,7 @@ func _ready() -> void:
 	for b in [btn_new, btn_continue, btn_sound, btn_quit]:
 		b.focus_entered.connect(_on_focus.bind(b, true))
 		b.focus_exited.connect(_on_focus.bind(b, false))
+		b.pressed.connect(AudioManager.play_sfx.bind("ui_confirm"))
 		b.mouse_entered.connect(func(): if not b.disabled and not _busy and not SavePanel.visible: b.grab_focus())
 		b.set_meta("label", b.text)
 	btn_new.pressed.connect(_on_new_game)
@@ -66,6 +67,8 @@ func _refresh_save_info() -> void:
 # ---------------------------------------------------------------- ปุ่ม
 
 func _on_focus(b: Button, on: bool) -> void:
+	if on:
+		AudioManager.play_sfx("ui_move")
 	b.text = ("▶  " if on else "") + str(b.get_meta("label"))
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -126,10 +129,21 @@ func _fade_out() -> void:
 # ---------------------------------------------------------------- ตั้งค่าเสียง
 
 func _setup_sound_panel() -> void:
+	var sound_vbox: VBoxContainer = $SoundPanel/Margin/VBox
+	var voice_row := ($SoundPanel/Margin/VBox/SfxRow as HBoxContainer).duplicate() as HBoxContainer
+	voice_row.name = "VoiceRow"
+	voice_row.get_node("Label").text = "เสียงพากย์"
+	sound_vbox.add_child(voice_row)
+	sound_vbox.move_child(voice_row, $SoundPanel/Margin/VBox/Back.get_index())
+	var panel_height := maxf(sound_panel.size.y, sound_panel.get_combined_minimum_size().y)
+	if panel_height > sound_panel.size.y:
+		sound_panel.offset_top = -panel_height * 0.5
+		sound_panel.offset_bottom = panel_height * 0.5
 	var rows := {
 		"Master": $SoundPanel/Margin/VBox/MasterRow/Slider,
 		"Music": $SoundPanel/Margin/VBox/MusicRow/Slider,
 		"SFX": $SoundPanel/Margin/VBox/SfxRow/Slider,
+		"Voice": $SoundPanel/Margin/VBox/VoiceRow/Slider,
 	}
 	for bus_name in rows:
 		var s: HSlider = rows[bus_name]
@@ -145,6 +159,7 @@ func _open_sound() -> void:
 	$SoundPanel/Margin/VBox/MasterRow/Slider.grab_focus()
 
 func _close_sound() -> void:
+	AudioManager.play_sfx("ui_back")
 	SaveManager.save_settings()
 	sound_panel.hide()
 	btn_sound.grab_focus()
@@ -199,6 +214,7 @@ func _scare_loop() -> void:
 		if _busy or SavePanel.visible:
 			continue
 		# กระตุก 2 ที: หน้า jumpscare -> ปกติ -> หน้า jumpscare (นานขึ้นนิด) -> ปกติ
+		AudioManager.play_sfx("jumpscare")
 		await _scare_flash(scare, normal, 0.07)
 		await get_tree().create_timer(0.06).timeout
 		await _scare_flash(scare, normal, 0.13)

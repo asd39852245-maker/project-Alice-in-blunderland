@@ -8,14 +8,50 @@ extends Area2D
 @export_file("*.tscn") var destination := ""
 @export var spawn_name := ""
 @export var exit_name := "ห้องถัดไป"
+@export var required_flag := ""
+@export var locked_dialogue_id := ""
+@export var hide_until_unlocked := false
+@export var dialogue_id := ""
+
+func _ready() -> void:
+	if required_flag != "":
+		GameState.flag_changed.connect(_on_flag_changed)
+	_refresh_gate()
+
+func _unlocked() -> bool:
+	return required_flag == "" or GameState.has_flag(required_flag)
+
+func _refresh_gate() -> void:
+	if hide_until_unlocked:
+		visible = _unlocked()
+		monitoring = visible
+		monitorable = visible
+
+func _on_flag_changed(flag: String, _value: bool) -> void:
+	if flag == required_flag:
+		_refresh_gate()
 
 func get_prompt() -> String:
 	return "ไป" + exit_name
 
 func interact(_player: Node) -> void:
+	if not _unlocked():
+		if locked_dialogue_id != "":
+			await _play_dialogue(locked_dialogue_id)
+		return
 	if destination == "" or not ResourceLoader.exists(destination):
 		DialogueBox.start("", ["ทางนี้ยังไปไม่ได้"])
 		await DialogueBox.finished
 		return
+	if dialogue_id != "":
+		await _play_dialogue(dialogue_id)
 	GameState.set_value("spawn", spawn_name)
 	get_tree().change_scene_to_file(destination)
+
+func _play_dialogue(entry_id: String) -> void:
+	var entry := DialogueBox.get_entry(entry_id)
+	if entry.has("blocks"):
+		await DialogueBox.play_blocks(entry["blocks"])
+	elif not entry.get("lines", []).is_empty():
+		DialogueBox.start(str(entry.get("speaker", "")), entry.get("lines", []), str(entry.get("portrait", "")))
+		await DialogueBox.finished

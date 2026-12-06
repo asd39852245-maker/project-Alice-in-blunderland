@@ -1,1 +1,29 @@
-{ "key": { "name": "กุญแจ", "icon": "res://assets/item/keyอันแรกประตู4ทิศ.png" } }
+{
+  "key": {
+    "name": "กุญแจ",
+    "category": "key",
+    "icon": "res://assets/item/keyอันแรกประตู4ทิศ.png",
+    "description": "กุญแจโลหะเก่าแก่ที่มีลวดลายสี่ทิศสลักไว้ ใช้ไขประตูในห้องหมากรุกได้เพียงบานเดียวต่อดอก",
+    "usable_outside_battle": false
+  },
+  "potion": {
+    "name": "ยาฟื้นพลัง",
+    "category": "consumable",
+    "value_key": "item_potion",
+    "default_count": 4,
+    "heal_hp": 25,
+    "icon": "res://assets/item/potion.png",
+    "description": "ขวดยาสีแดงเข้มกลิ่นสมุนไพรอ่อน ๆ ฟื้นฟูพลังชีวิต (HP) 25 หน่วย",
+    "usable_outside_battle": true
+  },
+  "ether": {
+    "name": "น้ำยามานา",
+    "category": "consumable",
+    "value_key": "item_ether",
+    "default_count": 1,
+    "heal_mp": 4,
+    "icon": "res://assets/item/ether.png",
+    "description": "ขวดแก้วบรรจุของเหลวสีครามเย็นเยือก ฟื้นฟูมานา (MP) 4 หน่วย",
+    "usable_outside_battle": true
+  }
+}

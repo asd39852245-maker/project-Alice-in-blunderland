@@ -33,16 +33,20 @@ func _ready() -> void:
 	for i in grid.get_child_count():
 		var slot := grid.get_child(i) as Button
 		slot.pressed.connect(_on_slot_pressed.bind(i + 1))
+		slot.pressed.connect(func(): AudioManager.play_sfx("ui_confirm"))
 		_mouse_focus(slot)
 	save_tab.pressed.connect(func(): _set_mode("save"))
 	load_tab.pressed.connect(func(): _set_mode("load"))
 	menu_button.pressed.connect(_on_main_menu)
 	close_button.pressed.connect(close)
+	for b in [save_tab, load_tab, menu_button]:
+		b.pressed.connect(func(): AudioManager.play_sfx("ui_confirm"))
 	for b in [save_tab, load_tab, menu_button, close_button]:
 		_mouse_focus(b)
 
 func _mouse_focus(b: Button) -> void:
 	b.mouse_entered.connect(func(): if not b.disabled and not _busy: b.grab_focus())
+	b.focus_entered.connect(func(): AudioManager.play_sfx("ui_move"))
 
 func open(p_mode: String, thumbnail: Image = null, allow_tabs: bool = true, show_menu_button: bool = true) -> void:
 	_thumb = thumbnail
@@ -57,6 +61,7 @@ func open(p_mode: String, thumbnail: Image = null, allow_tabs: bool = true, show
 	_set_mode(p_mode)
 
 func close() -> void:
+	AudioManager.play_sfx("ui_back")
 	hide()
 	get_tree().paused = _was_paused
 	closed.emit()

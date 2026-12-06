@@ -1,0 +1,254 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene_player.gd" id="1_runner"]
+[ext_resource type="PackedScene" path="res://scenes/player/alice_sprite.tscn" id="2_alice"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/the_boy/the_boy_frames.tres" id="3_boy"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/prologue/sky_dusk.png" id="4_sky"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/prologue/far_buildings.png" id="5_far"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/prologue/ground_sidewalk.png" id="6_ground"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/prologue/foreground_dusk.png" id="7_fg"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/prologue/streetlight.png" id="8_lamp"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/prologue/bush.png" id="9_bush"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/prologue/rabbit_lunge.png" id="10_lunge"]
+
+[sub_resource type="Gradient" id="Gradient_dusk"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.98, 0.64, 0.42, 1, 0.72, 0.46, 0.54, 1, 0.2, 0.18, 0.4, 1)
+
+[sub_resource type="GradientTexture2D" id="Tex_sky"]
+gradient = SubResource("Gradient_dusk")
+width = 1600
+height = 540
+fill_from = Vector2(0, 0)
+fill_to = Vector2(1, 0)
+
+[sub_resource type="Gradient" id="Gradient_lamp"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.86, 0.6, 0.45, 1, 0.8, 0.5, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_lamp"]
+gradient = SubResource("Gradient_lamp")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="Style_skip_bg"]
+bg_color = Color(0.1, 0.08, 0.14, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.38, 0.52, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_skip_fill"]
+bg_color = Color(0.98, 0.82, 0.42, 1)
+
+[node name="Prologue" type="Node2D" groups=["no_hud"]]
+script = ExtResource("1_runner")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Sky" type="Sprite2D" parent="World"]
+z_index = -30
+texture_filter = 1
+centered = false
+texture = ExtResource("4_sky")
+metadata/art_size = Vector2(1600, 540)
+
+[node name="Far" type="Sprite2D" parent="World"]
+z_index = -25
+texture_filter = 1
+centered = false
+texture = ExtResource("5_far")
+metadata/art_size = Vector2(1600, 540)
+
+[node name="Ground" type="Sprite2D" parent="World"]
+z_index = -10
+position = Vector2(0, 380)
+texture_filter = 1
+centered = false
+texture = ExtResource("6_ground")
+metadata/art_size = Vector2(1600, 160)
+
+[node name="Foreground" type="Sprite2D" parent="World"]
+z_index = 5
+texture_filter = 1
+centered = false
+texture = ExtResource("7_fg")
+metadata/art_size = Vector2(1600, 540)
+
+[node name="Streetlight" type="Node2D" parent="World"]
+position = Vector2(1280, 385)
+
+[node name="Prop" type="Sprite2D" parent="World/Streetlight"]
+position = Vector2(0, -90)
+texture_filter = 1
+texture = ExtResource("8_lamp")
+metadata/art_size = Vector2(96, 220)
+
+[node name="Pole" type="ColorRect" parent="World/Streetlight"]
+offset_left = -4.0
+offset_top = -150.0
+offset_right = 4.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.16, 0.13, 0.2, 1)
+
+[node name="Light" type="PointLight2D" parent="World/Streetlight"]
+position = Vector2(13, -165)
+color = Color(1, 0.78, 0.48, 1)
+energy = 1.0
+texture_scale = 2.5
+texture = SubResource("Tex_lamp")
+
+[node name="Bush" type="Node2D" parent="World"]
+z_index = 1
+position = Vector2(1030, 398)
+
+[node name="Prop" type="Sprite2D" parent="World/Bush"]
+position = Vector2(0, -30)
+texture_filter = 1
+texture = ExtResource("9_bush")
+metadata/art_size = Vector2(96, 64)
+
+[node name="Fill" type="ColorRect" parent="World/Bush"]
+offset_left = -34.0
+offset_top = -28.0
+offset_right = 34.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.11, 0.16, 0.14, 1)
+
+[node name="Actors" type="Node2D" parent="."]
+
+[node name="Alice" type="Node2D" parent="Actors"]
+position = Vector2(140, 425)
+scale = Vector2(1.6, 1.6)
+
+[node name="Sprite" parent="Actors/Alice" instance=ExtResource("2_alice")]
+
+[node name="Rabbit" type="AnimatedSprite2D" parent="Actors"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(1030, 379)
+scale = Vector2(2.2, 2.2)
+texture_filter = 1
+sprite_frames = ExtResource("3_boy")
+animation = &"rabbit_pl_stand"
+autoplay = "rabbit_pl_stand"
+flip_h = true
+
+[node name="Lunge" type="Sprite2D" parent="Actors"]
+z_index = 20
+modulate = Color(1, 1, 1, 0)
+position = Vector2(875, 300)
+scale = Vector2(0.45, 0.45)
+texture_filter = 1
+texture = ExtResource("10_lunge")
+
+[node name="PlaceholderArt" type="Node2D" parent="."]
+z_index = -40
+
+[node name="SkyFill" type="TextureRect" parent="PlaceholderArt"]
+offset_right = 1600.0
+offset_bottom = 540.0
+mouse_filter = 2
+texture = SubResource("Tex_sky")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="NearStrip" type="ColorRect" parent="PlaceholderArt"]
+offset_top = 352.0
+offset_right = 1600.0
+offset_bottom = 380.0
+mouse_filter = 2
+color = Color(0.12, 0.11, 0.18, 1)
+
+[node name="GroundFill" type="ColorRect" parent="PlaceholderArt"]
+offset_top = 380.0
+offset_right = 1600.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.18, 0.17, 0.24, 1)
+
+[node name="Notice" type="Label" parent="PlaceholderArt"]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 1024.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.86, 0.85)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "PLACEHOLDER ART — แทนที่ texture ที่ Sky / Far / Ground / Foreground (1600x540)"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(480, 270)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.96, 0.84, 0.76, 1)
+
+[node name="FadeLayer" type="CanvasLayer" parent="."]
+layer = 94
+
+[node name="Fade" type="ColorRect" parent="FadeLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flash" type="ColorRect" parent="FadeLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.95, 0.25, 0.25, 0)
+
+[node name="SkipLayer" type="CanvasLayer" parent="."]
+layer = 115
+
+[node name="Hint" type="Label" parent="SkipLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -280.0
+offset_top = 14.0
+offset_right = -24.0
+offset_bottom = 30.0
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.82, 0.9, 0.75)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "กด [Esc] ค้างเพื่อข้าม"
+horizontal_alignment = 2
+
+[node name="SkipBar" type="ProgressBar" parent="SkipLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -144.0
+offset_top = 32.0
+offset_right = -24.0
+offset_bottom = 38.0
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_skip_bg")
+theme_override_styles/fill = SubResource("Style_skip_fill")
+max_value = 1.0
+step = 0.0
+show_percentage = false

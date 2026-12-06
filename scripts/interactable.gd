@@ -30,6 +30,8 @@ func interact(_player: Node) -> void:
 	var lines: Array = entry.get("lines", [])
 	if already_done and entry.has("lines_after"):
 		lines = entry["lines_after"]
+	if not already_done and (entry.has("give_item") or entry.has("flag")):
+		AudioManager.play_sfx("note_read")
 	DialogueBox.start(str(entry.get("speaker", "")), lines, str(entry.get("portrait", "")))
 	await DialogueBox.finished
 	if not already_done:

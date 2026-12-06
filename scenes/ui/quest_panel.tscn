@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_panel.gd" id="1"]
+
+[node name="QuestPanel" type="CanvasLayer"]
+process_mode = 3
+layer = 95
+script = ExtResource("1")

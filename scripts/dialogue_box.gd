@@ -28,9 +28,12 @@ var active := false
 var _db: Dictionary = {}
 var _portraits: Dictionary = {}
 var _portrait_id := ""
+var _speaker_id := ""
 var _face := ""
 var _mouth_open := false
 var _mouth_timer := 0.0
+var _blip_timer := 0.0
+var _last_blip_character := 0
 var _lines: Array = []
 var _index := 0
 var _start_frame := -1
@@ -73,6 +76,7 @@ func start(speaker: String, lines: Array, portrait_id: String = "") -> void:
 	_lines = lines
 	_index = 0
 	_portrait_id = portrait_id
+	_speaker_id = portrait_id if portrait_id != "" else speaker
 	_choosing = false
 	options_label.hide()
 	active = true
@@ -132,6 +136,16 @@ func _apply_face(face: String) -> void:
 	portrait.show()
 
 func _process(delta: float) -> void:
+	if active and not _choosing and text_label.visible_ratio < 1.0:
+		_blip_timer += delta
+		var visible_count := roundi(text_label.visible_ratio * text_label.get_total_character_count())
+		if visible_count > _last_blip_character and _blip_timer >= 0.09:
+			_last_blip_character = visible_count
+			_blip_timer = 0.0
+			var plain_text := text_label.get_parsed_text()
+			var typed_character := plain_text.substr(visible_count - 1, 1)
+			if _is_blip_character(typed_character):
+				AudioManager.play_voice_blip(_speaker_id)
 	# ปากขยับ: สลับ talk / talk1 ระหว่างข้อความกำลังพิมพ์
 	if not active or _choosing or _face != "talk" or text_label.visible_ratio >= 1.0:
 		if active and _face == "talk" and _mouth_open:
@@ -144,20 +158,31 @@ func _process(delta: float) -> void:
 		_mouth_open = not _mouth_open
 		_apply_face("talk1" if _mouth_open else "talk")
 
+func _is_blip_character(character: String) -> bool:
+	if character.strip_edges().is_empty():
+		return false
+	return not ".,!?…:;—-()[]{}\"'ๆฯ\n\r".contains(character)
+
 # ---------------------------------------------------------------- ข้อความ
 
 func _show_line() -> void:
 	var line = _lines[_index]
 	var text := ""
 	var face := ""
+	var line_sfx := ""
 	if line is Dictionary:
 		text = str(line.get("text", ""))
 		face = str(line.get("face", ""))
+		line_sfx = str(line.get("sfx", ""))
 	else:
 		text = str(line)
 		if _portrait_id != "":
 			face = _face if _face != "" else "talk"
 	_set_face(face)
+	_blip_timer = 0.0
+	_last_blip_character = 0
+	if line_sfx != "":
+		AudioManager.play_sfx(line_sfx)
 	text_label.text = text
 	text_label.visible_ratio = 0.0
 	hint_label.text = "▼ [E]"
@@ -177,15 +202,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("move_left"):
 			_choice = (_choice - 1 + _options.size()) % _options.size()
 			_refresh_options()
+			AudioManager.play_sfx("ui_move")
 		elif event.is_action_pressed("move_right"):
 			_choice = (_choice + 1) % _options.size()
 			_refresh_options()
+			AudioManager.play_sfx("ui_move")
 		elif event.is_action_pressed("interact"):
 			get_viewport().set_input_as_handled()
+			AudioManager.play_sfx("ui_confirm")
 			choice_made.emit(_choice)
 		return
 	if event.is_action_pressed("interact"):
 		get_viewport().set_input_as_handled()
+		AudioManager.play_sfx("ui_confirm")
 		if text_label.visible_ratio < 1.0:
 			if _tween:
 				_tween.kill()
@@ -206,6 +235,24 @@ func _close() -> void:
 	portrait.hide()
 	finished.emit()
 
+## ปิดกล่องข้อความกลางบท (ใช้ตอนข้ามคัตซีน) โดยไม่ทิ้ง await ค้าง
+func cancel() -> void:
+	if not active and not _effect_running:
+		return
+	if _tween:
+		_tween.kill()
+	_effect_running = false
+	var was_choosing := _choosing
+	_choosing = false
+	_options = []
+	active = false
+	panel.hide()
+	portrait.hide()
+	options_label.hide()
+	if was_choosing:
+		choice_made.emit(-1)
+	finished.emit()
+
 # ---------------------------------------------------------------- บทพูดหลายช่วง + เอฟเฟกต์
 
 func play_blocks(blocks: Array, on_effect: Callable = Callable()) -> void:
@@ -223,6 +270,9 @@ func play_blocks(blocks: Array, on_effect: Callable = Callable()) -> void:
 					if on_effect.is_valid():
 						await on_effect.call(effect, block)
 			continue
+		var block_sfx := str(block.get("sfx", ""))
+		if block_sfx != "":
+			AudioManager.play_sfx(block_sfx)
 		start(str(block.get("speaker", "")), block.get("lines", []), str(block.get("portrait", "")))
 		await finished
 
@@ -231,6 +281,7 @@ func jumpscare(path: String) -> void:
 	if path == "" or not ResourceLoader.exists(path):
 		push_warning("jumpscare: ไม่พบภาพ " + path)
 		return
+	AudioManager.play_sfx("jumpscare")
 	_effect_running = true
 	active = true
 	var view := get_viewport().get_visible_rect().size

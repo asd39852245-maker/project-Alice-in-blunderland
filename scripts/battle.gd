@@ -102,6 +102,7 @@ func start(encounter_id: String) -> void:
 		queue_free()
 		return
 	_encounter = _db["encounters"][encounter_id]
+	AudioManager.play_music("battle")
 	var p: Dictionary = _db["player"]
 	_max_hp = int(p["max_hp"])
 	_max_mp = int(p["max_mp"])
@@ -192,6 +193,8 @@ func _player_turn() -> void:
 			3:
 				if bool(_encounter.get("can_escape", false)):
 					await _say("หนีสำเร็จ!", 1.0)
+					GameState.set_value("hp", _hp)
+					GameState.set_value("mp", _mp)
 					_end(false)
 					return
 				await _say("หนีไม่ได้!", 1.0)
@@ -215,6 +218,7 @@ func _pick_target() -> Variant:
 
 func _do_attack(target) -> void:
 	var dmg := _roll(int(_db["player"]["attack"]))
+	AudioManager.play_sfx("battle_attack")
 	await _say("%s โจมตี %s!" % [name_label.text, target.display_name], 0.5)
 	await _hit(target, dmg)
 	var gain := mini(int(_db["player"].get("mp_on_attack", 0)), _max_mp - _mp)
@@ -226,12 +230,14 @@ func _do_attack(target) -> void:
 func _do_skill(skill: Dictionary, target) -> void:
 	_mp -= int(skill["cost"])
 	_refresh_status()
+	AudioManager.play_sfx("battle_skill")
 	await _say("%s ใช้ %s!" % [name_label.text, skill["name"]], 0.6)
 	await _hit(target, _roll(int(skill.get("power", 10))))
 
 func _do_self_skill(skill: Dictionary) -> void:
 	_mp -= int(skill["cost"])
 	_refresh_status()
+	AudioManager.play_sfx("battle_skill")
 	await _restore(int(skill.get("heal", 10)), 0, "ใช้ %s" % skill["name"])
 
 func _hit(target, dmg: int) -> void:
@@ -261,6 +267,7 @@ func _restore(hp_amount: int, mp_amount: int, text: String) -> void:
 func _enemy_turn() -> void:
 	for e in _alive_enemies():
 		await _say("%s โจมตี!" % e.display_name, 0.4)
+		AudioManager.play_sfx("battle_enemy_hit")
 		await e.lunge()
 		var dmg := _roll(e.attack)
 		_hp = maxi(0, _hp - dmg)
@@ -275,6 +282,7 @@ func _enemy_turn() -> void:
 # ---------------------------------------------------------------- จบการต่อสู้
 
 func _win() -> void:
+	AudioManager.play_sfx("battle_win")
 	banner.text = "ชัยชนะ"
 	_show_banner()
 	_set_face(FACE_WIN)
@@ -287,6 +295,7 @@ func _win() -> void:
 	_end(true)
 
 func _lose() -> void:
+	AudioManager.play_sfx("battle_lose")
 	banner.text = "พ่ายแพ้"
 	banner.add_theme_color_override("font_color", Color(0.85, 0.25, 0.3, 1))
 	_show_banner()
@@ -298,6 +307,7 @@ func _lose() -> void:
 	await _wait(1.4)
 	# แพ้: หน้า jumpscare เด้งเต็มจอก่อนเริ่มใหม่
 	await DialogueBox.jumpscare(LOSE_JUMPSCARE)
+	AudioManager.play_scene_music(get_tree().current_scene.scene_file_path)
 	get_tree().paused = false
 	_set_hud(true)
 	finished.emit(false)
@@ -305,6 +315,9 @@ func _lose() -> void:
 
 func _end(won: bool) -> void:
 	get_tree().paused = false
+	var scene := get_tree().current_scene
+	if scene:
+		AudioManager.play_scene_music(scene.scene_file_path)
 	_set_hud(true)
 	finished.emit(won)
 	queue_free()
@@ -357,6 +370,7 @@ func _move_sel(step: int) -> void:
 		return
 	_sel = (_sel + step + _menu_labels.size()) % _menu_labels.size()
 	_refresh_menu()
+	AudioManager.play_sfx("ui_move")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not _menu_open:
@@ -367,10 +381,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		_move_sel(1)
 	elif event.is_action_pressed("interact"):
 		if _menu_enabled[_sel]:
+			AudioManager.play_sfx("ui_confirm")
 			menu_done.emit(_sel)
 		else:
+			AudioManager.play_sfx("ui_error")
 			message.text = "ใช้ไม่ได้ (MP ไม่พอหรือของหมด)"
 	elif event.is_action_pressed("ui_cancel"):
+		AudioManager.play_sfx("ui_back")
 		menu_done.emit(-1)
 	else:
 		return

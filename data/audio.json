@@ -1,0 +1,60 @@
+{
+	"sfx": {
+		"ui_move": "res://audio/sfx/ui_move.ogg",
+		"ui_confirm": "res://audio/sfx/ui_confirm.ogg",
+		"ui_back": "res://audio/sfx/ui_back.ogg",
+		"ui_error": "res://audio/sfx/ui_error.ogg",
+		"item_get": "res://audio/sfx/item_get.ogg",
+		"note_read": {"path": "res://audio/sfx/note_read.ogg", "volume_db": -2},
+		"door_unlock": {"path": "res://audio/sfx/door_unlock.ogg", "volume_db": -2},
+		"door_open": {"path": "res://audio/sfx/door_open.ogg", "volume_db": -2},
+		"door_locked": "res://audio/sfx/door_locked.ogg",
+		"footstep": [
+			"res://audio/sfx/footstep_1.ogg",
+			"res://audio/sfx/footstep_2.ogg",
+			"res://audio/sfx/footstep_3.ogg",
+			"res://audio/sfx/footstep_4.ogg"
+		],
+		"battle_attack": "res://audio/sfx/battle_attack.ogg",
+		"battle_skill": "res://audio/sfx/battle_skill.ogg",
+		"battle_enemy_hit": "res://audio/sfx/battle_enemy_hit.ogg",
+		"battle_win": "res://audio/sfx/battle_win.ogg",
+		"battle_lose": "res://audio/sfx/battle_lose.ogg",
+		"jumpscare": {"path": "res://audio/sfx/jumpscare.wav", "volume_db": 24},
+		"horror_reveal": {"path": "res://audio/sfx/horror_reveal.wav", "volume_db": 12},
+		"vanish": "res://audio/sfx/vanish.wav",
+		"music_box_chime": "res://audio/sfx/music_box_chime.ogg",
+		"illusion_crack": "res://audio/sfx/illusion_crack.wav"
+	},
+	"music": {
+		"main_menu": {"path": "res://audio/music/main_menu.mp3", "volume_db": -4},
+		"checker": {"path": "res://audio/music/checker.ogg", "volume_db": -9},
+		"vacant": "res://audio/music/vacant.ogg",
+		"kitchen": "res://audio/music/kitchen.ogg",
+		"battle": "res://audio/music/battle.ogg",
+		"parlor": "res://audio/music/parlor.ogg"
+	},
+	"blips": {
+		"alice": {"paths": ["res://audio/voice/blips/alice_1.ogg", "res://audio/voice/blips/alice_2.ogg", "res://audio/voice/blips/alice_3.ogg", "res://audio/voice/blips/alice_4.ogg"], "pitch": [0.94, 1.06]},
+		"the_boy": {"paths": ["res://audio/voice/blips/boy_1.ogg", "res://audio/voice/blips/boy_2.ogg", "res://audio/voice/blips/boy_3.ogg", "res://audio/voice/blips/boy_4.ogg"], "pitch": [0.92, 1.08]},
+		"father": {"paths": ["res://audio/voice/blips/father_1.ogg", "res://audio/voice/blips/father_2.ogg", "res://audio/voice/blips/father_3.ogg", "res://audio/voice/blips/father_4.ogg"], "pitch": [0.92, 1.04]},
+		"mother": {"paths": ["res://audio/voice/blips/mother_1.ogg", "res://audio/voice/blips/mother_2.ogg", "res://audio/voice/blips/mother_3.ogg", "res://audio/voice/blips/mother_4.ogg"], "pitch": [0.96, 1.08]},
+		"narrator": {"paths": ["res://audio/voice/blips/narrator_1.ogg", "res://audio/voice/blips/narrator_2.ogg", "res://audio/voice/blips/narrator_3.ogg", "res://audio/voice/blips/narrator_4.ogg"], "pitch": [0.9, 1.05]},
+		"whisper": {"paths": ["res://audio/voice/blips/whisper_1.ogg", "res://audio/voice/blips/whisper_2.ogg", "res://audio/voice/blips/whisper_3.ogg", "res://audio/voice/blips/whisper_4.ogg"], "pitch": [0.9, 1.05]}
+	},
+	"speaker_aliases": {
+		"อลิซ": "alice",
+		"The boy": "the_boy",
+		"พ่อ": "father",
+		"แม่": "mother",
+		"": "narrator",
+		"เสียงกระซิบ": "whisper"
+	},
+	"scenes": {
+		"res://scenes/ui/main_menu.tscn": "main_menu",
+		"res://scenes/part2/checker_room.tscn": "checker",
+		"res://scenes/rooms/vacant_room.tscn": "vacant",
+		"res://scenes/rooms/kitchen_room.tscn": "kitchen",
+		"res://scenes/rooms/memory_parlor.tscn": "parlor"
+	}
+}

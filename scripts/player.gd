@@ -16,6 +16,7 @@ extends CharacterBody2D
 
 var facing := "down"  # down / side / up
 var _target: Area2D = null
+var _footstep_distance := 0.0
 
 func _ready() -> void:
 	prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -28,12 +29,21 @@ func _physics_process(_delta: float) -> void:
 	if DialogueBox.active:
 		velocity = Vector2.ZERO
 		move_and_slide()
+		_footstep_distance = 0.0
 		_update_animation(Vector2.ZERO)
 		prompt_label.hide()
 		return
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = Vector2(input.x, input.y * iso_squash) * speed
 	move_and_slide()
+	var moved := get_position_delta().length()
+	if moved > 0.5:
+		_footstep_distance += moved
+		if _footstep_distance >= 30.0:
+			_footstep_distance = 0.0
+			AudioManager.play_sfx("footstep")
+	else:
+		_footstep_distance = 0.0
 	_update_animation(input)
 	_update_target()
 
