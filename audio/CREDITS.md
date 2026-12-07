@@ -25,6 +25,8 @@ The licence note above covers audio only. Images made for this project:
 
 - AI-generated (2026-12-05): enemy/memory_phantom/phantom.png; assets/props/parlor/scratched_photo.png, return_mirror.png, drawer_cabinet.png, pandora_box.png; enemy/memory_phantom/phantom_idle_1.png through phantom_idle_6.png, phantom_hurt_1.png
 - AI-generated, no longer used in the game: assets/props/parlor/music_box.png (replaced by pandora_box.png)
-- Procedurally drawn by Alice: assets/item/potion.png, assets/item/ether.png, assets/ui/backpack.png
+- Procedurally drawn by Alice: assets/item/potion.png, assets/item/ether.png, assets/ui/backpack.png (no longer used in the game: replaced by assets/ui/backpack/)
+- Provided by the user (magenta background keyed by Alice): assets/ui/backpack/backpack_1.png through backpack_4.png (HUD backpack open/close frames)
+- Provided by the user (AI-generated, white background removed and resized by Alice): player/manner/alice_school_talk.png, alice_school_talk1.png, alice_school_scared.png
 - Provided by the user (AI-generated, background keyed and resized by Alice): assets/cutscenes/prologue/sky_dusk.png, far_buildings.png, ground_sidewalk.png, foreground_dusk.png, streetlight.png, bush.png, rabbit_lunge.png
 - Provided by the user: enemy/memory_phantom/phantom_low_1.png through phantom_low_8.png

@@ -11,6 +11,7 @@ extends Area2D
 ##   flag        ชื่อ flag ที่จะตั้งเมื่อพูดจบ (ใส่หรือไม่ใส่ก็ได้)
 ##   give_item   ไอเท็มที่ได้รับเมื่อพูดจบ (ใส่หรือไม่ใส่ก็ได้)
 ##   lines_after บทพูดเมื่อมี flag แล้ว (เช่น หยิบของไปแล้ว)
+##   prompt_after ข้อความเหนือหัวเมื่อมี flag แล้ว (ไม่ใส่ = ใช้ prompt เดิม)
 
 @export var dialogue_id := ""
 
@@ -18,7 +19,11 @@ func _entry() -> Dictionary:
 	return DialogueBox.get_entry(dialogue_id)
 
 func get_prompt() -> String:
-	return str(_entry().get("prompt", "โต้ตอบ"))
+	var entry := _entry()
+	var flag: String = entry.get("flag", "")
+	if entry.has("prompt_after") and flag != "" and GameState.has_flag(flag):
+		return str(entry["prompt_after"])
+	return str(entry.get("prompt", "โต้ตอบ"))
 
 func interact(_player: Node) -> void:
 	var entry := _entry()

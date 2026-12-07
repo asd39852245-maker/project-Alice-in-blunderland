@@ -10,5 +10,13 @@
   "cry": "res://player/manner/alice_cry.png",
   "smile2": "res://player/manner/alice_smile2.png",
   "jumpscare": "res://player/manner/alice_jumpscare.png"
+ },
+ "alice_school": {
+  "talk": "res://player/manner/alice_school_talk.png",
+  "talk1": "res://player/manner/alice_school_talk1.png",
+  "smile": "res://player/manner/alice_school_talk.png",
+  "pity": "res://player/manner/alice_school_talk.png",
+  "scared": "res://player/manner/alice_school_scared.png",
+  "shock": "res://player/manner/alice_school_scared.png"
  }
 }

@@ -1,0 +1,216 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/maps/school_corridor.png" id="1_bg"]
+[ext_resource type="Script" path="res://scripts/room_base.gd" id="2_room"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="3_inter"]
+[ext_resource type="Script" path="res://scripts/room_exit.gd" id="4_exit"]
+[ext_resource type="Script" path="res://scripts/gloom.gd" id="5_gloom"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6_player"]
+[ext_resource type="Script" path="res://scripts/school_shadow.gd" id="7_shadow"]
+[ext_resource type="PackedScene" path="res://scenes/ui/school_bell.tscn" id="8_bell"]
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_top"]
+size = Vector2(1254, 290)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_bottom"]
+size = Vector2(1254, 264)
+
+[sub_resource type="RectangleShape2D" id="Shape_safe"]
+size = Vector2(230, 100)
+
+[sub_resource type="CircleShape2D" id="Shape_piece"]
+radius = 58.0
+
+[sub_resource type="CircleShape2D" id="Shape_exit"]
+radius = 58.0
+
+[sub_resource type="RectangleShape2D" id="Shape_pillar_base"]
+size = Vector2(90, 54)
+
+[sub_resource type="RectangleShape2D" id="Shape_pillar_sight"]
+size = Vector2(90, 249)
+
+[sub_resource type="RectangleShape2D" id="Shape_lockers_base"]
+size = Vector2(237, 19)
+
+[sub_resource type="RectangleShape2D" id="Shape_lockers_sight"]
+size = Vector2(237, 161)
+
+[sub_resource type="RectangleShape2D" id="Shape_cabinet"]
+size = Vector2(185, 213)
+
+[sub_resource type="RectangleShape2D" id="Shape_cabinet_solid"]
+size = Vector2(240, 213)
+
+[node name="SchoolCorridor" type="Node2D"]
+script = ExtResource("2_room")
+player_path = NodePath("WorldSort/Player")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="WorldSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Art_Pillar_West" type="Polygon2D" parent="WorldSort"]
+texture_filter = 1
+position = Vector2(360, 654)
+texture = ExtResource("1_bg")
+polygon = PackedVector2Array(-40, -252, 43, -252, 43, -199, 40, -199, 40, -50, 49, -50, 49, 0, -46, 0, -46, -50, -36, -50, -36, -199, -40, -199)
+uv = PackedVector2Array(320, 402, 403, 402, 403, 455, 400, 455, 400, 604, 409, 604, 409, 654, 314, 654, 314, 604, 324, 604, 324, 455, 320, 455)
+
+[node name="Art_Pillar_East" type="Polygon2D" parent="WorldSort"]
+texture_filter = 1
+position = Vector2(895, 654)
+texture = ExtResource("1_bg")
+polygon = PackedVector2Array(-43, -252, 42, -252, 42, -199, 38, -199, 38, -50, 46, -50, 46, 0, -48, 0, -48, -50, -39, -50, -39, -199, -43, -199)
+uv = PackedVector2Array(852, 402, 937, 402, 937, 455, 933, 455, 933, 604, 941, 604, 941, 654, 847, 654, 847, 604, 856, 604, 856, 455, 852, 455)
+
+[node name="SchoolShadow" type="Node2D" parent="WorldSort"]
+position = Vector2(1080, 440)
+script = ExtResource("7_shadow")
+waypoints = PackedVector2Array(490, 440, 490, 540, 1080, 540, 1080, 440)
+turn_pause = 0.8
+encounter_id = "school_corridor_shadow"
+done_flag = "school_shadow_corridor_1_done"
+player_path = NodePath("../Player")
+spawn_path = NodePath("../../Spawns/Spawn_Default")
+bell_path = NodePath("../../SchoolBell")
+
+[node name="SchoolShadow2" type="Node2D" parent="WorldSort"]
+position = Vector2(490, 860)
+script = ExtResource("7_shadow")
+waypoints = PackedVector2Array(900, 860, 900, 720, 490, 720, 490, 860)
+turn_pause = 0.8
+encounter_id = "school_corridor_shadow_2"
+done_flag = "school_shadow_corridor_2_done"
+player_path = NodePath("../Player")
+spawn_path = NodePath("../../Spawns/Spawn_Default")
+bell_path = NodePath("../../SchoolBell")
+
+[node name="Player" parent="WorldSort" instance=ExtResource("6_player")]
+position = Vector2(236, 790)
+scale = Vector2(1.5, 1.5)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Wall_Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(627, 145)
+shape = SubResource("Shape_wall_top")
+
+[node name="Wall_Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(627, 1122)
+shape = SubResource("Shape_wall_bottom")
+
+[node name="Wall_Left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(0, 290, 137, 290, 100, 500, 68, 700, 42, 880, 35, 990, 0, 990)
+
+[node name="Wall_Right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1125, 290, 1254, 290, 1254, 990, 1218, 990, 1210, 880, 1186, 700, 1155, 500)
+
+[node name="PropBlockers" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Pillar_West_Base" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(360, 627)
+shape = SubResource("Shape_pillar_base")
+
+[node name="Pillar_East_Base" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(895, 627)
+shape = SubResource("Shape_pillar_base")
+
+[node name="Lockers_Base" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(801.5, 297.5)
+shape = SubResource("Shape_lockers_base")
+
+[node name="Cabinet_Solid" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(1095, 798.5)
+shape = SubResource("Shape_cabinet_solid")
+
+[node name="SightBlockers" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Pillar_West_Sight" type="CollisionShape2D" parent="SightBlockers"]
+position = Vector2(360, 529.5)
+shape = SubResource("Shape_pillar_sight")
+
+[node name="Pillar_East_Sight" type="CollisionShape2D" parent="SightBlockers"]
+position = Vector2(895, 529.5)
+shape = SubResource("Shape_pillar_sight")
+
+[node name="Lockers_Sight" type="CollisionShape2D" parent="SightBlockers"]
+position = Vector2(801.5, 226.5)
+shape = SubResource("Shape_lockers_sight")
+
+[node name="Cabinet_Sight" type="CollisionShape2D" parent="SightBlockers"]
+position = Vector2(1067.5, 798.5)
+shape = SubResource("Shape_cabinet")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Spawn_Default" type="Marker2D" parent="Spawns"]
+position = Vector2(236, 790)
+
+[node name="Spawn_FromEntr" type="Marker2D" parent="Spawns"]
+position = Vector2(236, 790)
+
+[node name="Spawn_FromClassroom" type="Marker2D" parent="Spawns"]
+position = Vector2(240, 470)
+
+[node name="SafeZones" type="Node2D" parent="."]
+
+[node name="Safe_Alcove" type="Area2D" parent="SafeZones" groups=["safe_zone"]]
+position = Vector2(525, 350)
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SafeZones/Safe_Alcove"]
+shape = SubResource("Shape_safe")
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Rabbit_Piece1" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(1068, 895)
+script = ExtResource("3_inter")
+dialogue_id = "school_piece_1"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Rabbit_Piece1"]
+shape = SubResource("Shape_piece")
+
+[node name="Exit_ToEntr" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(236, 950)
+script = ExtResource("4_exit")
+destination = "res://scenes/rooms/school_entrance.tscn"
+spawn_name = "Spawn_FromCorridor"
+exit_name = "โถงทางเข้าโรงเรียน"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToEntr"]
+shape = SubResource("Shape_exit")
+
+[node name="Exit_ToClassroom" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(240, 330)
+script = ExtResource("4_exit")
+destination = "res://scenes/rooms/school_classroom.tscn"
+spawn_name = "Spawn_FromCorridor"
+exit_name = "ห้องเรียนร้าง"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToClassroom"]
+shape = SubResource("Shape_exit")
+
+[node name="SchoolBell" parent="." instance=ExtResource("8_bell")]
+player_path = NodePath("../WorldSort/Player")
+
+[node name="Gloom" type="Node2D" parent="."]
+script = ExtResource("5_gloom")
+darkness = Color(0.52, 0.55, 0.68, 1)
+vignette_strength = 0.5
+light_positions = PackedVector2Array(300, 470, 950, 470, 627, 700)
+light_colors = PackedColorArray(0.55, 0.65, 0.9, 1, 0.55, 0.65, 0.9, 1, 0.6, 0.7, 0.95, 1)
+light_energy = 0.85
+light_radius = 320.0
+dust_area = Rect2(100, 300, 1070, 690)
+dust_amount = 24

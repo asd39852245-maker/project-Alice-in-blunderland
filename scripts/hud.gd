@@ -2,6 +2,17 @@ extends CanvasLayer
 
 const QUEST_PANEL_SCENE := preload("res://scenes/ui/quest_panel.tscn")
 const INVENTORY_PANEL_SCENE := preload("res://scenes/ui/inventory_panel.tscn")
+## เฟรมกระเป๋า: 1 ปิด → 4 เปิดสุด
+const BAG_FRAME_PATHS := [
+	"res://assets/ui/backpack/backpack_1.png",
+	"res://assets/ui/backpack/backpack_2.png",
+	"res://assets/ui/backpack/backpack_3.png",
+	"res://assets/ui/backpack/backpack_4.png",
+]
+const BAG_FRAME_TIME := 0.06
+var _bag_frames: Array[Texture2D] = []
+var _bag_icon: TextureRect
+var _bag_tween: Tween
 var _quest_panel: CanvasLayer
 var _inventory_panel: CanvasLayer
 var _tracker: Button
@@ -31,6 +42,7 @@ func _ready() -> void:
 	_inventory_panel = INVENTORY_PANEL_SCENE.instantiate()
 	_inventory_panel.name = "InventoryPanel"
 	add_child(_inventory_panel)
+	_inventory_panel.closed.connect(_play_bag_close)
 	_build_backpack_button()
 	_build_tracker()
 	_build_toast()
@@ -74,13 +86,20 @@ func _build_backpack_button() -> void:
 	bag.size = Vector2(64, 64)
 	bag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	bag.focus_mode = Control.FOCUS_NONE
-	bag.tooltip_text = "กระเป๋า (I)"
+	bag.tooltip_text = "กระเป๋า (Tab)"
 	var empty := StyleBoxEmpty.new()
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
 		bag.add_theme_stylebox_override(state, empty)
 	bag.pressed.connect(_open_inventory_panel)
+	_bag_frames.clear()
+	for path in BAG_FRAME_PATHS:
+		_bag_frames.append(load(path) as Texture2D)
+	# เอาเมาส์ชี้: กระเป๋าแง้มนิดหนึ่ง
+	bag.mouse_entered.connect(func(): if not _bag_animating(): _set_bag_frame(1))
+	bag.mouse_exited.connect(func(): if not _bag_animating(): _set_bag_frame(0))
 	var icon := TextureRect.new()
-	icon.texture = load("res://assets/ui/backpack.png")
+	_bag_icon = icon
+	icon.texture = _bag_frames[0]
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_SCALE
@@ -88,7 +107,7 @@ func _build_backpack_button() -> void:
 	icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bag.add_child(icon)
 	var hint := Label.new()
-	hint.text = "(I)"
+	hint.text = "(Tab)"
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hint.add_theme_color_override("font_color", Color(0.96, 0.89, 0.76))
 	hint.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.09, 1))
@@ -101,6 +120,23 @@ func _build_backpack_button() -> void:
 	hint.offset_bottom = -1
 	bag.add_child(hint)
 	row.add_child(bag)
+
+func _set_bag_frame(index: int) -> void:
+	if _bag_icon != null and index >= 0 and index < _bag_frames.size():
+		_bag_icon.texture = _bag_frames[index]
+
+func _bag_animating() -> bool:
+	return _bag_tween != null and _bag_tween.is_valid() and _bag_tween.is_running()
+
+## ปิดหน้ากระเป๋าแล้ว: ปุ่มกระเป๋าบน HUD เล่นท่าปิด (4 → 1)
+func _play_bag_close() -> void:
+	if _bag_tween != null and _bag_tween.is_valid():
+		_bag_tween.kill()
+	_set_bag_frame(_bag_frames.size() - 1)
+	_bag_tween = create_tween()
+	for i in range(_bag_frames.size() - 2, -1, -1):
+		_bag_tween.tween_interval(BAG_FRAME_TIME)
+		_bag_tween.tween_callback(_set_bag_frame.bind(i))
 
 func _build_toast() -> void:
 	_toast_layer = CanvasLayer.new()
@@ -175,21 +211,24 @@ func _open_inventory_panel() -> void:
 	AudioManager.play_sfx("ui_confirm")
 	_inventory_panel.open(false)
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and _can_open_menus():
-		get_viewport().set_input_as_handled()
-		pause_menu.open()
-	elif event.is_action_pressed("quest_log") and _can_open_menus():
+## Tab เป็นปุ่มเลื่อนโฟกัสของ UI ใน Godot ด้วย จึงรับปุ่มกระเป๋า/ภารกิจที่ _input ก่อน UI จะเอาไปใช้
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("quest_log") and _can_open_menus():
 		_open_quest_panel()
 	elif event.is_action_pressed("inventory") and _can_open_menus():
 		_open_inventory_panel()
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and _can_open_menus():
+		get_viewport().set_input_as_handled()
+		pause_menu.open()
+
 func _refresh() -> void:
 	var tracked := QuestManager.get_tracked_objective()
 	if tracked.is_empty():
-		_tracker.text = "✦ เป้าหมาย\n▸ ยังไม่มีภารกิจหลัก\n(J) ภารกิจ · (I) กระเป๋า"
+		_tracker.text = "✦ เป้าหมาย\n▸ ยังไม่มีภารกิจหลัก\n(Caps) ภารกิจ · (Tab) กระเป๋า"
 	else:
-		_tracker.text = "✦ เป้าหมาย\n▸ %s\n(J) ภารกิจ · (I) กระเป๋า" % str(tracked.get("text", ""))
+		_tracker.text = "✦ เป้าหมาย\n▸ %s\n(Caps) ภารกิจ · (Tab) กระเป๋า" % str(tracked.get("text", ""))
 
 func _show_quest_toast(quest_id: String, kind: String) -> void:
 	_toast_queue.append({"quest_id": quest_id, "kind": kind})

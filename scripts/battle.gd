@@ -216,10 +216,26 @@ func _pick_target() -> Variant:
 		e.set_arrow(false)
 	return alive[i] if i >= 0 else null
 
+## Best weapon Alice carries (battle.json "weapons", owned = GameState.has_item(id)). Empty when none.
+func _weapon() -> Dictionary:
+	var best := {}
+	var weapons: Dictionary = _db.get("weapons", {})
+	for id in weapons:
+		if GameState.has_item(str(id)) and int(weapons[id].get("attack", 0)) > int(best.get("attack", 0)):
+			best = weapons[id]
+	return best
+
+func _weapon_bonus() -> int:
+	return int(_weapon().get("attack", 0))
+
 func _do_attack(target) -> void:
-	var dmg := _roll(int(_db["player"]["attack"]))
+	var weapon := _weapon()
+	var dmg := _roll(int(_db["player"]["attack"]) + int(weapon.get("attack", 0)))
 	AudioManager.play_sfx("battle_attack")
-	await _say("%s โจมตี %s!" % [name_label.text, target.display_name], 0.5)
+	if weapon.is_empty():
+		await _say("%s โจมตี %s!" % [name_label.text, target.display_name], 0.5)
+	else:
+		await _say("%s %s %s!" % [name_label.text, str(weapon.get("verb", "โจมตี")), target.display_name], 0.5)
 	await _hit(target, dmg)
 	var gain := mini(int(_db["player"].get("mp_on_attack", 0)), _max_mp - _mp)
 	if gain > 0:
@@ -232,7 +248,7 @@ func _do_skill(skill: Dictionary, target) -> void:
 	_refresh_status()
 	AudioManager.play_sfx("battle_skill")
 	await _say("%s ใช้ %s!" % [name_label.text, skill["name"]], 0.6)
-	await _hit(target, _roll(int(skill.get("power", 10))))
+	await _hit(target, _roll(int(skill.get("power", 10)) + _weapon_bonus()))
 
 func _do_self_skill(skill: Dictionary) -> void:
 	_mp -= int(skill["cost"])

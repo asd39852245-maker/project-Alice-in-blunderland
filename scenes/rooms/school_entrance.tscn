@@ -1,0 +1,221 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/maps/school_entrance.png" id="1_bg"]
+[ext_resource type="Script" path="res://scripts/school_entrance.gd" id="2_room"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="3_inter"]
+[ext_resource type="Script" path="res://scripts/room_exit.gd" id="4_exit"]
+[ext_resource type="Script" path="res://scripts/gloom.gd" id="5_gloom"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6_player"]
+[ext_resource type="Texture2D" path="res://assets/props/school/school_board_rules.png" id="7_board_tex"]
+[ext_resource type="Texture2D" path="res://assets/props/school/school_class_photo_board.png" id="8_photo_tex"]
+[ext_resource type="Script" path="res://scripts/closeup_interactable.gd" id="9_closeup"]
+
+[sub_resource type="RectangleShape2D" id="Shape_board_block"]
+size = Vector2(150, 30)
+
+[sub_resource type="RectangleShape2D" id="Shape_photo_block"]
+size = Vector2(140, 30)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_top"]
+size = Vector2(1254, 343)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_bottom"]
+size = Vector2(1254, 224)
+
+[sub_resource type="RectangleShape2D" id="Shape_door_frame"]
+size = Vector2(320, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_leaf_left"]
+size = Vector2(76, 48)
+
+[sub_resource type="RectangleShape2D" id="Shape_leaf_right"]
+size = Vector2(70, 48)
+
+[sub_resource type="RectangleShape2D" id="Shape_cubby"]
+size = Vector2(446, 112)
+
+[sub_resource type="RectangleShape2D" id="Shape_bag"]
+size = Vector2(68, 56)
+
+[sub_resource type="RectangleShape2D" id="Shape_umbrella"]
+size = Vector2(106, 32)
+
+[sub_resource type="CircleShape2D" id="Shape_board"]
+radius = 76.0
+
+[sub_resource type="CircleShape2D" id="Shape_photo"]
+radius = 64.0
+
+[sub_resource type="CircleShape2D" id="Shape_exit"]
+radius = 58.0
+
+[sub_resource type="CircleShape2D" id="Shape_mop"]
+radius = 46.0
+
+[node name="SchoolEntrance" type="Node2D"]
+script = ExtResource("2_room")
+player_path = NodePath("WorldSort/Player")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="WorldSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Board_Rules" type="Node2D" parent="WorldSort"]
+position = Vector2(132, 368)
+
+[node name="Art" type="Sprite2D" parent="WorldSort/Board_Rules"]
+texture_filter = 1
+texture = ExtResource("7_board_tex")
+centered = false
+offset = Vector2(-67, -142)
+
+[node name="Placeholder" type="Polygon2D" parent="WorldSort/Board_Rules"]
+visible = false
+polygon = PackedVector2Array(-90, -60, 90, -60, 90, 60, -90, 60)
+color = Color(0.3, 0.25, 0.22, 1)
+
+[node name="Class_Photo" type="Node2D" parent="WorldSort"]
+position = Vector2(1128, 368)
+
+[node name="Art" type="Sprite2D" parent="WorldSort/Class_Photo"]
+texture_filter = 1
+texture = ExtResource("8_photo_tex")
+centered = false
+offset = Vector2(-62, -142)
+
+[node name="Placeholder" type="Polygon2D" parent="WorldSort/Class_Photo"]
+visible = false
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+color = Color(0.54, 0.56, 0.5, 1)
+
+[node name="Art_Umbrella_Stand" type="Polygon2D" parent="WorldSort"]
+texture_filter = 1
+position = Vector2(1160, 1004)
+texture = ExtResource("1_bg")
+polygon = PackedVector2Array(-32, -136, -20, -152, 0, -152, 8, -146, 22, -146, 26, -132, 26, 0, 16, 5, -18, 5, -28, 0, -28, -111)
+uv = PackedVector2Array(1128, 868, 1140, 852, 1160, 852, 1168, 858, 1182, 858, 1186, 872, 1186, 1004, 1176, 1009, 1142, 1009, 1132, 1004, 1132, 893)
+
+[node name="Player" parent="WorldSort" instance=ExtResource("6_player")]
+position = Vector2(627, 860)
+scale = Vector2(1.5, 1.5)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Wall_Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(627, 171.5)
+shape = SubResource("Shape_wall_top")
+
+[node name="Wall_Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(627, 1142)
+shape = SubResource("Shape_wall_bottom")
+
+[node name="Door_Frame" type="CollisionShape2D" parent="Walls"]
+position = Vector2(614, 1018)
+shape = SubResource("Shape_door_frame")
+
+[node name="Wall_Left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(0, 343, 34, 343, 18, 1030, 0, 1030)
+
+[node name="Wall_Right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1219, 343, 1254, 343, 1254, 1030, 1236, 1030)
+
+[node name="PropBlockers" type="StaticBody2D" parent="."]
+
+[node name="Board_Rules_Block" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(132, 358)
+shape = SubResource("Shape_board_block")
+
+[node name="Class_Photo_Block" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(1128, 358)
+shape = SubResource("Shape_photo_block")
+
+[node name="Door_Leaf_Left" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(497, 367)
+shape = SubResource("Shape_leaf_left")
+
+[node name="Door_Leaf_Right" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(754, 367)
+shape = SubResource("Shape_leaf_right")
+
+[node name="Shoe_Cubby" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(240, 1006)
+shape = SubResource("Shape_cubby")
+
+[node name="School_Bag" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(1034, 963)
+shape = SubResource("Shape_bag")
+
+[node name="Umbrella_Stand" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(1183, 989)
+shape = SubResource("Shape_umbrella")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Spawn_Default" type="Marker2D" parent="Spawns"]
+position = Vector2(627, 860)
+
+[node name="Spawn_FromCorridor" type="Marker2D" parent="Spawns"]
+position = Vector2(627, 515)
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Board_Rules" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(132, 400)
+script = ExtResource("3_inter")
+dialogue_id = "school_board_rules"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Board_Rules"]
+shape = SubResource("Shape_board")
+
+[node name="Class_Photo" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(1128, 400)
+script = ExtResource("9_closeup")
+dialogue_id = "school_class_photo"
+closeup_image = "res://assets/props/school/school_class_photo_closeup.png"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Class_Photo"]
+shape = SubResource("Shape_photo")
+
+[node name="Mop_Pickup" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(430, 925)
+script = ExtResource("3_inter")
+dialogue_id = "school_mop"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Mop_Pickup"]
+shape = SubResource("Shape_mop")
+
+[node name="Exit_ToCorridor" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(627, 372)
+script = ExtResource("4_exit")
+destination = "res://scenes/rooms/school_corridor.tscn"
+spawn_name = "Spawn_FromEntr"
+exit_name = "ทางเดินอาคารเรียน"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToCorridor"]
+shape = SubResource("Shape_exit")
+
+[node name="Exit_ToChecker" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(627, 1000)
+script = ExtResource("4_exit")
+destination = "res://scenes/part2/checker_room.tscn"
+spawn_name = "Spawn_FromEast"
+exit_name = "ห้องหมากรุก"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToChecker"]
+shape = SubResource("Shape_exit")
+
+[node name="Gloom" type="Node2D" parent="."]
+script = ExtResource("5_gloom")
+darkness = Color(0.52, 0.55, 0.68, 1)
+vignette_strength = 0.5
+light_positions = PackedVector2Array(132, 430, 1128, 430, 627, 650)
+light_colors = PackedColorArray(0.55, 0.65, 0.9, 1, 0.55, 0.65, 0.9, 1, 0.6, 0.7, 0.95, 1)
+light_energy = 0.9
+light_radius = 320.0
+dust_area = Rect2(40, 350, 1180, 660)
+dust_amount = 24

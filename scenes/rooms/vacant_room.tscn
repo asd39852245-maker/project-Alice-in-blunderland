@@ -174,7 +174,7 @@ shape = SubResource("Shape_exit_kitchen")
 [node name="TheBoy" type="Area2D" parent="." unique_id=1164868447 groups=["interactable"]]
 position = Vector2(700, 812)
 script = ExtResource("10_boy")
-exit_path = PackedVector2Array(1000, 650, 1140, 630)
+exit_path = PackedVector2Array(1027, 807, 1117, 777)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="TheBoy" unique_id=1067556466]
 texture_filter = 1

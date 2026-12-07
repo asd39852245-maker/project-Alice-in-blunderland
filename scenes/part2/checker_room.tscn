@@ -42,6 +42,9 @@ centered = false
 [node name="Spawn_FromSouthClear" type="Marker2D" parent="Spawns"]
 position = Vector2(702, 780)
 
+[node name="Spawn_FromEast" type="Marker2D" parent="Spawns"]
+position = Vector2(1060, 690)
+
 [node name="Boundary" type="StaticBody2D" parent="." unique_id=1404698593]
 
 [node name="Wall_SE" type="CollisionPolygon2D" parent="Boundary" unique_id=357254106]
@@ -110,6 +113,7 @@ position = Vector2(1170, 610)
 script = ExtResource("2_mw4wq")
 door_id = "east"
 door_name = "ประตูทิศตะวันออก"
+destination = "res://scenes/rooms/school_entrance.tscn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Door_East" unique_id=536258390]
 position = Vector2(0, -81)

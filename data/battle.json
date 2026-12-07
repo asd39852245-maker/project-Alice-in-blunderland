@@ -20,6 +20,13 @@
    "count": 1.0
   }
  ],
+ "weapons": {
+  "mop": {
+   "name": "ไม้ถูพื้น",
+   "attack": 7,
+   "verb": "ฟาดไม้ถูพื้นใส่"
+  }
+ },
  "skills": [
   {
    "name": "ฟันหนัก",
@@ -75,6 +82,15 @@
    "modulate": "#d6c9e6",
    "low_hp_animation": "idle_low",
    "low_hp_ratio": 0.45
+  },
+  "school_shadow": {
+   "name": "เงาผู้จับผิด",
+   "hp": 140.0,
+   "attack": 15.0,
+   "color": "#3c324a",
+   "sprite": "res://enemy/school_shadow/shadow.png",
+   "frames": "res://enemy/school_shadow/shadow_frames.tres",
+   "animation": "idle"
   }
  },
  "encounters": {
@@ -109,6 +125,38 @@
    "can_escape": false,
    "backdrop": "res://assets/maps/memory_parlor.png",
    "backdrop_region": [0, 60, 1254, 705]
+  },
+  "school_corridor_shadow": {
+   "intro": "สายตาเย็นชาของเงามืดหันมาจับจ้องที่อลิซ!",
+   "enemies": ["school_shadow"],
+   "flag": "school_shadow_corridor_1_done",
+   "can_escape": true,
+   "backdrop": "res://assets/maps/school_corridor.png",
+   "backdrop_region": [0, 140, 1254, 705]
+  },
+  "school_corridor_shadow_2": {
+   "intro": "ผู้คุมอีกตนโผล่ออกมาจากเงาเสา จ้องเขม็งมาที่อลิซ!",
+   "enemies": ["school_shadow"],
+   "flag": "school_shadow_corridor_2_done",
+   "can_escape": true,
+   "backdrop": "res://assets/maps/school_corridor.png",
+   "backdrop_region": [0, 140, 1254, 705]
+  },
+  "school_classroom_shadow": {
+   "intro": "เสียงกระซิบกล่าวหาว่าเธอทำผิดระเบียบ! เงาในห้องเรียนพุ่งเข้ามา!",
+   "enemies": ["school_shadow"],
+   "flag": "school_shadow_classroom_1_done",
+   "can_escape": true,
+   "backdrop": "res://assets/maps/school_classroom.png",
+   "backdrop_region": [0, 120, 1254, 705]
+  },
+  "school_classroom_shadow_2": {
+   "intro": "ผู้คุมหลังห้องหันขวับมา! \"ใครอนุญาตให้ลุกจากที่นั่ง!\"",
+   "enemies": ["school_shadow"],
+   "flag": "school_shadow_classroom_2_done",
+   "can_escape": true,
+   "backdrop": "res://assets/maps/school_classroom.png",
+   "backdrop_region": [0, 120, 1254, 705]
   }
  }
 }

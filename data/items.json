@@ -6,6 +6,14 @@
     "description": "กุญแจโลหะเก่าแก่ที่มีลวดลายสี่ทิศสลักไว้ ใช้ไขประตูในห้องหมากรุกได้เพียงบานเดียวต่อดอก",
     "usable_outside_battle": false
   },
+  "mop": {
+    "name": "ไม้ถูพื้น",
+    "category": "weapon",
+    "attack_bonus": 7,
+    "icon": "res://assets/item/mop.png",
+    "description": "ไม้ถูพื้นด้ามไม้เก่า ๆ หัวผ้าแห้งกรัง หนักมือกว่าที่คิด ถือติดตัวไว้ตลอด เพิ่มพลังโจมตี +7 (ทั้งโจมตีปกติและฟันหนัก)",
+    "usable_outside_battle": false
+  },
   "potion": {
     "name": "ยาฟื้นพลัง",
     "category": "consumable",

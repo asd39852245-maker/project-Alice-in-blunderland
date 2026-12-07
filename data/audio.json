@@ -44,6 +44,7 @@
 	},
 	"speaker_aliases": {
 		"อลิซ": "alice",
+		"alice_school": "alice",
 		"The boy": "the_boy",
 		"พ่อ": "father",
 		"แม่": "mother",
@@ -55,6 +56,9 @@
 		"res://scenes/part2/checker_room.tscn": "checker",
 		"res://scenes/rooms/vacant_room.tscn": "vacant",
 		"res://scenes/rooms/kitchen_room.tscn": "kitchen",
-		"res://scenes/rooms/memory_parlor.tscn": "parlor"
+		"res://scenes/rooms/memory_parlor.tscn": "parlor",
+		"res://scenes/rooms/school_entrance.tscn": "vacant",
+		"res://scenes/rooms/school_corridor.tscn": "vacant",
+		"res://scenes/rooms/school_classroom.tscn": "vacant"
 	}
 }

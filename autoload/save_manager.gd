@@ -25,6 +25,9 @@ const ROOM_NAMES := {
 	"res://scenes/rooms/vacant_room.tscn": "ห้องว่าง",
 	"res://scenes/rooms/kitchen_room.tscn": "ห้องครัว",
 	"res://scenes/rooms/memory_parlor.tscn": "ห้องรับแขกแห่งความทรงจำ",
+	"res://scenes/rooms/school_entrance.tscn": "โถงทางเข้าโรงเรียน",
+	"res://scenes/rooms/school_corridor.tscn": "ทางเดินอาคารเรียน",
+	"res://scenes/rooms/school_classroom.tscn": "ห้องเรียนร้าง",
 }
 
 var _pending_position = null
@@ -92,13 +95,23 @@ func get_slot_thumbnail(slot: int) -> Texture2D:
 ## ใช้แบบ: var img = await SaveManager.capture_thumbnail()
 func capture_thumbnail() -> Image:
 	var hud := get_node_or_null("/root/Hud") as CanvasLayer
-	var was_visible := hud.visible if hud else false
+	var scene := get_tree().current_scene
+	var bell: CanvasLayer = null
+	if scene != null:
+		bell = scene.find_child("SchoolBell", true, false) as CanvasLayer
+	var hud_was_visible := hud.visible if hud else false
+	var bell_was_visible := bell.visible if bell else false
 	if hud:
 		hud.visible = false
+	if bell:
+		# The bell's warning/inspection border is a UI layer, not scene art.
+		bell.visible = false
 	await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
 	if hud:
-		hud.visible = was_visible
+		hud.visible = hud_was_visible
+	if bell:
+		bell.visible = bell_was_visible
 	if img:
 		img.resize(THUMB_SIZE.x, THUMB_SIZE.y, Image.INTERPOLATE_BILINEAR)
 	return img

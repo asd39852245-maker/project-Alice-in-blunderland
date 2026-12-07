@@ -22,6 +22,17 @@ var _detail_category: Label
 var _detail_desc: Label
 var _detail_usage: Label
 var _slot_buttons: Dictionary = {}
+## เฟรมกระเป๋า: 1 ปิด → 4 เปิดสุด (หัวข้อหน้ากระเป๋าเล่นท่าเปิดตอนเปิดหน้านี้)
+const BAG_FRAME_PATHS := [
+	"res://assets/ui/backpack/backpack_1.png",
+	"res://assets/ui/backpack/backpack_2.png",
+	"res://assets/ui/backpack/backpack_3.png",
+	"res://assets/ui/backpack/backpack_4.png",
+]
+const BAG_FRAME_TIME := 0.06
+var _bag_frames: Array[Texture2D] = []
+var _heading_icon: TextureRect
+var _heading_tween: Tween
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -56,6 +67,18 @@ func open(_from_pause: bool = false) -> void:
 	get_tree().paused = true
 	_focus_slot(true)
 	call_deferred("_focus_slot", true)
+	_play_heading_open()
+
+func _play_heading_open() -> void:
+	if _heading_icon == null or _bag_frames.is_empty():
+		return
+	if _heading_tween != null and _heading_tween.is_valid():
+		_heading_tween.kill()
+	_heading_icon.texture = _bag_frames[0]
+	_heading_tween = create_tween()
+	for i in range(1, _bag_frames.size()):
+		_heading_tween.tween_interval(BAG_FRAME_TIME)
+		_heading_tween.tween_callback(func(): _heading_icon.texture = _bag_frames[i])
 
 func _move_focus(step: int) -> void:
 	var buttons: Array = []
@@ -101,10 +124,16 @@ func close() -> void:
 	AudioManager.play_sfx("ui_back")
 	closed.emit()
 
+## ปุ่มกระเป๋า (Tab) ต้องรับก่อนที่ UI จะเอา Tab ไปเลื่อนโฟกัสระหว่างช่องไอเท็ม
+func _input(event: InputEvent) -> void:
+	if visible and event.is_action_pressed("inventory"):
+		get_viewport().set_input_as_handled()
+		close()
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("inventory"):
+	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		close()
 		return
@@ -155,7 +184,11 @@ func _build_ui() -> void:
 	heading_row.add_theme_constant_override("separation", 8)
 	root.add_child(heading_row)
 	var heading_icon := TextureRect.new()
-	heading_icon.texture = load("res://assets/ui/backpack.png")
+	_bag_frames.clear()
+	for path in BAG_FRAME_PATHS:
+		_bag_frames.append(load(path) as Texture2D)
+	_heading_icon = heading_icon
+	heading_icon.texture = _bag_frames[_bag_frames.size() - 1]
 	heading_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	heading_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	heading_icon.stretch_mode = TextureRect.STRETCH_SCALE
@@ -248,7 +281,7 @@ func _build_ui() -> void:
 	_use_button.pressed.connect(_use_selected)
 	_details.add_child(_use_button)
 	var footer := Label.new()
-	footer.text = "Esc ปิด  ·  (I) ปิด  ·  W/S เลือก  ·  E ใช้"
+	footer.text = "Esc ปิด  ·  (Tab) ปิด  ·  W/S เลือก  ·  E ใช้"
 	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	footer.add_theme_color_override("font_color", Color(0.65, 0.6, 0.7))
 	root.add_child(footer)
@@ -275,7 +308,7 @@ func _refresh() -> void:
 	for id_variant in ids:
 		var id := str(id_variant)
 		var info: Dictionary = _items_db[id]
-		if _filter == "key" and str(info.get("category", "")) != "key":
+		if _filter == "key" and not _is_key_like(info):
 			continue
 		if _filter == "consumable" and str(info.get("category", "")) != "consumable":
 			continue
@@ -311,12 +344,17 @@ func _first_visible_item() -> String:
 	for id_variant in _items_db.keys():
 		var id := str(id_variant)
 		var info: Dictionary = _items_db[id]
-		if (_filter == "all" or str(info.get("category", "")) == _filter) and _count(id, info) > 0:
+		var in_filter := _filter == "all" or str(info.get("category", "")) == _filter or (_filter == "key" and _is_key_like(info))
+		if in_filter and _count(id, info) > 0:
 			return id
 	return ""
 
+## Keys and weapons are single owned items (GameState.items) and share the "important" tab.
+func _is_key_like(info: Dictionary) -> bool:
+	return str(info.get("category", "")) in ["key", "weapon"]
+
 func _count(id: String, info: Dictionary) -> int:
-	if str(info.get("category", "")) == "key":
+	if _is_key_like(info):
 		return 1 if GameState.has_item(id) else 0
 	var value_key := str(info.get("value_key", "item_" + id))
 	var current = GameState.get_value(value_key, null)
@@ -372,10 +410,17 @@ func _show_detail() -> void:
 	var info: Dictionary = _items_db[_selected_id]
 	_detail_icon.add_child(_make_icon(str(info.get("icon", "")), _selected_id, Vector2(58, 58)))
 	_detail_name.text = str(info.get("name", _selected_id))
-	_detail_category.text = "ของสำคัญ" if str(info.get("category", "")) == "key" else "ของใช้ · ×%d" % _count(_selected_id, info)
+	var category := str(info.get("category", ""))
+	if category == "weapon":
+		_detail_category.text = "อาวุธ · พลังโจมตี +%d" % int(info.get("attack_bonus", 0))
+	else:
+		_detail_category.text = "ของสำคัญ" if category == "key" else "ของใช้ · ×%d" % _count(_selected_id, info)
 	_detail_desc.text = str(info.get("description", ""))
 	var usable := bool(info.get("usable_outside_battle", false))
-	_detail_usage.text = "ใช้ได้ที่ประตูในห้องหมากรุก" if not usable else "ใช้ได้ทั้งในการต่อสู้และนอกฉากต่อสู้"
+	if category == "weapon":
+		_detail_usage.text = "ติดตัวอัตโนมัติ ใช้ตอนต่อสู้เอง ไม่ต้องกดใช้"
+	else:
+		_detail_usage.text = "ใช้ได้ที่ประตูในห้องหมากรุก" if not usable else "ใช้ได้ทั้งในการต่อสู้และนอกฉากต่อสู้"
 	_use_button.disabled = not usable or _count(_selected_id, info) <= 0 or _is_full(info)
 
 func _make_icon(path: String, id: String, size: Vector2) -> Control:

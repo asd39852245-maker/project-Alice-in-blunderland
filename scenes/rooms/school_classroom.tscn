@@ -1,0 +1,245 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/maps/school_classroom.png" id="1_bg"]
+[ext_resource type="Script" path="res://scripts/room_base.gd" id="2_room"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="3_inter"]
+[ext_resource type="Script" path="res://scripts/room_exit.gd" id="4_exit"]
+[ext_resource type="Script" path="res://scripts/gloom.gd" id="5_gloom"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6_player"]
+[ext_resource type="Script" path="res://scripts/school_shadow.gd" id="7_shadow"]
+[ext_resource type="PackedScene" path="res://scenes/ui/school_bell.tscn" id="8_bell"]
+[ext_resource type="Script" path="res://scripts/school_supply.gd" id="9_supply"]
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_top"]
+size = Vector2(1254, 372)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_bottom"]
+size = Vector2(1254, 250)
+
+[sub_resource type="RectangleShape2D" id="Shape_door_frame"]
+size = Vector2(180, 52)
+
+[sub_resource type="RectangleShape2D" id="Shape_shelf"]
+size = Vector2(96, 46)
+
+[sub_resource type="RectangleShape2D" id="Shape_teacher_desk"]
+size = Vector2(192, 83)
+
+[sub_resource type="RectangleShape2D" id="Shape_podium"]
+size = Vector2(88, 58)
+
+[sub_resource type="RectangleShape2D" id="Shape_desk_top_row"]
+size = Vector2(122, 139)
+
+[sub_resource type="RectangleShape2D" id="Shape_desk_bottom_row"]
+size = Vector2(122, 151)
+
+[sub_resource type="RectangleShape2D" id="Shape_pulled_chair"]
+size = Vector2(91, 112)
+
+[sub_resource type="RectangleShape2D" id="Shape_locker"]
+size = Vector2(136, 317)
+
+[sub_resource type="RectangleShape2D" id="Shape_boxes"]
+size = Vector2(62, 93)
+
+[sub_resource type="RectangleShape2D" id="Shape_safe"]
+size = Vector2(64, 85)
+
+[sub_resource type="CircleShape2D" id="Shape_board"]
+radius = 60.0
+
+[sub_resource type="CircleShape2D" id="Shape_teacher"]
+radius = 50.0
+
+[sub_resource type="CircleShape2D" id="Shape_locker_use"]
+radius = 50.0
+
+[sub_resource type="CircleShape2D" id="Shape_exit"]
+radius = 58.0
+
+[node name="SchoolClassroom" type="Node2D"]
+script = ExtResource("2_room")
+player_path = NodePath("WorldSort/Player")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="WorldSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="SchoolShadow" type="Node2D" parent="WorldSort"]
+position = Vector2(560, 462)
+script = ExtResource("7_shadow")
+waypoints = PackedVector2Array(175, 462, 175, 860, 175, 462, 560, 462)
+turn_pause = 0.8
+encounter_id = "school_classroom_shadow"
+done_flag = "school_shadow_classroom_1_done"
+player_path = NodePath("../Player")
+spawn_path = NodePath("../../Spawns/Spawn_Default")
+bell_path = NodePath("../../SchoolBell")
+
+[node name="SchoolShadow2" type="Node2D" parent="WorldSort"]
+position = Vector2(1000, 860)
+script = ExtResource("7_shadow")
+waypoints = PackedVector2Array(1000, 462, 700, 462, 1000, 462, 1000, 860)
+turn_pause = 0.8
+encounter_id = "school_classroom_shadow_2"
+done_flag = "school_shadow_classroom_2_done"
+player_path = NodePath("../Player")
+spawn_path = NodePath("../../Spawns/Spawn_Default")
+bell_path = NodePath("../../SchoolBell")
+
+[node name="Player" parent="WorldSort" instance=ExtResource("6_player")]
+position = Vector2(470, 900)
+scale = Vector2(1.5, 1.5)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Wall_Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(627, 186)
+shape = SubResource("Shape_wall_top")
+
+[node name="Wall_Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(627, 1129)
+shape = SubResource("Shape_wall_bottom")
+
+[node name="Door_Frame" type="CollisionShape2D" parent="Walls"]
+position = Vector2(627, 978)
+shape = SubResource("Shape_door_frame")
+
+[node name="Wall_Left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(0, 372, 232, 372, 48, 548, 48, 918, 200, 1004, 0, 1004)
+
+[node name="Wall_Right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1040, 372, 1254, 372, 1254, 1004, 1058, 1004, 1210, 918, 1210, 548)
+
+[node name="PropBlockers" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Bookshelf" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(284, 363)
+shape = SubResource("Shape_shelf")
+
+[node name="Teacher_Desk" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(851, 401.5)
+shape = SubResource("Shape_teacher_desk")
+
+[node name="Podium" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(995, 389)
+shape = SubResource("Shape_podium")
+
+[node name="Desk_1" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(441, 564.5)
+shape = SubResource("Shape_desk_top_row")
+
+[node name="Desk_2" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(631.5, 564.5)
+shape = SubResource("Shape_desk_top_row")
+
+[node name="Desk_3" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(819, 564.5)
+shape = SubResource("Shape_desk_top_row")
+
+[node name="Desk_4" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(441, 724.5)
+shape = SubResource("Shape_desk_bottom_row")
+
+[node name="Desk_5" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(631.5, 724.5)
+shape = SubResource("Shape_desk_bottom_row")
+
+[node name="Pulled_Chair" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(628.5, 756)
+shape = SubResource("Shape_pulled_chair")
+
+[node name="Desk_6" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(819, 724.5)
+shape = SubResource("Shape_desk_bottom_row")
+
+[node name="Locker" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(1156, 796.5)
+shape = SubResource("Shape_locker")
+
+[node name="Boxes" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(1077, 908.5)
+shape = SubResource("Shape_boxes")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Spawn_Default" type="Marker2D" parent="Spawns"]
+position = Vector2(470, 900)
+
+[node name="Spawn_FromCorridor" type="Marker2D" parent="Spawns"]
+position = Vector2(470, 900)
+
+[node name="SafeZones" type="Node2D" parent="."]
+
+[node name="Safe_Aisle_West" type="Area2D" parent="SafeZones" groups=["safe_zone"]]
+position = Vector2(536, 582.5)
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SafeZones/Safe_Aisle_West"]
+shape = SubResource("Shape_safe")
+
+[node name="Safe_Aisle_East" type="Area2D" parent="SafeZones" groups=["safe_zone"]]
+position = Vector2(725, 582.5)
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SafeZones/Safe_Aisle_East"]
+shape = SubResource("Shape_safe")
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Chalkboard" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(560, 385)
+script = ExtResource("3_inter")
+dialogue_id = "school_classroom_board"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Chalkboard"]
+shape = SubResource("Shape_board")
+
+[node name="Rabbit_Piece2" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(851, 455)
+script = ExtResource("3_inter")
+dialogue_id = "school_piece_2"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Rabbit_Piece2"]
+shape = SubResource("Shape_teacher")
+
+[node name="Supply_Locker" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(1088, 790)
+script = ExtResource("9_supply")
+dialogue_id = "school_classroom_locker"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Supply_Locker"]
+shape = SubResource("Shape_locker_use")
+
+[node name="Exit_ToCorridor" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(627, 940)
+script = ExtResource("4_exit")
+destination = "res://scenes/rooms/school_corridor.tscn"
+spawn_name = "Spawn_FromClassroom"
+exit_name = "ทางเดินอาคารเรียน"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToCorridor"]
+shape = SubResource("Shape_exit")
+
+[node name="SchoolBell" parent="." instance=ExtResource("8_bell")]
+player_path = NodePath("../WorldSort/Player")
+
+[node name="Gloom" type="Node2D" parent="."]
+script = ExtResource("5_gloom")
+darkness = Color(0.52, 0.55, 0.68, 1)
+vignette_strength = 0.5
+light_positions = PackedVector2Array(230, 560, 627, 450, 1000, 600)
+light_colors = PackedColorArray(0.55, 0.65, 0.9, 1, 0.55, 0.65, 0.9, 1, 0.6, 0.7, 0.95, 1)
+light_energy = 0.85
+light_radius = 320.0
+dust_area = Rect2(60, 380, 1140, 600)
+dust_amount = 24

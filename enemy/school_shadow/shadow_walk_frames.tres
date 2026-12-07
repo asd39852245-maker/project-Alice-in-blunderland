@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://enemy/school_shadow/shadow_walk_1.png" id="1"]
+[ext_resource type="Texture2D" path="res://enemy/school_shadow/shadow_walk_2.png" id="2"]
+[ext_resource type="Texture2D" path="res://enemy/school_shadow/shadow_walk_3.png" id="3"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("1")}, {"duration": 1.0, "texture": ExtResource("2")}, {"duration": 1.0, "texture": ExtResource("3")}, {"duration": 1.0, "texture": ExtResource("2")}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("2")}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}]
