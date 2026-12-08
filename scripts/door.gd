@@ -23,7 +23,8 @@ func _migrate_opened_doors() -> Array:
 	var chosen := _chosen()
 	if chosen != "" and chosen not in opened:
 		opened.append(chosen)
-	if chosen == "south" and GameState.has_flag("south_arc_cleared"):
+	# An arc that is finished frees the key slot (south_arc_cleared, east_arc_cleared, ...).
+	if chosen != "" and GameState.has_flag(chosen + "_arc_cleared"):
 		GameState.set_value("chosen_door", "")
 	GameState.set_value("opened_doors", opened)
 	return opened

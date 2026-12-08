@@ -49,7 +49,8 @@
 		"พ่อ": "father",
 		"แม่": "mother",
 		"": "narrator",
-		"เสียงกระซิบ": "whisper"
+		"เสียงกระซิบ": "whisper",
+		"เกรซ": "alice"
 	},
 	"scenes": {
 		"res://scenes/ui/main_menu.tscn": "main_menu",
@@ -59,6 +60,9 @@
 		"res://scenes/rooms/memory_parlor.tscn": "parlor",
 		"res://scenes/rooms/school_entrance.tscn": "vacant",
 		"res://scenes/rooms/school_corridor.tscn": "vacant",
-		"res://scenes/rooms/school_classroom.tscn": "vacant"
+		"res://scenes/rooms/school_classroom.tscn": "vacant",
+		"res://scenes/rooms/school_courtyard.tscn": "vacant",
+		"res://scenes/rooms/school_infirmary.tscn": "checker",
+		"res://scenes/rooms/school_auditorium.tscn": "parlor"
 	}
 }

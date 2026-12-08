@@ -29,7 +29,8 @@ const BATTLE_SCENE := "res://scenes/battle/battle.tscn"
 @export var bell_path := NodePath("../SchoolBell")
 @export var spawn_grace := 1.5
 @export var grace_after_escape := 3.0
-## Map sprite (animations "walk" and "idle", art faces left, feet at the node origin).
+## Map sprite, feet at the node origin: "walk"/"idle" = front view (art faces left),
+## optional "walk_side"/"idle_side" = side view (art faces right).
 ## Empty or missing = the old dark silhouette polygon.
 @export var walk_frames: SpriteFrames = preload("res://enemy/school_shadow/shadow_walk_frames.tres")
 @export var sprite_offset := Vector2(-49, -186)
@@ -49,6 +50,8 @@ var _face := 1.0:
 		_look = Vector2(signf(value) if value != 0.0 else 1.0, 0.0)
 ## Direction the sight cone points to; follows the walking direction on any axis.
 var _look := Vector2.RIGHT
+## True while the map sprite shows the side-walk frames (walking mostly left or right).
+var _side_view := true
 var _player: CharacterBody2D
 var _sight: Area2D
 var _ray: RayCast2D
@@ -151,15 +154,30 @@ func _process(delta: float) -> void:
 	_sight.rotation = lerp_angle(_sight.rotation, target_rotation, 1.0 - exp(-12.0 * delta))
 	_update_sprite()
 
-## Walk while moving, stand still otherwise; the art faces left, so flip when facing right.
+## Walk while moving, stand still otherwise.
+## Moving mostly left/right uses the side frames ("walk_side"/"idle_side", art faces right);
+## moving mostly up/down uses the front frames ("walk"/"idle", art faces left). Both flip by facing.
 func _update_sprite() -> void:
 	if _anim_sprite == null:
 		return
-	_anim_sprite.flip_h = _face > 0.0
+	var has_side := walk_frames.has_animation("walk_side")
+	# Small dead band so a diagonal step does not flicker between the two views.
+	if absf(_look.x) > absf(_look.y) * 1.2:
+		_side_view = has_side
+	elif absf(_look.y) > absf(_look.x) * 1.2:
+		_side_view = false
 	var moving := _state == State.PATROL or _state == State.LUNGE
-	var want := "walk" if moving else "idle"
-	if not walk_frames.has_animation(want):
-		want = "walk"
+	var want := ""
+	if _side_view:
+		want = "walk_side" if moving else "idle_side"
+		if not walk_frames.has_animation(want):
+			want = "walk_side"
+		_anim_sprite.flip_h = _face < 0.0
+	else:
+		want = "walk" if moving else "idle"
+		if not walk_frames.has_animation(want):
+			want = "walk"
+		_anim_sprite.flip_h = _face > 0.0
 	if _anim_sprite.animation != want:
 		_anim_sprite.play(want)
 
@@ -190,6 +208,7 @@ func _physics_process(delta: float) -> void:
 				return
 			_pause_left -= delta
 			if _pause_left <= 0.0:
+				_face_next_waypoint()
 				_set_state(State.PATROL)
 		State.ALERT:
 			_alert_left -= delta
@@ -229,6 +248,19 @@ func _patrol(delta: float) -> void:
 	_look = direction
 	if _try_detect():
 		return
+
+## Turn toward the next waypoint when the pause ends, so the first walking frame already
+## shows the new direction.
+func _face_next_waypoint() -> void:
+	if waypoints.size() < 2:
+		return
+	var to_next := waypoints[_waypoint] - global_position
+	if to_next.length() < 0.5:
+		return
+	var direction := to_next.normalized()
+	if absf(direction.x) > 0.01:
+		_face = signf(direction.x)
+	_look = direction
 
 func _try_detect() -> bool:
 	if _grace > 0.0 or _battle_started or DialogueBox.active or get_tree().paused:

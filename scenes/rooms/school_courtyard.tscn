@@ -1,0 +1,242 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/maps/school_courtyard.png" id="1_bg"]
+[ext_resource type="Script" path="res://scripts/room_base.gd" id="2_room"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="3_inter"]
+[ext_resource type="Script" path="res://scripts/room_exit.gd" id="4_exit"]
+[ext_resource type="Script" path="res://scripts/gloom.gd" id="5_gloom"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6_player"]
+[ext_resource type="Script" path="res://scripts/school_shadow.gd" id="7_shadow"]
+[ext_resource type="PackedScene" path="res://scenes/ui/school_bell.tscn" id="8_bell"]
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_top"]
+size = Vector2(1254, 280)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_side"]
+size = Vector2(89, 1254)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_bottom"]
+size = Vector2(1254, 199)
+
+[sub_resource type="RectangleShape2D" id="Shape_incinerator"]
+size = Vector2(252, 44)
+
+[sub_resource type="RectangleShape2D" id="Shape_incinerator_sight"]
+size = Vector2(147, 85)
+
+[sub_resource type="RectangleShape2D" id="Shape_planter"]
+size = Vector2(204, 175)
+
+[sub_resource type="RectangleShape2D" id="Shape_statue"]
+size = Vector2(124, 112)
+
+[sub_resource type="RectangleShape2D" id="Shape_statue_sight"]
+size = Vector2(124, 150)
+
+[sub_resource type="RectangleShape2D" id="Shape_bench"]
+size = Vector2(92, 188)
+
+[sub_resource type="RectangleShape2D" id="Shape_shrub"]
+size = Vector2(120, 38)
+
+[sub_resource type="RectangleShape2D" id="Shape_shrub_bl"]
+size = Vector2(205, 120)
+
+[sub_resource type="RectangleShape2D" id="Shape_shrub_br"]
+size = Vector2(165, 120)
+
+[sub_resource type="RectangleShape2D" id="Shape_safe_planter"]
+size = Vector2(80, 190)
+
+[sub_resource type="RectangleShape2D" id="Shape_safe_statue"]
+size = Vector2(150, 80)
+
+[sub_resource type="CircleShape2D" id="Shape_piece"]
+radius = 55.0
+
+[sub_resource type="CircleShape2D" id="Shape_statue_look"]
+radius = 45.0
+
+[sub_resource type="CircleShape2D" id="Shape_exit"]
+radius = 58.0
+
+[node name="SchoolCourtyard" type="Node2D"]
+script = ExtResource("2_room")
+player_path = NodePath("WorldSort/Player")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="WorldSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Art_Planter" type="Polygon2D" parent="WorldSort"]
+texture_filter = 1
+position = Vector2(244, 785)
+texture = ExtResource("1_bg")
+polygon = PackedVector2Array(-102, -188, 102, -188, 102, 0, -102, 0)
+uv = PackedVector2Array(142, 597, 346, 597, 346, 785, 142, 785)
+
+[node name="Art_Statue" type="Polygon2D" parent="WorldSort"]
+texture_filter = 1
+position = Vector2(850, 712)
+texture = ExtResource("1_bg")
+polygon = PackedVector2Array(-24, -330, 20, -330, 28, -316, 28, -182, 18, -178, 18, -159, 52, -159, 52, -112, 60, -112, 60, 0, -60, 0, -60, -112, -52, -112, -52, -159, -22, -159, -22, -178, -32, -182, -32, -316)
+uv = PackedVector2Array(826, 382, 870, 382, 878, 396, 878, 530, 868, 534, 868, 553, 902, 553, 902, 600, 910, 600, 910, 712, 790, 712, 790, 600, 798, 600, 798, 553, 828, 553, 828, 534, 818, 530, 818, 396)
+
+[node name="SchoolShadow" type="Node2D" parent="WorldSort"]
+position = Vector2(470, 470)
+script = ExtResource("7_shadow")
+waypoints = PackedVector2Array(200, 470, 470, 470, 470, 860, 200, 860, 470, 860, 470, 470)
+turn_pause = 0.8
+encounter_id = "school_courtyard_shadow_1"
+done_flag = "school_shadow_courtyard_1_done"
+player_path = NodePath("../Player")
+spawn_path = NodePath("../../Spawns/Spawn_Default")
+bell_path = NodePath("../../SchoolBell")
+
+[node name="SchoolShadow2" type="Node2D" parent="WorldSort"]
+position = Vector2(680, 440)
+script = ExtResource("7_shadow")
+waypoints = PackedVector2Array(680, 900, 960, 900, 680, 900, 680, 440)
+turn_pause = 0.8
+encounter_id = "school_courtyard_shadow_2"
+done_flag = "school_shadow_courtyard_2_done"
+player_path = NodePath("../Player")
+spawn_path = NodePath("../../Spawns/Spawn_Default")
+bell_path = NodePath("../../SchoolBell")
+
+[node name="Player" parent="WorldSort" instance=ExtResource("6_player")]
+position = Vector2(1000, 500)
+scale = Vector2(1.5, 1.5)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Wall_Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(627, 140)
+shape = SubResource("Shape_wall_top")
+
+[node name="Wall_Left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(0, 0, 145, 0, 145, 285, 75, 1060, 0, 1060)
+
+[node name="Wall_Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1209.5, 627)
+shape = SubResource("Shape_wall_side")
+
+[node name="Wall_Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(627, 1154.5)
+shape = SubResource("Shape_wall_bottom")
+
+[node name="PropBlockers" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Incinerator" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(226, 300)
+shape = SubResource("Shape_incinerator")
+
+[node name="Planter" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(244, 697.5)
+shape = SubResource("Shape_planter")
+
+[node name="Statue" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(850, 656)
+shape = SubResource("Shape_statue")
+
+[node name="Bench" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(1124, 614)
+shape = SubResource("Shape_bench")
+
+[node name="Shrub_Top" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(610, 299)
+shape = SubResource("Shape_shrub")
+
+[node name="Shrub_BottomLeft" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(162.5, 995)
+shape = SubResource("Shape_shrub_bl")
+
+[node name="Shrub_BottomRight" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(1087.5, 995)
+shape = SubResource("Shape_shrub_br")
+
+[node name="SightBlockers" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Incinerator_Sight" type="CollisionShape2D" parent="SightBlockers"]
+position = Vector2(278.5, 282.5)
+shape = SubResource("Shape_incinerator_sight")
+
+[node name="Statue_Sight" type="CollisionShape2D" parent="SightBlockers"]
+position = Vector2(850, 640)
+shape = SubResource("Shape_statue_sight")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Spawn_Default" type="Marker2D" parent="Spawns"]
+position = Vector2(1000, 500)
+
+[node name="Spawn_FromCorridor" type="Marker2D" parent="Spawns"]
+position = Vector2(1000, 500)
+
+[node name="SafeZones" type="Node2D" parent="."]
+
+[node name="Safe_Planter" type="Area2D" parent="SafeZones" groups=["safe_zone"]]
+position = Vector2(385, 725)
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SafeZones/Safe_Planter"]
+shape = SubResource("Shape_safe_planter")
+
+[node name="Safe_Statue" type="Area2D" parent="SafeZones" groups=["safe_zone"]]
+position = Vector2(875, 755)
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SafeZones/Safe_Statue"]
+shape = SubResource("Shape_safe_statue")
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Rabbit_Piece3" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(285, 345)
+script = ExtResource("3_inter")
+dialogue_id = "school_piece_3"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Rabbit_Piece3"]
+shape = SubResource("Shape_piece")
+
+[node name="Statue_Look" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(850, 740)
+script = ExtResource("3_inter")
+dialogue_id = "school_courtyard_statue"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Statue_Look"]
+shape = SubResource("Shape_statue_look")
+
+[node name="Exit_ToCorridor" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(1000, 320)
+script = ExtResource("4_exit")
+destination = "res://scenes/rooms/school_corridor.tscn"
+spawn_name = "Spawn_FromCourtyard"
+exit_name = "ทางเดินอาคารเรียน"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToCorridor"]
+shape = SubResource("Shape_exit")
+
+[node name="SchoolBell" parent="." instance=ExtResource("8_bell")]
+player_path = NodePath("../WorldSort/Player")
+
+[node name="Gloom" type="Node2D" parent="."]
+script = ExtResource("5_gloom")
+darkness = Color(0.5, 0.53, 0.66, 1)
+vignette_strength = 0.5
+light_positions = PackedVector2Array(278, 300, 1000, 300, 640, 720)
+light_colors = PackedColorArray(0.9, 0.55, 0.35, 1, 0.55, 0.65, 0.9, 1, 0.6, 0.7, 0.95, 1)
+light_energy = 0.85
+light_radius = 320.0
+dust_area = Rect2(120, 290, 1040, 760)
+dust_amount = 20

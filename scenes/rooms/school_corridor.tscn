@@ -70,9 +70,9 @@ polygon = PackedVector2Array(-43, -252, 42, -252, 42, -199, 38, -199, 38, -50, 4
 uv = PackedVector2Array(852, 402, 937, 402, 937, 455, 933, 455, 933, 604, 941, 604, 941, 654, 847, 654, 847, 604, 856, 604, 856, 455, 852, 455)
 
 [node name="SchoolShadow" type="Node2D" parent="WorldSort"]
-position = Vector2(1080, 440)
+position = Vector2(840, 440)
 script = ExtResource("7_shadow")
-waypoints = PackedVector2Array(490, 440, 490, 540, 1080, 540, 1080, 440)
+waypoints = PackedVector2Array(490, 440, 490, 540, 840, 540, 840, 440)
 turn_pause = 0.8
 encounter_id = "school_corridor_shadow"
 done_flag = "school_shadow_corridor_1_done"
@@ -83,7 +83,7 @@ bell_path = NodePath("../../SchoolBell")
 [node name="SchoolShadow2" type="Node2D" parent="WorldSort"]
 position = Vector2(490, 860)
 script = ExtResource("7_shadow")
-waypoints = PackedVector2Array(900, 860, 900, 720, 490, 720, 490, 860)
+waypoints = PackedVector2Array(490, 720, 720, 720, 720, 860, 490, 860)
 turn_pause = 0.8
 encounter_id = "school_corridor_shadow_2"
 done_flag = "school_shadow_corridor_2_done"
@@ -161,6 +161,12 @@ position = Vector2(236, 790)
 [node name="Spawn_FromClassroom" type="Marker2D" parent="Spawns"]
 position = Vector2(240, 470)
 
+[node name="Spawn_FromInfirmary" type="Marker2D" parent="Spawns"]
+position = Vector2(1040, 470)
+
+[node name="Spawn_FromCourtyard" type="Marker2D" parent="Spawns"]
+position = Vector2(880, 950)
+
 [node name="SafeZones" type="Node2D" parent="."]
 
 [node name="Safe_Alcove" type="Area2D" parent="SafeZones" groups=["safe_zone"]]
@@ -201,6 +207,25 @@ exit_name = "ห้องเรียนร้าง"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToClassroom"]
 shape = SubResource("Shape_exit")
 
+[node name="Exit_ToInfirmary" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(1020, 330)
+script = ExtResource("4_exit")
+destination = "res://scenes/rooms/school_infirmary.tscn"
+spawn_name = "Spawn_FromCorridor"
+exit_name = "ห้องพยาบาล"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToInfirmary"]
+shape = SubResource("Shape_exit")
+
+[node name="Exit_ToCourtyard" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(1030, 960)
+script = ExtResource("4_exit")
+destination = "res://scenes/rooms/school_courtyard.tscn"
+spawn_name = "Spawn_FromCorridor"
+exit_name = "ลานรั้วโรงเรียน"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToCourtyard"]
+shape = SubResource("Shape_exit")
 [node name="SchoolBell" parent="." instance=ExtResource("8_bell")]
 player_path = NodePath("../WorldSort/Player")
 

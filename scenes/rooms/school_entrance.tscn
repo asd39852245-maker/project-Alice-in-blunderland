@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/maps/school_entrance.png" id="1_bg"]
 [ext_resource type="Script" path="res://scripts/school_entrance.gd" id="2_room"]
@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" path="res://assets/props/school/school_board_rules.png" id="7_board_tex"]
 [ext_resource type="Texture2D" path="res://assets/props/school/school_class_photo_board.png" id="8_photo_tex"]
 [ext_resource type="Script" path="res://scripts/closeup_interactable.gd" id="9_closeup"]
+[ext_resource type="Texture2D" path="res://assets/props/school/mop_floor.png" id="10_mop_tex"]
+[ext_resource type="Script" path="res://scripts/flag_prop.gd" id="11_flag_prop"]
 
 [sub_resource type="RectangleShape2D" id="Shape_board_block"]
 size = Vector2(150, 30)
@@ -99,6 +101,18 @@ position = Vector2(1160, 1004)
 texture = ExtResource("1_bg")
 polygon = PackedVector2Array(-32, -136, -20, -152, 0, -152, 8, -146, 22, -146, 26, -132, 26, 0, 16, 5, -18, 5, -28, 0, -28, -111)
 uv = PackedVector2Array(1128, 868, 1140, 852, 1160, 852, 1168, 858, 1182, 858, 1186, 872, 1186, 1004, 1176, 1009, 1142, 1009, 1132, 1004, 1132, 893)
+
+[node name="Mop_Floor" type="Node2D" parent="WorldSort"]
+position = Vector2(445, 938)
+script = ExtResource("11_flag_prop")
+hide_flag = "school_mop_taken"
+
+[node name="Art" type="Sprite2D" parent="WorldSort/Mop_Floor"]
+modulate = Color(0.8, 0.82, 0.95, 1)
+texture_filter = 1
+texture = ExtResource("10_mop_tex")
+centered = false
+offset = Vector2(-27, -120)
 
 [node name="Player" parent="WorldSort" instance=ExtResource("6_player")]
 position = Vector2(627, 860)

@@ -1,0 +1,54 @@
+{
+ "next_scene": "res://scenes/part2/checker_room.tscn",
+ "done_flag": "school_ending_seen",
+ "steps": [
+  {"type": "wait", "seconds": 0.8},
+  {"type": "anim", "node": "Actors/Alice", "name": "stand_side"},
+  {"type": "fade", "to": 0.0, "seconds": 2.0},
+  {"type": "wait", "seconds": 0.8},
+
+  {"id": "beat1", "type": "dialogue", "entry": "school_ending_1"},
+  {"type": "wait", "seconds": 0.4},
+  {"type": "walk", "node": "Actors/Alice", "to_x": 470, "seconds": 4.0, "anim": "walk_side", "footstep": 0.5},
+  {"type": "wait", "seconds": 0.4},
+
+  {"id": "beat2", "type": "sfx", "name": "horror_reveal", "volume_db": -6.0},
+  {"type": "tween", "seconds": 0.7, "tracks": [{"node": "Actors/Grace", "property": "modulate", "to": [1, 1, 1, 1]}]},
+  {"type": "wait", "seconds": 0.3},
+  {"type": "dialogue", "entry": "school_ending_2"},
+  {"type": "wait", "seconds": 0.4},
+
+  {"id": "beat3", "type": "dialogue", "entry": "school_ending_3"},
+  {"type": "tween", "seconds": 0.18, "tracks": [{"node": "Actors/Alice", "property": "position", "to": [590, 420]}]},
+  {"type": "sfx", "name": "battle_enemy_hit"},
+  {"type": "shake", "strength": 6.0, "seconds": 0.3},
+  {"type": "tween", "seconds": 0.2, "tracks": [{"node": "Actors/Alice", "property": "position", "to": [540, 420]}, {"node": "Actors/Grace", "property": "position", "to": [655, 420]}]},
+  {"type": "wait", "seconds": 0.25},
+  {"type": "tween", "seconds": 0.16, "tracks": [{"node": "Actors/Alice", "property": "position", "to": [600, 420]}]},
+  {"type": "sfx", "name": "battle_enemy_hit"},
+  {"type": "shake", "strength": 6.0, "seconds": 0.35},
+  {"type": "tween", "seconds": 0.22, "tracks": [{"node": "Actors/Alice", "property": "position", "to": [555, 420]}, {"node": "Actors/Grace", "property": "position", "to": [665, 420]}]},
+  {"type": "wait", "seconds": 0.2},
+  {"type": "tween", "seconds": 0.2, "tracks": [{"node": "Actors/Alice", "property": "position", "to": [625, 420]}, {"node": "Actors/Grace", "property": "position", "to": [705, 432]}]},
+  {"type": "sfx", "name": "battle_enemy_hit"},
+  {"type": "shake", "strength": 8.0, "seconds": 0.4},
+  {"type": "tween", "seconds": 0.9, "tracks": [{"node": "Actors/Grace", "property": "modulate", "to": [1, 1, 1, 0]}]},
+  {"type": "walk", "node": "Actors/Alice", "to_x": 680, "seconds": 2.0, "anim": "walk_side", "footstep": 0.45},
+
+  {"id": "beat4", "type": "sfx", "name": "door_open"},
+  {"type": "tween", "seconds": 0.4, "tracks": [{"node": "World/DoorOpen", "property": "modulate", "to": [1, 1, 1, 1]}]},
+  {"type": "tween", "seconds": 0.25, "tracks": [{"node": "World/SirenRed", "property": "modulate", "to": [1, 1, 1, 1]}, {"node": "Actors/Police", "property": "modulate", "to": [1, 1, 1, 1]}]},
+  {"type": "tween", "seconds": 0.25, "tracks": [{"node": "World/SirenRed", "property": "modulate", "to": [1, 1, 1, 0]}, {"node": "World/SirenBlue", "property": "modulate", "to": [1, 1, 1, 1]}]},
+  {"type": "tween", "seconds": 0.25, "tracks": [{"node": "World/SirenBlue", "property": "modulate", "to": [1, 1, 1, 0]}, {"node": "World/SirenRed", "property": "modulate", "to": [1, 1, 1, 1]}]},
+  {"type": "tween", "seconds": 0.25, "tracks": [{"node": "World/SirenRed", "property": "modulate", "to": [1, 1, 1, 0]}, {"node": "World/SirenBlue", "property": "modulate", "to": [1, 1, 1, 1]}]},
+  {"type": "tween", "seconds": 0.25, "tracks": [{"node": "World/SirenBlue", "property": "modulate", "to": [1, 1, 1, 0]}, {"node": "World/SirenRed", "property": "modulate", "to": [1, 1, 1, 1]}]},
+  {"type": "tween", "seconds": 0.25, "tracks": [{"node": "World/SirenRed", "property": "modulate", "to": [1, 1, 1, 0.4]}, {"node": "World/SirenBlue", "property": "modulate", "to": [1, 1, 1, 0.4]}]},
+  {"type": "dialogue", "entry": "school_ending_4"},
+
+  {"id": "beat5", "type": "fade", "to": 1.0, "seconds": 0.05},
+  {"type": "sfx", "name": "vanish"},
+  {"type": "wait", "seconds": 1.6},
+  {"type": "dialogue", "entry": "school_ending_5"},
+  {"type": "wait", "seconds": 0.8}
+ ]
+}

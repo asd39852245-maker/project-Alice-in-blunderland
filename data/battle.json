@@ -91,6 +91,26 @@
    "sprite": "res://enemy/school_shadow/shadow.png",
    "frames": "res://enemy/school_shadow/shadow_frames.tres",
    "animation": "idle"
+  },
+  "school_enforcer": {
+   "name": "อสุรกายผู้ตรวจระเบียบ",
+   "hp": 150.0,
+   "attack": 11.0,
+   "color": "#5e2438",
+   "sprite": "res://enemy/school_shadow/shadow.png",
+   "frames": "res://enemy/school_shadow/shadow_frames.tres",
+   "animation": "idle",
+   "modulate": "#e88894"
+  },
+  "mocking_echo": {
+   "name": "เสียงหัวเราะลวง",
+   "hp": 40.0,
+   "attack": 5.0,
+   "color": "#453856",
+   "sprite": "res://enemy/school_shadow/shadow.png",
+   "frames": "res://enemy/school_shadow/shadow_frames.tres",
+   "animation": "idle",
+   "modulate": "#a898d0b0"
   }
  },
  "encounters": {
@@ -157,6 +177,30 @@
    "can_escape": true,
    "backdrop": "res://assets/maps/school_classroom.png",
    "backdrop_region": [0, 120, 1254, 705]
+  },
+  "school_courtyard_shadow_1": {
+   "intro": "ผู้คุมในลานรั้วหันมาเห็นอลิซ! \"ออกมานอกห้องเรียนทำไม!\"",
+   "enemies": ["school_shadow"],
+   "flag": "school_shadow_courtyard_1_done",
+   "can_escape": true,
+   "backdrop": "res://assets/maps/school_courtyard.png",
+   "backdrop_region": [0, 300, 1254, 705]
+  },
+  "school_courtyard_shadow_2": {
+   "intro": "ผู้คุมอีกตนดักทางไว้ข้างรูปปั้น!",
+   "enemies": ["school_shadow"],
+   "flag": "school_shadow_courtyard_2_done",
+   "can_escape": true,
+   "backdrop": "res://assets/maps/school_courtyard.png",
+   "backdrop_region": [0, 300, 1254, 705]
+  },
+  "school_auditorium_boss": {
+   "intro": "เสียงหัวเราะเยาะก้องหอประชุม! \"ไม่เข้าพวกแบบนี้... ฉีกทิ้งเสียดีกว่าไหม!\"",
+   "enemies": ["school_enforcer", "mocking_echo"],
+   "flag": "school_boss_done",
+   "can_escape": false,
+   "backdrop": "res://assets/maps/school_auditorium.png",
+   "backdrop_region": [0, 60, 1254, 705]
   }
  }
 }

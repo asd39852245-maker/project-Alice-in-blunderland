@@ -1,0 +1,191 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/maps/school_infirmary.png" id="1_bg"]
+[ext_resource type="Script" path="res://scripts/school_infirmary.gd" id="2_room"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="3_inter"]
+[ext_resource type="Script" path="res://scripts/room_exit.gd" id="4_exit"]
+[ext_resource type="Script" path="res://scripts/gloom.gd" id="5_gloom"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6_player"]
+[ext_resource type="Script" path="res://scripts/school_rest_bed.gd" id="7_bed"]
+[ext_resource type="Script" path="res://scripts/school_supply.gd" id="8_supply"]
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_top"]
+size = Vector2(1254, 352)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_bottom_left"]
+size = Vector2(550, 254)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_bottom_right"]
+size = Vector2(542, 254)
+
+[sub_resource type="RectangleShape2D" id="Shape_door_back"]
+size = Vector2(180, 179)
+
+[sub_resource type="RectangleShape2D" id="Shape_cabinet"]
+size = Vector2(207, 50)
+
+[sub_resource type="RectangleShape2D" id="Shape_curtain"]
+size = Vector2(140, 125)
+
+[sub_resource type="RectangleShape2D" id="Shape_bed"]
+size = Vector2(248, 335)
+
+[sub_resource type="RectangleShape2D" id="Shape_desk"]
+size = Vector2(220, 65)
+
+[sub_resource type="RectangleShape2D" id="Shape_stool"]
+size = Vector2(67, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_shelf"]
+size = Vector2(108, 458)
+
+[sub_resource type="CircleShape2D" id="Shape_bed_use"]
+radius = 55.0
+
+[sub_resource type="CircleShape2D" id="Shape_diary"]
+radius = 50.0
+
+[sub_resource type="CircleShape2D" id="Shape_shelf_use"]
+radius = 55.0
+
+[sub_resource type="CircleShape2D" id="Shape_exit"]
+radius = 58.0
+
+[node name="SchoolInfirmary" type="Node2D"]
+script = ExtResource("2_room")
+player_path = NodePath("WorldSort/Player")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="WorldSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="WorldSort" instance=ExtResource("6_player")]
+position = Vector2(627, 830)
+scale = Vector2(1.5, 1.5)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Wall_Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(627, 176)
+shape = SubResource("Shape_wall_top")
+
+[node name="Wall_Left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(0, 0, 165, 0, 160, 350, 98, 1000, 0, 1000)
+
+[node name="Wall_Right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1125, 0, 1254, 0, 1254, 1000, 1180, 1000, 1180, 435, 1125, 435)
+
+[node name="Wall_Bottom_Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(275, 1127)
+shape = SubResource("Shape_wall_bottom_left")
+
+[node name="Wall_Bottom_Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(983, 1127)
+shape = SubResource("Shape_wall_bottom_right")
+
+[node name="Door_Back" type="CollisionShape2D" parent="Walls"]
+position = Vector2(630, 1164.5)
+shape = SubResource("Shape_door_back")
+
+[node name="PropBlockers" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Cabinet" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(378.5, 370)
+shape = SubResource("Shape_cabinet")
+
+[node name="Curtain" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(210, 407.5)
+shape = SubResource("Shape_curtain")
+
+[node name="Bed" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(264, 637.5)
+shape = SubResource("Shape_bed")
+
+[node name="Desk" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(700, 377.5)
+shape = SubResource("Shape_desk")
+
+[node name="Stool" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(701.5, 426)
+shape = SubResource("Shape_stool")
+
+[node name="Shelf" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(1126, 664)
+shape = SubResource("Shape_shelf")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Spawn_Default" type="Marker2D" parent="Spawns"]
+position = Vector2(627, 830)
+
+[node name="Spawn_FromCorridor" type="Marker2D" parent="Spawns"]
+position = Vector2(627, 830)
+
+[node name="Spawn_FromAuditorium" type="Marker2D" parent="Spawns"]
+position = Vector2(960, 530)
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Rest_Bed" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(425, 620)
+script = ExtResource("7_bed")
+dialogue_id = "school_infirmary_bed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Rest_Bed"]
+shape = SubResource("Shape_bed_use")
+
+[node name="Lore_Diary" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(640, 440)
+script = ExtResource("3_inter")
+dialogue_id = "school_infirmary_diary"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Lore_Diary"]
+shape = SubResource("Shape_diary")
+
+[node name="Aid_Shelf" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(1030, 680)
+script = ExtResource("8_supply")
+dialogue_id = "school_infirmary_shelf"
+ether_add = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Aid_Shelf"]
+shape = SubResource("Shape_shelf_use")
+
+[node name="Exit_ToCorridor" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(630, 1010)
+script = ExtResource("4_exit")
+destination = "res://scenes/rooms/school_corridor.tscn"
+spawn_name = "Spawn_FromInfirmary"
+exit_name = "ทางเดินอาคารเรียน"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToCorridor"]
+shape = SubResource("Shape_exit")
+
+[node name="Exit_ToAuditorium" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(1007, 380)
+script = ExtResource("4_exit")
+destination = "res://scenes/rooms/school_auditorium.tscn"
+spawn_name = "Spawn_FromInfirmary"
+exit_name = "หอประชุมเก่า"
+required_flag = "school_auditorium_open"
+locked_dialogue_id = "school_need_pieces"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToAuditorium"]
+shape = SubResource("Shape_exit")
+
+[node name="Gloom" type="Node2D" parent="."]
+script = ExtResource("5_gloom")
+darkness = Color(0.62, 0.62, 0.7, 1)
+vignette_strength = 0.4
+light_positions = PackedVector2Array(735, 280, 300, 620, 1000, 650)
+light_colors = PackedColorArray(1, 0.85, 0.6, 1, 0.65, 0.72, 0.9, 1, 0.65, 0.72, 0.9, 1)
+light_energy = 0.9
+light_radius = 320.0
+dust_area = Rect2(160, 355, 1000, 640)
+dust_amount = 12

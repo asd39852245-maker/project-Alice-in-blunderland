@@ -227,7 +227,11 @@ func _dialogue(entry_id: String) -> void:
 		push_warning("cutscene: unknown dialogue entry " + entry_id)
 		return
 	if entry.has("blocks"):
-		await DialogueBox.play_blocks(entry.get("blocks", []))
+		# Play one block at a time so a skip (hold Esc) cannot leave the next block open.
+		for block in entry.get("blocks", []):
+			if _skipping or _done or not is_inside_tree():
+				return
+			await DialogueBox.play_blocks([block])
 	else:
 		DialogueBox.start(str(entry.get("speaker", "")), entry.get("lines", []), str(entry.get("portrait", "")))
 		await DialogueBox.finished

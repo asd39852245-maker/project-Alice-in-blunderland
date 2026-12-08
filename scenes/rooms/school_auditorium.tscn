@@ -1,0 +1,197 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/maps/school_auditorium.png" id="1_bg"]
+[ext_resource type="Script" path="res://scripts/school_auditorium.gd" id="2_room"]
+[ext_resource type="Script" path="res://scripts/school_pedestal.gd" id="3_pedestal"]
+[ext_resource type="Script" path="res://scripts/room_exit.gd" id="4_exit"]
+[ext_resource type="Script" path="res://scripts/gloom.gd" id="5_gloom"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6_player"]
+[ext_resource type="Script" path="res://scripts/battle_trigger.gd" id="7_trigger"]
+[ext_resource type="SpriteFrames" path="res://enemy/school_shadow/shadow_walk_frames.tres" id="8_boss_frames"]
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_top"]
+size = Vector2(1254, 232)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_bottom_left"]
+size = Vector2(548, 209)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_bottom_right"]
+size = Vector2(540, 209)
+
+[sub_resource type="RectangleShape2D" id="Shape_door_back"]
+size = Vector2(180, 124)
+
+[sub_resource type="RectangleShape2D" id="Shape_curtain"]
+size = Vector2(55, 118)
+
+[sub_resource type="RectangleShape2D" id="Shape_stage_front_left"]
+size = Vector2(428, 74)
+
+[sub_resource type="RectangleShape2D" id="Shape_stage_front_right"]
+size = Vector2(419, 74)
+
+[sub_resource type="RectangleShape2D" id="Shape_seats_left"]
+size = Vector2(440, 423)
+
+[sub_resource type="RectangleShape2D" id="Shape_seats_right"]
+size = Vector2(445, 423)
+
+[sub_resource type="RectangleShape2D" id="Shape_pedestal"]
+size = Vector2(59, 38)
+
+[sub_resource type="RectangleShape2D" id="Shape_boss_zone"]
+size = Vector2(170, 50)
+
+[sub_resource type="CircleShape2D" id="Shape_pedestal_use"]
+radius = 50.0
+
+[sub_resource type="CircleShape2D" id="Shape_exit"]
+radius = 58.0
+
+[node name="SchoolAuditorium" type="Node2D"]
+script = ExtResource("2_room")
+player_path = NodePath("WorldSort/Player")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="WorldSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Art_Pedestal" type="Polygon2D" parent="WorldSort"]
+texture_filter = 1
+position = Vector2(632, 338)
+texture = ExtResource("1_bg")
+polygon = PackedVector2Array(-30, -68, 31, -68, 31, 0, -30, 0)
+uv = PackedVector2Array(602, 270, 663, 270, 663, 338, 602, 338)
+
+[node name="Boss" type="Node2D" parent="WorldSort"]
+position = Vector2(632, 388)
+
+[node name="FloorShadow" type="Polygon2D" parent="WorldSort/Boss"]
+color = Color(0.2, 0.0, 0.05, 0.55)
+polygon = PackedVector2Array(-60, -8, -30, -16, 30, -16, 60, -8, 60, 6, 30, 14, -30, 14, -60, 6)
+
+[node name="Body" type="AnimatedSprite2D" parent="WorldSort/Boss"]
+modulate = Color(1, 0.5, 0.56, 1)
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+sprite_frames = ExtResource("8_boss_frames")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+offset = Vector2(-49, -186)
+
+[node name="Player" parent="WorldSort" instance=ExtResource("6_player")]
+position = Vector2(632, 900)
+scale = Vector2(1.5, 1.5)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Wall_Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(627, 116)
+shape = SubResource("Shape_wall_top")
+
+[node name="Wall_Left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(0, 0, 170, 0, 162, 462, 68, 950, 100, 950, 100, 1254, 0, 1254)
+
+[node name="Wall_Right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1090, 0, 1254, 0, 1254, 1254, 1160, 1254, 1160, 950, 1185, 950, 1095, 462)
+
+[node name="Wall_Bottom_Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(274, 1149.5)
+shape = SubResource("Shape_wall_bottom_left")
+
+[node name="Wall_Bottom_Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(984, 1149.5)
+shape = SubResource("Shape_wall_bottom_right")
+
+[node name="Door_Back" type="CollisionShape2D" parent="Walls"]
+position = Vector2(630, 1192)
+shape = SubResource("Shape_door_back")
+
+[node name="PropBlockers" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Curtain_Left" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(187.5, 291)
+shape = SubResource("Shape_curtain")
+
+[node name="Curtain_Right" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(1067.5, 288.5)
+shape = SubResource("Shape_curtain")
+
+[node name="Stage_Front_Left" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(364, 429)
+shape = SubResource("Shape_stage_front_left")
+
+[node name="Stage_Front_Right" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(895.5, 429)
+shape = SubResource("Shape_stage_front_right")
+
+[node name="Seats_Left" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(290, 746.5)
+shape = SubResource("Shape_seats_left")
+
+[node name="Seats_Right" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(967.5, 746.5)
+shape = SubResource("Shape_seats_right")
+
+[node name="Pedestal" type="CollisionShape2D" parent="PropBlockers"]
+position = Vector2(632.5, 319)
+shape = SubResource("Shape_pedestal")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Spawn_Default" type="Marker2D" parent="Spawns"]
+position = Vector2(632, 900)
+
+[node name="Spawn_FromInfirmary" type="Marker2D" parent="Spawns"]
+position = Vector2(632, 900)
+
+[node name="BossTrigger" type="Area2D" parent="."]
+position = Vector2(632, 478)
+script = ExtResource("7_trigger")
+encounter_id = "school_auditorium_boss"
+done_flag = "school_boss_done"
+intro_dialogue = "school_boss_intro"
+prompt_text = "เสียงหัวเราะเยาะดังก้องจากบนเวทีอีกครั้ง..."
+after_dialogue = "school_boss_after"
+vanish_target = NodePath("../WorldSort/Boss")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossTrigger"]
+shape = SubResource("Shape_boss_zone")
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Pedestal" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(632, 375)
+script = ExtResource("3_pedestal")
+dialogue_id = "school_pedestal"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Pedestal"]
+shape = SubResource("Shape_pedestal_use")
+
+[node name="Exit_ToInfirmary" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(632, 1060)
+script = ExtResource("4_exit")
+destination = "res://scenes/rooms/school_infirmary.tscn"
+spawn_name = "Spawn_FromAuditorium"
+exit_name = "ห้องพยาบาล"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToInfirmary"]
+shape = SubResource("Shape_exit")
+
+[node name="Gloom" type="Node2D" parent="."]
+script = ExtResource("5_gloom")
+darkness = Color(0.5, 0.44, 0.54, 1)
+vignette_strength = 0.6
+light_positions = PackedVector2Array(632, 310, 632, 820)
+light_colors = PackedColorArray(0.95, 0.9, 1, 1, 0.6, 0.55, 0.75, 1)
+light_energy = 0.9
+light_radius = 340.0
+dust_area = Rect2(160, 230, 940, 820)
+dust_amount = 26

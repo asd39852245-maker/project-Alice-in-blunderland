@@ -178,7 +178,7 @@
     {
      "id": "read_school_rules",
      "text": "ตรวจอ่านป้ายระเบียบโรงเรียนที่โถงทางเข้า",
-     "check": {"flag": "school_read_rules"}
+     "check": {"any_of": [{"flag": "school_read_rules"}, {"flag": "east_arc_cleared"}]}
     },
     {
      "id": "piece_1",
@@ -199,6 +199,22 @@
      "id": "defeat_enforcer",
      "text": "เอาชนะอสุรกายและประกอบตุ๊กตาในหอประชุม",
      "check": {"flag": "east_arc_cleared"}
+    }
+   ]
+  },
+  {
+   "id": "main_hub_after_east",
+   "category": "main",
+   "order": 8,
+   "title": "กุญแจดอกถัดไปหลังโรงเรียน",
+   "description": "หลังตื่นขึ้นในห้องหมากรุกอีกครั้ง กุญแจดอกใหม่กำลังรอให้เปิดประตูที่เหลืออยู่",
+   "summary_completed": "เปิดประตูบานถัดไปในห้องหมากรุกแล้ว",
+   "unlock": {"flag": "east_arc_cleared"},
+   "objectives": [
+    {
+     "id": "open_after_east",
+     "text": "ใช้กุญแจดอกใหม่เปิดประตูที่ยังปิดอยู่",
+     "check": {"value_nonempty": "chosen_door"}
     }
    ]
   },

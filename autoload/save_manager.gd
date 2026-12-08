@@ -28,9 +28,13 @@ const ROOM_NAMES := {
 	"res://scenes/rooms/school_entrance.tscn": "โถงทางเข้าโรงเรียน",
 	"res://scenes/rooms/school_corridor.tscn": "ทางเดินอาคารเรียน",
 	"res://scenes/rooms/school_classroom.tscn": "ห้องเรียนร้าง",
+	"res://scenes/rooms/school_courtyard.tscn": "ลานรั้วโรงเรียน",
+	"res://scenes/rooms/school_infirmary.tscn": "ห้องพยาบาล",
+	"res://scenes/rooms/school_auditorium.tscn": "หอประชุมเก่า",
 }
 
 var _pending_position = null
+var _load_serial := 0
 
 func _ready() -> void:
 	_migrate_legacy_save()
@@ -164,6 +168,7 @@ func load_game(slot: int) -> bool:
 func new_game(start_scene: String) -> void:
 	GameState.reset()
 	_pending_position = null
+	_load_serial += 1
 	get_tree().paused = false
 	get_tree().change_scene_to_file(start_scene)
 
@@ -173,18 +178,64 @@ func go_to_main_menu() -> void:
 
 func _apply_position_later() -> void:
 	# รอให้ฉากใหม่โหลดเสร็จ แล้ววางตัวละครที่ตำแหน่งที่บันทึกไว้
+	# ถ้ามีการโหลดใหม่ซ้อนเข้ามาระหว่างรอ ให้งานเก่าเลิกไป งานล่าสุดเป็นตัววางตำแหน่ง
+	_load_serial += 1
+	var serial := _load_serial
 	await get_tree().process_frame
 	await get_tree().process_frame
-	if _pending_position == null:
+	if serial != _load_serial or _pending_position == null:
 		return
+	var pos: Vector2 = _pending_position
 	var scene := get_tree().current_scene
 	var player := _get_room_player(scene) if scene else null
 	if player:
-		player.global_position = _pending_position
+		# เซฟเก่าอาจอยู่ในจุดที่ตอนนี้มีเฟอร์นิเจอร์ทับ ถ้าติดก็ให้อยู่ที่จุดเกิดปกติของห้องแทน
+		var blocked: bool = await _is_position_blocked(player, pos)
+		if serial != _load_serial or not is_instance_valid(player):
+			return
+		if blocked:
+			push_warning("ตำแหน่งในเซฟถูกสิ่งของทับ ใช้จุดเกิดของห้องแทน")
+		else:
+			player.global_position = pos
 		var cam := player.get_node_or_null("Camera2D") as Camera2D
 		if cam:
 			cam.reset_smoothing()
 	_pending_position = null
+
+func _is_position_blocked(player: Node2D, pos: Vector2) -> bool:
+	var body := player as CollisionObject2D
+	var col := player.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if body == null or col == null or col.shape == null:
+		return false
+	await get_tree().physics_frame
+	if not is_instance_valid(player) or not player.is_inside_tree():
+		return false
+	var query := PhysicsShapeQueryParameters2D.new()
+	# ย่อรูปทรงลงเล็กน้อย ยืนชิดกำแพงตามปกติจะได้ไม่นับว่าติด นับเฉพาะตัวที่จมเข้าไปในของจริง ๆ
+	query.shape = _shrunk_shape(col.shape, 3.0)
+	var xform := col.global_transform
+	xform.origin = pos + (col.global_position - player.global_position)
+	query.transform = xform
+	query.collision_mask = body.collision_mask
+	query.exclude = [body.get_rid()]
+	query.collide_with_areas = false
+	return not player.get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+func _shrunk_shape(shape: Shape2D, by: float) -> Shape2D:
+	if shape is CircleShape2D:
+		var c := CircleShape2D.new()
+		c.radius = maxf(1.0, shape.radius - by)
+		return c
+	if shape is CapsuleShape2D:
+		var cap := CapsuleShape2D.new()
+		cap.radius = maxf(1.0, shape.radius - by)
+		cap.height = maxf(cap.radius * 2.0, shape.height - by * 2.0)
+		return cap
+	if shape is RectangleShape2D:
+		var r := RectangleShape2D.new()
+		r.size = (shape.size - Vector2(by, by) * 2.0).max(Vector2(2, 2))
+		return r
+	return shape
 
 func _get_room_player(scene: Node) -> Node2D:
 	var player := scene.get_node_or_null("Player") as Node2D
