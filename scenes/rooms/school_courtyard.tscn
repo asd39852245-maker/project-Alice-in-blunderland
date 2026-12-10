@@ -1,6 +1,7 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/maps/school_courtyard.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/maps/school_courtyard_tree.png" id="9_tree"]
 [ext_resource type="Script" path="res://scripts/room_base.gd" id="2_room"]
 [ext_resource type="Script" path="res://scripts/interactable.gd" id="3_inter"]
 [ext_resource type="Script" path="res://scripts/room_exit.gd" id="4_exit"]
@@ -73,12 +74,12 @@ centered = false
 [node name="WorldSort" type="Node2D" parent="."]
 y_sort_enabled = true
 
-[node name="Art_Planter" type="Polygon2D" parent="WorldSort"]
+[node name="Art_Planter" type="Sprite2D" parent="WorldSort"]
 texture_filter = 1
 position = Vector2(244, 785)
-texture = ExtResource("1_bg")
-polygon = PackedVector2Array(-102, -188, 102, -188, 102, 0, -102, 0)
-uv = PackedVector2Array(142, 597, 346, 597, 346, 785, 142, 785)
+texture = ExtResource("9_tree")
+centered = false
+offset = Vector2(-160, -485)
 
 [node name="Art_Statue" type="Polygon2D" parent="WorldSort"]
 texture_filter = 1
@@ -86,6 +87,13 @@ position = Vector2(850, 712)
 texture = ExtResource("1_bg")
 polygon = PackedVector2Array(-24, -330, 20, -330, 28, -316, 28, -182, 18, -178, 18, -159, 52, -159, 52, -112, 60, -112, 60, 0, -60, 0, -60, -112, -52, -112, -52, -159, -22, -159, -22, -178, -32, -182, -32, -316)
 uv = PackedVector2Array(826, 382, 870, 382, 878, 396, 878, 530, 868, 534, 868, 553, 902, 553, 902, 600, 910, 600, 910, 712, 790, 712, 790, 600, 798, 600, 798, 553, 828, 553, 828, 534, 818, 530, 818, 396)
+
+[node name="Art_Bench" type="Polygon2D" parent="WorldSort"]
+texture_filter = 1
+position = Vector2(1124, 708)
+texture = ExtResource("1_bg")
+polygon = PackedVector2Array(2, -242, 18, -244, 62, -96, 58, -78, 42, -76, 34, -52, 21, -46, -12, -46, -16, -8, -24, -8, -42, -188, -46, -200, -24, -203, -2, -203)
+uv = PackedVector2Array(1126, 466, 1142, 464, 1186, 612, 1182, 630, 1166, 632, 1158, 656, 1145, 662, 1112, 662, 1108, 700, 1100, 700, 1082, 520, 1078, 508, 1100, 505, 1122, 505)
 
 [node name="SchoolShadow" type="Node2D" parent="WorldSort"]
 position = Vector2(470, 470)
