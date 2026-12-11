@@ -2,8 +2,13 @@ extends Control
 ## เมนูเริ่มเกม
 ## ปุ่ม: เริ่มเกม / เล่นต่อ (เลือกโหลดจาก 4 ช่อง) / ตั้งค่าเสียง / ออกเกม
 ## ควบคุม: W/S หรือลูกศร เลือก  E หรือ Enter ยืนยัน  คลิกเมาส์ได้  Esc ปิดหน้าต่าง
-## เอฟเฟกต์: แสงเทียนกะพริบ กระต่ายขาววิ่งผ่านจอเป็นระยะ
-##           และภาพอลิซกระตุกเป็นหน้า jumpscare แว้บ ๆ นาน ๆ ครั้ง (แบบ FNAF)
+## หน้าตา: ปุ่มเป็นตัวหนังสือขาว มีแถบสีชมพูแดงเลื่อนตามปุ่มที่เลือก
+##         ฟิลเตอร์จอ CRT (เส้นสแกน ขอบมืดโค้ง เม็ดฟิล์ม) จาก shaders/menu_crt.gdshader
+## เอฟเฟกต์: พื้นหลังกับอลิซขยับช้า ๆ ตามเมาส์ อลิซหายใจ แสงเทียนกะพริบ
+##           กระต่ายขาววิ่งผ่านจอเป็นระยะ จอกระตุก (glitch) นาน ๆ ครั้ง
+##           ภาพอลิซกระตุกเป็นหน้า jumpscare แว้บ ๆ (แบบ FNAF)
+##           ยิ่งปล่อยเมนูทิ้งไว้นาน จอยิ่งมืด แดง และกระตุกถี่ขึ้น
+##           กดเริ่มเกมแล้วจอดับแบบทีวีเก่า
 ## เปลี่ยนฉากเริ่มเกมได้ที่ช่อง Start Scene ใน Inspector
 
 @export_file("*.tscn") var start_scene := "res://scenes/cutscenes/prologue_walk_home.tscn"
@@ -13,9 +18,29 @@ extends Control
 @export_file("*.png") var scare_image := "res://player/manner/alice_jumpscare.png"
 @export var scare_min_wait := 10.0  ## วินาทีน้อยสุดก่อนกระตุกครั้งถัดไป
 @export var scare_max_wait := 20.0
+@export var glitch_min_wait := 9.0  ## จอกระตุกครั้งถัดไป (ตอนเพิ่งเปิดเมนู)
+@export var glitch_max_wait := 18.0
+@export var idle_start := 20.0  ## ไม่ได้แตะอะไรกี่วินาทีจึงเริ่มน่ากลัวขึ้น
+@export var idle_ramp := 100.0  ## ใช้เวลากี่วินาทีจนน่ากลัวสุด
+
+const HOVER_INDENT := "   "
+const GLITCH_CHARS := "#%&@?!/|<>*=~$"
+const BG_BASE := Vector4(-32, -24, 32, 24)  # left, top, right, bottom (เผื่อขอบไว้ให้ขยับ)
+const PORTRAIT_BASE := Vector4(-400, 30, -10, 0)
+const TINT_CALM := Color(1.0, 0.96, 0.98, 1)
+const TINT_SCARED := Color(1.0, 0.74, 0.78, 1)
 
 var _busy := false
-var _base_bg := Color(0.42, 0.4, 0.5, 1)
+var _base_bg := Color(0.48, 0.42, 0.54, 1)
+var _idle := 0.0
+var _time := 0.0
+var _glitch := 0.0         # จอกระตุกจาก glitch loop (ใช้ tween)
+var _glitch_spike := 0.0   # จอกระตุกตอนหน้า jumpscare
+var _scare_jitter := Vector2.ZERO
+var _mouse := Vector2.ZERO  # -1..1 จากกลางจอ
+var _title_text := ""
+var _hl_button: Button = null
+var _hl_width := 1.0  # 0..1 ความยาวแถบไฮไลต์ (เด้งตอนเปลี่ยนปุ่ม)
 
 @onready var background: TextureRect = $Background
 @onready var title: Label = $Left/Title
@@ -29,19 +54,25 @@ var _base_bg := Color(0.42, 0.4, 0.5, 1)
 @onready var rabbit: AnimatedSprite2D = $Rabbit
 @onready var fade: ColorRect = $Fade
 @onready var alice_portrait: TextureRect = $AlicePortrait
+@onready var highlight: Control = $Highlight
+@onready var crt: ColorRect = $Crt
 
 func _ready() -> void:
 	add_to_group("no_hud")
 	get_tree().paused = false
+	_title_text = title.text
+	# เปิดจอแบบทีวีเก่า (จุด -> เส้น -> เต็มจอ) พร้อมจางจากดำ
 	fade.color.a = 1.0
-	create_tween().tween_property(fade, "color:a", 0.0, 0.8)
+	_crt_set(1.0, "shutdown")
+	create_tween().tween_property(fade, "color:a", 0.0, 0.5)
+	create_tween().tween_method(_crt_set.bind("shutdown"), 1.0, 0.0, 0.7).set_ease(Tween.EASE_OUT)
 
 	for b in [btn_new, btn_continue, btn_sound, btn_quit]:
+		b.set_meta("label", b.text)
 		b.focus_entered.connect(_on_focus.bind(b, true))
 		b.focus_exited.connect(_on_focus.bind(b, false))
 		b.pressed.connect(AudioManager.play_sfx.bind("ui_confirm"))
-		b.mouse_entered.connect(func(): if not b.disabled and not _busy and not SavePanel.visible: b.grab_focus())
-		b.set_meta("label", b.text)
+		b.mouse_entered.connect(func(): if not b.disabled and not _busy and not SavePanel.visible and not sound_panel.visible: b.grab_focus())
 	btn_new.pressed.connect(_on_new_game)
 	btn_continue.pressed.connect(_on_continue)
 	btn_sound.pressed.connect(_open_sound)
@@ -58,6 +89,7 @@ func _ready() -> void:
 	rabbit.hide()
 	_rabbit_loop()
 	_scare_loop()
+	_glitch_loop()
 
 func _refresh_save_info() -> void:
 	btn_continue.disabled = not SaveManager.has_any_save()
@@ -66,10 +98,28 @@ func _refresh_save_info() -> void:
 
 # ---------------------------------------------------------------- ปุ่ม
 
+func _label_for(b: Button) -> String:
+	return (HOVER_INDENT if b.has_focus() else "") + str(b.get_meta("label"))
+
 func _on_focus(b: Button, on: bool) -> void:
 	if on:
 		AudioManager.play_sfx("ui_move")
-	b.text = ("▶  " if on else "") + str(b.get_meta("label"))
+		_slide_highlight_to(b)
+	b.text = (HOVER_INDENT if on else "") + str(b.get_meta("label"))
+
+func _slide_highlight_to(b: Button) -> void:
+	# แถบยืดออกจากซ้ายแล้วเด้งนิด ๆ ส่วนตำแหน่งแนวตั้งค่อย ๆ ไหลไปใน _process
+	_hl_button = b
+	var tw := create_tween()
+	tw.tween_property(self, "_hl_width", 1.0, 0.28).from(0.45) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func _input(event: InputEvent) -> void:
+	# อะไรก็ตามที่ผู้เล่นแตะ = ไม่ได้ปล่อยทิ้งไว้ ความน่ากลัวกลับไปเริ่มใหม่
+	if event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton:
+		_idle = 0.0
+	elif event is InputEventMouseMotion and (event as InputEventMouseMotion).relative.length() > 2.0:
+		_idle = 0.0
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _busy or SavePanel.visible:
@@ -102,6 +152,8 @@ func _move_focus(step: int) -> void:
 	list[i].grab_focus()
 
 func _on_new_game() -> void:
+	if _busy:
+		return
 	await _fade_out()
 	SaveManager.new_game(start_scene)
 
@@ -120,10 +172,13 @@ func _on_save_panel_closed() -> void:
 			btn_continue.grab_focus()
 
 func _fade_out() -> void:
+	# จอดับแบบทีวีเก่า: บีบเป็นเส้นสว่าง -> จุด -> ดำ
 	_busy = true
 	get_viewport().gui_release_focus()
+	_glitch = 0.0
 	var tw := create_tween()
-	tw.tween_property(fade, "color:a", 1.0, 0.7)
+	tw.tween_method(_crt_set.bind("shutdown"), 0.0, 1.0, 0.75).set_ease(Tween.EASE_IN)
+	tw.tween_property(fade, "color:a", 1.0, 0.1)
 	await tw.finished
 
 # ---------------------------------------------------------------- ตั้งค่าเสียง
@@ -164,12 +219,73 @@ func _close_sound() -> void:
 	sound_panel.hide()
 	btn_sound.grab_focus()
 
+# ---------------------------------------------------------------- ขยับทุกเฟรม
+
+func _process(delta: float) -> void:
+	_time += delta
+	if not _busy:
+		_idle += delta
+	var fear := idle_fear()
+
+	# เมาส์ -1..1 จากกลางจอ (ค่อย ๆ ตาม ไม่กระชาก)
+	var vp := get_viewport_rect().size
+	var m := Vector2.ZERO
+	if vp.x > 0.0 and vp.y > 0.0:
+		m = ((get_viewport().get_mouse_position() / vp) - Vector2(0.5, 0.5)) * 2.0
+	m = m.clamp(Vector2(-1, -1), Vector2(1, 1))
+	_mouse = _mouse.lerp(m, 1.0 - exp(-3.0 * delta))
+
+	# พื้นหลัง: ลอยช้า ๆ + เลื่อนสวนเมาส์นิดหน่อย
+	var drift := Vector2(sin(_time * 0.21) * 6.0, cos(_time * 0.17) * 4.0)
+	var bg_off := drift - _mouse * Vector2(8, 6)
+	background.offset_left = BG_BASE.x + bg_off.x
+	background.offset_right = BG_BASE.z + bg_off.x
+	background.offset_top = BG_BASE.y + bg_off.y
+	background.offset_bottom = BG_BASE.w + bg_off.y
+
+	# อลิซ: เอนตามเมาส์ + หายใจ + สั่นตอน jumpscare
+	var lean := _mouse * Vector2(6, 3) + _scare_jitter
+	alice_portrait.offset_left = PORTRAIT_BASE.x + lean.x
+	alice_portrait.offset_right = PORTRAIT_BASE.z + lean.x
+	alice_portrait.offset_top = PORTRAIT_BASE.y + lean.y
+	alice_portrait.offset_bottom = PORTRAIT_BASE.w + lean.y
+	alice_portrait.pivot_offset = Vector2(alice_portrait.size.x * 0.5, alice_portrait.size.y)
+	alice_portrait.scale = Vector2(1.0, 1.0 + sin(_time * 1.6) * 0.008)
+	alice_portrait.rotation = _mouse.x * 0.006
+
+	# แถบไฮไลต์: ตามปุ่มที่โฟกัสอยู่ ซ่อนเมื่อโฟกัสไปที่อื่น (หน้าต่างเสียง/เซฟ)
+	var f := get_viewport().gui_get_focus_owner()
+	var on_main := f is Button and f.get_parent() == buttons and not _busy
+	if on_main and _hl_button == f:
+		var r := (f as Button).get_global_rect()
+		if highlight.modulate.a < 0.05:
+			highlight.global_position = r.position  # เพิ่งโผล่: วางที่ปุ่มเลย ไม่ต้องไหลมา
+		else:
+			highlight.global_position = highlight.global_position.lerp(r.position, 1.0 - exp(-20.0 * delta))
+		highlight.size = Vector2(r.size.x * _hl_width, r.size.y)
+	highlight.modulate.a = move_toward(highlight.modulate.a, 1.0 if on_main else 0.0, delta * 8.0)
+
+	# ฟิลเตอร์จอ
+	_crt_set(lerpf(0.9, 1.25, fear), "vignette")
+	_crt_set(lerpf(0.05, 0.09, fear), "grain")
+	_crt_set(maxf(_glitch, _glitch_spike), "glitch")
+	if crt and crt.material:
+		crt.material.set_shader_parameter("tint", TINT_CALM.lerp(TINT_SCARED, fear))
+
+## 0 = เพิ่งแตะ, 1 = ปล่อยทิ้งไว้นานจนน่ากลัวสุด
+func idle_fear() -> float:
+	return clampf((_idle - idle_start) / maxf(idle_ramp, 0.01), 0.0, 1.0)
+
+func _crt_set(value: float, param: String) -> void:
+	if crt and crt.material:
+		crt.material.set_shader_parameter(param, value)
+
 # ---------------------------------------------------------------- เอฟเฟกต์
 
 func _title_glow() -> void:
 	var tw := create_tween().set_loops()
-	tw.tween_property(title, "modulate", Color(1.15, 1.1, 0.95, 1), 1.6).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(title, "modulate", Color(0.9, 0.85, 0.8, 1), 1.6).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(title, "modulate", Color(1.12, 1.05, 1.08, 1), 1.6).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(title, "modulate", Color(0.9, 0.86, 0.9, 1), 1.6).set_trans(Tween.TRANS_SINE)
 
 func _candle_flicker() -> void:
 	while is_inside_tree():
@@ -202,32 +318,89 @@ func _rabbit_run() -> void:
 	rabbit.stop()
 	rabbit.hide()
 
+func _glitch_loop() -> void:
+	while is_inside_tree():
+		var fear := idle_fear()
+		var wait := randf_range(lerpf(glitch_min_wait, 4.0, fear), lerpf(glitch_max_wait, 8.0, fear))
+		await get_tree().create_timer(wait).timeout
+		if not is_inside_tree():
+			return
+		if _busy or SavePanel.visible:
+			continue
+		await glitch_burst(randf() < 0.55)
+
+## จอกระตุกหนึ่งที (สีแยก + เส้นฉีก) ถ้า corrupt_text ตัวหนังสือเมนูจะเพี้ยนแว้บหนึ่ง
+func glitch_burst(corrupt_text: bool) -> void:
+	var peak := randf_range(0.45, 0.7) + idle_fear() * 0.25
+	var tw := create_tween()
+	tw.tween_property(self, "_glitch", peak, 0.06)
+	tw.tween_property(self, "_glitch", 0.0, 0.2)
+	if corrupt_text:
+		_corrupt_text()
+		await get_tree().create_timer(randf_range(0.12, 0.2)).timeout
+		_restore_text()
+	if tw.is_running():
+		await tw.finished
+
+func _corrupt_text() -> void:
+	for b in [btn_new, btn_continue, btn_sound, btn_quit]:
+		if randf() < 0.5:
+			b.text = _scramble(_label_for(b))
+	if randf() < 0.4:
+		title.text = _scramble(_title_text)
+
+func _restore_text() -> void:
+	if not is_inside_tree():
+		return
+	for b in [btn_new, btn_continue, btn_sound, btn_quit]:
+		b.text = _label_for(b)
+	title.text = _title_text
+
+func _scramble(s: String) -> String:
+	# เปลี่ยนเฉพาะตัวอักษรหลัก: พยัญชนะไทยสลับเป็นพยัญชนะไทยตัวอื่น (สระ/วรรณยุกต์ยังเกาะได้
+	# ไม่กลายเป็นกล่องสี่เหลี่ยม) ตัวอังกฤษสลับเป็นสัญลักษณ์
+	var out := ""
+	for ch in s:
+		var c := ch.unicode_at(0)
+		if c >= 0x0E01 and c <= 0x0E2E and randf() < 0.35:
+			out += String.chr(randi_range(0x0E01, 0x0E2E))
+		elif ((c >= 0x41 and c <= 0x5A) or (c >= 0x61 and c <= 0x7A)) and randf() < 0.35:
+			out += GLITCH_CHARS[randi() % GLITCH_CHARS.length()]
+		else:
+			out += ch
+	return out
+
 func _scare_loop() -> void:
 	if scare_image == "" or not ResourceLoader.exists(scare_image):
 		return
 	var scare: Texture2D = load(scare_image)
 	var normal := alice_portrait.texture
 	while is_inside_tree():
-		await get_tree().create_timer(randf_range(scare_min_wait, scare_max_wait)).timeout
+		var fear := idle_fear()
+		await get_tree().create_timer(randf_range(scare_min_wait, scare_max_wait) * lerpf(1.0, 0.5, fear)).timeout
 		if not is_inside_tree():
 			return
 		if _busy or SavePanel.visible:
 			continue
-		# กระตุก 2 ที: หน้า jumpscare -> ปกติ -> หน้า jumpscare (นานขึ้นนิด) -> ปกติ
-		AudioManager.play_sfx("jumpscare")
-		await _scare_flash(scare, normal, 0.07)
-		await get_tree().create_timer(0.06).timeout
-		await _scare_flash(scare, normal, 0.13)
+		await scare_once(scare, normal)
+
+## หน้า jumpscare กระตุก 2 ที: jumpscare -> ปกติ -> jumpscare (นานขึ้นนิด) -> ปกติ
+func scare_once(scare: Texture2D, normal: Texture2D) -> void:
+	AudioManager.play_sfx("jumpscare")
+	await _scare_flash(scare, normal, 0.07)
+	await get_tree().create_timer(0.06).timeout
+	await _scare_flash(scare, normal, 0.13)
 
 func _scare_flash(scare: Texture2D, normal: Texture2D, seconds: float) -> void:
-	var base_pos := alice_portrait.position
 	alice_portrait.texture = scare
 	alice_portrait.modulate = Color(1.35, 0.7, 0.7, 1)
+	_glitch_spike = 0.55
 	var t := 0.0
 	while t < seconds and is_inside_tree():
-		alice_portrait.position = base_pos + Vector2(randf_range(-7, 7), randf_range(-5, 5))
+		_scare_jitter = Vector2(randf_range(-7, 7), randf_range(-5, 5))
 		await get_tree().process_frame
 		t += get_process_delta_time()
-	alice_portrait.position = base_pos
+	_scare_jitter = Vector2.ZERO
+	_glitch_spike = 0.0
 	alice_portrait.texture = normal
 	alice_portrait.modulate = Color.WHITE

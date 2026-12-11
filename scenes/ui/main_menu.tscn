@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/maps/checker_room.png" id="2_bg"]
 [ext_resource type="Texture2D" path="res://player/manner/alice_smile.png" id="3_alice"]
+[ext_resource type="Shader" path="res://shaders/menu_crt.gdshader" id="4_crt"]
 [ext_resource type="Texture2D" path="res://assets/menu/rabbit/rabbit_walk_right_0.png" id="5_rab0"]
 [ext_resource type="Texture2D" path="res://assets/menu/rabbit/rabbit_walk_right_1.png" id="5_rab1"]
 [ext_resource type="Texture2D" path="res://assets/menu/rabbit/rabbit_walk_right_2.png" id="5_rab2"]
@@ -11,15 +12,15 @@
 [ext_resource type="Texture2D" path="res://assets/menu/rabbit/rabbit_walk_right_5.png" id="5_rab5"]
 
 [sub_resource type="Gradient" id="Grad_left"]
-offsets = PackedFloat32Array(0, 0.62)
-colors = PackedColorArray(0.02, 0.01, 0.05, 0.9, 0.02, 0.01, 0.05, 0)
+offsets = PackedFloat32Array(0, 0.55)
+colors = PackedColorArray(0.03, 0.01, 0.05, 0.92, 0.03, 0.01, 0.05, 0)
 
 [sub_resource type="GradientTexture2D" id="Tex_left"]
 gradient = SubResource("Grad_left")
 
 [sub_resource type="Gradient" id="Grad_vig"]
-offsets = PackedFloat32Array(0.4, 1)
-colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.9)
+offsets = PackedFloat32Array(0.45, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.02, 0, 0.03, 0.85)
 
 [sub_resource type="GradientTexture2D" id="Tex_vig"]
 gradient = SubResource("Grad_vig")
@@ -27,74 +28,67 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 1)
 
-[sub_resource type="StyleBoxFlat" id="Btn_normal"]
-content_margin_left = 18.0
-content_margin_top = 8.0
+[sub_resource type="StyleBoxEmpty" id="Btn_plain"]
+content_margin_left = 22.0
+content_margin_top = 6.0
 content_margin_right = 18.0
-content_margin_bottom = 8.0
-bg_color = Color(0.09, 0.08, 0.16, 0.88)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.72, 0.56, 0.26, 1)
+content_margin_bottom = 6.0
 
-[sub_resource type="StyleBoxFlat" id="Btn_hover"]
+[sub_resource type="StyleBoxFlat" id="Back_normal"]
 content_margin_left = 18.0
-content_margin_top = 8.0
+content_margin_top = 6.0
 content_margin_right = 18.0
-content_margin_bottom = 8.0
-bg_color = Color(0.2, 0.15, 0.3, 0.95)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
+content_margin_bottom = 6.0
+bg_color = Color(0.12, 0.08, 0.14, 0.9)
 border_width_bottom = 2
-border_color = Color(1, 0.86, 0.45, 1)
+border_color = Color(0.86, 0.24, 0.42, 0.6)
 
-[sub_resource type="StyleBoxFlat" id="Btn_focus"]
-bg_color = Color(0.55, 0.4, 0.8, 0.22)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(1, 0.88, 0.5, 1)
-
-[sub_resource type="StyleBoxFlat" id="Btn_disabled"]
+[sub_resource type="StyleBoxFlat" id="Back_focus"]
 content_margin_left = 18.0
-content_margin_top = 8.0
+content_margin_top = 6.0
 content_margin_right = 18.0
-content_margin_bottom = 8.0
-bg_color = Color(0.07, 0.07, 0.1, 0.7)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
+content_margin_bottom = 6.0
+bg_color = Color(0.86, 0.24, 0.42, 0.92)
 border_width_bottom = 2
-border_color = Color(0.3, 0.29, 0.36, 1)
+border_color = Color(1, 0.9, 0.94, 1)
 
 [sub_resource type="StyleBoxFlat" id="Panel_style"]
-content_margin_left = 22.0
-content_margin_top = 16.0
-content_margin_right = 22.0
-content_margin_bottom = 16.0
-bg_color = Color(0.07, 0.05, 0.12, 0.96)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.85, 0.68, 0.3, 1)
+content_margin_left = 24.0
+content_margin_top = 18.0
+content_margin_right = 24.0
+content_margin_bottom = 18.0
+bg_color = Color(0.05, 0.03, 0.07, 0.95)
+border_width_left = 4
+border_color = Color(0.86, 0.24, 0.42, 1)
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 10
 
 [sub_resource type="Theme" id="Menu_theme"]
-Button/colors/font_color = Color(0.95, 0.9, 0.8, 1)
-Button/colors/font_focus_color = Color(1, 0.88, 0.5, 1)
-Button/colors/font_hover_color = Color(1, 0.88, 0.5, 1)
-Button/colors/font_pressed_color = Color(1, 0.88, 0.5, 1)
-Button/colors/font_disabled_color = Color(0.42, 0.41, 0.48, 1)
-Button/font_sizes/font_size = 20
-Button/styles/normal = SubResource("Btn_normal")
-Button/styles/hover = SubResource("Btn_hover")
-Button/styles/pressed = SubResource("Btn_hover")
-Button/styles/focus = SubResource("Btn_focus")
-Button/styles/disabled = SubResource("Btn_disabled")
+Button/colors/font_color = Color(0.84, 0.82, 0.9, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 0.92, 0.95, 1)
+Button/colors/font_disabled_color = Color(0.42, 0.4, 0.48, 1)
+Button/colors/font_outline_color = Color(0.05, 0.02, 0.08, 1)
+Button/constants/outline_size = 4
+Button/font_sizes/font_size = 22
+Button/styles/normal = SubResource("Btn_plain")
+Button/styles/hover = SubResource("Btn_plain")
+Button/styles/pressed = SubResource("Btn_plain")
+Button/styles/hover_pressed = SubResource("Btn_plain")
+Button/styles/focus = SubResource("Btn_plain")
+Button/styles/disabled = SubResource("Btn_plain")
+
+[sub_resource type="ShaderMaterial" id="Crt_mat"]
+shader = ExtResource("4_crt")
+shader_parameter/scanline_strength = 0.16
+shader_parameter/scanline_count = 270.0
+shader_parameter/grain = 0.05
+shader_parameter/vignette = 0.9
+shader_parameter/glitch = 0.0
+shader_parameter/shutdown = 0.0
+shader_parameter/tint = Color(1, 0.96, 0.98, 1)
 
 [sub_resource type="SpriteFrames" id="Rabbit_frames"]
 animations = [{
@@ -115,12 +109,16 @@ theme = SubResource("Menu_theme")
 script = ExtResource("1_script")
 
 [node name="Background" type="TextureRect" parent="."]
-modulate = Color(0.42, 0.4, 0.5, 1)
+modulate = Color(0.48, 0.42, 0.54, 1)
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -24.0
+offset_right = 32.0
+offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -176,12 +174,39 @@ sprite_frames = SubResource("Rabbit_frames")
 animation = &"walk"
 offset = Vector2(0, -12)
 
+[node name="Highlight" type="Control" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 270.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="Bar" type="ColorRect" parent="Highlight"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.86, 0.24, 0.42, 0.88)
+
+[node name="Edge" type="ColorRect" parent="Highlight"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 4.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.92, 0.95, 1)
+
 [node name="Left" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
 offset_left = 56.0
-offset_top = 56.0
+offset_top = 52.0
 offset_right = 420.0
 offset_bottom = -40.0
 grow_vertical = 2
@@ -189,12 +214,12 @@ theme_override_constants/separation = 6
 
 [node name="Title" type="Label" parent="Left"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.82, 0.42, 1)
-theme_override_colors/font_outline_color = Color(0.12, 0.05, 0.18, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
-theme_override_constants/outline_size = 10
-theme_override_constants/shadow_offset_x = 3
-theme_override_constants/shadow_offset_y = 4
+theme_override_colors/font_color = Color(1, 0.97, 0.98, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.02, 0.1, 1)
+theme_override_colors/font_shadow_color = Color(0.86, 0.24, 0.42, 0.75)
+theme_override_constants/outline_size = 8
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 3
 theme_override_constants/line_spacing = -6
 theme_override_font_sizes/font_size = 46
 text = "Alice in
@@ -202,41 +227,41 @@ Blunderland"
 
 [node name="Ornament" type="Label" parent="Left"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.6, 0.32, 1)
-theme_override_font_sizes/font_size = 16
-text = "✦ ─────── ♠ ♥ ♦ ♣ ─────── ✦"
+theme_override_colors/font_color = Color(0.86, 0.36, 0.52, 0.9)
+theme_override_font_sizes/font_size = 15
+text = "♥  ♦   ──────────────"
 
 [node name="Spacer" type="Control" parent="Left"]
-custom_minimum_size = Vector2(0, 22)
+custom_minimum_size = Vector2(0, 26)
 layout_mode = 2
 
 [node name="Buttons" type="VBoxContainer" parent="Left"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 6
 
 [node name="NewGame" type="Button" parent="Left/Buttons"]
-custom_minimum_size = Vector2(270, 44)
+custom_minimum_size = Vector2(270, 40)
 layout_mode = 2
 size_flags_horizontal = 0
 text = "เริ่มเกม"
 alignment = 0
 
 [node name="Continue" type="Button" parent="Left/Buttons"]
-custom_minimum_size = Vector2(270, 44)
+custom_minimum_size = Vector2(270, 40)
 layout_mode = 2
 size_flags_horizontal = 0
 text = "เล่นต่อ"
 alignment = 0
 
 [node name="Sound" type="Button" parent="Left/Buttons"]
-custom_minimum_size = Vector2(270, 44)
+custom_minimum_size = Vector2(270, 40)
 layout_mode = 2
 size_flags_horizontal = 0
 text = "ตั้งค่าเสียง"
 alignment = 0
 
 [node name="Quit" type="Button" parent="Left/Buttons"]
-custom_minimum_size = Vector2(270, 44)
+custom_minimum_size = Vector2(270, 40)
 layout_mode = 2
 size_flags_horizontal = 0
 text = "ออกเกม"
@@ -244,7 +269,7 @@ alignment = 0
 
 [node name="SaveInfo" type="Label" parent="Left"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.65, 0.62, 0.72, 1)
+theme_override_colors/font_color = Color(0.68, 0.64, 0.74, 1)
 theme_override_font_sizes/font_size = 13
 
 [node name="SoundPanel" type="PanelContainer" parent="."]
@@ -272,7 +297,10 @@ theme_override_constants/separation = 14
 
 [node name="Header" type="Label" parent="SoundPanel/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.82, 0.42, 1)
+theme_override_colors/font_color = Color(1, 0.97, 0.98, 1)
+theme_override_colors/font_shadow_color = Color(0.86, 0.24, 0.42, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 22
 text = "ตั้งค่าเสียง"
 horizontal_alignment = 1
@@ -320,10 +348,26 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 
 [node name="Back" type="Button" parent="SoundPanel/Margin/VBox"]
-custom_minimum_size = Vector2(140, 40)
+custom_minimum_size = Vector2(140, 38)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("Back_normal")
+theme_override_styles/hover = SubResource("Back_focus")
+theme_override_styles/pressed = SubResource("Back_focus")
+theme_override_styles/hover_pressed = SubResource("Back_focus")
+theme_override_styles/focus = SubResource("Back_focus")
+theme_override_font_sizes/font_size = 18
 text = "กลับ"
+
+[node name="Crt" type="ColorRect" parent="."]
+material = SubResource("Crt_mat")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Fade" type="ColorRect" parent="."]
 layout_mode = 1
