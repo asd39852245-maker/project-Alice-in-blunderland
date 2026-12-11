@@ -97,20 +97,23 @@
    "hp": 150.0,
    "attack": 11.0,
    "color": "#5e2438",
-   "sprite": "res://enemy/school_shadow/shadow.png",
-   "frames": "res://enemy/school_shadow/shadow_frames.tres",
+   "sprite": "res://enemy/school_teacher/teacher_idle_1.png",
+   "frames": "res://enemy/school_teacher/teacher_frames.tres",
    "animation": "idle",
-   "modulate": "#e88894"
+   "low_hp_animation": "idle_low",
+   "low_hp_ratio": 0.6,
+   "align_frames": false
   },
   "mocking_echo": {
    "name": "เสียงหัวเราะลวง",
    "hp": 40.0,
    "attack": 5.0,
    "color": "#453856",
-   "sprite": "res://enemy/school_shadow/shadow.png",
-   "frames": "res://enemy/school_shadow/shadow_frames.tres",
+   "sprite": "res://enemy/whisper_mouths/whisper_idle_1.png",
+   "frames": "res://enemy/whisper_mouths/whisper_frames.tres",
    "animation": "idle",
-   "modulate": "#a898d0b0"
+   "attack_fx": "scream",
+   "hit_fx": "red"
   }
  },
  "encounters": {
@@ -196,7 +199,7 @@
   },
   "school_auditorium_boss": {
    "intro": "เสียงหัวเราะเยาะก้องหอประชุม! \"ไม่เข้าพวกแบบนี้... ฉีกทิ้งเสียดีกว่าไหม!\"",
-   "enemies": ["school_enforcer", "mocking_echo"],
+   "enemies": ["mocking_echo", "school_enforcer", "mocking_echo"],
    "flag": "school_boss_done",
    "can_escape": false,
    "backdrop": "res://assets/maps/school_auditorium.png",

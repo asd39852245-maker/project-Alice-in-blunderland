@@ -121,6 +121,7 @@ func start(encounter_id: String) -> void:
 		enemies_box.add_child(unit)
 		unit.setup(_db["enemies"][enemy_id])
 		_enemies.append(unit)
+	_label_duplicate_enemies()
 	_setup_backdrop()
 	_set_hud(false)
 	get_tree().paused = true
@@ -200,6 +201,21 @@ func _player_turn() -> void:
 				await _say("หนีไม่ได้!", 1.0)
 			_:
 				pass
+
+## ศัตรูชื่อซ้ำกันในฉากเดียว (เช่น เสียงหัวเราะลวง 2 ตัว) ต่อท้าย A/B/C ให้แยกออกตอนเลือกเป้าและในข้อความ
+func _label_duplicate_enemies() -> void:
+	var counts := {}
+	for e in _enemies:
+		counts[e.display_name] = int(counts.get(e.display_name, 0)) + 1
+	var seen := {}
+	for e in _enemies:
+		var base: String = e.display_name
+		if int(counts[base]) < 2:
+			continue
+		var n := int(seen.get(base, 0))
+		seen[base] = n + 1
+		e.display_name = "%s %s" % [base, char(65 + n)]
+		e.name_label.text = e.display_name
 
 func _pick_target() -> Variant:
 	var alive := _alive_enemies()
