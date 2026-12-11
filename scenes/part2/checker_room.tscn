@@ -47,19 +47,17 @@ position = Vector2(1060, 690)
 
 [node name="Boundary" type="StaticBody2D" parent="." unique_id=1404698593]
 
-[node name="Wall_SE" type="CollisionPolygon2D" parent="Boundary" unique_id=357254106]
-position = Vector2(0, 2)
-polygon = PackedVector2Array(1202, 612, 1196, 659, 1178, 705, 1148, 748, 1107, 788, 1056, 824, 996, 855, 929, 879, 857, 897, 780, 908, 702, 912, 702, 1212, 858, 1205, 1011, 1183, 1156, 1147, 1290, 1097, 1409, 1036, 1511, 965, 1593, 884, 1653, 797, 1690, 706, 1702, 612)
+[node name="Wall_N" type="CollisionPolygon2D" parent="Boundary" unique_id=394462210]
+polygon = PackedVector2Array(324, 388, 358, 369, 395, 352, 435, 337, 476, 324, 519, 313, 564, 305, 609, 299, 655, 295, 655, 240, 745, 240, 745, 295, 795, 299, 840, 305, 885, 313, 928, 324, 970, 337, 1009, 352, 1046, 369, 1080, 388, 2116, -798, 702, -1384, -712, -798)
 
-[node name="Wall_SW" type="CollisionPolygon2D" parent="Boundary" unique_id=1030783386]
-position = Vector2(4, -2)
-polygon = PackedVector2Array(702, 912, 624, 908, 547, 897, 475, 879, 408, 855, 348, 824, 297, 788, 256, 748, 226, 705, 208, 659, 202, 612, -298, 612, -286, 706, -249, 797, -189, 884, -107, 965, -5, 1036, 114, 1097, 248, 1147, 393, 1183, 546, 1205, 702, 1212)
+[node name="Wall_E" type="CollisionPolygon2D" parent="Boundary" unique_id=124507333]
+polygon = PackedVector2Array(1080, 388, 1112, 409, 1140, 431, 1165, 455, 1188, 482, 1269, 484, 1282, 497, 1254, 530, 1233, 575, 1235, 588, 1237, 616, 1232, 644, 1224, 672, 1211, 699, 1195, 725, 1175, 750, 1152, 775, 1126, 797, 1097, 819, 1065, 839, 2116, 2030, 2702, 616, 2116, -798)
 
-[node name="Wall_NW" type="CollisionPolygon2D" parent="Boundary" unique_id=394462210]
-polygon = PackedVector2Array(202, 612, 208, 565, 226, 519, 256, 476, 297, 436, 348, 400, 408, 369, 475, 345, 547, 327, 624, 316, 702, 312, 702, 12, 546, 19, 393, 41, 248, 77, 114, 127, -5, 188, -107, 259, -189, 340, -249, 427, -286, 518, -298, 612)
+[node name="Wall_S" type="CollisionPolygon2D" parent="Boundary" unique_id=357254106]
+polygon = PackedVector2Array(1065, 839, 1031, 857, 995, 873, 957, 887, 917, 900, 875, 910, 833, 918, 790, 923, 750, 927, 750, 1000, 652, 1000, 652, 927, 614, 923, 571, 918, 529, 910, 487, 900, 447, 887, 409, 873, 373, 857, 339, 839, -712, 2030, 702, 2616, 2116, 2030)
 
-[node name="Wall_NE" type="CollisionPolygon2D" parent="Boundary" unique_id=124507333]
-polygon = PackedVector2Array(702, 312, 780, 316, 857, 327, 929, 345, 996, 369, 1056, 400, 1107, 436, 1148, 476, 1178, 519, 1196, 565, 1202, 612, 1702, 612, 1690, 518, 1653, 427, 1593, 340, 1511, 259, 1409, 188, 1290, 127, 1156, 77, 1011, 41, 858, 19, 702, 12)
+[node name="Wall_W" type="CollisionPolygon2D" parent="Boundary" unique_id=1030783386]
+polygon = PackedVector2Array(339, 839, 307, 819, 278, 797, 252, 775, 229, 750, 209, 725, 193, 699, 180, 672, 172, 644, 167, 616, 169, 588, 171, 575, 150, 530, 122, 497, 135, 484, 216, 482, 239, 455, 264, 431, 292, 409, 324, 388, -712, -798, -1298, 616, -712, 2030)
 
 [node name="TableBody" type="StaticBody2D" parent="." unique_id=1896427241]
 position = Vector2(702, 610)
@@ -79,7 +77,7 @@ front_line = PackedVector2Array(586, 640, 660, 690, 712, 668, 745, 690, 775, 680
 [node name="Interactables" type="Node2D" parent="." unique_id=1505335237]
 
 [node name="Door_North" type="Area2D" parent="Interactables" unique_id=1000055646 groups=["interactable"]]
-position = Vector2(700, 330)
+position = Vector2(700, 255)
 script = ExtResource("2_mw4wq")
 door_id = "north"
 door_name = "ประตูทิศเหนือ"
@@ -88,35 +86,32 @@ door_name = "ประตูทิศเหนือ"
 shape = SubResource("Shape_door_n")
 
 [node name="Door_South" type="Area2D" parent="Interactables" unique_id=1161698316 groups=["interactable"]]
-position = Vector2(700, 900)
+position = Vector2(701, 985)
 script = ExtResource("2_mw4wq")
 door_id = "south"
 door_name = "ประตูทิศใต้"
 destination = "res://scenes/rooms/vacant_room.tscn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Door_South" unique_id=1611799030]
-position = Vector2(16, 10)
 shape = SubResource("Shape_door_s")
 
 [node name="Door_West" type="Area2D" parent="Interactables" unique_id=1888721533 groups=["interactable"]]
-position = Vector2(230, 610)
+position = Vector2(135, 500)
 script = ExtResource("2_mw4wq")
 door_id = "west"
 door_name = "ประตูทิศตะวันตก"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Door_West" unique_id=1093438796]
-position = Vector2(0, -77)
 shape = SubResource("Shape_door_w")
 
 [node name="Door_East" type="Area2D" parent="Interactables" unique_id=613042761 groups=["interactable"]]
-position = Vector2(1170, 610)
+position = Vector2(1269, 500)
 script = ExtResource("2_mw4wq")
 door_id = "east"
 door_name = "ประตูทิศตะวันออก"
 destination = "res://scenes/rooms/school_entrance.tscn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Door_East" unique_id=536258390]
-position = Vector2(0, -81)
 shape = SubResource("Shape_door_e")
 
 [node name="Note_Table" type="Area2D" parent="Interactables" unique_id=1117618719 groups=["interactable"]]
