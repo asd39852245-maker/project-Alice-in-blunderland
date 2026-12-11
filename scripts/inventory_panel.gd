@@ -37,6 +37,8 @@ var _panel: PanelContainer
 var _panel_tween: Tween
 var _tab_buttons: Dictionary = {}
 var _item_count_label: Label
+var _focus_box: StyleBoxFlat  # กรอบช่องที่เลือก ใช้ร่วมกันทุกช่อง เพื่อให้แสงเรืองเต้นพร้อมกัน
+const GOLD_SHINE := preload("res://scripts/ui_gold_shine.gd")
 
 ## โทนสีหน้ากระเป๋า: พื้นม่วงเข้ม ขอบทอง
 const C_GOLD := Color(0.96, 0.78, 0.38)
@@ -204,6 +206,7 @@ func _build_ui() -> void:
 	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
 	panel.add_theme_stylebox_override("panel", _panel_style())
 	overlay.add_child(panel)
+	GOLD_SHINE.new().setup(panel, 14.0, 2.0)  # แสงวาบวิ่งผ่านขอบทองเป็นระยะ
 	var inner := PanelContainer.new()
 	inner.add_theme_stylebox_override("panel", _inner_frame_style())
 	panel.add_child(inner)
@@ -516,7 +519,7 @@ func _make_slot(id: String, info: Dictionary, count: int) -> Button:
 	button.add_theme_stylebox_override("normal", _slot_style(false))
 	button.add_theme_stylebox_override("hover", _slot_style(true))
 	button.add_theme_stylebox_override("pressed", _slot_style(true))
-	button.add_theme_stylebox_override("focus", _focus_style())
+	button.add_theme_stylebox_override("focus", _shared_focus_style())
 	# รายละเอียดเปลี่ยนตามช่องที่โฟกัสอยู่ ก่อนกด E ใช้
 	button.focus_entered.connect(func(): _selected_id = id; _show_detail())
 	return button
@@ -712,6 +715,17 @@ func _focus_style() -> StyleBoxFlat:
 	style.shadow_color = Color(0.96, 0.72, 0.25, 0.35)
 	style.shadow_size = 7
 	return style
+
+## กรอบช่องที่เลือกตัวเดียวใช้ทุกช่อง แสงเรืองรอบขอบทองค่อย ๆ ขยาย-หด เป็นจังหวะ
+func _shared_focus_style() -> StyleBoxFlat:
+	if _focus_box == null:
+		_focus_box = _focus_style()
+		var tw := create_tween().set_loops()
+		tw.tween_property(_focus_box, "shadow_size", 12, 0.75).set_trans(Tween.TRANS_SINE)
+		tw.parallel().tween_property(_focus_box, "shadow_color:a", 0.6, 0.75).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(_focus_box, "shadow_size", 5, 0.75).set_trans(Tween.TRANS_SINE)
+		tw.parallel().tween_property(_focus_box, "shadow_color:a", 0.25, 0.75).set_trans(Tween.TRANS_SINE)
+	return _focus_box
 
 func _card_style() -> StyleBoxFlat:
 	return _slot_style(false)

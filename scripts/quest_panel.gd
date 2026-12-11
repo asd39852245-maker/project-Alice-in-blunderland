@@ -9,6 +9,8 @@ var _detail: VBoxContainer
 var _tabs: HBoxContainer
 var _desc: Label
 var _buttons: Dictionary = {}
+var _focus_box: StyleBoxFlat  # กรอบเควสที่เลือก ใช้ร่วมกันทุกปุ่ม แสงเรืองเต้นเป็นจังหวะ
+const GOLD_SHINE := preload("res://scripts/ui_gold_shine.gd")
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -98,6 +100,7 @@ func _build_ui() -> void:
 	panel.offset_bottom = 228
 	panel.add_theme_stylebox_override("panel", _panel_style())
 	overlay.add_child(panel)
+	GOLD_SHINE.new().setup(panel, 0.0, 3.0, 12.0, 1.7)  # แสงวาบวิ่งผ่านขอบทอง (เหลื่อมจังหวะกับกระเป๋า)
 	var margin := MarginContainer.new()
 	margin.add_theme_constant_override("margin_left", 14)
 	margin.add_theme_constant_override("margin_right", 14)
@@ -232,9 +235,22 @@ func _button(text_value: String) -> Button:
 	button.add_theme_color_override("font_color", Color(0.95, 0.9, 0.8))
 	button.add_theme_color_override("font_focus_color", Color(1.0, 0.88, 0.5))
 	button.add_theme_stylebox_override("normal", _card_style())
-	button.add_theme_stylebox_override("hover", _focus_style())
-	button.add_theme_stylebox_override("focus", _focus_style())
+	button.add_theme_stylebox_override("hover", _shared_focus_style())
+	button.add_theme_stylebox_override("focus", _shared_focus_style())
 	return button
+
+## กรอบเควสที่เลือกตัวเดียวใช้ทุกปุ่ม แสงเรืองรอบขอบทองค่อย ๆ ขยาย-หด เป็นจังหวะ
+func _shared_focus_style() -> StyleBoxFlat:
+	if _focus_box == null:
+		_focus_box = _focus_style()
+		_focus_box.shadow_color = Color(1.0, 0.8, 0.35, 0.25)
+		_focus_box.shadow_size = 4
+		var tw := create_tween().set_loops()
+		tw.tween_property(_focus_box, "shadow_size", 10, 0.75).set_trans(Tween.TRANS_SINE)
+		tw.parallel().tween_property(_focus_box, "shadow_color:a", 0.55, 0.75).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(_focus_box, "shadow_size", 4, 0.75).set_trans(Tween.TRANS_SINE)
+		tw.parallel().tween_property(_focus_box, "shadow_color:a", 0.2, 0.75).set_trans(Tween.TRANS_SINE)
+	return _focus_box
 
 func _panel_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
