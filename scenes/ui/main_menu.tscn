@@ -1,7 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/maps/checker_room.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/school_ending/bedroom.png" id="2_bg"]
+[ext_resource type="Shader" path="res://shaders/menu_bg_soft.gdshader" id="6_soft"]
 [ext_resource type="Texture2D" path="res://player/manner/alice_smile.png" id="3_alice"]
 [ext_resource type="Shader" path="res://shaders/menu_crt.gdshader" id="4_crt"]
 [ext_resource type="Texture2D" path="res://assets/menu/rabbit/rabbit_walk_right_0.png" id="5_rab0"]
@@ -10,6 +11,44 @@
 [ext_resource type="Texture2D" path="res://assets/menu/rabbit/rabbit_walk_right_3.png" id="5_rab3"]
 [ext_resource type="Texture2D" path="res://assets/menu/rabbit/rabbit_walk_right_4.png" id="5_rab4"]
 [ext_resource type="Texture2D" path="res://assets/menu/rabbit/rabbit_walk_right_5.png" id="5_rab5"]
+
+[sub_resource type="AtlasTexture" id="Bg_room"]
+atlas = ExtResource("2_bg")
+region = Rect2(20, 20, 920, 496)
+
+[sub_resource type="ShaderMaterial" id="Bg_soft"]
+shader = ExtResource("6_soft")
+shader_parameter/blur_px = 1.2
+
+[sub_resource type="CanvasItemMaterial" id="Add_blend"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Grad_glow"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.78, 0.4, 0.3, 1, 0.7, 0.3, 0.1, 1, 0.6, 0.2, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_glow"]
+gradient = SubResource("Grad_glow")
+width = 256
+height = 144
+fill = 1
+fill_from = Vector2(0.74, 0.52)
+fill_to = Vector2(1.16, 0.52)
+
+[sub_resource type="Gradient" id="Grad_floor"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 0.7, 0.3, 0, 1, 0.66, 0.26, 0.16)
+
+[sub_resource type="GradientTexture2D" id="Tex_floor"]
+gradient = SubResource("Grad_floor")
+width = 8
+height = 128
+fill_from = Vector2(0, 0.55)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Dust_ramp"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(1, 0.86, 0.55, 0, 1, 0.86, 0.55, 0.75, 1, 0.86, 0.55, 0.75, 1, 0.86, 0.55, 0)
 
 [sub_resource type="Gradient" id="Grad_left"]
 offsets = PackedFloat32Array(0, 0.55)
@@ -41,16 +80,16 @@ content_margin_right = 18.0
 content_margin_bottom = 6.0
 bg_color = Color(0.12, 0.08, 0.14, 0.9)
 border_width_bottom = 2
-border_color = Color(0.86, 0.24, 0.42, 0.6)
+border_color = Color(0.95, 0.74, 0.22, 0.6)
 
 [sub_resource type="StyleBoxFlat" id="Back_focus"]
 content_margin_left = 18.0
 content_margin_top = 6.0
 content_margin_right = 18.0
 content_margin_bottom = 6.0
-bg_color = Color(0.86, 0.24, 0.42, 0.92)
+bg_color = Color(0.9, 0.66, 0.16, 0.92)
 border_width_bottom = 2
-border_color = Color(1, 0.9, 0.94, 1)
+border_color = Color(1, 0.96, 0.8, 1)
 
 [sub_resource type="StyleBoxFlat" id="Panel_style"]
 content_margin_left = 24.0
@@ -59,18 +98,18 @@ content_margin_right = 24.0
 content_margin_bottom = 18.0
 bg_color = Color(0.05, 0.03, 0.07, 0.95)
 border_width_left = 4
-border_color = Color(0.86, 0.24, 0.42, 1)
+border_color = Color(0.95, 0.74, 0.22, 1)
 shadow_color = Color(0, 0, 0, 0.5)
 shadow_size = 10
 
 [sub_resource type="Theme" id="Menu_theme"]
-Button/colors/font_color = Color(0.84, 0.82, 0.9, 1)
+Button/colors/font_color = Color(0.9, 0.86, 0.78, 1)
 Button/colors/font_focus_color = Color(1, 1, 1, 1)
 Button/colors/font_hover_color = Color(1, 1, 1, 1)
 Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
-Button/colors/font_pressed_color = Color(1, 0.92, 0.95, 1)
+Button/colors/font_pressed_color = Color(1, 0.95, 0.82, 1)
 Button/colors/font_disabled_color = Color(0.42, 0.4, 0.48, 1)
-Button/colors/font_outline_color = Color(0.05, 0.02, 0.08, 1)
+Button/colors/font_outline_color = Color(0.06, 0.03, 0.02, 1)
 Button/constants/outline_size = 4
 Button/font_sizes/font_size = 22
 Button/styles/normal = SubResource("Btn_plain")
@@ -88,7 +127,7 @@ shader_parameter/grain = 0.05
 shader_parameter/vignette = 0.9
 shader_parameter/glitch = 0.0
 shader_parameter/shutdown = 0.0
-shader_parameter/tint = Color(1, 0.96, 0.98, 1)
+shader_parameter/tint = Color(1, 0.97, 0.88, 1)
 
 [sub_resource type="SpriteFrames" id="Rabbit_frames"]
 animations = [{
@@ -109,8 +148,9 @@ theme = SubResource("Menu_theme")
 script = ExtResource("1_script")
 
 [node name="Background" type="TextureRect" parent="."]
-modulate = Color(0.48, 0.42, 0.54, 1)
-texture_filter = 1
+modulate = Color(1.62, 1.5, 1.42, 1)
+texture_filter = 2
+material = SubResource("Bg_soft")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -122,9 +162,50 @@ offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("2_bg")
+texture = SubResource("Bg_room")
 expand_mode = 1
 stretch_mode = 6
+
+[node name="FloorGlow" type="TextureRect" parent="."]
+material = SubResource("Add_blend")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("Tex_floor")
+expand_mode = 1
+
+[node name="WarmGlow" type="TextureRect" parent="."]
+material = SubResource("Add_blend")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("Tex_glow")
+expand_mode = 1
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+material = SubResource("Add_blend")
+position = Vector2(480, 270)
+amount = 36
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(480, 270)
+direction = Vector2(0.3, -1)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 10.0
+scale_amount_min = 1.5
+scale_amount_max = 3.0
+color_ramp = SubResource("Dust_ramp")
 
 [node name="Vignette" type="TextureRect" parent="."]
 layout_mode = 1
@@ -155,9 +236,9 @@ anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -400.0
-offset_top = 30.0
-offset_right = -10.0
+offset_left = -470.0
+offset_right = -20.0
+offset_bottom = 60.0
 grow_horizontal = 0
 grow_vertical = 2
 mouse_filter = 2
@@ -190,7 +271,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.86, 0.24, 0.42, 0.88)
+color = Color(0.9, 0.66, 0.16, 0.9)
 
 [node name="Edge" type="ColorRect" parent="Highlight"]
 layout_mode = 1
@@ -199,7 +280,7 @@ anchor_bottom = 1.0
 offset_right = 4.0
 grow_vertical = 2
 mouse_filter = 2
-color = Color(1, 0.92, 0.95, 1)
+color = Color(1, 0.97, 0.82, 1)
 
 [node name="Left" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -214,9 +295,9 @@ theme_override_constants/separation = 6
 
 [node name="Title" type="Label" parent="Left"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.97, 0.98, 1)
-theme_override_colors/font_outline_color = Color(0.08, 0.02, 0.1, 1)
-theme_override_colors/font_shadow_color = Color(0.86, 0.24, 0.42, 0.75)
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.02, 1)
+theme_override_colors/font_shadow_color = Color(0.93, 0.66, 0.14, 0.75)
 theme_override_constants/outline_size = 8
 theme_override_constants/shadow_offset_x = 4
 theme_override_constants/shadow_offset_y = 3
@@ -227,7 +308,7 @@ Blunderland"
 
 [node name="Ornament" type="Label" parent="Left"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.86, 0.36, 0.52, 0.9)
+theme_override_colors/font_color = Color(0.96, 0.76, 0.3, 0.9)
 theme_override_font_sizes/font_size = 15
 text = "♥  ♦   ──────────────"
 
@@ -269,7 +350,7 @@ alignment = 0
 
 [node name="SaveInfo" type="Label" parent="Left"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.68, 0.64, 0.74, 1)
+theme_override_colors/font_color = Color(0.76, 0.7, 0.6, 1)
 theme_override_font_sizes/font_size = 13
 
 [node name="SoundPanel" type="PanelContainer" parent="."]
@@ -297,8 +378,8 @@ theme_override_constants/separation = 14
 
 [node name="Header" type="Label" parent="SoundPanel/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.97, 0.98, 1)
-theme_override_colors/font_shadow_color = Color(0.86, 0.24, 0.42, 0.7)
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_colors/font_shadow_color = Color(0.93, 0.66, 0.14, 0.7)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 22

@@ -33,6 +33,22 @@ const BAG_FRAME_TIME := 0.06
 var _bag_frames: Array[Texture2D] = []
 var _heading_icon: TextureRect
 var _heading_tween: Tween
+var _panel: PanelContainer
+var _panel_tween: Tween
+var _tab_buttons: Dictionary = {}
+var _item_count_label: Label
+
+## โทนสีหน้ากระเป๋า: พื้นม่วงเข้ม ขอบทอง
+const C_GOLD := Color(0.96, 0.78, 0.38)
+const C_GOLD_DIM := Color(0.62, 0.48, 0.24)
+const C_INK := Color(0.07, 0.05, 0.11)
+const C_CARD := Color(0.12, 0.095, 0.18)
+const C_LINE := Color(0.34, 0.28, 0.43)
+const C_TEXT := Color(0.93, 0.9, 0.85)
+const C_SUB := Color(0.72, 0.67, 0.78)
+const SLOT_SIZE := Vector2(96, 92)
+const GRID_GAP := 6
+const EMPTY_CELLS := 9
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -68,6 +84,20 @@ func open(_from_pause: bool = false) -> void:
 	_focus_slot(true)
 	call_deferred("_focus_slot", true)
 	_play_heading_open()
+	_play_panel_open()
+
+## หน้าต่างค่อย ๆ โผล่ ขยายจาก 96% เป็นเต็ม (สั้น ๆ ไม่ให้รู้สึกช้า)
+func _play_panel_open() -> void:
+	if _panel == null:
+		return
+	if _panel_tween != null and _panel_tween.is_valid():
+		_panel_tween.kill()
+	_panel.pivot_offset = _panel.size * 0.5
+	_panel.modulate.a = 0.0
+	_panel.scale = Vector2(0.96, 0.96)
+	_panel_tween = create_tween().set_parallel(true)
+	_panel_tween.tween_property(_panel, "modulate:a", 1.0, 0.14)
+	_panel_tween.tween_property(_panel, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func _play_heading_open() -> void:
 	if _heading_icon == null or _bag_frames.is_empty():
@@ -160,28 +190,36 @@ func _build_ui() -> void:
 	add_child(overlay)
 	var dim := ColorRect.new()
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	dim.color = Color(0.01, 0.0, 0.03, 0.72)
+	dim.color = Color(0.015, 0.008, 0.03, 0.74)
 	overlay.add_child(dim)
+	# กรอบนอก (ขอบทอง มุมมน เงาใหญ่) + กรอบในเส้นบาง = กรอบสองชั้น
 	var panel := PanelContainer.new()
+	_panel = panel
 	panel.set_anchors_preset(Control.PRESET_CENTER)
 	panel.offset_left = -390
 	panel.offset_top = -228
 	panel.offset_right = 390
 	panel.offset_bottom = 228
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
 	panel.add_theme_stylebox_override("panel", _panel_style())
 	overlay.add_child(panel)
+	var inner := PanelContainer.new()
+	inner.add_theme_stylebox_override("panel", _inner_frame_style())
+	panel.add_child(inner)
 	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 14)
-	margin.add_theme_constant_override("margin_right", 14)
-	margin.add_theme_constant_override("margin_top", 12)
-	margin.add_theme_constant_override("margin_bottom", 10)
-	panel.add_child(margin)
+	margin.add_theme_constant_override("margin_left", 12)
+	margin.add_theme_constant_override("margin_right", 12)
+	margin.add_theme_constant_override("margin_top", 6)
+	margin.add_theme_constant_override("margin_bottom", 6)
+	inner.add_child(margin)
 	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 7)
+	root.add_theme_constant_override("separation", 6)
 	margin.add_child(root)
+	# หัวข้อ: รูปกระเป๋า + ชื่อ + จำนวนของ
 	var heading_row := HBoxContainer.new()
 	heading_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	heading_row.add_theme_constant_override("separation", 8)
+	heading_row.add_theme_constant_override("separation", 10)
 	root.add_child(heading_row)
 	var heading_icon := TextureRect.new()
 	_bag_frames.clear()
@@ -192,20 +230,30 @@ func _build_ui() -> void:
 	heading_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	heading_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	heading_icon.stretch_mode = TextureRect.STRETCH_SCALE
-	heading_icon.custom_minimum_size = Vector2(32, 32)
+	heading_icon.custom_minimum_size = Vector2(36, 36)
 	heading_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	heading_row.add_child(heading_icon)
 	var heading := Label.new()
-	heading.text = "✦ กระเป๋า"
-	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.text = "กระเป๋า"
 	heading.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	heading.add_theme_color_override("font_color", Color(0.98, 0.82, 0.42))
-	heading.add_theme_font_size_override("font_size", 23)
+	heading.add_theme_color_override("font_color", C_GOLD)
+	heading.add_theme_color_override("font_outline_color", Color(0.12, 0.06, 0.02))
+	heading.add_theme_constant_override("outline_size", 6)
+	heading.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.55))
+	heading.add_theme_constant_override("shadow_offset_y", 2)
+	heading.add_theme_font_size_override("font_size", 24)
 	heading_row.add_child(heading)
+	_item_count_label = Label.new()
+	_item_count_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_item_count_label.add_theme_color_override("font_color", C_GOLD_DIM)
+	_item_count_label.add_theme_font_size_override("font_size", 13)
+	heading_row.add_child(_item_count_label)
+	# แท็บกรอง: แท็บที่เลือกอยู่เป็นสีทอง
 	var tabs := HBoxContainer.new()
 	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
-	tabs.add_theme_constant_override("separation", 8)
+	tabs.add_theme_constant_override("separation", 6)
 	root.add_child(tabs)
+	_tab_buttons.clear()
 	_add_filter_button(tabs, "ทั้งหมด", "all")
 	_add_filter_button(tabs, "ของสำคัญ", "key")
 	_add_filter_button(tabs, "ของใช้", "consumable")
@@ -213,85 +261,156 @@ func _build_ui() -> void:
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	columns.add_theme_constant_override("separation", 12)
 	root.add_child(columns)
+	# ซ้าย: ช่องเก็บของ มีช่องว่างจาง ๆ อยู่ข้างหลังให้ดูเป็นตารางกระเป๋า
 	var left := PanelContainer.new()
 	left.custom_minimum_size.x = 340
 	left.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	left.add_theme_stylebox_override("panel", _card_style())
+	left.add_theme_stylebox_override("panel", _well_style())
 	columns.add_child(left)
+	var underlay := GridContainer.new()
+	underlay.columns = 3
+	underlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	underlay.add_theme_constant_override("h_separation", GRID_GAP)
+	underlay.add_theme_constant_override("v_separation", GRID_GAP)
+	underlay.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	underlay.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	for i in EMPTY_CELLS:
+		var cell := Panel.new()
+		cell.custom_minimum_size = SLOT_SIZE
+		cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cell.add_theme_stylebox_override("panel", _empty_cell_style())
+		underlay.add_child(cell)
+	left.add_child(underlay)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	left.add_child(scroll)
 	_grid = GridContainer.new()
 	_grid.columns = 3
 	_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_grid.add_theme_constant_override("h_separation", 6)
-	_grid.add_theme_constant_override("v_separation", 6)
+	_grid.add_theme_constant_override("h_separation", GRID_GAP)
+	_grid.add_theme_constant_override("v_separation", GRID_GAP)
 	scroll.add_child(_grid)
+	# ขวา: พลังชีวิต / มานา + รายละเอียดไอเท็ม
 	var right := PanelContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	right.add_theme_stylebox_override("panel", _card_style())
+	right.add_theme_stylebox_override("panel", _well_style())
 	columns.add_child(right)
 	_details = VBoxContainer.new()
-	_details.add_theme_constant_override("separation", 5)
+	_details.add_theme_constant_override("separation", 4)
 	right.add_child(_details)
 	var bars := HBoxContainer.new()
-	bars.add_theme_constant_override("separation", 12)
+	bars.add_theme_constant_override("separation", 14)
 	_details.add_child(bars)
 	var hp_box := VBoxContainer.new()
 	hp_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hp_box.add_theme_constant_override("separation", 2)
 	bars.add_child(hp_box)
 	_hp_label = Label.new()
+	_hp_label.add_theme_color_override("font_color", Color(1.0, 0.68, 0.7))
+	_hp_label.add_theme_font_size_override("font_size", 14)
 	hp_box.add_child(_hp_label)
-	_hp_bar = _new_bar(Color(0.86, 0.27, 0.33))
+	_hp_bar = _new_bar(Color(0.88, 0.28, 0.35), Color(1.0, 0.5, 0.52))
 	hp_box.add_child(_hp_bar)
 	var mp_box := VBoxContainer.new()
 	mp_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mp_box.add_theme_constant_override("separation", 2)
 	bars.add_child(mp_box)
 	_mp_label = Label.new()
+	_mp_label.add_theme_color_override("font_color", Color(0.66, 0.76, 1.0))
+	_mp_label.add_theme_font_size_override("font_size", 14)
 	mp_box.add_child(_mp_label)
-	_mp_bar = _new_bar(Color(0.38, 0.5, 0.98))
+	_mp_bar = _new_bar(Color(0.36, 0.5, 0.98), Color(0.58, 0.72, 1.0))
 	mp_box.add_child(_mp_bar)
 	var separator := HSeparator.new()
+	var sep_line := StyleBoxLine.new()
+	sep_line.color = Color(C_GOLD_DIM, 0.45)
+	sep_line.thickness = 1
+	separator.add_theme_stylebox_override("separator", sep_line)
+	separator.add_theme_constant_override("separation", 6)
 	_details.add_child(separator)
-	_detail_icon = CenterContainer.new()
-	_detail_icon.custom_minimum_size = Vector2(58, 58)
-	_detail_icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	# รูปไอเท็มอยู่ในกรอบกลมขอบทอง
+	var icon_frame := PanelContainer.new()
+	icon_frame.custom_minimum_size = Vector2(70, 70)
+	icon_frame.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	icon_frame.add_theme_stylebox_override("panel", _icon_frame_style())
+	_detail_icon = icon_frame
 	_details.add_child(_detail_icon)
 	_detail_name = Label.new()
 	_detail_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_detail_name.add_theme_color_override("font_color", Color(0.98, 0.82, 0.42))
-	_detail_name.add_theme_font_size_override("font_size", 20)
+	_detail_name.add_theme_color_override("font_color", C_GOLD)
+	_detail_name.add_theme_color_override("font_outline_color", Color(0.12, 0.06, 0.02))
+	_detail_name.add_theme_constant_override("outline_size", 4)
+	_detail_name.add_theme_font_size_override("font_size", 21)
 	_details.add_child(_detail_name)
 	_detail_category = Label.new()
 	_detail_category.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_detail_category.add_theme_color_override("font_color", Color(0.74, 0.67, 0.82))
+	_detail_category.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_detail_category.add_theme_color_override("font_color", Color(0.98, 0.88, 0.62))
+	_detail_category.add_theme_font_size_override("font_size", 13)
+	_detail_category.add_theme_stylebox_override("normal", _pill_style())
 	_details.add_child(_detail_category)
+	# คำอธิบายยาวเลื่อนอ่านในกรอบได้ หน้าต่างไม่ยืดตามข้อความ
+	var desc_scroll := ScrollContainer.new()
+	desc_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	desc_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	desc_scroll.focus_mode = Control.FOCUS_NONE
+	_details.add_child(desc_scroll)
 	_detail_desc = Label.new()
 	_detail_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_detail_desc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_detail_desc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_details.add_child(_detail_desc)
+	_detail_desc.add_theme_color_override("font_color", C_TEXT)
+	_detail_desc.add_theme_font_size_override("font_size", 15)
+	_detail_desc.add_theme_constant_override("line_spacing", 1)
+	desc_scroll.add_child(_detail_desc)
 	_detail_usage = Label.new()
 	_detail_usage.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_detail_usage.add_theme_color_override("font_color", Color(0.72, 0.68, 0.77))
+	_detail_usage.add_theme_color_override("font_color", C_SUB)
+	_detail_usage.add_theme_font_size_override("font_size", 13)
+	_detail_usage.add_theme_stylebox_override("normal", _note_style())
 	_details.add_child(_detail_usage)
 	_use_button = Button.new()
 	_use_button.text = "ใช้ไอเท็ม"
 	_use_button.custom_minimum_size.y = 36
 	_use_button.pressed.connect(_use_selected)
+	_style_use_button(_use_button)
 	_details.add_child(_use_button)
 	var footer := Label.new()
-	footer.text = "Esc ปิด  ·  (Tab) ปิด  ·  W/S เลือก  ·  E ใช้"
+	footer.text = "[W/S] เลือก     [E] ใช้     [Esc / Tab] ปิด"
 	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	footer.add_theme_color_override("font_color", Color(0.65, 0.6, 0.7))
+	footer.add_theme_color_override("font_color", Color(0.66, 0.6, 0.66))
+	footer.add_theme_font_size_override("font_size", 13)
 	root.add_child(footer)
 
 func _add_filter_button(parent: HBoxContainer, text_value: String, filter_id: String) -> void:
 	var button := Button.new()
 	button.text = text_value
-	button.custom_minimum_size.y = 30
+	button.custom_minimum_size = Vector2(104, 30)
+	button.add_theme_font_size_override("font_size", 15)
+	button.add_theme_color_override("font_color", C_SUB)
+	button.add_theme_color_override("font_hover_color", C_TEXT)
+	button.add_theme_color_override("font_focus_color", C_TEXT)
+	button.add_theme_color_override("font_pressed_color", C_GOLD)
+	button.add_theme_stylebox_override("normal", _tab_style(false, false))
+	button.add_theme_stylebox_override("hover", _tab_style(false, true))
+	button.add_theme_stylebox_override("pressed", _tab_style(true, false))
+	button.add_theme_stylebox_override("focus", _tab_focus_style())
 	button.pressed.connect(func(): _filter = filter_id; _refresh())
+	_tab_buttons[filter_id] = button
 	parent.add_child(button)
+
+## แท็บที่เลือกอยู่: ตัวหนังสือทอง พื้นทองจาง ขีดเส้นทองด้านล่าง
+func _update_tabs() -> void:
+	for filter_id in _tab_buttons:
+		var button: Button = _tab_buttons[filter_id]
+		var on: bool = filter_id == _filter
+		button.add_theme_stylebox_override("normal", _tab_style(on, false))
+		button.add_theme_stylebox_override("hover", _tab_style(on, true))
+		button.add_theme_color_override("font_color", C_GOLD if on else C_SUB)
+		button.add_theme_color_override("font_hover_color", C_GOLD if on else C_TEXT)
+		button.add_theme_color_override("font_focus_color", C_GOLD if on else C_TEXT)
 
 func _refresh() -> void:
 	if _grid == null:
@@ -337,6 +456,9 @@ func _refresh() -> void:
 			stale.queue_free()
 	if _selected_id == "" or not _items_db.has(_selected_id) or _count(_selected_id, _items_db[_selected_id]) <= 0:
 		_selected_id = _first_visible_item()
+	_update_tabs()
+	if _item_count_label != null:
+		_item_count_label.text = "· %d ชิ้น" % wanted.size() if wanted.size() > 0 else "· ว่าง"
 	_show_detail()
 	call_deferred("_focus_slot")
 
@@ -362,7 +484,7 @@ func _count(id: String, info: Dictionary) -> int:
 
 func _make_slot(id: String, info: Dictionary, count: int) -> Button:
 	var button := Button.new()
-	button.custom_minimum_size = Vector2(96, 92)
+	button.custom_minimum_size = SLOT_SIZE
 	button.tooltip_text = str(info.get("name", id))
 	var column := VBoxContainer.new()
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -373,23 +495,27 @@ func _make_slot(id: String, info: Dictionary, count: int) -> Button:
 	column.offset_top = 3
 	column.offset_right = -3
 	column.offset_bottom = -3
-	var icon := _make_icon(str(info.get("icon", "")), id, Vector2(34, 34))
+	column.add_theme_constant_override("separation", 1)
+	var icon := _make_icon(str(info.get("icon", "")), id, Vector2(40, 40))
 	column.add_child(icon)
 	var name_label := Label.new()
 	name_label.text = str(info.get("name", id))
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	name_label.add_theme_color_override("font_color", C_TEXT)
 	name_label.add_theme_font_size_override("font_size", 12)
 	column.add_child(name_label)
 	var count_label := Label.new()
 	count_label.text = "×%d" % count
 	count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	count_label.add_theme_color_override("font_color", Color(0.98, 0.82, 0.42))
+	count_label.add_theme_color_override("font_color", C_GOLD)
 	count_label.add_theme_font_size_override("font_size", 11)
 	column.add_child(count_label)
 	button.pressed.connect(func(): _selected_id = id; _show_detail())
 	button.add_theme_color_override("font_focus_color", Color(1.0, 0.88, 0.5))
-	button.add_theme_stylebox_override("normal", _card_style())
+	button.add_theme_stylebox_override("normal", _slot_style(false))
+	button.add_theme_stylebox_override("hover", _slot_style(true))
+	button.add_theme_stylebox_override("pressed", _slot_style(true))
 	button.add_theme_stylebox_override("focus", _focus_style())
 	# รายละเอียดเปลี่ยนตามช่องที่โฟกัสอยู่ ก่อนกด E ใช้
 	button.focus_entered.connect(func(): _selected_id = id; _show_detail())
@@ -482,32 +608,172 @@ func _use_selected() -> void:
 	AudioManager.play_sfx("item_get")
 	_refresh()
 
-func _new_bar(color: Color) -> ProgressBar:
+func _new_bar(color: Color, shine: Color = Color.WHITE) -> ProgressBar:
 	var bar := ProgressBar.new()
-	bar.custom_minimum_size.y = 12
+	bar.custom_minimum_size.y = 10
 	bar.show_percentage = false
+	var back := StyleBoxFlat.new()
+	back.bg_color = Color(0.03, 0.02, 0.05, 0.9)
+	back.set_corner_radius_all(5)
+	back.set_border_width_all(1)
+	back.border_color = Color(C_LINE, 0.8)
+	bar.add_theme_stylebox_override("background", back)
 	var fill := StyleBoxFlat.new()
 	fill.bg_color = color
+	fill.set_corner_radius_all(5)
+	fill.border_width_top = 2
+	fill.border_color = Color(shine, 0.55)
 	bar.add_theme_stylebox_override("fill", fill)
 	return bar
 
+func _style_use_button(button: Button) -> void:
+	var normal := _button_box(Color(0.42, 0.3, 0.1, 0.95), C_GOLD_DIM)
+	var hover := _button_box(Color(0.6, 0.43, 0.14, 1.0), C_GOLD)
+	var disabled := _button_box(Color(0.1, 0.085, 0.13, 0.9), Color(C_LINE, 0.7))
+	var focus := _button_box(Color(0, 0, 0, 0), C_GOLD)
+	focus.draw_center = false
+	focus.set_border_width_all(2)
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", hover)
+	button.add_theme_stylebox_override("disabled", disabled)
+	button.add_theme_stylebox_override("focus", focus)
+	button.add_theme_color_override("font_color", Color(1.0, 0.95, 0.84))
+	button.add_theme_color_override("font_hover_color", Color(1.0, 0.98, 0.9))
+	button.add_theme_color_override("font_disabled_color", Color(0.45, 0.42, 0.5))
+	button.add_theme_font_size_override("font_size", 16)
+
+func _button_box(bg: Color, border: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = bg
+	style.set_corner_radius_all(8)
+	style.set_border_width_all(1)
+	style.border_color = border
+	style.content_margin_top = 4
+	style.content_margin_bottom = 4
+	return style
+
+## กรอบนอก: ขอบทอง มุมมน เงาดำรอบ ๆ
 func _panel_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.06, 0.045, 0.11, 0.97)
-	style.set_border_width_all(3)
-	style.border_color = Color(0.85, 0.68, 0.3, 1)
+	style.bg_color = Color(C_INK, 0.98)
+	style.set_corner_radius_all(14)
+	style.set_border_width_all(2)
+	style.border_color = Color(0.86, 0.68, 0.32, 1)
+	style.shadow_color = Color(0, 0, 0, 0.6)
+	style.shadow_size = 22
+	style.set_content_margin_all(6)
+	return style
+
+## กรอบในเส้นบาง ห่างจากขอบนอกนิดหน่อย
+func _inner_frame_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.draw_center = false
+	style.set_corner_radius_all(10)
+	style.set_border_width_all(1)
+	style.border_color = Color(C_GOLD_DIM, 0.55)
+	style.set_content_margin_all(4)
+	return style
+
+## พื้นที่ฝั่งซ้าย/ขวา: พื้นเข้มกว่าหน้าต่าง ดูเป็นช่องลึกลงไป
+func _well_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.045, 0.032, 0.075, 0.95)
+	style.set_corner_radius_all(10)
+	style.set_border_width_all(1)
+	style.border_color = Color(C_LINE, 0.75)
+	style.set_content_margin_all(10)
+	return style
+
+func _empty_cell_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(1, 1, 1, 0.025)
+	style.set_corner_radius_all(8)
+	style.set_border_width_all(1)
+	style.border_color = Color(C_LINE, 0.35)
+	return style
+
+func _slot_style(hover: bool) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.16, 0.125, 0.23, 0.96) if hover else Color(C_CARD, 0.95)
+	style.set_corner_radius_all(8)
+	style.set_border_width_all(1)
+	style.border_color = Color(0.6, 0.5, 0.66) if hover else C_LINE
+	style.border_width_top = 2
+	return style
+
+## ช่องที่เลือก: ขอบทองและแสงเรือง (วาดทับช่องปกติ)
+func _focus_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.96, 0.78, 0.38, 0.1)
+	style.set_corner_radius_all(8)
+	style.set_border_width_all(2)
+	style.border_color = C_GOLD
+	style.shadow_color = Color(0.96, 0.72, 0.25, 0.35)
+	style.shadow_size = 7
 	return style
 
 func _card_style() -> StyleBoxFlat:
+	return _slot_style(false)
+
+func _tab_style(active: bool, hover: bool) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.09, 0.08, 0.16, 0.92)
-	style.set_border_width_all(1)
-	style.border_color = Color(0.45, 0.38, 0.52, 1)
+	if active:
+		style.bg_color = Color(0.96, 0.78, 0.38, 0.16)
+	elif hover:
+		style.bg_color = Color(1, 1, 1, 0.06)
+	else:
+		style.bg_color = Color(1, 1, 1, 0.02)
+	style.corner_radius_top_left = 8
+	style.corner_radius_top_right = 8
+	style.border_width_bottom = 2
+	style.border_color = C_GOLD if active else Color(C_LINE, 0.6)
+	style.content_margin_left = 12
+	style.content_margin_right = 12
 	return style
 
-func _focus_style() -> StyleBoxFlat:
-	var style := _card_style()
-	style.bg_color = Color(0.2, 0.15, 0.3, 0.96)
+func _tab_focus_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.draw_center = false
+	style.corner_radius_top_left = 8
+	style.corner_radius_top_right = 8
+	style.set_border_width_all(1)
+	style.border_color = Color(C_GOLD, 0.7)
+	return style
+
+func _icon_frame_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.1, 0.075, 0.15, 1)
+	style.set_corner_radius_all(37)
 	style.set_border_width_all(2)
-	style.border_color = Color(1.0, 0.88, 0.5, 1)
+	style.border_color = C_GOLD_DIM
+	style.shadow_color = Color(0.96, 0.72, 0.25, 0.18)
+	style.shadow_size = 8
+	style.set_content_margin_all(8)
+	return style
+
+func _pill_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.96, 0.78, 0.38, 0.13)
+	style.set_corner_radius_all(10)
+	style.set_border_width_all(1)
+	style.border_color = Color(C_GOLD_DIM, 0.6)
+	style.content_margin_left = 12
+	style.content_margin_right = 12
+	style.content_margin_top = 1
+	style.content_margin_bottom = 1
+	return style
+
+## บรรทัดบอกวิธีใช้: มีเส้นทองจาง ๆ ด้านซ้าย
+func _note_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(1, 1, 1, 0.03)
+	style.border_width_left = 2
+	style.border_color = Color(C_GOLD_DIM, 0.7)
+	style.corner_radius_top_right = 4
+	style.corner_radius_bottom_right = 4
+	style.content_margin_left = 8
+	style.content_margin_right = 6
+	style.content_margin_top = 3
+	style.content_margin_bottom = 3
 	return style

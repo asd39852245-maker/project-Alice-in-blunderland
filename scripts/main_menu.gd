@@ -2,9 +2,10 @@ extends Control
 ## เมนูเริ่มเกม
 ## ปุ่ม: เริ่มเกม / เล่นต่อ (เลือกโหลดจาก 4 ช่อง) / ตั้งค่าเสียง / ออกเกม
 ## ควบคุม: W/S หรือลูกศร เลือก  E หรือ Enter ยืนยัน  คลิกเมาส์ได้  Esc ปิดหน้าต่าง
-## หน้าตา: ปุ่มเป็นตัวหนังสือขาว มีแถบสีชมพูแดงเลื่อนตามปุ่มที่เลือก
+## หน้าตา: ปุ่มเป็นตัวหนังสือขาว มีแถบสีเหลืองทองเลื่อนตามปุ่มที่เลือก
 ##         ฟิลเตอร์จอ CRT (เส้นสแกน ขอบมืดโค้ง เม็ดฟิล์ม) จาก shaders/menu_crt.gdshader
-## เอฟเฟกต์: พื้นหลังกับอลิซขยับช้า ๆ ตามเมาส์ อลิซหายใจ แสงเทียนกะพริบ
+## ฉากหลัง: ห้องนอนอลิซ (เบลอนิด ๆ ด้วย shaders/menu_bg_soft.gdshader) แสงอุ่นหลังตัวละคร ฝุ่นลอย
+## เอฟเฟกต์: พื้นหลังกับอลิซขยับช้า ๆ ตามเมาส์ อลิซหายใจ แสงไฟห้องกะพริบเบา ๆ
 ##           กระต่ายขาววิ่งผ่านจอเป็นระยะ จอกระตุก (glitch) นาน ๆ ครั้ง
 ##           ภาพอลิซกระตุกเป็นหน้า jumpscare แว้บ ๆ (แบบ FNAF)
 ##           ยิ่งปล่อยเมนูทิ้งไว้นาน จอยิ่งมืด แดง และกระตุกถี่ขึ้น
@@ -26,12 +27,12 @@ extends Control
 const HOVER_INDENT := "   "
 const GLITCH_CHARS := "#%&@?!/|<>*=~$"
 const BG_BASE := Vector4(-32, -24, 32, 24)  # left, top, right, bottom (เผื่อขอบไว้ให้ขยับ)
-const PORTRAIT_BASE := Vector4(-400, 30, -10, 0)
-const TINT_CALM := Color(1.0, 0.96, 0.98, 1)
+const PORTRAIT_BASE := Vector4(-470, 0, -20, 60)  # ใหญ่ขึ้นและล้นขอบล่างนิด ๆ ให้ตัวละครเป็นจุดเด่น
+const TINT_CALM := Color(1.0, 0.97, 0.88, 1)  # โทนอุ่นออกเหลืองแสงเทียน
 const TINT_SCARED := Color(1.0, 0.74, 0.78, 1)
 
 var _busy := false
-var _base_bg := Color(0.48, 0.42, 0.54, 1)
+var _base_bg := Color(1.62, 1.5, 1.42, 1)
 var _idle := 0.0
 var _time := 0.0
 var _glitch := 0.0         # จอกระตุกจาก glitch loop (ใช้ tween)
@@ -284,12 +285,12 @@ func _crt_set(value: float, param: String) -> void:
 
 func _title_glow() -> void:
 	var tw := create_tween().set_loops()
-	tw.tween_property(title, "modulate", Color(1.12, 1.05, 1.08, 1), 1.6).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(title, "modulate", Color(0.9, 0.86, 0.9, 1), 1.6).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(title, "modulate", Color(1.12, 1.07, 0.96, 1), 1.6).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(title, "modulate", Color(0.9, 0.87, 0.8, 1), 1.6).set_trans(Tween.TRANS_SINE)
 
 func _candle_flicker() -> void:
 	while is_inside_tree():
-		var k := randf_range(0.85, 1.12)
+		var k := randf_range(0.92, 1.06)
 		var tw := create_tween()
 		tw.tween_property(background, "modulate", Color(_base_bg.r * k * 1.05, _base_bg.g * k, _base_bg.b * k * 0.9, 1), randf_range(0.08, 0.25))
 		await tw.finished

@@ -84,6 +84,8 @@ func start(speaker: String, lines: Array, portrait_id: String = "") -> void:
 	name_label.text = speaker
 	name_label.visible = speaker != ""
 	panel.show()
+	# บทสนทนาใหม่เริ่มหน้าปกติ ไม่ใช้สีหน้าค้างจากบทก่อน (บรรทัดถัดไปในบทเดียวกันยังใช้หน้าเดิมต่อได้)
+	_face = ""
 	_show_line()
 
 func ask(speaker: String, question: String, options: Array) -> int:
