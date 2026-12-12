@@ -129,28 +129,28 @@ speed_scale = 0.85
 [node name="BooksShelf" type="Sprite2D" parent="Props"]
 z_index = -9
 texture_filter = 1
-position = Vector2(250, 434)
+position = Vector2(224, 432.5)
 texture = ExtResource("21_books")
 script = ExtResource("4_occ")
-front_line = PackedVector2Array(164, 448, 336, 448)
+front_line = PackedVector2Array(128, 452, 320, 452)
 player_path = NodePath("../../Player")
 
 [node name="Globe" type="Sprite2D" parent="Props"]
 z_index = -9
 texture_filter = 1
-position = Vector2(1070, 1065)
+position = Vector2(1064, 1056)
 texture = ExtResource("20_globe")
 script = ExtResource("4_occ")
-front_line = PackedVector2Array(982, 1100, 1158, 1100)
+front_line = PackedVector2Array(970, 1100, 1158, 1100)
 player_path = NodePath("../../Player")
 
-[node name="BooksGlobe" type="Sprite2D" parent="Props"]
+[node name="BooksShelfR" type="Sprite2D" parent="Props"]
 z_index = -9
 texture_filter = 1
-position = Vector2(1122, 1089)
+position = Vector2(1030, 430.5)
 texture = ExtResource("22_booksb")
 script = ExtResource("4_occ")
-front_line = PackedVector2Array(1036, 1104, 1208, 1104)
+front_line = PackedVector2Array(934, 452, 1126, 452)
 player_path = NodePath("../../Player")
 
 [node name="ChairLeft" type="Sprite2D" parent="Props"]
@@ -198,10 +198,10 @@ player_path = NodePath("../../Player")
 [node name="SideTable" type="Sprite2D" parent="Props"]
 z_index = -9
 texture_filter = 1
-position = Vector2(262, 1063)
+position = Vector2(268, 1053.5)
 texture = ExtResource("23_table")
 script = ExtResource("4_occ")
-front_line = PackedVector2Array(172, 1100, 352, 1100)
+front_line = PackedVector2Array(172, 1100, 364, 1100)
 player_path = NodePath("../../Player")
 
 [node name="Glows" type="Node2D" parent="."]
@@ -261,13 +261,13 @@ polygon = PackedVector2Array(466, 438, 486, 438, 486, 446, 466, 446)
 polygon = PackedVector2Array(768, 438, 788, 438, 788, 446, 768, 446)
 
 [node name="BooksShelf_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(234, 440, 266, 440, 266, 448, 234, 448)
+polygon = PackedVector2Array(199, 444, 249, 444, 249, 452, 199, 452)
 
 [node name="Globe_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(1054, 1090, 1100, 1090, 1100, 1100, 1054, 1100)
+polygon = PackedVector2Array(1044, 1090, 1084, 1090, 1084, 1100, 1044, 1100)
 
-[node name="BooksGlobe_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(1100, 1096, 1139, 1096, 1139, 1104, 1100, 1104)
+[node name="BooksShelfR_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(1003, 444, 1057, 444, 1057, 452, 1003, 452)
 
 [node name="ChairLeft_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
 polygon = PackedVector2Array(506, 746, 552, 746, 552, 760, 506, 760)
@@ -282,7 +282,7 @@ polygon = PackedVector2Array(702, 746, 748, 746, 748, 760, 702, 760)
 polygon = PackedVector2Array(164, 1086, 216, 1086, 216, 1104, 164, 1104)
 
 [node name="SideTable_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(244, 1092, 280, 1092, 280, 1100, 244, 1100)
+polygon = PackedVector2Array(248, 1092, 288, 1092, 288, 1100, 248, 1100)
 
 [node name="Walls" type="StaticBody2D" parent="."]
 
