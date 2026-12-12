@@ -7,7 +7,7 @@
 [ext_resource type="Script" path="res://scripts/gloom.gd" id="5_gloom"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6_player"]
 [ext_resource type="Script" path="res://scripts/battle_trigger.gd" id="7_trigger"]
-[ext_resource type="SpriteFrames" path="res://enemy/school_shadow/shadow_walk_frames.tres" id="8_boss_frames"]
+[ext_resource type="SpriteFrames" path="res://enemy/school_teacher/teacher_frames.tres" id="8_boss_frames"]
 
 [sub_resource type="RectangleShape2D" id="Shape_wall_top"]
 size = Vector2(1254, 232)
@@ -69,21 +69,20 @@ polygon = PackedVector2Array(-30, -68, 31, -68, 31, 0, -30, 0)
 uv = PackedVector2Array(602, 270, 663, 270, 663, 338, 602, 338)
 
 [node name="Boss" type="Node2D" parent="WorldSort"]
-position = Vector2(632, 388)
+position = Vector2(632, 360)
 
 [node name="FloorShadow" type="Polygon2D" parent="WorldSort/Boss"]
 color = Color(0.2, 0.0, 0.05, 0.55)
-polygon = PackedVector2Array(-60, -8, -30, -16, 30, -16, 60, -8, 60, 6, 30, 14, -30, 14, -60, 6)
+polygon = PackedVector2Array(-46, -6, -23, -12, 23, -12, 46, -6, 46, 5, 23, 10, -23, 10, -46, 5)
 
 [node name="Body" type="AnimatedSprite2D" parent="WorldSort/Boss"]
-modulate = Color(1, 0.5, 0.56, 1)
 texture_filter = 1
-scale = Vector2(1.4, 1.4)
+scale = Vector2(2, 2)
 sprite_frames = ExtResource("8_boss_frames")
 animation = &"idle"
 autoplay = "idle"
 centered = false
-offset = Vector2(-49, -186)
+offset = Vector2(-64, -127)
 
 [node name="Player" parent="WorldSort" instance=ExtResource("6_player")]
 position = Vector2(632, 900)
