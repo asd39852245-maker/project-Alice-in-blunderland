@@ -79,7 +79,7 @@ func open(_from_pause: bool = false) -> void:
 	_was_paused = get_tree().paused
 	_filter = "all"
 	if _selected_id == "" or not _items_db.has(_selected_id):
-		_selected_id = "key" if GameState.has_item("key") else "potion"
+		_selected_id = "key" if GameState.has_item("key") else "chocolate"
 	_refresh()
 	show()
 	get_tree().paused = true
@@ -294,7 +294,7 @@ func _build_ui() -> void:
 	_grid.add_theme_constant_override("h_separation", GRID_GAP)
 	_grid.add_theme_constant_override("v_separation", GRID_GAP)
 	scroll.add_child(_grid)
-	# ขวา: พลังชีวิต / มานา + รายละเอียดไอเท็ม
+	# ขวา: สติ / แรงใจ + รายละเอียดไอเท็ม
 	var right := PanelContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -418,8 +418,8 @@ func _update_tabs() -> void:
 func _refresh() -> void:
 	if _grid == null:
 		return
-	_hp_label.text = "HP %d/%d" % [int(GameState.get_value("hp", _max_hp)), _max_hp]
-	_mp_label.text = "MP %d/%d" % [int(GameState.get_value("mp", _max_mp)), _max_mp]
+	_hp_label.text = "สติ %d/%d" % [int(GameState.get_value("hp", _max_hp)), _max_hp]
+	_mp_label.text = "แรงใจ %d/%d" % [int(GameState.get_value("mp", _max_mp)), _max_mp]
 	_hp_bar.max_value = _max_hp
 	_hp_bar.value = clampi(int(GameState.get_value("hp", _max_hp)), 0, _max_hp)
 	_mp_bar.max_value = _max_mp
@@ -583,8 +583,22 @@ func _battle_is_active() -> bool:
 	var scene := get_tree().current_scene
 	return scene != null and scene.find_child("Battle", false, false) != null
 
+## ของที่ฟื้นได้ทั้งสติและแรงใจ ใช้ได้ถ้ายังมีค่าใดค่าหนึ่งไม่เต็ม (เต็มเมื่อทุกค่าที่ของชิ้นนั้นฟื้นเต็มหมดแล้ว)
 func _is_full(info: Dictionary) -> bool:
-	return (int(info.get("heal_hp", 0)) > 0 and int(GameState.get_value("hp", _max_hp)) >= _max_hp) or (int(info.get("heal_mp", 0)) > 0 and int(GameState.get_value("mp", _max_mp)) >= _max_mp)
+	var heals_hp := int(info.get("heal_hp", 0)) > 0
+	var heals_mp := int(info.get("heal_mp", 0)) > 0
+	if not heals_hp and not heals_mp:
+		return false
+	var hp_full := int(GameState.get_value("hp", _max_hp)) >= _max_hp
+	var mp_full := int(GameState.get_value("mp", _max_mp)) >= _max_mp
+	return (not heals_hp or hp_full) and (not heals_mp or mp_full)
+
+func _full_text(info: Dictionary) -> String:
+	var heals_hp := int(info.get("heal_hp", 0)) > 0
+	var heals_mp := int(info.get("heal_mp", 0)) > 0
+	if heals_hp and heals_mp:
+		return "สติและแรงใจเต็มอยู่แล้ว"
+	return "สติเต็มอยู่แล้ว" if heals_hp else "แรงใจเต็มอยู่แล้ว"
 
 func _use_selected() -> void:
 	if not visible or not _items_db.has(_selected_id):
@@ -600,7 +614,7 @@ func _use_selected() -> void:
 		return
 	if _is_full(info):
 		AudioManager.play_sfx("ui_error")
-		_detail_usage.text = "พลังชีวิตเต็มอยู่แล้ว" if int(info.get("heal_hp", 0)) > 0 else "มานาเต็มอยู่แล้ว"
+		_detail_usage.text = _full_text(info)
 		return
 	if info.has("heal_hp"):
 		GameState.set_value("hp", mini(_max_hp, int(GameState.get_value("hp", _max_hp)) + int(info["heal_hp"])))

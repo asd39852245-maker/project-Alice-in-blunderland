@@ -216,6 +216,7 @@ shape = SubResource("Shape_teacher")
 position = Vector2(1088, 790)
 script = ExtResource("9_supply")
 dialogue_id = "school_classroom_locker"
+ether_add = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Supply_Locker"]
 shape = SubResource("Shape_locker_use")

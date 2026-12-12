@@ -14,24 +14,68 @@
     "description": "ไม้ถูพื้นด้ามไม้เก่า ๆ หัวผ้าแห้งกรัง หนักมือกว่าที่คิด ถือติดตัวไว้ตลอด เพิ่มพลังโจมตี +7 (ทั้งโจมตีปกติและฟันหนัก)",
     "usable_outside_battle": false
   },
+  "chocolate": {
+    "name": "ช็อกโกแลต",
+    "category": "consumable",
+    "value_key": "item_chocolate",
+    "default_count": 2,
+    "heal_hp": 15,
+    "heal_mp": 2,
+    "icon": "res://assets/item/chocolate.png",
+    "description": "ช็อกโกแลตแท่งที่พกติดกระเป๋ามาจากบ้าน รสหวานช่วยให้ใจสงบลง ฟื้นสติ 15 และแรงใจ 2",
+    "usable_outside_battle": true
+  },
+  "milk_box": {
+    "name": "นมกล่อง",
+    "category": "consumable",
+    "value_key": "item_milk_box",
+    "default_count": 2,
+    "heal_hp": 10,
+    "heal_mp": 3,
+    "icon": "res://assets/item/milk_box.png",
+    "description": "นมสตรอว์เบอร์รีกล่องเล็กที่แม่ใส่กระเป๋าให้ทุกเช้า รสชาติคุ้นเคยทำให้ใจชื้นขึ้น ฟื้นสติ 10 และแรงใจ 3",
+    "usable_outside_battle": true
+  },
+  "painkiller": {
+    "name": "ยาแก้ปวด",
+    "category": "consumable",
+    "value_key": "item_painkiller",
+    "default_count": 0,
+    "heal_hp": 35,
+    "icon": "res://assets/item/painkiller.png",
+    "description": "ยาเม็ดแผงหนึ่งจากตู้ยาที่บ้าน กินแล้วอาการปวดหัวทุเลา ความคิดกลับมาชัดเจน ฟื้นสติ 35",
+    "usable_outside_battle": true
+  },
+  "antidepressant": {
+    "name": "ยาต้านเศร้า",
+    "category": "consumable",
+    "value_key": "item_antidepressant",
+    "default_count": 0,
+    "heal_mp": 6,
+    "icon": "res://assets/item/antidepressant.png",
+    "description": "กระปุกยาจากตู้ยาที่บ้าน ฉลากเขียนชื่ออลิซไว้ ช่วยประคองใจไม่ให้จมลงไป ฟื้นแรงใจ 6",
+    "usable_outside_battle": true
+  },
   "potion": {
-    "name": "ยาฟื้นพลัง",
+    "name": "ยาดม",
     "category": "consumable",
     "value_key": "item_potion",
-    "default_count": 4,
+    "default_count": 0,
     "heal_hp": 25,
-    "icon": "res://assets/item/potion.png",
-    "description": "ขวดยาสีแดงเข้มกลิ่นสมุนไพรอ่อน ๆ ฟื้นฟูพลังชีวิต (HP) 25 หน่วย",
+    "heal_mp": 1,
+    "icon": "res://assets/item/inhaler.png",
+    "description": "หลอดยาดมกลิ่นการบูรเย็นซ่า สูดแล้วหัวโล่ง ดึงสติกลับมาได้ทันที ฟื้นสติ 25 และแรงใจ 1",
     "usable_outside_battle": true
   },
   "ether": {
-    "name": "น้ำยามานา",
+    "name": "พลาสเตอร์",
     "category": "consumable",
     "value_key": "item_ether",
-    "default_count": 1,
+    "default_count": 0,
+    "heal_hp": 5,
     "heal_mp": 4,
-    "icon": "res://assets/item/ether.png",
-    "description": "ขวดแก้วบรรจุของเหลวสีครามเย็นเยือก ฟื้นฟูมานา (MP) 4 หน่วย",
+    "icon": "res://assets/item/plaster.png",
+    "description": "พลาสเตอร์ปิดแผลจากห้องพยาบาล แผลเล็ก ๆ ที่ได้รับการดูแลทำให้มีแรงไปต่อ ฟื้นสติ 5 และแรงใจ 4",
     "usable_outside_battle": true
   }
 }

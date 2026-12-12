@@ -264,11 +264,11 @@ text = "อลิซ"
 layout_mode = 2
 
 [node name="Label" type="Label" parent="Root/StatusPanel/Margin/HBox/VBox/HpRow"]
-custom_minimum_size = Vector2(30, 0)
+custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.86, 0.6, 0.62, 1)
 theme_override_font_sizes/font_size = 13
-text = "HP"
+text = "สติ"
 
 [node name="Bar" type="ProgressBar" parent="Root/StatusPanel/Margin/HBox/VBox/HpRow"]
 custom_minimum_size = Vector2(0, 12)
@@ -290,11 +290,11 @@ horizontal_alignment = 2
 layout_mode = 2
 
 [node name="Label" type="Label" parent="Root/StatusPanel/Margin/HBox/VBox/MpRow"]
-custom_minimum_size = Vector2(30, 0)
+custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.68, 0.95, 1)
 theme_override_font_sizes/font_size = 13
-text = "MP"
+text = "แรงใจ"
 
 [node name="Bar" type="ProgressBar" parent="Root/StatusPanel/Margin/HBox/VBox/MpRow"]
 custom_minimum_size = Vector2(0, 12)

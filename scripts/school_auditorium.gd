@@ -66,8 +66,8 @@ func _play_arrival_lines() -> void:
 		if first_visit or GameState.has_flag("seen_school_boss_intro"):
 			await _say("school_boss_need_weapon")
 		return
-	# Has the mop but lost with few potions left: point to the infirmary bed (it tops potions up).
-	if GameState.has_flag("seen_school_boss_intro") and int(GameState.get_value("item_potion", 4)) < POTION_HINT_BELOW:
+	# Has the mop but lost with few inhalers (ยาดม, item_potion) left: point to the infirmary bed (it tops them up).
+	if GameState.has_flag("seen_school_boss_intro") and int(GameState.get_value("item_potion", 0)) < POTION_HINT_BELOW:
 		await _say("school_boss_need_potions")
 
 const POTION_HINT_BELOW := 4

@@ -250,10 +250,9 @@ func _open_supply() -> void:
 	if not already_taken:
 		GameState.set_value("hp", 80)
 		GameState.set_value("mp", 12)
-		var potions := int(GameState.get_value("item_potion", 4))
-		var ethers := int(GameState.get_value("item_ether", 1))
-		GameState.set_value("item_potion", mini(maxi(potions, 3), 5))
-		GameState.set_value("item_ether", mini(ethers + 1, 3))
+		# ลิ้นชักยาที่บ้าน: ยาแก้ปวด 2 แผง + ยาต้านเศร้า 1 กระปุก
+		GameState.set_value("item_painkiller", int(GameState.get_value("item_painkiller", 0)) + 2)
+		GameState.set_value("item_antidepressant", int(GameState.get_value("item_antidepressant", 0)) + 1)
 		GameState.set_flag("parlor_supply_taken")
 	_busy = false
 

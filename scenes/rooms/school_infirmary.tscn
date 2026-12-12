@@ -152,7 +152,6 @@ shape = SubResource("Shape_diary")
 position = Vector2(1030, 680)
 script = ExtResource("8_supply")
 dialogue_id = "school_infirmary_shelf"
-ether_add = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Aid_Shelf"]
 shape = SubResource("Shape_shelf_use")

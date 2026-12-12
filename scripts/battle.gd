@@ -3,8 +3,8 @@ extends CanvasLayer
 ## เริ่มด้วย: battle.start("ชื่อการต่อสู้") ข้อมูลทั้งหมดอยู่ใน res://data/battle.json
 ## ควบคุม: W/S หรือลูกศรขึ้นลง เลือก  E หรือ Enter ยืนยัน  Esc ย้อนกลับ
 ## ลำดับ: เรา 1 คำสั่ง -> ศัตรูทุกตัวที่ยังมีชีวิตโจมตีทีละตัว -> วนซ้ำ
-## ได้ MP คืน: โจมตีปกติ (mp_on_attack) หรือใช้ไอเท็มที่มี "mp"
-## แพ้แล้วเริ่มใหม่: HP/MP เต็ม และไอเท็มกลับไปเท่ากับตอนเริ่มสู้
+## ได้แรงใจ (mp) คืน: โจมตีปกติ (mp_on_attack) หรือใช้ไอเท็มที่มี "mp"  (ในเกมเรียก HP = สติ, MP = แรงใจ)
+## แพ้แล้วเริ่มใหม่: สติ/แรงใจ เต็ม และไอเท็มกลับไปเท่ากับตอนเริ่มสู้
 ## ฉากหลัง: ใส่ "backdrop" (ภาพห้อง) และ "backdrop_region" [x, y, กว้าง, สูง] ใน encounter ของ battle.json
 ## รูปหน้าอลิซในช่องสถานะ: ใช้ภาพจาก data/portraits.json เปลี่ยนท่าตามสถานการณ์ (FACE_* ด้านล่าง)
 ## ระหว่างต่อสู้จะซ่อน HUD (ปุ่มบันทึก/ไอเท็ม)
@@ -17,7 +17,7 @@ const ENEMY_UNIT: PackedScene = preload("res://scenes/battle/enemy_unit.tscn")
 const GOLD := Color(0.95, 0.78, 0.35, 1)
 const PORTRAITS_PATH := "res://data/portraits.json"
 const COMMANDS := ["โจมตี", "ทักษะ", "ไอเท็ม", "หนี"]
-## ท่าหน้าอลิซ: ปกติ / HP ต่ำกว่าครึ่ง / ตอนโดนตี / ชนะ / แพ้
+## ท่าหน้าอลิซ: ปกติ / สติต่ำกว่าครึ่ง / ตอนโดนตี / ชนะ / แพ้
 const FACE_NORMAL := "fear"
 const FACE_LOW_HP := "scared"
 const FACE_HURT := "shock"
@@ -38,6 +38,10 @@ var _menu_open := false
 var _menu_labels: Array = []
 var _menu_enabled: Array = []
 var _sel := 0
+## เมนูโชว์ได้ทีละ MENU_VISIBLE บรรทัด (กรอบไม่ขยายทับชื่อศัตรู) เกินนั้นเลื่อนตามตัวเลือก มีลูกศร ▲▼ ที่หัวเมนู
+const MENU_VISIBLE := 4
+const MENU_HEADER := "— ✦ คำสั่ง ✦ —"
+var _menu_top := 0
 var _target_candidates: Array = []
 var _faces: Dictionary = {}
 var _bar_tween: Tween
@@ -49,6 +53,7 @@ var _plain_style: StyleBoxEmpty
 @onready var message: Label = $Root/Ribbon/Message
 @onready var menu_panel: PanelContainer = $Root/MenuPanel
 @onready var menu_box: VBoxContainer = $Root/MenuPanel/Margin/VBox/MenuBox
+@onready var menu_header: Label = $Root/MenuPanel/Margin/VBox/Header
 @onready var name_label: Label = $Root/StatusPanel/Margin/HBox/VBox/Name
 @onready var hp_bar: ProgressBar = $Root/StatusPanel/Margin/HBox/VBox/HpRow/Bar
 @onready var hp_value: Label = $Root/StatusPanel/Margin/HBox/VBox/HpRow/Value
@@ -159,7 +164,7 @@ func _player_turn() -> void:
 				var labels: Array = []
 				var enabled: Array = []
 				for s in skills:
-					labels.append("%s   MP %d" % [s["name"], int(s["cost"])])
+					labels.append("%s   แรงใจ %d" % [s["name"], int(s["cost"])])
 					enabled.append(_mp >= int(s["cost"]))
 				var si: int = await _menu(labels, enabled)
 				if si < 0:
@@ -174,17 +179,18 @@ func _player_turn() -> void:
 				await _do_skill(skill, target2)
 				return
 			2:
-				var items: Array = _db.get("items", [])
+				# แสดงเฉพาะของที่มีอยู่ (มีของใช้หลายชนิด รายการจะได้ไม่ยาวล้นกรอบ)
+				var items: Array = []
+				for it in _db.get("items", []):
+					if _item_count(it) > 0:
+						items.append(it)
 				if items.is_empty():
-					await _say("ไม่มีไอเท็ม", 0.8)
+					await _say("ไม่มีของใช้เหลืออยู่", 0.8)
 					continue
 				var ilabels: Array = []
-				var ienabled: Array = []
 				for it in items:
-					var n := _item_count(it)
-					ilabels.append("%s x%d" % [it["name"], n])
-					ienabled.append(n > 0)
-				var ii: int = await _menu(ilabels, ienabled)
+					ilabels.append("%s x%d" % [it["name"], _item_count(it)])
+				var ii: int = await _menu(ilabels)
 				if ii < 0:
 					continue
 				var item: Dictionary = items[ii]
@@ -257,7 +263,7 @@ func _do_attack(target) -> void:
 	if gain > 0:
 		_mp += gain
 		_refresh_status()
-		_float_text("MP +%d" % gain, status_panel.global_position + Vector2(40, 0), Color(0.5, 0.7, 1, 1))
+		_float_text("แรงใจ +%d" % gain, status_panel.global_position + Vector2(40, 0), Color(0.5, 0.7, 1, 1))
 
 func _do_skill(skill: Dictionary, target) -> void:
 	_mp -= int(skill["cost"])
@@ -287,10 +293,10 @@ func _restore(hp_amount: int, mp_amount: int, text: String) -> void:
 	_refresh_status()
 	var parts: Array = []
 	if hp_amount > 0:
-		parts.append("HP +%d" % healed)
+		parts.append("สติ +%d" % healed)
 		_float_text("+%d" % healed, status_panel.global_position + Vector2(120, 0), Color(0.4, 1, 0.5, 1))
 	if mp_amount > 0:
-		parts.append("MP +%d" % gained)
+		parts.append("แรงใจ +%d" % gained)
 		_float_text("+%d" % gained, status_panel.global_position + Vector2(200, 0), Color(0.5, 0.7, 1, 1))
 	await _say("%s  %s" % [text, "  ".join(parts)], 0.9)
 
@@ -370,6 +376,7 @@ func _menu(labels: Array, enabled: Array = []) -> int:
 		_menu_labels.append(l)
 		_menu_enabled.append(enabled[i] if i < enabled.size() else true)
 	_sel = 0
+	_menu_top = 0
 	_refresh_menu()
 	menu_panel.show()
 	_menu_open = true
@@ -379,7 +386,17 @@ func _menu(labels: Array, enabled: Array = []) -> int:
 	return result
 
 func _refresh_menu() -> void:
-	for i in _menu_labels.size():
+	var total := _menu_labels.size()
+	if _sel < _menu_top:
+		_menu_top = _sel
+	elif _sel >= _menu_top + MENU_VISIBLE:
+		_menu_top = _sel - MENU_VISIBLE + 1
+	_menu_top = clampi(_menu_top, 0, maxi(0, total - MENU_VISIBLE))
+	var up := "▲ " if _menu_top > 0 else ""
+	var down := " ▼" if _menu_top + MENU_VISIBLE < total else ""
+	menu_header.text = up + MENU_HEADER + down
+	for i in total:
+		_menu_labels[i].visible = i >= _menu_top and i < _menu_top + MENU_VISIBLE
 		var l: Label = _menu_labels[i]
 		var selected := i == _sel
 		var txt := str(l.text).trim_prefix("▸ ")
@@ -417,7 +434,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			menu_done.emit(_sel)
 		else:
 			AudioManager.play_sfx("ui_error")
-			message.text = "ใช้ไม่ได้ (MP ไม่พอหรือของหมด)"
+			message.text = "ใช้ไม่ได้ (แรงใจไม่พอ)"
 	elif event.is_action_pressed("ui_cancel"):
 		AudioManager.play_sfx("ui_back")
 		menu_done.emit(-1)

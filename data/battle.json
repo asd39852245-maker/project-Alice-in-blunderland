@@ -8,16 +8,44 @@
  },
  "items": [
   {
+   "id": "chocolate",
+   "name": "ช็อกโกแลต",
+   "hp": 15.0,
+   "mp": 2.0,
+   "count": 2.0
+  },
+  {
+   "id": "milk_box",
+   "name": "นมกล่อง",
+   "hp": 10.0,
+   "mp": 3.0,
+   "count": 2.0
+  },
+  {
    "id": "potion",
-   "name": "ยาฟื้นพลัง",
+   "name": "ยาดม",
    "hp": 25.0,
-   "count": 4.0
+   "mp": 1.0,
+   "count": 0.0
   },
   {
    "id": "ether",
-   "name": "น้ำยามานา",
+   "name": "พลาสเตอร์",
+   "hp": 5.0,
    "mp": 4.0,
-   "count": 1.0
+   "count": 0.0
+  },
+  {
+   "id": "painkiller",
+   "name": "ยาแก้ปวด",
+   "hp": 35.0,
+   "count": 0.0
+  },
+  {
+   "id": "antidepressant",
+   "name": "ยาต้านเศร้า",
+   "mp": 6.0,
+   "count": 0.0
   }
  ],
  "weapons": {

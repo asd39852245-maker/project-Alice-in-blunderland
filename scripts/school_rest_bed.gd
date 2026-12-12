@@ -1,7 +1,7 @@
 extends "res://scripts/interactable.gd"
-## เตียงพักในห้องพยาบาล: นอนพักได้ทุกครั้ง หลังบทพูดจบจะฟื้น HP/MP เต็ม
+## เตียงพักในห้องพยาบาล: นอนพักได้ทุกครั้ง หลังบทพูดจบจะฟื้นสติ/แรงใจ (hp/mp) เต็ม
 ## ค่าสูงสุดอ่านจาก data/battle.json ("player")
-## ถ้ายาฟื้นพลังเหลือน้อยกว่า Potion Floor จะเติมให้ถึงจำนวนนี้ (กันไม่ให้สู้บอสต่อไม่ได้)
+## ถ้ายาดม (item_potion) เหลือน้อยกว่า Potion Floor จะเติมให้ถึงจำนวนนี้ (กันไม่ให้สู้บอสต่อไม่ได้)
 
 @export var potion_floor := 4
 
@@ -17,7 +17,7 @@ func interact(player: Node) -> void:
 	GameState.set_value("hp", max_hp)
 	GameState.set_value("mp", max_mp)
 	AudioManager.play_sfx("music_box_chime")
-	var potions := int(GameState.get_value("item_potion", 4))
+	var potions := int(GameState.get_value("item_potion", 0))
 	if potions < potion_floor:
 		GameState.set_value("item_potion", potion_floor)
 		AudioManager.play_sfx("item_get")
