@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=8 format=3]
+[gd_resource type="SpriteFrames" load_steps=22 format=3]
 
 [ext_resource type="Texture2D" path="res://enemy/mommy/mommy1.png" id="1"]
 [ext_resource type="Texture2D" path="res://enemy/mommy/mommy2.png" id="2"]
@@ -7,6 +7,20 @@
 [ext_resource type="Texture2D" path="res://enemy/mommy/mommy5.png" id="5"]
 [ext_resource type="Texture2D" path="res://enemy/mommy/mommy6.png" id="6"]
 [ext_resource type="Texture2D" path="res://enemy/mommy/mommy7.png" id="7"]
+[ext_resource type="Texture2D" path="res://enemy/mommy/mommy_attack_1.png" id="a1"]
+[ext_resource type="Texture2D" path="res://enemy/mommy/mommy_attack_2.png" id="a2"]
+[ext_resource type="Texture2D" path="res://enemy/mommy/mommy_attack_3.png" id="a3"]
+[ext_resource type="Texture2D" path="res://enemy/mommy/mommy_attack_4.png" id="a4"]
+[ext_resource type="Texture2D" path="res://enemy/mommy/mommy_attack_5.png" id="a5"]
+[ext_resource type="Texture2D" path="res://enemy/mommy/mommy_attack_6.png" id="a6"]
+[ext_resource type="Texture2D" path="res://enemy/mommy/mommy_attack_7.png" id="a7"]
+[ext_resource type="Texture2D" path="res://enemy/mommy/mommy_attack_8.png" id="a8"]
+[ext_resource type="Texture2D" path="res://enemy/mommy/mommy_attack_9.png" id="a9"]
+[ext_resource type="Texture2D" path="res://enemy/mommy/mommy_hurt_1.png" id="h1"]
+[ext_resource type="Texture2D" path="res://enemy/mommy/mommy_hurt_2.png" id="h2"]
+[ext_resource type="Texture2D" path="res://enemy/mommy/mommy_hurt_3.png" id="h3"]
+[ext_resource type="Texture2D" path="res://enemy/mommy/mommy_hurt_4.png" id="h4"]
+[ext_resource type="Texture2D" path="res://enemy/mommy/mommy_hurt_5.png" id="h5"]
 
 [resource]
 animations = [{
@@ -14,4 +28,14 @@ animations = [{
 "loop": true,
 "name": &"idle",
 "speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("a1")}, {"duration": 1.0, "texture": ExtResource("a2")}, {"duration": 1.0, "texture": ExtResource("a3")}, {"duration": 1.0, "texture": ExtResource("a4")}, {"duration": 1.0, "texture": ExtResource("a5")}, {"duration": 1.0, "texture": ExtResource("a6")}, {"duration": 1.0, "texture": ExtResource("a7")}, {"duration": 1.0, "texture": ExtResource("a8")}, {"duration": 1.0, "texture": ExtResource("a9")}, {"duration": 1.0, "texture": ExtResource("a9")}, {"duration": 1.0, "texture": ExtResource("a9")}],
+"loop": false,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("h1")}, {"duration": 1.0, "texture": ExtResource("h2")}, {"duration": 1.0, "texture": ExtResource("h3")}, {"duration": 1.0, "texture": ExtResource("h4")}, {"duration": 1.0, "texture": ExtResource("h5")}],
+"loop": false,
+"name": &"hurt",
+"speed": 9.0
 }]
