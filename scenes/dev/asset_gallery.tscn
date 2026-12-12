@@ -23,6 +23,15 @@
 [ext_resource type="Texture2D" path="res://assets/props/gallery/fx_glow_30.png" id="20_gl30"]
 [ext_resource type="Texture2D" path="res://assets/props/gallery/fx_glow_18.png" id="26_gl18"]
 [ext_resource type="Texture2D" path="res://assets/props/gallery/fx_glow_15.png" id="27_gl15"]
+[ext_resource type="Texture2D" path="res://assets/props/gallery/wooden_chair_back.png" id="30_chb"]
+[ext_resource type="Texture2D" path="res://assets/props/gallery/wooden_chair_left.png" id="31_chl"]
+[ext_resource type="Texture2D" path="res://assets/props/gallery/wooden_chair_right.png" id="32_chr"]
+[ext_resource type="Texture2D" path="res://assets/props/gallery/velvet_armchair_back.png" id="33_arb"]
+[ext_resource type="Texture2D" path="res://assets/props/gallery/velvet_armchair_left.png" id="34_arl"]
+[ext_resource type="Texture2D" path="res://assets/props/gallery/velvet_armchair_right.png" id="35_arr"]
+[ext_resource type="Texture2D" path="res://assets/props/gallery/old_trunk_side.png" id="36_trs"]
+[ext_resource type="Texture2D" path="res://assets/props/gallery/bookshelf_left.png" id="37_shl"]
+[ext_resource type="Texture2D" path="res://assets/props/gallery/bookshelf_right.png" id="38_shr"]
 
 [sub_resource type="RectangleShape2D" id="Shape_wall_h"]
 size = Vector2(1254, 80)
@@ -115,6 +124,60 @@ position = Vector2(920, 818)
 scale = Vector2(2, 2)
 texture = ExtResource("24_sh36")
 
+[node name="Shadow_WoodenChair_Back" type="Sprite2D" parent="Shadows"]
+texture_filter = 1
+position = Vector2(170, 616)
+scale = Vector2(2, 2)
+texture = ExtResource("24_sh36")
+
+[node name="Shadow_WoodenChair_Left" type="Sprite2D" parent="Shadows"]
+texture_filter = 1
+position = Vector2(250, 616)
+scale = Vector2(2, 2)
+texture = ExtResource("25_sh28")
+
+[node name="Shadow_WoodenChair_Right" type="Sprite2D" parent="Shadows"]
+texture_filter = 1
+position = Vector2(325, 616)
+scale = Vector2(2, 2)
+texture = ExtResource("25_sh28")
+
+[node name="Shadow_Armchair_Back" type="Sprite2D" parent="Shadows"]
+texture_filter = 1
+position = Vector2(440, 616)
+scale = Vector2(2, 2)
+texture = ExtResource("22_sh52")
+
+[node name="Shadow_Armchair_Left" type="Sprite2D" parent="Shadows"]
+texture_filter = 1
+position = Vector2(720, 616)
+scale = Vector2(2, 2)
+texture = ExtResource("23_sh40")
+
+[node name="Shadow_Armchair_Right" type="Sprite2D" parent="Shadows"]
+texture_filter = 1
+position = Vector2(810, 616)
+scale = Vector2(2, 2)
+texture = ExtResource("23_sh40")
+
+[node name="Shadow_OldTrunk_Side" type="Sprite2D" parent="Shadows"]
+texture_filter = 1
+position = Vector2(905, 616)
+scale = Vector2(2, 2)
+texture = ExtResource("24_sh36")
+
+[node name="Shadow_Bookshelf_Left" type="Sprite2D" parent="Shadows"]
+texture_filter = 1
+position = Vector2(985, 616)
+scale = Vector2(2, 2)
+texture = ExtResource("25_sh28")
+
+[node name="Shadow_Bookshelf_Right" type="Sprite2D" parent="Shadows"]
+texture_filter = 1
+position = Vector2(1055, 616)
+scale = Vector2(2, 2)
+texture = ExtResource("25_sh28")
+
 [node name="Props" type="Node2D" parent="."]
 
 [node name="Bookshelf" type="Sprite2D" parent="Props"]
@@ -130,7 +193,7 @@ player_path = NodePath("../../Player")
 [node name="Candelabra" type="Sprite2D" parent="Props"]
 z_index = -9
 texture_filter = 1
-position = Vector2(470, 348)
+position = Vector2(470, 338)
 scale = Vector2(2, 2)
 texture = ExtResource("11_can0")
 script = ExtResource("4_occ")
@@ -196,7 +259,7 @@ player_path = NodePath("../../Player")
 [node name="Candelabra2" type="Sprite2D" parent="Props"]
 z_index = -9
 texture_filter = 1
-position = Vector2(920, 750)
+position = Vector2(920, 740)
 scale = Vector2(2, 2)
 texture = ExtResource("12_can1")
 script = ExtResource("4_occ")
@@ -210,13 +273,104 @@ libraries = {
 autoplay = &"flicker"
 speed_scale = 0.85
 
+[node name="WoodenChair_Back" type="Sprite2D" parent="Props"]
+z_index = -9
+texture_filter = 1
+position = Vector2(170, 562)
+scale = Vector2(2, 2)
+texture = ExtResource("30_chb")
+script = ExtResource("4_occ")
+front_line = PackedVector2Array(89, 622, 251, 622)
+player_path = NodePath("../../Player")
+
+[node name="WoodenChair_Left" type="Sprite2D" parent="Props"]
+z_index = -9
+texture_filter = 1
+position = Vector2(250, 562)
+scale = Vector2(2, 2)
+texture = ExtResource("31_chl")
+script = ExtResource("4_occ")
+front_line = PackedVector2Array(173, 622, 327, 622)
+player_path = NodePath("../../Player")
+
+[node name="WoodenChair_Right" type="Sprite2D" parent="Props"]
+z_index = -9
+texture_filter = 1
+position = Vector2(325, 562)
+scale = Vector2(2, 2)
+texture = ExtResource("32_chr")
+script = ExtResource("4_occ")
+front_line = PackedVector2Array(248, 622, 402, 622)
+player_path = NodePath("../../Player")
+
+[node name="Armchair_Back" type="Sprite2D" parent="Props"]
+z_index = -9
+texture_filter = 1
+position = Vector2(440, 560)
+scale = Vector2(2, 2)
+texture = ExtResource("33_arb")
+script = ExtResource("4_occ")
+front_line = PackedVector2Array(343, 622, 537, 622)
+player_path = NodePath("../../Player")
+
+[node name="Armchair_Left" type="Sprite2D" parent="Props"]
+z_index = -9
+texture_filter = 1
+position = Vector2(720, 560)
+scale = Vector2(2, 2)
+texture = ExtResource("34_arl")
+script = ExtResource("4_occ")
+front_line = PackedVector2Array(634, 622, 806, 622)
+player_path = NodePath("../../Player")
+
+[node name="Armchair_Right" type="Sprite2D" parent="Props"]
+z_index = -9
+texture_filter = 1
+position = Vector2(810, 560)
+scale = Vector2(2, 2)
+texture = ExtResource("35_arr")
+script = ExtResource("4_occ")
+front_line = PackedVector2Array(724, 622, 896, 622)
+player_path = NodePath("../../Player")
+
+[node name="OldTrunk_Side" type="Sprite2D" parent="Props"]
+z_index = -9
+texture_filter = 1
+position = Vector2(905, 568)
+scale = Vector2(2, 2)
+texture = ExtResource("36_trs")
+script = ExtResource("4_occ")
+front_line = PackedVector2Array(824, 622, 986, 622)
+player_path = NodePath("../../Player")
+
+[node name="Bookshelf_Left" type="Sprite2D" parent="Props"]
+z_index = -9
+texture_filter = 1
+position = Vector2(985, 540)
+scale = Vector2(2, 2)
+texture = ExtResource("37_shl")
+script = ExtResource("4_occ")
+front_line = PackedVector2Array(915, 622, 1055, 622)
+player_path = NodePath("../../Player")
+
+[node name="Bookshelf_Right" type="Sprite2D" parent="Props"]
+z_index = -9
+texture_filter = 1
+position = Vector2(1055, 540)
+scale = Vector2(2, 2)
+texture = ExtResource("38_shr")
+script = ExtResource("4_occ")
+front_line = PackedVector2Array(985, 622, 1125, 622)
+player_path = NodePath("../../Player")
+
 [node name="Glows" type="Node2D" parent="."]
 z_index = 3
 
 [node name="Glow_Candelabra" type="Sprite2D" parent="Glows"]
+modulate = Color(1, 1, 1, 0.75)
 material = SubResource("Mat_add")
 texture_filter = 1
-position = Vector2(470, 290)
+position = Vector2(470, 268)
 scale = Vector2(2, 2)
 texture = ExtResource("20_gl30")
 
@@ -258,7 +412,7 @@ texture = ExtResource("26_gl18")
 [node name="Glow_Candelabra2" type="Sprite2D" parent="Glows"]
 material = SubResource("Mat_add")
 texture_filter = 1
-position = Vector2(920, 692)
+position = Vector2(920, 670)
 scale = Vector2(2, 2)
 texture = ExtResource("20_gl30")
 
@@ -288,6 +442,33 @@ polygon = PackedVector2Array(752, 796, 800, 796, 800, 822, 752, 822)
 [node name="Candelabra2_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
 polygon = PackedVector2Array(900, 804, 940, 804, 940, 822, 900, 822)
 
+[node name="WoodenChair_Back_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(146, 594, 194, 594, 194, 622, 146, 622)
+
+[node name="WoodenChair_Left_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(230, 594, 270, 594, 270, 622, 230, 622)
+
+[node name="WoodenChair_Right_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(305, 594, 345, 594, 345, 622, 305, 622)
+
+[node name="Armchair_Back_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(400, 594, 480, 594, 480, 622, 400, 622)
+
+[node name="Armchair_Left_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(690, 594, 750, 594, 750, 622, 690, 622)
+
+[node name="Armchair_Right_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(780, 594, 840, 594, 840, 622, 780, 622)
+
+[node name="OldTrunk_Side_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(877, 597, 933, 597, 933, 622, 877, 622)
+
+[node name="Bookshelf_Left_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(967, 594, 1003, 594, 1003, 622, 967, 622)
+
+[node name="Bookshelf_Right_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(1037, 594, 1073, 594, 1073, 622, 1037, 622)
+
 [node name="Walls" type="StaticBody2D" parent="."]
 
 [node name="Wall_Top" type="CollisionShape2D" parent="Walls"]
@@ -313,7 +494,7 @@ position = Vector2(628, 1000)
 
 [node name="Gloom" type="Node2D" parent="."]
 script = ExtResource("5_gloom")
-light_positions = PackedVector2Array(470, 290, 266, 276, 192, 158, 424, 158, 828, 158, 1060, 158, 640, 520, 920, 692)
+light_positions = PackedVector2Array(470, 268, 266, 276, 192, 158, 424, 158, 828, 158, 1060, 158, 640, 520, 920, 670)
 light_colors = PackedColorArray(1, 0.68, 0.38, 1, 1, 0.68, 0.38, 1, 1, 0.68, 0.38, 1, 1, 0.68, 0.38, 1, 1, 0.68, 0.38, 1, 1, 0.68, 0.38, 1, 0.55, 0.65, 1, 1, 1, 0.68, 0.38, 1)
 light_energy = 0.5
 dust_area = Rect2(130, 380, 1000, 740)
