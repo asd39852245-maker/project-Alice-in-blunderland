@@ -1,26 +1,24 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/maps/style_lab.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/maps/style_lab_r10.png" id="1_bg"]
 [ext_resource type="Script" path="res://scripts/room_base.gd" id="2_room"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
 [ext_resource type="Script" path="res://scripts/occluder.gd" id="4_occ"]
 [ext_resource type="Script" path="res://scripts/gloom.gd" id="5_gloom"]
-[ext_resource type="Texture2D" path="res://assets/props/style_lab/reading_table_f0.png" id="10_tb0"]
-[ext_resource type="Texture2D" path="res://assets/props/style_lab/reading_table_f1.png" id="11_tb1"]
-[ext_resource type="Texture2D" path="res://assets/props/style_lab/reading_table_f2.png" id="12_tb2"]
-[ext_resource type="Texture2D" path="res://assets/props/style_lab/angel_statue.png" id="13_angel"]
-[ext_resource type="Texture2D" path="res://assets/props/style_lab/globe.png" id="14_globe"]
-[ext_resource type="Texture2D" path="res://assets/props/style_lab/book_stack_a.png" id="15_bka"]
-[ext_resource type="Texture2D" path="res://assets/props/style_lab/book_stack_b.png" id="16_bkb"]
-[ext_resource type="Texture2D" path="res://assets/props/style_lab/grin_glow.png" id="17_grin"]
-[ext_resource type="Texture2D" path="res://assets/props/style_lab/shadow_table.png" id="18_shtb"]
-[ext_resource type="Texture2D" path="res://assets/props/style_lab/shadow_plinth.png" id="19_shpl"]
-[ext_resource type="Texture2D" path="res://assets/props/style_lab/shadow_small.png" id="20_shsm"]
-[ext_resource type="Texture2D" path="res://assets/props/gallery/candelabra_f0.png" id="21_can0"]
-[ext_resource type="Texture2D" path="res://assets/props/gallery/candelabra_f1.png" id="22_can1"]
-[ext_resource type="Texture2D" path="res://assets/props/gallery/candelabra_f2.png" id="23_can2"]
-[ext_resource type="Texture2D" path="res://assets/props/gallery/wooden_chair.png" id="24_chf"]
-[ext_resource type="Texture2D" path="res://assets/props/gallery/wooden_chair_back.png" id="25_chb"]
+[ext_resource type="Texture2D" path="res://assets/props/style_lab/r10/reading_desk_f0.png" id="10_dk0"]
+[ext_resource type="Texture2D" path="res://assets/props/style_lab/r10/reading_desk_f1.png" id="11_dk1"]
+[ext_resource type="Texture2D" path="res://assets/props/style_lab/r10/reading_desk_f2.png" id="12_dk2"]
+[ext_resource type="Texture2D" path="res://assets/props/style_lab/r10/candelabra_f0.png" id="13_cn0"]
+[ext_resource type="Texture2D" path="res://assets/props/style_lab/r10/candelabra_f1.png" id="14_cn1"]
+[ext_resource type="Texture2D" path="res://assets/props/style_lab/r10/candelabra_f2.png" id="15_cn2"]
+[ext_resource type="Texture2D" path="res://assets/props/style_lab/r10/reading_chair_l.png" id="16_chl"]
+[ext_resource type="Texture2D" path="res://assets/props/style_lab/r10/reading_chair_r.png" id="17_chr"]
+[ext_resource type="Texture2D" path="res://assets/props/style_lab/r10/mourning_statue.png" id="18_stat"]
+[ext_resource type="Texture2D" path="res://assets/props/style_lab/r10/scratched_portrait.png" id="19_port"]
+[ext_resource type="Texture2D" path="res://assets/props/style_lab/r10/globe.png" id="20_globe"]
+[ext_resource type="Texture2D" path="res://assets/props/style_lab/r10/book_stack.png" id="21_books"]
+[ext_resource type="Texture2D" path="res://assets/props/style_lab/r10/book_stack_b.png" id="22_booksb"]
+[ext_resource type="Texture2D" path="res://assets/props/style_lab/r10/side_table.png" id="23_table"]
 [ext_resource type="Texture2D" path="res://assets/props/gallery/fx_glow_30.png" id="26_gl30"]
 [ext_resource type="Texture2D" path="res://assets/props/gallery/fx_glow_18.png" id="27_gl18"]
 [ext_resource type="Texture2D" path="res://assets/props/gallery/fx_glow_15.png" id="28_gl15"]
@@ -45,7 +43,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.15, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [ExtResource("21_can0"), ExtResource("22_can1"), ExtResource("23_can2")]
+"values": [ExtResource("13_cn0"), ExtResource("14_cn1"), ExtResource("15_cn2")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimLib_candle"]
@@ -53,7 +51,7 @@ _data = {
 &"flicker": SubResource("Anim_candle")
 }
 
-[sub_resource type="Animation" id="Anim_table"]
+[sub_resource type="Animation" id="Anim_desk"]
 resource_name = "flicker"
 length = 0.5
 loop_mode = 1
@@ -67,34 +65,12 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.17, 0.34),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [ExtResource("10_tb0"), ExtResource("11_tb1"), ExtResource("12_tb2")]
+"values": [ExtResource("10_dk0"), ExtResource("11_dk1"), ExtResource("12_dk2")]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimLib_table"]
+[sub_resource type="AnimationLibrary" id="AnimLib_desk"]
 _data = {
-&"flicker": SubResource("Anim_table")
-}
-
-[sub_resource type="Animation" id="Anim_grin"]
-resource_name = "pulse"
-length = 3.2
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.6, 3.2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0.35), Color(1, 1, 1, 0.75), Color(1, 1, 1, 0.35)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimLib_grin"]
-_data = {
-&"pulse": SubResource("Anim_grin")
+&"flicker": SubResource("Anim_desk")
 }
 
 [sub_resource type="CanvasItemMaterial" id="Mat_add"]
@@ -109,255 +85,204 @@ texture_filter = 1
 texture = ExtResource("1_bg")
 centered = false
 
-[node name="Shadows" type="Node2D" parent="."]
+[node name="Decor" type="Node2D" parent="."]
 z_index = -9
 
-[node name="Shadow_ChairFar" type="Sprite2D" parent="Shadows"]
+[node name="ScratchedPortrait" type="Sprite2D" parent="Decor"]
 texture_filter = 1
-position = Vector2(627, 740)
-scale = Vector2(2, 2)
-texture = ExtResource("20_shsm")
-
-[node name="Shadow_ReadingTable" type="Sprite2D" parent="Shadows"]
-texture_filter = 1
-position = Vector2(627, 822)
-scale = Vector2(2, 2)
-texture = ExtResource("18_shtb")
-
-[node name="Shadow_ChairNear" type="Sprite2D" parent="Shadows"]
-texture_filter = 1
-position = Vector2(680, 876)
-scale = Vector2(2, 2)
-texture = ExtResource("20_shsm")
-
-[node name="Shadow_Candelabra" type="Sprite2D" parent="Shadows"]
-texture_filter = 1
-position = Vector2(410, 796)
-scale = Vector2(2, 2)
-texture = ExtResource("20_shsm")
-
-[node name="Shadow_Candelabra2" type="Sprite2D" parent="Shadows"]
-texture_filter = 1
-position = Vector2(842, 796)
-scale = Vector2(2, 2)
-texture = ExtResource("20_shsm")
-
-[node name="Shadow_AngelStatue" type="Sprite2D" parent="Shadows"]
-texture_filter = 1
-position = Vector2(220, 594)
-scale = Vector2(2, 2)
-texture = ExtResource("19_shpl")
-
-[node name="Shadow_Globe" type="Sprite2D" parent="Shadows"]
-texture_filter = 1
-position = Vector2(1040, 596)
-scale = Vector2(2, 2)
-texture = ExtResource("20_shsm")
+position = Vector2(410, 158)
+texture = ExtResource("19_port")
 
 [node name="Props" type="Node2D" parent="."]
 
-[node name="ChairFar" type="Sprite2D" parent="Props"]
+[node name="CandelabraL" type="Sprite2D" parent="Props"]
 z_index = -9
 texture_filter = 1
-position = Vector2(627, 686)
-scale = Vector2(2, 2)
-texture = ExtResource("24_chf")
+position = Vector2(476, 382)
+texture = ExtResource("13_cn0")
 script = ExtResource("4_occ")
-front_line = PackedVector2Array(546, 744, 708, 744)
+front_line = PackedVector2Array(388, 446, 564, 446)
 player_path = NodePath("../../Player")
 
-[node name="ReadingTable" type="Sprite2D" parent="Props"]
-z_index = -9
-texture_filter = 1
-position = Vector2(627, 768)
-scale = Vector2(2, 2)
-texture = ExtResource("10_tb0")
-script = ExtResource("4_occ")
-front_line = PackedVector2Array(497, 830, 757, 830)
-player_path = NodePath("../../Player")
-
-[node name="Flicker" type="AnimationPlayer" parent="Props/ReadingTable"]
-libraries = {
-&"": SubResource("AnimLib_table")
-}
-autoplay = &"flicker"
-
-[node name="ChairNear" type="Sprite2D" parent="Props"]
-z_index = -9
-texture_filter = 1
-position = Vector2(680, 822)
-scale = Vector2(2, 2)
-texture = ExtResource("25_chb")
-script = ExtResource("4_occ")
-front_line = PackedVector2Array(497, 880, 761, 880)
-player_path = NodePath("../../Player")
-
-[node name="Candelabra" type="Sprite2D" parent="Props"]
-z_index = -9
-texture_filter = 1
-position = Vector2(410, 718)
-scale = Vector2(2, 2)
-texture = ExtResource("21_can0")
-script = ExtResource("4_occ")
-front_line = PackedVector2Array(323, 800, 497, 800)
-player_path = NodePath("../../Player")
-
-[node name="Flicker" type="AnimationPlayer" parent="Props/Candelabra"]
+[node name="Flicker" type="AnimationPlayer" parent="Props/CandelabraL"]
 libraries = {
 &"": SubResource("AnimLib_candle")
 }
 autoplay = &"flicker"
 
-[node name="Candelabra2" type="Sprite2D" parent="Props"]
+[node name="CandelabraR" type="Sprite2D" parent="Props"]
 z_index = -9
 texture_filter = 1
-position = Vector2(842, 718)
-scale = Vector2(2, 2)
-texture = ExtResource("22_can1")
+position = Vector2(778, 382)
+texture = ExtResource("14_cn1")
 script = ExtResource("4_occ")
-front_line = PackedVector2Array(755, 800, 929, 800)
+front_line = PackedVector2Array(690, 446, 866, 446)
 player_path = NodePath("../../Player")
 
-[node name="Flicker" type="AnimationPlayer" parent="Props/Candelabra2"]
+[node name="Flicker" type="AnimationPlayer" parent="Props/CandelabraR"]
 libraries = {
 &"": SubResource("AnimLib_candle")
 }
 autoplay = &"flicker"
 speed_scale = 0.85
 
-[node name="AngelStatue" type="Sprite2D" parent="Props"]
+[node name="BooksShelf" type="Sprite2D" parent="Props"]
 z_index = -9
 texture_filter = 1
-position = Vector2(220, 504)
-scale = Vector2(2, 2)
-texture = ExtResource("13_angel")
+position = Vector2(250, 434)
+texture = ExtResource("21_books")
 script = ExtResource("4_occ")
-front_line = PackedVector2Array(122, 600, 318, 600)
+front_line = PackedVector2Array(164, 448, 336, 448)
 player_path = NodePath("../../Player")
 
 [node name="Globe" type="Sprite2D" parent="Props"]
 z_index = -9
 texture_filter = 1
-position = Vector2(1040, 554)
-scale = Vector2(2, 2)
-texture = ExtResource("14_globe")
+position = Vector2(1070, 1065)
+texture = ExtResource("20_globe")
 script = ExtResource("4_occ")
-front_line = PackedVector2Array(962, 600, 1118, 600)
+front_line = PackedVector2Array(982, 1100, 1158, 1100)
 player_path = NodePath("../../Player")
 
-[node name="BookStackB" type="Sprite2D" parent="Props"]
+[node name="BooksGlobe" type="Sprite2D" parent="Props"]
 z_index = -9
 texture_filter = 1
-position = Vector2(976, 584)
-scale = Vector2(2, 2)
-texture = ExtResource("16_bkb")
+position = Vector2(1122, 1089)
+texture = ExtResource("22_booksb")
 script = ExtResource("4_occ")
-front_line = PackedVector2Array(900, 610, 1052, 610)
+front_line = PackedVector2Array(1036, 1104, 1208, 1104)
 player_path = NodePath("../../Player")
 
-[node name="BookStackA" type="Sprite2D" parent="Props"]
+[node name="ChairLeft" type="Sprite2D" parent="Props"]
 z_index = -9
 texture_filter = 1
-position = Vector2(330, 922)
-scale = Vector2(2, 2)
-texture = ExtResource("15_bka")
+position = Vector2(528, 708)
+texture = ExtResource("17_chr")
 script = ExtResource("4_occ")
-front_line = PackedVector2Array(254, 940, 406, 940)
+front_line = PackedVector2Array(430, 760, 626, 760)
+player_path = NodePath("../../Player")
+
+[node name="ReadingDesk" type="Sprite2D" parent="Props"]
+z_index = -9
+texture_filter = 1
+position = Vector2(627, 715)
+texture = ExtResource("10_dk0")
+script = ExtResource("4_occ")
+front_line = PackedVector2Array(497, 764, 757, 764)
+player_path = NodePath("../../Player")
+
+[node name="Flicker" type="AnimationPlayer" parent="Props/ReadingDesk"]
+libraries = {
+&"": SubResource("AnimLib_desk")
+}
+autoplay = &"flicker"
+
+[node name="ChairRight" type="Sprite2D" parent="Props"]
+z_index = -9
+texture_filter = 1
+position = Vector2(726, 708)
+texture = ExtResource("16_chl")
+script = ExtResource("4_occ")
+front_line = PackedVector2Array(628, 760, 824, 760)
+player_path = NodePath("../../Player")
+
+[node name="MourningStatue" type="Sprite2D" parent="Props"]
+z_index = -9
+texture_filter = 1
+position = Vector2(190, 1039)
+texture = ExtResource("18_stat")
+script = ExtResource("4_occ")
+front_line = PackedVector2Array(92, 1104, 288, 1104)
+player_path = NodePath("../../Player")
+
+[node name="SideTable" type="Sprite2D" parent="Props"]
+z_index = -9
+texture_filter = 1
+position = Vector2(262, 1063)
+texture = ExtResource("23_table")
+script = ExtResource("4_occ")
+front_line = PackedVector2Array(172, 1100, 352, 1100)
 player_path = NodePath("../../Player")
 
 [node name="Glows" type="Node2D" parent="."]
 z_index = 3
 
-[node name="Glow_Candelabra" type="Sprite2D" parent="Glows"]
-modulate = Color(1, 1, 1, 0.5)
+[node name="Glow_CandelabraL" type="Sprite2D" parent="Glows"]
+modulate = Color(1, 1, 1, 0.45)
 material = SubResource("Mat_add")
 texture_filter = 1
-position = Vector2(410, 648)
-scale = Vector2(2, 2)
+position = Vector2(476, 330)
 texture = ExtResource("26_gl30")
 
-[node name="Glow_Candelabra2" type="Sprite2D" parent="Glows"]
-modulate = Color(1, 1, 1, 0.5)
+[node name="Glow_CandelabraR" type="Sprite2D" parent="Glows"]
+modulate = Color(1, 1, 1, 0.45)
 material = SubResource("Mat_add")
 texture_filter = 1
-position = Vector2(842, 648)
-scale = Vector2(2, 2)
+position = Vector2(778, 330)
 texture = ExtResource("26_gl30")
 
-[node name="Glow_TableCandle" type="Sprite2D" parent="Glows"]
+[node name="Glow_DeskCandle" type="Sprite2D" parent="Glows"]
 modulate = Color(1, 1, 1, 0.35)
 material = SubResource("Mat_add")
 texture_filter = 1
-position = Vector2(669, 724)
+position = Vector2(669, 683)
+texture = ExtResource("27_gl18")
+
+[node name="Glow_SconceL" type="Sprite2D" parent="Glows"]
+modulate = Color(1, 1, 1, 0.7)
+material = SubResource("Mat_add")
+texture_filter = 1
+position = Vector2(331, 166)
 scale = Vector2(2, 2)
 texture = ExtResource("27_gl18")
 
-[node name="Glow_Sconce1" type="Sprite2D" parent="Glows"]
+[node name="Glow_SconceR" type="Sprite2D" parent="Glows"]
+modulate = Color(1, 1, 1, 0.7)
 material = SubResource("Mat_add")
 texture_filter = 1
-position = Vector2(368, 164)
-scale = Vector2(2, 2)
-texture = ExtResource("27_gl18")
-
-[node name="Glow_Sconce2" type="Sprite2D" parent="Glows"]
-material = SubResource("Mat_add")
-texture_filter = 1
-position = Vector2(886, 164)
+position = Vector2(925, 166)
 scale = Vector2(2, 2)
 texture = ExtResource("27_gl18")
 
 [node name="Glow_ShelfCandle" type="Sprite2D" parent="Glows"]
+modulate = Color(1, 1, 1, 0.7)
 material = SubResource("Mat_add")
 texture_filter = 1
-position = Vector2(990, 132)
+position = Vector2(1000, 112)
 scale = Vector2(2, 2)
 texture = ExtResource("28_gl15")
 
-[node name="Glow_Grin" type="Sprite2D" parent="Glows"]
-modulate = Color(1, 1, 1, 0.35)
-material = SubResource("Mat_add")
-texture_filter = 1
-position = Vector2(442, 196)
-scale = Vector2(2, 2)
-texture = ExtResource("17_grin")
-
-[node name="Pulse" type="AnimationPlayer" parent="Glows/Glow_Grin"]
-libraries = {
-&"": SubResource("AnimLib_grin")
-}
-autoplay = &"pulse"
-
 [node name="PropBodies" type="StaticBody2D" parent="."]
 
-[node name="ChairFar_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(600, 726, 654, 726, 654, 744, 600, 744)
+[node name="CandelabraL_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(466, 438, 486, 438, 486, 446, 466, 446)
 
-[node name="ReadingTable_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(551, 800, 703, 800, 703, 830, 551, 830)
+[node name="CandelabraR_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(768, 438, 788, 438, 788, 446, 768, 446)
 
-[node name="ChairNear_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(655, 856, 705, 856, 705, 880, 655, 880)
-
-[node name="Candelabra_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(390, 782, 430, 782, 430, 800, 390, 800)
-
-[node name="Candelabra2_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(822, 782, 862, 782, 862, 800, 822, 800)
-
-[node name="AngelStatue_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(184, 570, 256, 570, 256, 600, 184, 600)
+[node name="BooksShelf_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(234, 440, 266, 440, 266, 448, 234, 448)
 
 [node name="Globe_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(1016, 584, 1064, 584, 1064, 600, 1016, 600)
+polygon = PackedVector2Array(1054, 1090, 1100, 1090, 1100, 1100, 1054, 1100)
 
-[node name="BookStackB_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(954, 596, 998, 596, 998, 610, 954, 610)
+[node name="BooksGlobe_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(1100, 1096, 1139, 1096, 1139, 1104, 1100, 1104)
 
-[node name="BookStackA_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(308, 928, 352, 928, 352, 940, 308, 940)
+[node name="ChairLeft_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(506, 746, 552, 746, 552, 760, 506, 760)
 
-[node name="FloorHole_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(140, 1064, 188, 1040, 236, 1064, 188, 1088)
+[node name="ReadingDesk_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(569, 748, 685, 748, 685, 764, 569, 764)
+
+[node name="ChairRight_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(702, 746, 748, 746, 748, 760, 702, 760)
+
+[node name="MourningStatue_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(164, 1086, 216, 1086, 216, 1104, 164, 1104)
+
+[node name="SideTable_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(244, 1092, 280, 1092, 280, 1100, 244, 1100)
 
 [node name="Walls" type="StaticBody2D" parent="."]
 
@@ -384,8 +309,8 @@ position = Vector2(627, 1060)
 
 [node name="Gloom" type="Node2D" parent="."]
 script = ExtResource("5_gloom")
-light_positions = PackedVector2Array(410, 648, 842, 648, 669, 724, 368, 164, 886, 164, 990, 132, 640, 520, 442, 196)
-light_colors = PackedColorArray(0.8, 0.54, 0.3, 1, 0.8, 0.54, 0.3, 1, 0.55, 0.38, 0.22, 1, 1, 0.68, 0.38, 1, 1, 0.68, 0.38, 1, 1, 0.68, 0.38, 1, 0.55, 0.65, 1, 1, 0.5, 0.9, 0.55, 1)
+light_positions = PackedVector2Array(476, 330, 778, 330, 669, 683, 331, 166, 925, 166, 1000, 112, 627, 240)
+light_colors = PackedColorArray(0.8, 0.54, 0.3, 1, 0.8, 0.54, 0.3, 1, 0.6, 0.4, 0.22, 1, 1, 0.68, 0.38, 1, 1, 0.68, 0.38, 1, 0.9, 0.62, 0.34, 1, 0.55, 0.65, 1, 1)
 light_energy = 0.5
 dust_area = Rect2(90, 360, 1080, 760)
 
