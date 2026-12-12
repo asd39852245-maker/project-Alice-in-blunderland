@@ -537,7 +537,7 @@ func _show_detail() -> void:
 		_use_button.disabled = true
 		return
 	var info: Dictionary = _items_db[_selected_id]
-	_detail_icon.add_child(_make_icon(str(info.get("icon", "")), _selected_id, Vector2(58, 58)))
+	_detail_icon.add_child(_make_icon(str(info.get("icon", "")), _selected_id, Vector2(64, 64)))
 	_detail_name.text = str(info.get("name", _selected_id))
 	var category := str(info.get("category", ""))
 	if category == "weapon":
@@ -777,7 +777,8 @@ func _icon_frame_style() -> StyleBoxFlat:
 	style.border_color = C_GOLD_DIM
 	style.shadow_color = Color(0.96, 0.72, 0.25, 0.18)
 	style.shadow_size = 8
-	style.set_content_margin_all(8)
+	# รูป 64px + ขอบใน 5 = กรอบ 74 เท่าเดิม คำอธิบายจะได้ไม่ถูกดันจนต้องเลื่อน
+	style.set_content_margin_all(5)
 	return style
 
 func _pill_style() -> StyleBoxFlat:
