@@ -45,6 +45,9 @@ position = Vector2(702, 780)
 [node name="Spawn_FromEast" type="Marker2D" parent="Spawns"]
 position = Vector2(1060, 690)
 
+[node name="Spawn_FromNorth" type="Marker2D" parent="Spawns"]
+position = Vector2(700, 380)
+
 [node name="Boundary" type="StaticBody2D" parent="." unique_id=1404698593]
 
 [node name="Wall_N" type="CollisionPolygon2D" parent="Boundary" unique_id=394462210]
@@ -81,6 +84,7 @@ position = Vector2(700, 255)
 script = ExtResource("2_mw4wq")
 door_id = "north"
 door_name = "ประตูทิศเหนือ"
+destination = "res://scenes/minigame/tea_duel.tscn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Door_North" unique_id=1028915784]
 shape = SubResource("Shape_door_n")

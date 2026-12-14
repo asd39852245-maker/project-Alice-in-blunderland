@@ -154,14 +154,14 @@
    "id": "hook_north_arc",
    "category": "main",
    "order": 6,
-   "title": "ปริศนาทิศเหนือ (ยังไม่เปิด)",
-   "description": "เส้นทางหลังประตูทิศเหนือกำลังรอการสำรวจ",
-   "summary_completed": "",
+   "title": "งานเลี้ยงน้ำชาทิศเหนือ",
+   "description": "หลังประตูทิศเหนือ The boy ที่ไม่มีผ้าปิดตารอดวลน้ำชาอยู่ ทำให้หน้ากากของเขาแตกเพื่อเอากุญแจ",
+   "summary_completed": "หน้ากากของ The boy ตัวปลอมแตกแล้ว อลิซได้กุญแจมาหนึ่งดอก",
    "unlock": {"value_contains": {"key": "opened_doors", "item": "north"}},
    "objectives": [
     {
      "id": "north_placeholder",
-     "text": "สำรวจพื้นที่หลังประตูทิศเหนือ",
+     "text": "ชนะดวลน้ำชากับ The boy ตัวปลอม",
      "check": {"flag": "north_arc_cleared"}
     }
    ]

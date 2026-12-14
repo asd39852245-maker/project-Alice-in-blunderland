@@ -63,6 +63,7 @@
 		"res://scenes/rooms/school_classroom.tscn": "vacant",
 		"res://scenes/rooms/school_courtyard.tscn": "vacant",
 		"res://scenes/rooms/school_infirmary.tscn": "checker",
-		"res://scenes/rooms/school_auditorium.tscn": "parlor"
+		"res://scenes/rooms/school_auditorium.tscn": "parlor",
+		"res://scenes/minigame/tea_duel.tscn": "parlor"
 	}
 }
