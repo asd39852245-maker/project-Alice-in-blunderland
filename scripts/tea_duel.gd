@@ -150,6 +150,19 @@ func _pic(name: String, pos: Vector2, parent: Node = self) -> TextureRect:
 	parent.add_child(t)
 	return t
 
+## Size the speech bubble to the wrapped text. The label's height is set from its
+## own line count at the fixed 216px width, so a line that wraps grows the bubble
+## instead of spilling past its bottom edge.
+func _fit_bubble() -> void:
+	_speech.size.x = 216.0
+	var lines := maxi(_speech.get_line_count(), 1)
+	var h := lines * _speech.get_line_height() + (lines - 1) * _speech.get_theme_constant("line_spacing")
+	_speech.custom_minimum_size = Vector2(216, h)
+	_bubble.size = Vector2.ZERO
+	_bubble.reset_size()
+	_tail.visible = _bubble.visible
+	_tail.position = _bubble.position + Vector2(14, _bubble.size.y - 3)
+
 func _panel(style: StyleBox, pos: Vector2, psize: Vector2, parent: Node = self) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.position = pos
@@ -284,13 +297,18 @@ func _build() -> void:
 	add_child(_round_label)
 
 	# speech bubble next to his head
-	_bubble = _panel(_nine("bubble", 14, 10), Vector2(560, 18), Vector2(240, 0))
+	# Thai fonts keep room above the line for upper vowels, so the text needs less
+	# padding on top and more below to look centred (and descenders stay inside)
+	var bub := _nine("bubble", 14, 12)
+	bub.content_margin_top = 6
+	bub.content_margin_bottom = 12
+	_bubble = _panel(bub, Vector2(560, 18), Vector2(240, 0))
 	_speech = _label("", 13, PAPER_INK, false)
 	_speech.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_speech.custom_minimum_size = Vector2(216, 0)
 	_bubble.add_child(_speech)
-	_tail = _pic("bubble_tail", Vector2(548, 40))
-	_tail.flip_h = true
+	# tail under the bubble's lower-left corner, pointing down-left at his face
+	_tail = _pic("bubble_tail", Vector2(574, 40))
 
 	# clock-rule timer under the mantel clock
 	_clock = _label("", 18, Color(1.0, 0.45, 0.42))
@@ -501,9 +519,7 @@ func _refresh() -> void:
 
 	_speech.text = game.boy_line
 	_bubble.visible = game.boy_line != "" and game.phase != "over"
-	_bubble.reset_size()
-	_tail.visible = _bubble.visible
-	_tail.position = _bubble.position + Vector2(-12, _bubble.size.y - 24)
+	_fit_bubble()
 
 	for s in game.log_lines:
 		_log_all.append(s)
