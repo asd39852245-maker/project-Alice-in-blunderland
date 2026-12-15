@@ -301,7 +301,7 @@ func _build_ui() -> void:
 	right.add_theme_stylebox_override("panel", _well_style())
 	columns.add_child(right)
 	_details = VBoxContainer.new()
-	_details.add_theme_constant_override("separation", 4)
+	_details.add_theme_constant_override("separation", 2)
 	right.add_child(_details)
 	var bars := HBoxContainer.new()
 	bars.add_theme_constant_override("separation", 14)
@@ -331,7 +331,7 @@ func _build_ui() -> void:
 	sep_line.color = Color(C_GOLD_DIM, 0.45)
 	sep_line.thickness = 1
 	separator.add_theme_stylebox_override("separator", sep_line)
-	separator.add_theme_constant_override("separation", 6)
+	separator.add_theme_constant_override("separation", 2)
 	_details.add_child(separator)
 	# รูปไอเท็มอยู่ในกรอบกลมขอบทอง
 	var icon_frame := PanelContainer.new()
@@ -365,18 +365,19 @@ func _build_ui() -> void:
 	_detail_desc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_detail_desc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_detail_desc.add_theme_color_override("font_color", C_TEXT)
-	_detail_desc.add_theme_font_size_override("font_size", 15)
-	_detail_desc.add_theme_constant_override("line_spacing", 1)
+	_detail_desc.add_theme_font_size_override("font_size", 14)
+	# ฟอนต์ไทยของเกมสูงกว่าเดิม บีบบรรทัดให้คำอธิบายยาวสุด 3 บรรทัดอยู่ครบในกรอบ ไม่มีบรรทัดโดนตัดครึ่ง
+	_detail_desc.add_theme_constant_override("line_spacing", -3)
 	desc_scroll.add_child(_detail_desc)
 	_detail_usage = Label.new()
 	_detail_usage.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_detail_usage.add_theme_color_override("font_color", C_SUB)
-	_detail_usage.add_theme_font_size_override("font_size", 13)
+	_detail_usage.add_theme_font_size_override("font_size", 12)
 	_detail_usage.add_theme_stylebox_override("normal", _note_style())
 	_details.add_child(_detail_usage)
 	_use_button = Button.new()
 	_use_button.text = "ใช้ไอเท็ม"
-	_use_button.custom_minimum_size.y = 36
+	_use_button.custom_minimum_size.y = 32
 	_use_button.pressed.connect(_use_selected)
 	_style_use_button(_use_button)
 	_details.add_child(_use_button)

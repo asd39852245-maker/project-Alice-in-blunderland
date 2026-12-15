@@ -22,6 +22,8 @@ var _toast_label: Label
 var _toast_tween: Tween
 var _toast_queue: Array[Dictionary] = []
 var _draining_toasts := false
+var _autosave_note: Label
+var _autosave_tween: Tween
 
 @onready var row: HBoxContainer = $Margin/Row
 @onready var save_area: Control = $SaveArea
@@ -46,6 +48,8 @@ func _ready() -> void:
 	_build_backpack_button()
 	_build_tracker()
 	_build_toast()
+	_build_autosave_note()
+	SaveManager.autosaved.connect(_show_autosave_note)
 	call_deferred("_connect_quest_manager")
 	get_tree().scene_changed.connect(_update_visibility)
 	_refresh()
@@ -157,11 +161,49 @@ func _build_toast() -> void:
 	_toast_label.add_theme_font_size_override("font_size", 15)
 	_toast.add_child(_toast_label)
 
+## ข้อความเล็กมุมขวาล่าง ขึ้นสั้น ๆ หลังออโต้เซฟ
+func _build_autosave_note() -> void:
+	_autosave_note = Label.new()
+	_autosave_note.name = "AutosaveNote"
+	_autosave_note.text = "✦ บันทึกอัตโนมัติแล้ว"
+	_autosave_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_autosave_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_autosave_note.add_theme_color_override("font_color", Color(0.98, 0.82, 0.42))
+	_autosave_note.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.09, 1))
+	_autosave_note.add_theme_constant_override("outline_size", 4)
+	_autosave_note.add_theme_font_size_override("font_size", 14)
+	_autosave_note.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	_autosave_note.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_autosave_note.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_autosave_note.offset_right = -14
+	_autosave_note.offset_bottom = -10
+	_autosave_note.modulate.a = 0.0
+	_autosave_note.hide()
+	_toast_layer.add_child(_autosave_note)
+
+func _show_autosave_note() -> void:
+	if not _in_gameplay():
+		return
+	if _autosave_tween:
+		_autosave_tween.kill()
+	_autosave_note.show()
+	_autosave_note.modulate.a = 0.0
+	_autosave_tween = create_tween()
+	_autosave_tween.tween_property(_autosave_note, "modulate:a", 1.0, 0.25)
+	_autosave_tween.tween_interval(1.6)
+	_autosave_tween.tween_property(_autosave_note, "modulate:a", 0.0, 0.4)
+	_autosave_tween.tween_callback(_autosave_note.hide)
+
 func _tracker_style(hovered: bool = false) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.06, 0.045, 0.11, 0.94) if not hovered else Color(0.15, 0.11, 0.22, 0.98)
 	style.set_border_width_all(2)
 	style.border_color = Color(0.72, 0.55, 0.27, 0.95)
+	# เว้นขอบในให้ตัวหนังสือไม่ชิดเส้นกรอบ
+	style.content_margin_left = 8
+	style.content_margin_right = 8
+	style.content_margin_top = 2
+	style.content_margin_bottom = 2
 	return style
 
 func _in_gameplay() -> bool:

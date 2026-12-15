@@ -65,6 +65,8 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/normal_font_size = 18
 text = "ข้อความ"
+fit_content = true
+visible_characters_behavior = 1
 
 [node name="Options" type="Label" parent="Panel/Margin/VBox"]
 visible = false

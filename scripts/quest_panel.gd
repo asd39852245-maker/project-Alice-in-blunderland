@@ -264,6 +264,11 @@ func _card_style() -> StyleBoxFlat:
 	style.bg_color = Color(0.09, 0.08, 0.16, 0.92)
 	style.set_border_width_all(1)
 	style.border_color = Color(0.45, 0.38, 0.52, 1)
+	# เว้นขอบในให้ตัวหนังสือไม่ชิดเส้นกรอบ
+	style.content_margin_left = 8
+	style.content_margin_right = 8
+	style.content_margin_top = 4
+	style.content_margin_bottom = 4
 	return style
 
 func _focus_style() -> StyleBoxFlat:

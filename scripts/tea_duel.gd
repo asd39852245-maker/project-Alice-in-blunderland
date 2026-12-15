@@ -19,6 +19,9 @@ const PAPER_INK := Color(0.17, 0.11, 0.09)
 const ALICE_COL := Color(0.72, 0.55, 1.0)
 const BOY_COL := Color(1.0, 0.42, 0.42)
 const REVEAL_SECONDS := 1.8
+const BACK_TEXT := "เดินกลับไปห้องหมากรุก"
+const LOSE_BACK_TEXT := "ย้อนกลับไปจุดเซฟ"
+const ITEMS_PATH := "res://data/items.json"
 
 ## จุดค้นในฉาก (พิกัดบนภาพพื้นหลัง 960x540)
 const SPOTS := {
@@ -98,6 +101,22 @@ var _over_panel: PanelContainer
 var _over_title: Label
 var _over_text: Label
 var _over_back: Button
+var _key_box: Control           ## กุญแจที่เด้งขึ้นมาตอนชนะครั้งแรก
+var _key_glow: TextureRect
+var _key_new := false
+var _ending_shown := false      ## เล่นแอนิเมชันหน้าจบแค่ครั้งเดียวต่อเกม
+var _lose: Control              ## หน้าจอแพ้: มืดทั้งจอ ตัวปลอมบ่นใส่อลิซ
+var _lose_bg: ColorRect
+var _lose_glow: TextureRect
+var _lose_face: TextureRect
+var _lose_title: Label
+var _lose_text: Label
+var _lose_note: Label
+var _lose_back: Button
+var _end_tw: Tween
+var _face_tw: Tween
+var _help_btn: Button
+var _loop_tws: Array[Tween] = []
 var _help: PanelContainer
 var _help_close: Button
 var _help_leave: Button
@@ -162,6 +181,17 @@ func _fit_bubble() -> void:
 	_bubble.reset_size()
 	_tail.visible = _bubble.visible
 	_tail.position = _bubble.position + Vector2(14, _bubble.size.y - 3)
+
+## Icon of an inventory item, from the same data the inventory uses.
+func _item_icon(id: String) -> Texture2D:
+	var f := FileAccess.open(ITEMS_PATH, FileAccess.READ)
+	if f == null:
+		return null
+	var db: Variant = JSON.parse_string(f.get_as_text())
+	if not db is Dictionary or not (db as Dictionary).has(id):
+		return null
+	var path := str((db[id] as Dictionary).get("icon", ""))
+	return load(path) as Texture2D if path != "" and ResourceLoader.exists(path) else null
 
 func _panel(style: StyleBox, pos: Vector2, psize: Vector2, parent: Node = self) -> PanelContainer:
 	var p := PanelContainer.new()
@@ -387,6 +417,8 @@ func _build() -> void:
 	_clues_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_clues_label.custom_minimum_size = Vector2(490, 0)
 	_clues_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	# ฟอนต์ไทย (Noto Sans Thai) เว้นบรรทัดสูง บีบลงนิดให้สมุดเบาะแสครบ 5 ข้อยังอยู่บนโต๊ะ สระล่างไม่โดนตัดเพราะไม่ได้ clip
+	_clues_label.add_theme_constant_override("line_spacing", -4)
 	bh.add_child(_clues_label)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
@@ -423,16 +455,82 @@ func _build() -> void:
 	orow.add_theme_constant_override("separation", 14)
 	orow.alignment = BoxContainer.ALIGNMENT_CENTER
 	ov.add_child(orow)
-	var again := Button.new()
-	again.text = "เล่นใหม่"
-	_brass(again)
-	again.pressed.connect(_on_restart)
-	orow.add_child(again)
 	_over_back = Button.new()
-	_over_back.text = "กลับห้องหมากรุก"
+	_over_back.text = BACK_TEXT
 	_brass(_over_back)
 	_over_back.pressed.connect(_on_back)
 	orow.add_child(_over_back)
+
+	# key reveal above the ending panel (first win only)
+	_key_box = Control.new()
+	_key_box.position = Vector2(400, 14)
+	_key_box.size = Vector2(160, 132)
+	_key_box.pivot_offset = Vector2(80, 56)
+	_key_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_key_box.visible = false
+	add_child(_key_box)
+	_key_glow = _pic("glow", Vector2(16, -8), _key_box)
+	_key_glow.size = Vector2(128, 128)
+	_key_glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_key_glow.pivot_offset = Vector2(64, 64)
+	_key_glow.modulate = Color(1.0, 0.82, 0.4, 0.9)
+	var key := TextureRect.new()
+	key.texture = _item_icon("key")
+	key.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	key.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	key.position = Vector2(32, 8)
+	key.size = Vector2(96, 96)
+	key.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	key.name = "Key"
+	_key_box.add_child(key)
+	var kl := _label("ได้รับ: กุญแจ 1 ดอก", 16, GOLD)
+	kl.position = Vector2(-20, 104)
+	kl.size = Vector2(200, 26)
+	kl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_key_box.add_child(kl)
+
+	# --- lose screen: black-out, his face up close, a taunt typed out in his voice ---
+	_lose = Control.new()
+	_lose.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_lose.mouse_filter = Control.MOUSE_FILTER_STOP
+	_lose.visible = false
+	add_child(_lose)
+	_lose_bg = ColorRect.new()
+	_lose_bg.color = Color(0.015, 0.0, 0.02, 0.95)
+	_lose_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_lose_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_lose.add_child(_lose_bg)
+	_lose_glow = _pic("glow", Vector2(230, -40), _lose)
+	_lose_glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_lose_glow.size = Vector2(500, 440)
+	_lose_glow.modulate = Color(0.85, 0.04, 0.08, 0.5)
+	_lose_face = _pic("boy_bust_0", Vector2(350, 58), _lose)
+	_lose_face.pivot_offset = _lose_face.size * 0.5
+	_lose_title = _label("", 38, Color(0.86, 0.1, 0.12))
+	_lose_title.add_theme_constant_override("outline_size", 8)
+	_lose_title.position = Vector2(0, 14)
+	_lose_title.size = Vector2(960, 56)
+	_lose_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_lose.add_child(_lose_title)
+	_lose_text = _label("", 20, Color(0.96, 0.88, 0.9))
+	_lose_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_lose_text.position = Vector2(120, 344)
+	_lose_text.size = Vector2(720, 0)
+	_lose_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_lose.add_child(_lose_text)
+	_lose_note = _label("", 13, Color(0.62, 0.55, 0.62))
+	_lose_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_lose_note.position = Vector2(160, 398)
+	_lose_note.size = Vector2(640, 0)
+	_lose_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_lose.add_child(_lose_note)
+	_lose_back = Button.new()
+	_lose_back.text = LOSE_BACK_TEXT
+	_brass(_lose_back, 15)
+	_lose_back.pressed.connect(_on_lose_back)
+	_lose.add_child(_lose_back)
+	_lose_back.reset_size()
+	_lose_back.position = Vector2(480 - _lose_back.size.x * 0.5, 478)
 
 	# --- how to play (opens once by itself, then from the ? button or Esc) ---
 	# full-screen shade: while help is open nothing behind it can be clicked
@@ -451,6 +549,7 @@ func _build() -> void:
 	qb.tooltip_text = "วิธีเล่น"
 	qb.pressed.connect(func() -> void: _show_help(not _help.visible))
 	add_child(qb)
+	_help_btn = qb
 	_help = _panel(_nine("frame_paper", 12, 18), Vector2(170, 60), Vector2(620, 0))
 	var hv := VBoxContainer.new()
 	hv.add_theme_constant_override("separation", 3)
@@ -542,9 +641,14 @@ func _refresh() -> void:
 	_spots_box.visible = brk
 	if brk:
 		_build_break()
-	_over_panel.visible = game.phase == "over" and not _busy
+	var over: bool = game.phase == "over" and not _busy
+	var lost := over and game.ending == "lose"
+	_over_panel.visible = over and not lost
 	_over_shade.visible = _over_panel.visible
-	if _over_panel.visible:
+	_lose.visible = lost
+	_help_btn.visible = not lost   # nothing breaks the mood of the lose screen
+	_key_box.visible = _over_panel.visible and _key_new
+	if over:
 		_build_over()
 	_focus_first()
 
@@ -842,12 +946,93 @@ func _build_break() -> void:
 
 func _build_over() -> void:
 	var e: Dictionary = game.db["endings"].get(game.ending, {})
+	if game.ending == "lose":
+		if not _ending_shown:
+			_ending_shown = true
+			_play_lose(e)
+		return
 	_over_title.text = str(e.get("title", game.ending))
 	_over_text.text = str(e.get("text", ""))
 	_over_panel.reset_size()
-	if game.ending != "lose" and not _rewarded:
+	if not _rewarded:
 		_rewarded = true
-		_give_reward()
+		_key_new = _give_reward()
+		_key_box.visible = _key_new
+	if not _ending_shown:
+		_ending_shown = true
+		if _key_new:
+			_play_key()
+
+## The key pops up over the ending panel with a turning glow.
+func _play_key() -> void:
+	_key_box.scale = Vector2(0.2, 0.2)
+	_key_box.modulate.a = 0.0
+	_key_glow.rotation = 0.0
+	if _end_tw:
+		_end_tw.kill()
+	_end_tw = create_tween()
+	_end_tw.tween_property(_key_box, "modulate:a", 1.0, 0.2)
+	_end_tw.parallel().tween_property(_key_box, "scale", Vector2.ONE, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_kill_loops()
+	var spin := _key_glow.create_tween().set_loops()
+	spin.tween_property(_key_glow, "rotation", TAU, 6.0).from(0.0)
+	var key := _key_box.get_node("Key") as Control
+	var bob := key.create_tween().set_loops()
+	bob.tween_property(key, "position:y", 2.0, 0.9).set_trans(Tween.TRANS_SINE)
+	bob.tween_property(key, "position:y", 8.0, 0.9).set_trans(Tween.TRANS_SINE)
+	_loop_tws = [spin, bob]
+
+func _kill_loops() -> void:
+	for tw: Tween in _loop_tws:
+		if tw and tw.is_valid():
+			tw.kill()
+	_loop_tws = []
+	if _face_tw:
+		_face_tw.kill()
+
+## Lose: the room goes black, his face drifts closer in red light and he grumbles
+## at Alice (one line picked from data), then the way back fades in.
+func _play_lose(e: Dictionary) -> void:
+	var taunts: Array = game.db.get("lose_taunts", [])
+	var line := str(taunts[randi() % taunts.size()]) if not taunts.is_empty() else "อยู่ต่อเถอะ อลิซ..."
+	_lose_title.text = str(e.get("screen_title", e.get("title", "")))
+	_lose_text.text = "\"" + line + "\""
+	_lose_note.text = str(e.get("text", ""))
+	_lose_face.texture = _bust.texture
+	_lose_face.scale = Vector2.ONE
+	_lose_bg.color.a = 0.0
+	_lose_face.modulate = Color(1.0, 0.5, 0.5, 0.0)
+	_lose_glow.modulate.a = 0.0
+	_lose_title.modulate.a = 0.0
+	_lose_text.visible_ratio = 0.0
+	_lose_note.modulate.a = 0.0
+	_lose_back.modulate.a = 0.0
+	if _end_tw:
+		_end_tw.kill()
+	_end_tw = create_tween()
+	_end_tw.tween_property(_lose_bg, "color:a", 0.95, 0.5)
+	_end_tw.tween_property(_lose_face, "modulate", Color(1.0, 0.78, 0.78, 1.0), 0.7)
+	_end_tw.parallel().tween_property(_lose_glow, "modulate:a", 0.5, 0.9)
+	# his face keeps creeping closer on its own tween, so the title does not wait for it
+	if _face_tw:
+		_face_tw.kill()
+	_face_tw = create_tween()
+	_face_tw.tween_property(_lose_face, "scale", Vector2(1.12, 1.12), 7.0).set_ease(Tween.EASE_OUT)
+	# title flickers on like a dying bulb
+	for a: float in [1.0, 0.15, 0.9, 0.3, 1.0]:
+		_end_tw.tween_property(_lose_title, "modulate:a", a, 0.07)
+	_end_tw.tween_callback(_shake_lose)
+	_end_tw.tween_property(_lose_text, "visible_ratio", 1.0, clampf(line.length() * 0.045, 0.8, 3.0))
+	_end_tw.tween_property(_lose_note, "modulate:a", 1.0, 0.4)
+	_end_tw.tween_property(_lose_back, "modulate:a", 1.0, 0.3)
+
+func _shake_lose() -> void:
+	_sfx("illusion_crack")
+	var x0 := _lose_face.position.x
+	var tw := _lose_face.create_tween()
+	for k in 6:
+		tw.tween_property(_lose_face, "position:x", x0 + (5.0 if k % 2 == 0 else -5.0), 0.04)
+	tw.tween_property(_lose_face, "position:x", x0, 0.04)
 
 func _focus_first() -> void:
 	await get_tree().process_frame
@@ -859,6 +1044,8 @@ func _focus_first() -> void:
 	var candidates: Array = []
 	if _help.visible:
 		candidates = [_help_close]
+	elif _lose.visible:
+		candidates = [_lose_back]
 	elif _over_panel.visible:
 		candidates = [_over_back]
 	elif _break_panel.visible:
@@ -1081,6 +1268,8 @@ func _move_focus(dir: Vector2) -> void:
 	var root: Node = self
 	if _help.visible:
 		root = _help
+	elif _lose.visible:
+		root = _lose
 	elif _over_panel.visible:
 		root = _over_panel
 	var f := get_viewport().gui_get_focus_owner()
@@ -1140,7 +1329,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_sfx("ui_back")
 		_refresh()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_cancel"):
+	elif event.is_action_pressed("ui_cancel") and not _lose.visible:
 		# Esc with nothing to cancel opens how-to-play (also holds "leave the table")
 		_show_help(true)
 		_sfx("ui_move")
@@ -1157,25 +1346,47 @@ func _on_restart() -> void:
 	game.new_game()
 	_log_all = []
 	_rewarded = false
+	_key_new = false
+	_ending_shown = false
+	if _end_tw:
+		_end_tw.kill()
+	_kill_loops()
 	_seen_rules = 0
 	_target_item = ""
 	_refresh()
 
-func _give_reward() -> void:
+## Returns true when this win hands Alice a new key (only the first win does).
+func _give_reward() -> bool:
 	if not is_instance_valid(GameState):
-		return
+		return false
 	GameState.set_value("tea_duel_ending", game.ending)
 	if game.ending == "secret":
 		GameState.set_flag("tea_duel_secret")
 	if GameState.has_flag("north_arc_cleared"):
-		return   # ชนะซ้ำไม่ได้กุญแจเพิ่ม
+		return false   # ชนะซ้ำไม่ได้กุญแจเพิ่ม
 	GameState.set_flag("north_arc_cleared")
-	if not GameState.has_item("key"):
-		GameState.add_item("key")
+	if GameState.has_item("key"):
+		return false
+	GameState.add_item("key")
+	return true
+
+## แพ้: โหลดเซฟล่าสุด (ออโต้เซฟหรือช่องที่บันทึกเอง แล้วแต่อันไหนใหม่กว่า)
+## ไม่มีเซฟเลยหรือโหลดไม่ได้ ก็เดินกลับห้องหมากรุกเหมือนเดิม
+func _on_lose_back() -> void:
+	# ส่ง finished ครั้งเดียวก่อนโหลด (โหลดเซฟจะเขียนทับ GameState ทีหลัง)
+	_sfx("door_open")
+	finished.emit(game.ending)
+	var slot := SaveManager.latest_slot()
+	if slot >= 0 and SaveManager.load_game(slot):
+		return
+	_return_to_hub()
 
 func _on_back() -> void:
 	_sfx("door_open")
 	finished.emit(game.ending)
+	_return_to_hub()
+
+func _return_to_hub() -> void:
 	if is_instance_valid(GameState):
 		GameState.set_value("spawn", RETURN_SPAWN)
 	get_tree().change_scene_to_file(RETURN_SCENE)

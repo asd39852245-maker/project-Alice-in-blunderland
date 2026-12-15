@@ -1,0 +1,17 @@
+[gd_resource type="FontVariation" load_steps=4 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/OpenSans.ttf" id="1_latin"]
+[ext_resource type="FontFile" path="res://assets/fonts/NotoSansThai.ttf" id="2_thai"]
+
+[sub_resource type="FontVariation" id="FontVariation_thai"]
+base_font = ExtResource("2_thai")
+variation_opentype = {
+2003265652: 600
+}
+
+[resource]
+fallbacks = Array[Font]([SubResource("FontVariation_thai")])
+base_font = ExtResource("1_latin")
+variation_opentype = {
+2003265652: 600
+}

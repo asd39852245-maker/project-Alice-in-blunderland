@@ -1,20 +1,32 @@
 extends Node
-## ระบบเซฟ (Autoload ชื่อ SaveManager) มี 4 ช่อง (slot 1-4)
+## ระบบเซฟ (Autoload ชื่อ SaveManager) มี 40 ช่อง (10 หน้า หน้าละ 4 ช่อง, slot 1-40) + ช่องออโต้เซฟ (slot 0)
 ## - SaveManager.save_game(slot, ภาพย่อ)  บันทึกห้อง ตำแหน่ง ไอเท็ม สถานะเนื้อเรื่อง และภาพย่อหน้าจอ
 ## - SaveManager.load_game(slot)          โหลดกลับไปที่ห้องและตำแหน่งที่บันทึกไว้
 ## - SaveManager.get_slot_info(slot)      ข้อมูลของช่อง (ว่าง = {})
-## - SaveManager.has_any_save()           มีเซฟอย่างน้อย 1 ช่องหรือไม่
+## - SaveManager.has_any_save()           มีเซฟอย่างน้อย 1 ช่องหรือไม่ (นับออโต้เซฟด้วย)
+## - SaveManager.latest_slot()            ช่องที่บันทึกล่าสุด (รวมออโต้เซฟ) ไม่มีเลย = -1
+## - SaveManager.autosave()               บันทึกลงช่องออโต้เซฟ (ทำเองอัตโนมัติ: เข้าห้องใหม่ + ทุก 5 นาที)
 ## - SaveManager.new_game(path)           ล้างสถานะแล้วเริ่มที่ฉากนั้น
 ## - SaveManager.go_to_main_menu()        กลับเมนูหลัก
-## ไฟล์อยู่ที่ user://save_1.json ... save_4.json และภาพย่อ save_1.png ...
+## ไฟล์อยู่ที่ user://save_1.json ... save_40.json และภาพย่อ save_1.png ...
+## ออโต้เซฟอยู่ที่ user://autosave.json และ autosave.png
 ## (บน Windows: %APPDATA%/Godot/app_userdata/<ชื่อโปรเจกต์>)
 ## ชื่อห้องที่แสดงในช่องเซฟ แก้ได้ที่ ROOM_NAMES ด้านล่าง
 ##
 ## ตั้งค่าเสียง: สร้างช่องเสียง Music และ SFX ให้อัตโนมัติ และจำความดังไว้ที่ user://settings.json
 
 signal saved(slot: int)
+signal autosaved
 
-const SLOT_COUNT := 4
+const SLOTS_PER_PAGE := 4
+const PAGE_COUNT := 10
+const SLOT_COUNT := SLOTS_PER_PAGE * PAGE_COUNT
+const AUTO_SLOT := 0
+## ออโต้เซฟ: หลังเข้าห้องใหม่กี่วินาที และบันทึกซ้ำทุกกี่วินาทีระหว่างเล่น (นับเฉพาะตอนเล่นจริง ไม่นับตอนหยุดเกม)
+const AUTOSAVE_ROOM_DELAY := 0.6
+const AUTOSAVE_INTERVAL := 300.0
+## โหนดในกลุ่มนี้ = กำลังเล่นฉากในห้องอยู่ ห้ามออโต้เซฟจนกว่าโหนดจะออกจากกลุ่ม
+const NO_AUTOSAVE_GROUP := "no_autosave"
 const MAIN_MENU := "res://scenes/ui/main_menu.tscn"
 const LEGACY_SAVE := "user://save.json"
 const SETTINGS_PATH := "user://settings.json"
@@ -35,6 +47,12 @@ const ROOM_NAMES := {
 
 var _pending_position = null
 var _load_serial := 0
+## ออโต้เซฟ
+var _seen_scene: Node = null
+var _room_wait := -1.0        # >= 0: รอบันทึกห้องใหม่ (นับถอยหลัง) ; < 0: ไม่มีงานรอ
+var _skip_room_autosave := false
+var _auto_timer := 0.0
+var _autosaving := false
 
 func _ready() -> void:
 	_migrate_legacy_save()
@@ -42,12 +60,18 @@ func _ready() -> void:
 	_load_settings()
 	# ให้กล่องข้อความใช้ถามยืนยันได้ แม้เกมหยุดชั่วคราวอยู่ (ตอนเปิดหน้าต่างเซฟ)
 	DialogueBox.process_mode = Node.PROCESS_MODE_ALWAYS
+	# บันทึกเอง (ช่องใดก็ได้) = เริ่มนับ 5 นาทีใหม่
+	saved.connect(func(_slot: int): _auto_timer = 0.0)
 
 func _json_path(slot: int) -> String:
-	return "user://save_%d.json" % slot
+	return "user://autosave.json" if slot == AUTO_SLOT else "user://save_%d.json" % slot
 
 func _thumb_path(slot: int) -> String:
-	return "user://save_%d.png" % slot
+	return "user://autosave.png" if slot == AUTO_SLOT else "user://save_%d.png" % slot
+
+## หน้า (1-10) ที่ช่องนี้อยู่ ออโต้เซฟ = หน้า 0
+func page_of(slot: int) -> int:
+	return 0 if slot <= AUTO_SLOT else (slot - 1) / SLOTS_PER_PAGE + 1
 
 func _migrate_legacy_save() -> void:
 	# เซฟเก่าแบบช่องเดียว ย้ายเข้าช่องที่ 1
@@ -63,17 +87,30 @@ func has_save(slot: int) -> bool:
 	return FileAccess.file_exists(_json_path(slot))
 
 func has_any_save() -> bool:
-	for s in range(1, SLOT_COUNT + 1):
+	for s in range(AUTO_SLOT, SLOT_COUNT + 1):
 		if has_save(s):
 			return true
 	return false
 
 func latest_save_time() -> String:
-	var best := ""
-	for s in range(1, SLOT_COUNT + 1):
+	var s := latest_slot()
+	return str(get_slot_info(s).get("time", "")) if s >= 0 else ""
+
+## ช่องที่บันทึกล่าสุด (เทียบเวลาในไฟล์ รวมออโต้เซฟ) ไม่มีเซฟเลย = -1
+## ถ้าเวลาเท่ากัน ช่องที่ผู้เล่นบันทึกเองชนะออโต้เซฟ
+## manual_only = true: ไม่นับออโต้เซฟ
+func latest_slot(manual_only: bool = false) -> int:
+	var best := -1
+	var best_time := ""
+	for s in range(AUTO_SLOT, SLOT_COUNT + 1):
+		if manual_only and s == AUTO_SLOT:
+			continue
+		if not has_save(s):
+			continue
 		var t := str(get_slot_info(s).get("time", ""))
-		if t > best:
-			best = t
+		if best == -1 or t > best_time or (t == best_time and best == AUTO_SLOT):
+			best = s
+			best_time = t
 	return best
 
 func can_save() -> bool:
@@ -97,11 +134,14 @@ func get_slot_thumbnail(slot: int) -> Texture2D:
 ## ถ่ายภาพหน้าจอปัจจุบันไว้ใช้เป็นภาพย่อ (เรียกก่อนเปิดหน้าต่างเมนู)
 ## ซ่อน HUD (ปุ่มบันทึก ช่องไอเท็ม) หนึ่งเฟรมระหว่างถ่าย ภาพจึงเห็นแต่ฉากเกม
 ## ใช้แบบ: var img = await SaveManager.capture_thumbnail()
-func capture_thumbnail() -> Image:
+## hide_ui = false: ถ่ายทั้งจอตามที่เห็น ไม่ซ่อน HUD (ใช้กับออโต้เซฟ กันจอกะพริบระหว่างเล่น)
+func capture_thumbnail(hide_ui := true) -> Image:
 	var hud := get_node_or_null("/root/Hud") as CanvasLayer
 	var scene := get_tree().current_scene
 	var bell: CanvasLayer = null
-	if scene != null:
+	if not hide_ui:
+		hud = null
+	elif scene != null:
 		bell = scene.find_child("SchoolBell", true, false) as CanvasLayer
 	var hud_was_visible := hud.visible if hud else false
 	var bell_was_visible := bell.visible if bell else false
@@ -149,6 +189,61 @@ func save_game(slot: int, thumbnail: Image = null) -> bool:
 	saved.emit(slot)
 	return true
 
+# ---------------------------------------------------------------- ออโต้เซฟ
+
+## ตอนนี้ออโต้เซฟได้ไหม: อยู่ในห้องที่เซฟได้ เกมไม่หยุด ไม่มีบทสนทนา/หน้าต่างเซฟ/การต่อสู้ และไม่ได้กำลังโหลด
+func can_autosave() -> bool:
+	if _autosaving or not can_save() or get_tree().paused or _pending_position != null:
+		return false
+	if DialogueBox.active:
+		return false
+	# ฉากสั้นในห้องที่ยังเล่นไม่จบ (เช่น The boy เดินออกแล้วจะพูดต่อ) ใส่ตัวเองในกลุ่มนี้ไว้จนจบฉาก
+	if get_tree().get_first_node_in_group(NO_AUTOSAVE_GROUP) != null:
+		return false
+	var panel := get_node_or_null("/root/SavePanel") as CanvasLayer
+	if panel and panel.visible:
+		return false
+	return get_tree().current_scene.get_node_or_null("Battle") == null
+
+## บันทึกลงช่องออโต้เซฟ (พร้อมภาพย่อ) คืน true ถ้าบันทึกสำเร็จ
+func autosave() -> bool:
+	if not can_autosave():
+		return false
+	_autosaving = true
+	var scene := get_tree().current_scene
+	var thumb: Image = await capture_thumbnail(false)
+	# ระหว่างรอถ่ายภาพ ห้องอาจเปลี่ยนหรือเริ่มบทสนทนา ให้ยกเลิก
+	_autosaving = false
+	if get_tree().current_scene != scene or not can_autosave():
+		return false
+	if not save_game(AUTO_SLOT, thumb):
+		return false
+	autosaved.emit()
+	return true
+
+func _process(delta: float) -> void:
+	var scene := get_tree().current_scene
+	if scene != _seen_scene:
+		# เข้าห้องใหม่: รอให้ห้องตั้งตัวสักครู่แล้วค่อยบันทึก (เว้นห้องที่เพิ่งโหลดจากเซฟ เพราะมีเซฟอยู่แล้ว)
+		# (ระหว่างเปลี่ยนฉาก current_scene เป็น null ชั่วครู่ ไม่นับเป็นห้องใหม่)
+		_seen_scene = scene
+		if scene != null:
+			_room_wait = -1.0 if _skip_room_autosave else AUTOSAVE_ROOM_DELAY
+			_skip_room_autosave = false
+	if scene == null or _autosaving:
+		return
+	if _room_wait >= 0.0:
+		_room_wait = maxf(0.0, _room_wait - delta)
+		# ถ้าเข้าห้องมาแล้วมีบทสนทนาหรือฉากเล่าเรื่อง จะรอจนจบแล้วค่อยบันทึก
+		if _room_wait <= 0.0 and can_autosave():
+			_room_wait = -1.0
+			autosave()
+		return
+	if can_save() and not get_tree().paused:
+		_auto_timer += delta
+		if _auto_timer >= AUTOSAVE_INTERVAL and can_autosave():
+			autosave()
+
 func load_game(slot: int) -> bool:
 	var data := get_slot_info(slot)
 	var scene_path := str(data.get("scene", ""))
@@ -160,6 +255,8 @@ func load_game(slot: int) -> bool:
 	_pending_position = null
 	if pos is Array and pos.size() == 2:
 		_pending_position = Vector2(pos[0], pos[1])
+	_skip_room_autosave = true
+	_auto_timer = 0.0
 	get_tree().paused = false
 	get_tree().change_scene_to_file(scene_path)
 	_apply_position_later()

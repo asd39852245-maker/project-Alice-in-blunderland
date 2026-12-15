@@ -40,6 +40,8 @@ func interact(_by: Node) -> void:
 		return
 	_busy = true
 	remove_from_group("interactable")
+	# ห้ามออโต้เซฟจนกว่าจะเดินออกและพูดช่วง after_exit จบ (หลุดกลุ่มเองตอน queue_free)
+	add_to_group(SaveManager.NO_AUTOSAVE_GROUP)
 	var entry := DialogueBox.get_entry(dialogue_id)
 	await _play_blocks(entry.get("blocks", []))
 	GameState.set_flag(done_flag)
