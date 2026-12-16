@@ -27,6 +27,7 @@ The licence note above covers audio only. Images made for this project:
 - AI-generated, no longer used in the game: assets/props/parlor/music_box.png (replaced by pandora_box.png)
 - Procedurally drawn by Alice: assets/item/potion.png, assets/item/ether.png, assets/ui/backpack.png (no longer used in the game: replaced by assets/ui/backpack/)
 - Provided by the user (magenta background keyed by Alice): assets/ui/backpack/backpack_1.png through backpack_4.png (HUD backpack open/close frames)
-- Provided by the user (AI-generated, white background removed and resized by Alice): player/manner/alice_school_talk.png, alice_school_talk1.png, alice_school_scared.png
+- Provided by the user (AI-generated, white background removed and resized by Alice): player/manner/alice_school_talk.png, alice_school_talk1.png, alice_school_scared.png (no longer used in the game: replaced by the grace_*.png portraits)
+- Provided by the user (Grace character design art, white background removed by Alice, 2026-12-16): player/manner/grace_talk.png, grace_talk1.png, grace_smile.png, grace_pity.png, grace_shock.png, grace_scared.png, grace_fear.png, grace_cry.png, grace_jumpscare.png
 - Provided by the user (AI-generated, background keyed and resized by Alice): assets/cutscenes/prologue/sky_dusk.png, far_buildings.png, ground_sidewalk.png, foreground_dusk.png, streetlight.png, bush.png, rabbit_lunge.png
 - Provided by the user: enemy/memory_phantom/phantom_low_1.png through phantom_low_8.png

@@ -12,11 +12,15 @@
   "jumpscare": "res://player/manner/alice_jumpscare.png"
  },
  "alice_school": {
-  "talk": "res://player/manner/alice_school_talk.png",
-  "talk1": "res://player/manner/alice_school_talk1.png",
-  "smile": "res://player/manner/alice_school_talk.png",
-  "pity": "res://player/manner/alice_school_talk.png",
-  "scared": "res://player/manner/alice_school_scared.png",
-  "shock": "res://player/manner/alice_school_scared.png"
+  "talk": "res://player/manner/grace_talk.png",
+  "talk1": "res://player/manner/grace_talk1.png",
+  "smile": "res://player/manner/grace_smile.png",
+  "smile2": "res://player/manner/grace_talk1.png",
+  "pity": "res://player/manner/grace_pity.png",
+  "shock": "res://player/manner/grace_shock.png",
+  "scared": "res://player/manner/grace_scared.png",
+  "fear": "res://player/manner/grace_fear.png",
+  "cry": "res://player/manner/grace_cry.png",
+  "jumpscare": "res://player/manner/grace_jumpscare.png"
  }
 }
