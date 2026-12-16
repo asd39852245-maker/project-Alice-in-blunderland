@@ -31,3 +31,4 @@ The licence note above covers audio only. Images made for this project:
 - Provided by the user (Grace character design art, white background removed by Alice, 2026-12-16): player/manner/grace_talk.png, grace_talk1.png, grace_smile.png, grace_pity.png, grace_shock.png, grace_scared.png, grace_fear.png, grace_cry.png, grace_jumpscare.png
 - Provided by the user (AI-generated, background keyed and resized by Alice): assets/cutscenes/prologue/sky_dusk.png, far_buildings.png, ground_sidewalk.png, foreground_dusk.png, streetlight.png, bush.png, rabbit_lunge.png
 - Provided by the user: enemy/memory_phantom/phantom_low_1.png through phantom_low_8.png
+- Provided by the user (chibi monster art, 2026-12-16; cut out, resized and animated into frames by Alice): every PNG in enemy/daddy, enemy/mommy, enemy/memory_phantom, enemy/school_shadow, enemy/school_teacher and enemy/whisper_mouths. These replace the earlier monster images listed above.

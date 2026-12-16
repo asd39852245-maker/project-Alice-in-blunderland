@@ -33,8 +33,8 @@ const BATTLE_SCENE := "res://scenes/battle/battle.tscn"
 ## optional "walk_side"/"idle_side" = side view (art faces right).
 ## Empty or missing = the old dark silhouette polygon.
 @export var walk_frames: SpriteFrames = preload("res://enemy/school_shadow/shadow_walk_frames.tres")
-@export var sprite_offset := Vector2(-49, -186)
-@export var sprite_scale := 1.0
+@export var sprite_offset := Vector2(-38, -102)
+@export var sprite_scale := 1.45
 
 var _state: int = State.PATROL
 var _waypoint := 0
