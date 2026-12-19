@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://cc1do6cucsvmh" path="res://scripts/gloom.gd" id="7_gloom"]
 [ext_resource type="Script" uid="uid://7yn3mrsxjufn" path="res://scripts/room_exit.gd" id="8_parlor_exit"]
 [ext_resource type="Texture2D" uid="uid://ml3pacdiktgu" path="res://assets/maps/kitchen_room_iso_front.png" id="9_front"]
+[ext_resource type="Texture2D" uid="uid://c6oxa886um0ip" path="res://assets/props/gallery/fx_shadow_36x6.png" id="10_shadow"]
 
 [sub_resource type="CircleShape2D" id="Shape_exit_vacant"]
 radius = 60.0
@@ -87,12 +88,22 @@ shape = SubResource("Shape_battle")
 position = Vector2(300, 640)
 scale = Vector2(1.125, 1.125)
 
+[node name="Sprite" parent="Player" index="3"]
+modulate = Color(0.82, 0.78, 0.84, 1)
+
 [node name="PromptLabel" parent="Player" index="4"]
 offset_left = -106.0
 offset_top = -113.0
 offset_right = 54.0
 offset_bottom = -90.0
 scale = Vector2(1.3333334, 1.3333334)
+
+[node name="FootShadow" type="Sprite2D" parent="Player" index="5" unique_id=1318205771]
+show_behind_parent = true
+texture_filter = 1
+position = Vector2(0, -1)
+scale = Vector2(1.5, 1.8)
+texture = ExtResource("10_shadow")
 
 [node name="ShadowFamily" parent="." unique_id=2012450987 instance=ExtResource("6_caoi4")]
 position = Vector2(729, 455)
