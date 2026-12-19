@@ -95,8 +95,11 @@ offset_bottom = -90.0
 scale = Vector2(1.3333334, 1.3333334)
 
 [node name="ShadowFamily" parent="." unique_id=2012450987 instance=ExtResource("6_caoi4")]
-position = Vector2(740, 500)
-scale = Vector2(0.98, 0.98)
+position = Vector2(729, 455)
+scale = Vector2(1.45, 1.45)
+
+[node name="daddy" parent="ShadowFamily" index="1"]
+position = Vector2(-31, 0)
 
 [node name="Gloom" type="Node2D" parent="." unique_id=1145177791]
 script = ExtResource("7_gloom")
@@ -106,3 +109,4 @@ light_colors = PackedColorArray(1, 0.68, 0.38, 1, 1, 0.68, 0.38, 1, 1, 0.5, 0.25
 dust_area = Rect2(250, 300, 900, 520)
 
 [editable path="Player"]
+[editable path="ShadowFamily"]
