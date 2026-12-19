@@ -37,6 +37,7 @@ func _ready() -> void:
 	GameState.state_loaded.connect(_refresh)
 	GameState.value_changed.connect(func(_key: String, _value: Variant): _refresh())
 	save_button.focus_mode = Control.FOCUS_NONE
+	save_area.add_to_group("hud_block")
 	save_button.pressed.connect(_open_save_panel)
 	_quest_panel = QUEST_PANEL_SCENE.instantiate()
 	_quest_panel.name = "QuestPanel"
@@ -79,6 +80,7 @@ func _build_tracker() -> void:
 	_tracker.add_theme_stylebox_override("hover", _tracker_style(true))
 	_tracker.add_theme_stylebox_override("focus", _tracker_style(true))
 	_tracker.pressed.connect(_open_quest_panel)
+	_tracker.add_to_group("hud_block")  # ป้าย [E] ของผู้เล่นจะหลบกล่องกลุ่มนี้
 	add_child(_tracker)
 
 func _build_backpack_button() -> void:
@@ -123,6 +125,7 @@ func _build_backpack_button() -> void:
 	hint.offset_right = -2
 	hint.offset_bottom = -1
 	bag.add_child(hint)
+	bag.add_to_group("hud_block")
 	row.add_child(bag)
 
 func _set_bag_frame(index: int) -> void:

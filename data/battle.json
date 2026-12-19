@@ -153,13 +153,8 @@
    ],
    "flag": "kitchen_battle_done",
    "can_escape": false,
-   "backdrop": "res://assets/maps/kitchen_room.png",
-   "backdrop_region": [
-	0,
-	60,
-	1254,
-	705
-   ]
+   "backdrop": "res://assets/maps/kitchen_room_iso.png",
+   "backdrop_region": [140, 262, 1120, 630]
   },
   "parlor_illusion": {
    "intro": "ความทรงจำจอมปลอมพุ่งเข้าใส่!",

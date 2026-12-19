@@ -1,27 +1,13 @@
 [gd_scene format=3 uid="uid://cg711570o5n4k"]
 
-[ext_resource type="Texture2D" uid="uid://d2jmib4wyilw2" path="res://assets/maps/kitchen_room.png" id="1_bg"]
+[ext_resource type="Texture2D" uid="uid://dqv2fkjlg7pfm" path="res://assets/maps/kitchen_room_iso.png" id="1_bg"]
 [ext_resource type="Script" uid="uid://bn1u7bycjlu0p" path="res://scripts/room_base.gd" id="2_room"]
 [ext_resource type="PackedScene" uid="uid://fnbeoqfp2w4" path="res://scenes/player/player.tscn" id="4_player"]
 [ext_resource type="Script" uid="uid://bodui0qpcbgw2" path="res://scripts/battle_trigger.gd" id="5_battle"]
 [ext_resource type="PackedScene" uid="uid://dbf7rna3fhlew" path="res://scenes/rooms/shadow_family.tscn" id="6_caoi4"]
 [ext_resource type="Script" uid="uid://cc1do6cucsvmh" path="res://scripts/gloom.gd" id="7_gloom"]
 [ext_resource type="Script" uid="uid://7yn3mrsxjufn" path="res://scripts/room_exit.gd" id="8_parlor_exit"]
-
-[sub_resource type="RectangleShape2D" id="Shape_wall_h"]
-size = Vector2(1254, 80)
-
-[sub_resource type="RectangleShape2D" id="Shape_doorway_cap"]
-size = Vector2(130, 36)
-
-[sub_resource type="RectangleShape2D" id="Shape_wall_bottom_left"]
-size = Vector2(570, 184)
-
-[sub_resource type="RectangleShape2D" id="Shape_wall_bottom_right"]
-size = Vector2(554, 184)
-
-[sub_resource type="RectangleShape2D" id="Shape_wall_v"]
-size = Vector2(80, 1077)
+[ext_resource type="Texture2D" uid="uid://ml3pacdiktgu" path="res://assets/maps/kitchen_room_iso_front.png" id="9_front"]
 
 [sub_resource type="CircleShape2D" id="Shape_exit_vacant"]
 radius = 60.0
@@ -40,44 +26,31 @@ centered = false
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=2085113814]
 
-[node name="Wall_Top" type="CollisionShape2D" parent="Walls" unique_id=655795680]
-position = Vector2(641, 396)
-shape = SubResource("Shape_wall_h")
+[node name="Wall_Back" type="CollisionPolygon2D" parent="Walls" unique_id=655795680]
+polygon = PackedVector2Array(154, 637, 383, 530, 383, 518, 457, 553, 700, 440, 812, 505, 975, 578, 1108, 638, 1127, 648, 1205, 674, 2000, 674, 2000, -600, -600, -600, -600, 637)
 
-[node name="DoorwayCap" type="CollisionShape2D" parent="Walls" unique_id=1480758328]
-position = Vector2(627, 1178)
-shape = SubResource("Shape_doorway_cap")
+[node name="Wall_Front" type="CollisionPolygon2D" parent="Walls" unique_id=1746041015]
+polygon = PackedVector2Array(154, 637, 165, 650, 640, 894, 655, 872, 697, 855, 738, 872, 752, 892, 906, 818, 914, 775, 950, 757, 988, 775, 990, 810, 1062, 774, 1062, 712, 1097, 692, 1136, 714, 1205, 674, 2000, 674, 2000, 1800, -600, 1800, -600, 637)
 
-[node name="Wall_Bottom_Left" type="CollisionShape2D" parent="Walls" unique_id=1746041015]
-position = Vector2(285, 1059)
-shape = SubResource("Shape_wall_bottom_left")
-
-[node name="Wall_Bottom_Right" type="CollisionShape2D" parent="Walls" unique_id=411722401]
-position = Vector2(977, 1059)
-shape = SubResource("Shape_wall_bottom_right")
-
-[node name="Wall_Left" type="CollisionShape2D" parent="Walls" unique_id=351973426]
-position = Vector2(114.99998, 536)
-rotation = 0.2206519
-shape = SubResource("Shape_wall_v")
-
-[node name="Wall_Right" type="CollisionShape2D" parent="Walls" unique_id=2011119776]
-position = Vector2(1143, 568.99994)
-rotation = -0.19718805
-shape = SubResource("Shape_wall_v")
+[node name="FrontLayer" type="Sprite2D" parent="." unique_id=1480758328]
+z_index = 1
+texture_filter = 1
+position = Vector2(90, 623)
+texture = ExtResource("9_front")
+centered = false
 
 [node name="Spawns" type="Node2D" parent="." unique_id=1430693390]
 
 [node name="Spawn_Default" type="Marker2D" parent="Spawns" unique_id=803986569]
-position = Vector2(260, 627)
+position = Vector2(300, 640)
 
 [node name="Spawn_FromParlor" type="Marker2D" parent="Spawns" unique_id=527902228]
-position = Vector2(627, 900)
+position = Vector2(1000, 745)
 
 [node name="Exits" type="Node2D" parent="." unique_id=6421203]
 
 [node name="Exit_ToVacant" type="Area2D" parent="Exits" unique_id=815806793 groups=["interactable"]]
-position = Vector2(124, 627)
+position = Vector2(236, 580)
 script = ExtResource("8_parlor_exit")
 destination = "res://scenes/rooms/vacant_room.tscn"
 spawn_name = "Spawn_FromKitchen"
@@ -87,7 +60,7 @@ exit_name = "ห้องว่าง"
 shape = SubResource("Shape_exit_vacant")
 
 [node name="Exit_ToParlor" type="Area2D" parent="Exits" unique_id=383429114 groups=["interactable"]]
-position = Vector2(627, 1098)
+position = Vector2(1026, 796)
 script = ExtResource("8_parlor_exit")
 destination = "res://scenes/rooms/memory_parlor.tscn"
 spawn_name = "Spawn_FromKitchen"
@@ -99,7 +72,7 @@ locked_dialogue_id = "kitchen_exit_locked"
 shape = SubResource("Shape_exit_vacant")
 
 [node name="BattleTrigger" type="Area2D" parent="." unique_id=964557933]
-position = Vector2(627, 627)
+position = Vector2(775, 620)
 script = ExtResource("5_battle")
 encounter_id = "kitchen_parents"
 done_flag = "kitchen_battle_done"
@@ -108,18 +81,28 @@ after_dialogue = "kitchen_parents_after"
 vanish_target = NodePath("../ShadowFamily")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BattleTrigger" unique_id=248748599]
-position = Vector2(90, -153)
 shape = SubResource("Shape_battle")
 
 [node name="Player" parent="." unique_id=754341578 instance=ExtResource("4_player")]
-position = Vector2(301, 623)
-scale = Vector2(1.5, 1.5)
+position = Vector2(300, 640)
+scale = Vector2(1.125, 1.125)
+
+[node name="PromptLabel" parent="Player" index="4"]
+offset_left = -106.0
+offset_top = -113.0
+offset_right = 54.0
+offset_bottom = -90.0
+scale = Vector2(1.3333334, 1.3333334)
 
 [node name="ShadowFamily" parent="." unique_id=2012450987 instance=ExtResource("6_caoi4")]
-position = Vector2(649, 366)
+position = Vector2(740, 500)
+scale = Vector2(0.98, 0.98)
 
 [node name="Gloom" type="Node2D" parent="." unique_id=1145177791]
 script = ExtResource("7_gloom")
-light_positions = PackedVector2Array(1110, 262, 620, 330, 110, 420)
-light_colors = PackedColorArray(1, 0.68, 0.38, 1, 1, 0.5, 0.25, 1, 0.55, 0.65, 1, 1)
-dust_area = Rect2(120, 430, 1020, 500)
+darkness = Color(0.8, 0.76, 0.88, 1)
+light_positions = PackedVector2Array(628, 205, 1113, 380, 890, 490, 235, 490)
+light_colors = PackedColorArray(1, 0.68, 0.38, 1, 1, 0.68, 0.38, 1, 1, 0.5, 0.25, 1, 0.55, 0.65, 1, 1)
+dust_area = Rect2(250, 300, 900, 520)
+
+[editable path="Player"]
