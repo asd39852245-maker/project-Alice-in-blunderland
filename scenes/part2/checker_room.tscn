@@ -150,12 +150,13 @@ position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
 [node name="Sprite" parent="Player" unique_id=1427700979 instance=ExtResource("3_cfnmq")]
-position = Vector2(-1, -32)
-scale = Vector2(2.2343745, 2.2343745)
+position = Vector2(-1, -35.98)
+scale = Vector2(2.5, 2.5)
 
 [node name="PromptLabel" type="Label" parent="Player" unique_id=1705780805]
-offset_left = -80.0
-offset_top = -202.0
-offset_right = 80.0
-offset_bottom = -180.0
+offset_left = -120.0
+offset_top = -127.0
+offset_right = 40.0
+offset_bottom = -105.0
+scale = Vector2(1.5, 1.5)
 text = "[E]"

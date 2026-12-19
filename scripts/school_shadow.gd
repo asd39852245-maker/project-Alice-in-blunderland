@@ -34,7 +34,7 @@ const BATTLE_SCENE := "res://scenes/battle/battle.tscn"
 ## Empty or missing = the old dark silhouette polygon.
 @export var walk_frames: SpriteFrames = preload("res://enemy/school_shadow/shadow_walk_frames.tres")
 @export var sprite_offset := Vector2(-38, -102)
-@export var sprite_scale := 1.45
+@export var sprite_scale := 1.35
 
 var _state: int = State.PATROL
 var _waypoint := 0

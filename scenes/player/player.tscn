@@ -28,14 +28,14 @@ position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
 [node name="Sprite" parent="." unique_id=1694648049 instance=ExtResource("2_sprite")]
-position = Vector2(-1, -32)
-scale = Vector2(2.2343745, 2.2343745)
+position = Vector2(-1, -31.82)
+scale = Vector2(2.2222222, 2.2222222)
 
 [node name="PromptLabel" type="Label" parent="." unique_id=1556172695]
 z_index = 100
 z_as_relative = false
-offset_left = -67.0
-offset_top = -94.0
-offset_right = 93.0
-offset_bottom = -71.0
+offset_left = -79.0
+offset_top = -106.0
+offset_right = 81.0
+offset_bottom = -83.0
 text = "[E]"

@@ -113,7 +113,7 @@ shape = SubResource("Shape_battle")
 
 [node name="Player" parent="." unique_id=754341578 instance=ExtResource("4_player")]
 position = Vector2(301, 623)
-scale = Vector2(1.7, 1.7)
+scale = Vector2(1.5, 1.5)
 
 [node name="ShadowFamily" parent="." unique_id=2012450987 instance=ExtResource("6_caoi4")]
 position = Vector2(649, 366)

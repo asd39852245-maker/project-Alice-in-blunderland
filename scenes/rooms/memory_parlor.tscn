@@ -121,6 +121,7 @@ offset = Vector2(0, -75)
 
 [node name="Player" parent="WorldSort" unique_id=360429970 instance=ExtResource("2_player")]
 position = Vector2(627, 990)
+scale = Vector2(1.5, 1.5)
 
 [node name="PropBodies" type="StaticBody2D" parent="." unique_id=689969853]
 

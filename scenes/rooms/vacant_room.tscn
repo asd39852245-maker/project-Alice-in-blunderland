@@ -178,8 +178,8 @@ exit_path = PackedVector2Array(1027, 807, 1117, 777)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="TheBoy" unique_id=1067556466]
 texture_filter = 1
-position = Vector2(33, -102)
-scale = Vector2(3, 3)
+position = Vector2(33, -101.67)
+scale = Vector2(3.3333333, 3.3333333)
 sprite_frames = ExtResource("11_boyframes")
 animation = &"rabbit_pl_stand"
 offset = Vector2(0, -11)
