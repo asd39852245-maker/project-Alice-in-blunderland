@@ -72,12 +72,12 @@ func _ready() -> void:
 		b.set_meta("label", b.text)
 		b.focus_entered.connect(_on_focus.bind(b, true))
 		b.focus_exited.connect(_on_focus.bind(b, false))
-		b.pressed.connect(AudioManager.play_sfx.bind("ui_confirm"))
+		b.pressed.connect(func(): if not _busy: AudioManager.play_sfx("ui_confirm"))
 		b.mouse_entered.connect(func(): if not b.disabled and not _busy and not SavePanel.visible and not sound_panel.visible: b.grab_focus())
 	btn_new.pressed.connect(_on_new_game)
 	btn_continue.pressed.connect(_on_continue)
 	btn_sound.pressed.connect(_open_sound)
-	btn_quit.pressed.connect(func(): get_tree().quit())
+	btn_quit.pressed.connect(func(): if not _busy: get_tree().quit())
 	SavePanel.closed.connect(_on_save_panel_closed)
 
 	_refresh_save_info()
@@ -159,7 +159,7 @@ func _on_new_game() -> void:
 	SaveManager.new_game(start_scene)
 
 func _on_continue() -> void:
-	if btn_continue.disabled:
+	if _busy or btn_continue.disabled:   # _busy = กำลังเริ่มเกมใหม่ จอกำลังดับ
 		return
 	# เปิดหน้าต่างเลือกช่องเซฟ (โหลดอย่างเดียว ไม่มีแท็บบันทึก ไม่มีปุ่มกลับหน้าหลัก)
 	SavePanel.open("load", null, false, false)
@@ -211,6 +211,8 @@ func _setup_sound_panel() -> void:
 	$SoundPanel/Margin/VBox/Back.pressed.connect(_close_sound)
 
 func _open_sound() -> void:
+	if _busy:
+		return
 	sound_panel.show()
 	$SoundPanel/Margin/VBox/MasterRow/Slider.grab_focus()
 

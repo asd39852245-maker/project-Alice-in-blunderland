@@ -69,6 +69,7 @@ var _rewarded := false
 var _hover_text := ""
 var _hover_owner: Control = null
 var _seen_rules := 0
+var _rule_box: Control          ## การ์ดกติกาใหม่ที่กำลังโชว์อยู่
 var _tex: Dictionary = {}
 
 var _bust: TextureRect
@@ -649,6 +650,8 @@ func _refresh() -> void:
 	_help_btn.visible = not lost   # nothing breaks the mood of the lose screen
 	_key_box.visible = _over_panel.visible and _key_new
 	if over:
+		if is_instance_valid(_rule_box):
+			_rule_box.queue_free()   # การ์ดจากถ้วยก่อนหน้าอาจยังค้างอยู่
 		_build_over()
 	_focus_first()
 
@@ -908,7 +911,8 @@ func _build_rules() -> void:
 	if game.rules.size() > _seen_rules and not _busy:
 		var id := str(game.rules[-1])
 		_seen_rules = game.rules.size()
-		_rule_popup(id)
+		if game.phase != "over":   # จบเกมแล้วไม่ต้องบอกกติกาใหม่ การ์ดจะบังหน้าผลแพ้ชนะ
+			_rule_popup(id)
 
 func _build_break() -> void:
 	_break_title.text = "พักดื่มชา · ค้นได้อีก %d ที่" % game.searches_left
@@ -1100,6 +1104,7 @@ func _rule_popup(id: String) -> void:
 	box.position = Vector2(388, 96)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.name = "RulePopup"
+	_rule_box = box
 	_fx.add_child(box)
 	var card := _pic("rule_" + id, Vector2.ZERO, box)
 	card.scale = Vector2(2, 2)

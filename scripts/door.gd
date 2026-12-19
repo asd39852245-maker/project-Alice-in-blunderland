@@ -5,6 +5,7 @@ extends Area2D
 ##  - มีกุญแจ ยังไม่เลือก  -> ถามยืนยัน ถ้าตกลง กุญแจจะหายและประตูบานนี้เปิดออก
 ##  - เลือกบานนี้ไปแล้ว     -> เข้าประตูได้
 ##  - เลือกบานอื่นไปแล้ว    -> บานนี้ล็อกตลอดไป
+##  - ยังไม่มีฉากหลังประตู  -> บอกว่ายังไม่ได้ทำ ไม่ถามและไม่ใช้กุญแจ
 ## ข้อความทั้งหมดอยู่ใน res://data/dialogues.json (ชื่อขึ้นต้นด้วย door_)
 
 @export var door_id := ""            ## ชื่อประตู เช่น north / south / east / west
@@ -31,6 +32,22 @@ func _migrate_opened_doors() -> Array:
 
 func _ready() -> void:
 	_migrate_opened_doors()
+	_return_wasted_key()
+
+## ประตูนี้มีฉากให้ไปต่อแล้วหรือยัง
+func _is_ready_to_enter() -> bool:
+	return destination != "" and ResourceLoader.exists(destination)
+
+## เซฟเก่าที่เคยใช้กุญแจกับประตูที่ยังไม่มีฉาก จะเปิดบานอื่นต่อไม่ได้ ให้คืนกุญแจและปิดบานนี้ตามเดิม
+func _return_wasted_key() -> void:
+	if _is_ready_to_enter() or door_id == "" or door_id not in _opened_doors():
+		return
+	var opened := _opened_doors().duplicate()
+	opened.erase(door_id)
+	GameState.set_value("opened_doors", opened)
+	if _chosen() == door_id:
+		GameState.set_value("chosen_door", "")
+		GameState.add_item("key")
 
 func get_prompt() -> String:
 	if door_id in _opened_doors():
@@ -54,6 +71,9 @@ func interact(_player: Node) -> void:
 	elif chosen != "":
 		AudioManager.play_sfx("door_locked")
 		await _say("door_locked_forever")
+	elif GameState.has_item("key") and not _is_ready_to_enter():
+		AudioManager.play_sfx("door_locked")
+		await _say("door_not_ready")
 	elif GameState.has_item("key"):
 		var entry := DialogueBox.get_entry("door_confirm")
 		var question := str(entry.get("question", "")).replace("{door}", door_name)
@@ -71,7 +91,7 @@ func interact(_player: Node) -> void:
 		await _say("door_no_key")
 
 func _enter() -> void:
-	if destination == "" or not ResourceLoader.exists(destination):
+	if not _is_ready_to_enter():
 		await _say("door_not_ready")
 		return
 	AudioManager.play_sfx("door_open")

@@ -133,18 +133,18 @@
    "category": "main",
    "order": 5,
    "title": "สู่ประตูถัดไป",
-   "description": "เส้นทางทิศใต้จบลงแล้ว กลับผ่านกระจกไปยังห้องหมากรุกและใช้กุญแจดอกใหม่เปิดประตูบานอื่น",
+   "description": "เส้นทางแรกจบลงแล้ว อลิซได้กุญแจดอกใหม่ กลับไปที่ห้องหมากรุกแล้วเปิดประตูบานอื่น",
    "summary_completed": "เลือกเปิดเส้นทางถัดไปในห้องหมากรุกแล้ว",
-   "unlock": {"flag": "south_arc_cleared"},
+   "unlock": {"any_of": [{"flag": "north_arc_cleared"}, {"flag": "south_arc_cleared"}, {"flag": "east_arc_cleared"}]},
    "objectives": [
     {
      "id": "open_next_door",
-     "text": "เปิดประตูทิศเหนือ ตะวันออก หรือตะวันตก",
+     "text": "ใช้กุญแจเปิดประตูบานอื่น (เหนือ ใต้ หรือตะวันออก)",
      "check": {
       "any_of": [
-       {"value_contains": {"key": "opened_doors", "item": "north"}},
-       {"value_contains": {"key": "opened_doors", "item": "east"}},
-       {"value_contains": {"key": "opened_doors", "item": "west"}}
+       {"all_of": [{"value_contains": {"key": "opened_doors", "item": "north"}}, {"value_contains": {"key": "opened_doors", "item": "south"}}]},
+       {"all_of": [{"value_contains": {"key": "opened_doors", "item": "north"}}, {"value_contains": {"key": "opened_doors", "item": "east"}}]},
+       {"all_of": [{"value_contains": {"key": "opened_doors", "item": "south"}}, {"value_contains": {"key": "opened_doors", "item": "east"}}]}
       ]
      }
     }
@@ -178,7 +178,7 @@
     {
      "id": "read_school_rules",
      "text": "ตรวจอ่านป้ายระเบียบโรงเรียนที่โถงทางเข้า",
-     "check": {"any_of": [{"flag": "school_read_rules"}, {"flag": "east_arc_cleared"}]}
+     "check": {"any_of": [{"flag": "school_read_rules"}, {"flag": "rabbit_piece_1"}, {"flag": "rabbit_piece_2"}, {"flag": "rabbit_piece_3"}, {"flag": "east_arc_cleared"}]}
     },
     {
      "id": "piece_1",
@@ -203,18 +203,30 @@
    ]
   },
   {
-   "id": "main_hub_after_east",
+   "id": "main_hub_last_door",
    "category": "main",
    "order": 8,
-   "title": "กุญแจดอกถัดไปหลังโรงเรียน",
-   "description": "หลังตื่นขึ้นในห้องหมากรุกอีกครั้ง กุญแจดอกใหม่กำลังรอให้เปิดประตูที่เหลืออยู่",
-   "summary_completed": "เปิดประตูบานถัดไปในห้องหมากรุกแล้ว",
-   "unlock": {"flag": "east_arc_cleared"},
+   "title": "ประตูบานสุดท้าย",
+   "description": "จบไปแล้วสองเส้นทาง กุญแจดอกใหม่ยังเปิดประตูในห้องหมากรุกได้อีกบาน",
+   "summary_completed": "เปิดประตูบานสุดท้ายในห้องหมากรุกแล้ว",
+   "unlock": {
+    "any_of": [
+     {"all_of": [{"flag": "north_arc_cleared"}, {"flag": "south_arc_cleared"}]},
+     {"all_of": [{"flag": "north_arc_cleared"}, {"flag": "east_arc_cleared"}]},
+     {"all_of": [{"flag": "south_arc_cleared"}, {"flag": "east_arc_cleared"}]}
+    ]
+   },
    "objectives": [
     {
-     "id": "open_after_east",
-     "text": "ใช้กุญแจดอกใหม่เปิดประตูที่ยังปิดอยู่",
-     "check": {"value_nonempty": "chosen_door"}
+     "id": "open_last_door",
+     "text": "ใช้กุญแจเปิดบานที่เหลือ (เหนือ ใต้ หรือตะวันออก)",
+     "check": {
+      "all_of": [
+       {"value_contains": {"key": "opened_doors", "item": "north"}},
+       {"value_contains": {"key": "opened_doors", "item": "south"}},
+       {"value_contains": {"key": "opened_doors", "item": "east"}}
+      ]
+     }
     }
    ]
   },
