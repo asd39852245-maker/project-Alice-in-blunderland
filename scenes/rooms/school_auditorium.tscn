@@ -214,6 +214,9 @@ vanish_target = NodePath("../WorldSort/Boss")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="BossTrigger"]
 polygon = PackedVector2Array(828, 568, 848, 535, 925, 570, 905, 612, 870, 625, 790, 588)
 
+[node name="StageZone" type="CollisionPolygon2D" parent="BossTrigger"]
+polygon = PackedVector2Array(848, 535, 846, 490, 625, 400, 755, 340, 895, 358, 1125, 457, 1212, 510, 1300, 615, 1290, 680, 940, 545, 925, 570)
+
 [node name="Interactables" type="Node2D" parent="."]
 
 [node name="Pedestal" type="Area2D" parent="Interactables" groups=["interactable"]]

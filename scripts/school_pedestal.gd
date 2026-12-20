@@ -2,11 +2,11 @@ extends "res://scripts/interactable.gd"
 ## แท่นบนเวทีหอประชุม
 ## - ยังไม่ชนะบอส: เล่น lines ของ dialogue_id (แท่นว่างเปล่า)
 ## - ชนะบอสแล้ว: เล่น school_doll_assemble แล้วจบบทที่ 2 (east_arc_cleared, ได้กุญแจดอกใหม่)
-##   จากนั้นไปฉากจบ แล้วกลับห้องหมากรุกที่ Spawn_FromEast
+##   แล้วกลับห้องหมากรุกที่ Spawn_FromEast (ฉากตำรวจเล่นที่นั่นเมื่อผ่านครบสามประตู ดู checker_room_spawn.gd)
 ## - จบบทแล้ว: เล่น lines_after
 
 const ASSEMBLE_ENTRY := "school_doll_assemble"
-const ENDING_SCENE := "res://scenes/cutscenes/school_ending.tscn"
+const RETURN_SCENE := "res://scenes/part2/checker_room.tscn"
 const RETURN_SPAWN := "Spawn_FromEast"
 
 var _busy := false
@@ -31,10 +31,7 @@ func interact(_player: Node) -> void:
 		await DialogueBox.play_blocks(DialogueBox.get_entry(ASSEMBLE_ENTRY).get("blocks", []))
 		complete_east_arc()
 		GameState.set_value("spawn", RETURN_SPAWN)
-		if ResourceLoader.exists(ENDING_SCENE):
-			get_tree().change_scene_to_file(ENDING_SCENE)
-		else:
-			get_tree().change_scene_to_file("res://scenes/part2/checker_room.tscn")
+		get_tree().change_scene_to_file(RETURN_SCENE)
 	_busy = false
 
 func _say(lines: Array, entry: Dictionary) -> void:
