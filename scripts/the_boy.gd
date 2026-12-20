@@ -5,6 +5,7 @@ extends Area2D
 ##   บทพูดแบ่งเป็นช่วง ๆ ("blocks") แต่ละช่วงมีชื่อผู้พูดและรูปของตัวเอง
 ## - คุยจบ: ตั้ง flag แล้วเดินไปตามจุด Exit Path (พิกัดในห้อง) จนถึงประตู แล้วหายไป
 ##   จากนั้นเล่นบทพูดช่วง "after_exit" (ถ้ามี)
+## - ระหว่างคุยจนจบช่วง after_exit ประตูในห้องจะกดไม่ได้ อลิซจึงออกไปก่อนบทพูดจบไม่ได้
 ## โหนดลูกที่ต้องมี: Sprite (AnimatedSprite2D ท่า rabbit_pl_stand / walk_down / walk_right), Body (StaticBody2D กันเดินทะลุ)
 
 @export var dialogue_id := "the_boy_meet"
@@ -40,6 +41,9 @@ func interact(_by: Node) -> void:
 		return
 	_busy = true
 	remove_from_group("interactable")
+	var paused_exits := get_tree().get_nodes_in_group("interactable")
+	for node in paused_exits:
+		node.remove_from_group("interactable")
 	# ห้ามออโต้เซฟจนกว่าจะเดินออกและพูดช่วง after_exit จบ (หลุดกลุ่มเองตอน queue_free)
 	add_to_group(SaveManager.NO_AUTOSAVE_GROUP)
 	var entry := DialogueBox.get_entry(dialogue_id)
@@ -47,6 +51,9 @@ func interact(_by: Node) -> void:
 	GameState.set_flag(done_flag)
 	await _walk_out()
 	await _play_blocks(entry.get("after_exit", []))
+	for node in paused_exits:
+		if is_instance_valid(node):
+			node.add_to_group("interactable")
 	queue_free()
 
 func _play_blocks(blocks: Array) -> void:

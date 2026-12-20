@@ -143,6 +143,12 @@ sprite_frames = ExtResource("11_boyframes")
 animation = &"rabbit_pl_stand"
 offset = Vector2(0, -11)
 
+[node name="FootShadow" type="Sprite2D" parent="TheBoy/Sprite" unique_id=1398240577]
+show_behind_parent = true
+texture_filter = 1
+scale = Vector2(0.56, 0.9)
+texture = ExtResource("16_shadow")
+
 [node name="TalkArea" type="CollisionShape2D" parent="TheBoy" unique_id=2107978517]
 position = Vector2(0, -26)
 shape = SubResource("Shape_boy_talk")
