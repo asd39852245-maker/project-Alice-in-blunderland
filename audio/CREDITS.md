@@ -17,6 +17,7 @@ Credit is not required. It is given here as thanks.
 - Music, memory parlor: Aureolus_Omicron — "4 Music Box Tracks" (musicbox1_spooky_waltz) (https://opengameart.org/node/136996)
 - Illusion crack: Till Behrend — "Glass Break" (https://opengameart.org/content/glass-break)
 - Music box chime: Kenney — Interface Sounds (glass_002) (https://kenney.nl)
+- School bell (school_bell_ring, school_bell_end): generated with code for this project by Alice
 - Whisper voice blips: MirceaKitsune — "Dialog vocal samples" (whisper_1-4)
 
 ## Images

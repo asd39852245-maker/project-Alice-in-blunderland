@@ -8,6 +8,10 @@ signal warning_started
 signal inspection_started
 signal inspection_ended
 
+## The ring loops while Alice must stand still; the last strike says that she may move again.
+const RING_SOUND := preload("res://audio/sfx/school_bell_ring.wav")
+const END_SOUND := preload("res://audio/sfx/school_bell_end.wav")
+
 const EDGE_SHADER := """
 shader_type canvas_item;
 uniform vec4 edge_color : source_color = vec4(0.95, 0.80, 0.20, 1.0);
@@ -26,6 +30,7 @@ void fragment() {
 @export var inspect_seconds := 2.5
 @export var reentry_grace := 0.3
 @export var player_path := NodePath("../Player")
+@export var ring_volume_db := -7.0
 @export var warn_color := Color(0.95, 0.80, 0.20)
 @export var inspect_color := Color(0.90, 0.18, 0.22)
 
@@ -42,6 +47,8 @@ var _edge: ColorRect
 var _label: Label
 var _material: ShaderMaterial
 var _player: CharacterBody2D
+var _ring: AudioStreamPlayer
+var _ring_tween: Tween
 
 func _ready() -> void:
 	# Keep running while the battle pauses the tree so the warning border cannot
@@ -49,6 +56,11 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_player = get_node_or_null(player_path) as CharacterBody2D
 	_build_ui()
+	# Own player, not the shared sound pool: the ring can pause with a menu and ends with the room.
+	_ring = AudioStreamPlayer.new()
+	_ring.name = "Ring"
+	_ring.bus = "SFX"
+	add_child(_ring)
 	_schedule_next()
 
 func _build_ui() -> void:
@@ -93,6 +105,7 @@ func _process(delta: float) -> void:
 			_phase = Phase.IDLE
 			_label.hide()
 			_apply_edge(Phase.IDLE)
+			_ring_cut()
 			if was_inspecting:
 				inspection_ended.emit()
 		return
@@ -101,11 +114,13 @@ func _process(delta: float) -> void:
 	# DialogueBox. Freeze until that confirm has also closed.
 	if get_tree().paused:
 		_menu_hold = true
+		_ring.stream_paused = true
 		return
 	if _menu_hold:
 		if DialogueBox.active:
 			return
 		_menu_hold = false
+		_ring.stream_paused = false
 		# One re-entry grace per inspection: a player who keeps tapping the menu
 		# open must not be able to refresh the no-catch window.
 		if not _grace_used:
@@ -174,7 +189,7 @@ func _start_warning() -> void:
 	_phase_clock = 0.0
 	_label.text = "เสียงกริ่งตรวจตรา — หยุดเดิน!"
 	_label.show()
-	AudioManager.play_sfx("ui_error", -10.0)
+	_ring_play(RING_SOUND)
 	warning_started.emit()
 
 func _start_inspection() -> void:
@@ -184,12 +199,15 @@ func _start_inspection() -> void:
 	_phase_clock = 0.0
 	_label.text = "ตรวจตรา! ห้ามขยับ"
 	_label.show()
+	if not _ring.playing or _ring.stream != RING_SOUND:
+		_ring_play(RING_SOUND)
 	inspection_started.emit()
 
 func _end_inspection() -> void:
 	_phase = Phase.IDLE
 	_label.hide()
 	_apply_edge(Phase.IDLE)
+	_ring_play(END_SOUND)
 	inspection_ended.emit()
 	_schedule_next()
 
@@ -198,9 +216,29 @@ func _cancel_phase() -> void:
 	_phase = Phase.IDLE
 	_label.hide()
 	_apply_edge(Phase.IDLE)
+	_ring_cut()
 	if was_inspecting:
 		inspection_ended.emit()
 	_schedule_next()
+
+func _ring_play(sound: AudioStream) -> void:
+	if _ring_tween and _ring_tween.is_valid():
+		_ring_tween.kill()
+	_ring.stream_paused = false
+	_ring.stream = sound
+	_ring.volume_db = ring_volume_db
+	_ring.play()
+
+## Battle, dialogue or no guard left: fade quickly, with no "safe" strike.
+func _ring_cut() -> void:
+	_ring.stream_paused = false
+	if not _ring.playing:
+		return
+	if _ring_tween and _ring_tween.is_valid():
+		_ring_tween.kill()
+	_ring_tween = create_tween()
+	_ring_tween.tween_property(_ring, "volume_db", -60.0, 0.15)
+	_ring_tween.tween_callback(_ring.stop)
 
 func _apply_edge(phase: int) -> void:
 	if _material == null:
