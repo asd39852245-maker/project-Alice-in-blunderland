@@ -1,7 +1,7 @@
 extends "res://scripts/room_base.gd"
 ## Controller for the South Arc's Memory Parlor.
 
-const BACKGROUND_PATH := "res://assets/maps/memory_parlor.png"
+const BACKGROUND_PATH := "res://assets/maps/memory_parlor_iso.png"
 const PANDORA_BOX_PATH := "res://assets/props/parlor/pandora_box.png"
 const PHOTO_PATH := "res://assets/props/parlor/scratched_photo.png"
 const DRAWER_PATH := "res://assets/props/parlor/drawer_cabinet.png"
@@ -118,15 +118,15 @@ func _anchor_world_sprites() -> void:
 func _create_contact_shadows() -> void:
 	_shadow_texture = _make_radial_texture(Color(0.018, 0.008, 0.025, 0.40), Color(0.018, 0.008, 0.025, 0.0))
 	_particle_texture = _make_radial_texture(Color(0.78, 0.84, 1.0, 0.9), Color(0.45, 0.63, 1.0, 0.0))
-	_add_shadow($WorldSort/CenterTableAnchor, Vector2(150, 34))
-	_add_shadow($WorldSort/CenterTableAnchor/PandoraBox, Vector2(54, 14))
-	_add_shadow($WorldSort/PhotoTableAnchor, Vector2(72, 22))
-	_add_shadow($WorldSort/PhotoTableAnchor/ScratchedPhoto, Vector2(44, 14))
-	_add_shadow($WorldSort/SupplyDrawer, Vector2(82, 25))
-	_add_shadow($WorldSort/Clock, Vector2(74, 22))
-	_add_shadow($WorldSort/ChairLeft, Vector2(75, 24))
-	_add_shadow($WorldSort/ChairRight, Vector2(75, 24))
-	_add_shadow($WorldSort/ReturnMirror, Vector2(76, 20))
+	# Furniture shadows are already painted into the isometric background; only separate sprites need one.
+	for entry: Array in [
+		["WorldSort/CenterTableAnchor/PandoraBox", Vector2(60, 16)],
+		["WorldSort/PhotoTableAnchor/ScratchedPhoto", Vector2(40, 12)],
+		["WorldSort/ReturnMirror", Vector2(76, 20)],
+	]:
+		var sprite := get_node_or_null(str(entry[0])) as Sprite2D
+		if sprite:
+			_add_shadow(sprite, entry[1])
 
 func _start_box_glow() -> void:
 	var box := $WorldSort/CenterTableAnchor/PandoraBox as Sprite2D
@@ -162,7 +162,7 @@ func _add_shadow(parent: Node2D, size: Vector2) -> void:
 	shadow.texture = _shadow_texture
 	shadow.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	shadow.scale = size / Vector2(128.0, 128.0)
-	shadow.z_index = -2
+	shadow.show_behind_parent = true
 	shadow.position = Vector2.ZERO
 	parent.add_child(shadow)
 

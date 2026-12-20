@@ -1,235 +1,210 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/maps/school_entrance.png" id="1_bg"]
-[ext_resource type="Script" path="res://scripts/school_entrance.gd" id="2_room"]
-[ext_resource type="Script" path="res://scripts/interactable.gd" id="3_inter"]
-[ext_resource type="Script" path="res://scripts/room_exit.gd" id="4_exit"]
-[ext_resource type="Script" path="res://scripts/gloom.gd" id="5_gloom"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6_player"]
-[ext_resource type="Texture2D" path="res://assets/props/school/school_board_rules.png" id="7_board_tex"]
-[ext_resource type="Texture2D" path="res://assets/props/school/school_class_photo_board.png" id="8_photo_tex"]
-[ext_resource type="Script" path="res://scripts/closeup_interactable.gd" id="9_closeup"]
-[ext_resource type="Texture2D" path="res://assets/props/school/mop_floor.png" id="10_mop_tex"]
-[ext_resource type="Script" path="res://scripts/flag_prop.gd" id="11_flag_prop"]
+[ext_resource type="Script" path="res://scripts/school_entrance.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/maps/school_entrance_iso.png" id="2"]
+[ext_resource type="Script" path="res://scripts/iso_prop.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/props/iso/school_entrance_iso_props.png" id="4"]
+[ext_resource type="Script" path="res://scripts/flag_prop.gd" id="5"]
+[ext_resource type="Texture2D" path="res://assets/props/school/mop_floor.png" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="7"]
+[ext_resource type="Texture2D" path="res://assets/props/gallery/fx_shadow_36x6.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/maps/school_entrance_iso_front.png" id="9"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/closeup_interactable.gd" id="11"]
+[ext_resource type="Script" path="res://scripts/room_exit.gd" id="12"]
+[ext_resource type="Script" path="res://scripts/gloom.gd" id="13"]
 
-[sub_resource type="RectangleShape2D" id="Shape_board_block"]
-size = Vector2(150, 30)
+[sub_resource type="CircleShape2D" id="Shape_r66"]
+radius = 66.0
 
-[sub_resource type="RectangleShape2D" id="Shape_photo_block"]
-size = Vector2(140, 30)
+[sub_resource type="CircleShape2D" id="Shape_r55"]
+radius = 55.0
 
-[sub_resource type="RectangleShape2D" id="Shape_wall_top"]
-size = Vector2(1254, 343)
-
-[sub_resource type="RectangleShape2D" id="Shape_wall_bottom"]
-size = Vector2(1254, 224)
-
-[sub_resource type="RectangleShape2D" id="Shape_door_frame"]
-size = Vector2(320, 40)
-
-[sub_resource type="RectangleShape2D" id="Shape_leaf_left"]
-size = Vector2(76, 48)
-
-[sub_resource type="RectangleShape2D" id="Shape_leaf_right"]
-size = Vector2(70, 48)
-
-[sub_resource type="RectangleShape2D" id="Shape_cubby"]
-size = Vector2(446, 112)
-
-[sub_resource type="RectangleShape2D" id="Shape_bag"]
-size = Vector2(68, 56)
-
-[sub_resource type="RectangleShape2D" id="Shape_umbrella"]
-size = Vector2(106, 32)
-
-[sub_resource type="CircleShape2D" id="Shape_board"]
-radius = 76.0
-
-[sub_resource type="CircleShape2D" id="Shape_photo"]
-radius = 64.0
-
-[sub_resource type="CircleShape2D" id="Shape_exit"]
-radius = 58.0
-
-[sub_resource type="CircleShape2D" id="Shape_mop"]
+[sub_resource type="CircleShape2D" id="Shape_r46"]
 radius = 46.0
 
+[sub_resource type="CircleShape2D" id="Shape_r58"]
+radius = 58.0
+
 [node name="SchoolEntrance" type="Node2D"]
-script = ExtResource("2_room")
+script = ExtResource("1")
 player_path = NodePath("WorldSort/Player")
 
 [node name="Background" type="Sprite2D" parent="."]
 z_index = -10
 texture_filter = 1
-texture = ExtResource("1_bg")
+texture = ExtResource("2")
 centered = false
 
 [node name="WorldSort" type="Node2D" parent="."]
 y_sort_enabled = true
 
-[node name="Board_Rules" type="Node2D" parent="WorldSort"]
-position = Vector2(132, 368)
+[node name="ShoeShelf" type="Node2D" parent="WorldSort"]
+position = Vector2(268, 397)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(1, 1, 321, 240)
+sort_line = PackedVector2Array(266, 612, 303, 615.87, 589, 483.5)
 
-[node name="Art" type="Sprite2D" parent="WorldSort/Board_Rules"]
-texture_filter = 1
-texture = ExtResource("7_board_tex")
-centered = false
-offset = Vector2(-67, -142)
+[node name="UmbrellaStand" type="Node2D" parent="WorldSort"]
+position = Vector2(658, 278)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(1, 243, 66, 172)
+sort_line = PackedVector2Array(669, 437, 691, 436.98, 713, 424.96, 722, 408)
 
-[node name="Placeholder" type="Polygon2D" parent="WorldSort/Board_Rules"]
-visible = false
-polygon = PackedVector2Array(-90, -60, 90, -60, 90, 60, -90, 60)
-color = Color(0.3, 0.25, 0.22, 1)
+[node name="SchoolBag" type="Node2D" parent="WorldSort"]
+position = Vector2(722, 420)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(69, 243, 82, 70)
+sort_line = PackedVector2Array(722, 431.5, 726, 440.92, 768, 459.12, 800, 459.64, 803, 474)
 
-[node name="Class_Photo" type="Node2D" parent="WorldSort"]
-position = Vector2(1128, 368)
+[node name="DoorLeafLeft" type="Node2D" parent="WorldSort"]
+position = Vector2(876, 318)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(380, 1, 74, 210)
+sort_line = PackedVector2Array(877, 520, 883, 522.76, 940, 499.6, 948, 502)
 
-[node name="Art" type="Sprite2D" parent="WorldSort/Class_Photo"]
-texture_filter = 1
-texture = ExtResource("8_photo_tex")
-centered = false
-offset = Vector2(-62, -142)
-
-[node name="Placeholder" type="Polygon2D" parent="WorldSort/Class_Photo"]
-visible = false
-polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
-color = Color(0.54, 0.56, 0.5, 1)
-
-[node name="Art_Umbrella_Stand" type="Polygon2D" parent="WorldSort"]
-texture_filter = 1
-position = Vector2(1160, 1004)
-texture = ExtResource("1_bg")
-polygon = PackedVector2Array(-32, -136, -20, -152, 0, -152, 8, -146, 22, -146, 26, -132, 26, 0, 16, 5, -18, 5, -28, 0, -28, -111)
-uv = PackedVector2Array(1128, 868, 1140, 852, 1160, 852, 1168, 858, 1182, 858, 1186, 872, 1186, 1004, 1176, 1009, 1142, 1009, 1132, 1004, 1132, 893)
+[node name="DoorLeafRight" type="Node2D" parent="WorldSort"]
+position = Vector2(1066, 385)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(324, 1, 54, 231)
+sort_line = PackedVector2Array(1066, 566, 1082, 573.7, 1112, 606.92, 1121, 608)
 
 [node name="Mop_Floor" type="Node2D" parent="WorldSort"]
-position = Vector2(445, 938)
-script = ExtResource("11_flag_prop")
+position = Vector2(1190, 640)
+script = ExtResource("5")
 hide_flag = "school_mop_taken"
 
 [node name="Art" type="Sprite2D" parent="WorldSort/Mop_Floor"]
 modulate = Color(0.8, 0.82, 0.95, 1)
 texture_filter = 1
-texture = ExtResource("10_mop_tex")
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6")
 centered = false
 offset = Vector2(-27, -120)
 
-[node name="Player" parent="WorldSort" instance=ExtResource("6_player")]
-position = Vector2(627, 860)
-scale = Vector2(1.5, 1.5)
+[node name="Player" parent="WorldSort" instance=ExtResource("7")]
+position = Vector2(405, 775)
+scale = Vector2(1.125, 1.125)
+
+[node name="Sprite" parent="WorldSort/Player" index="3"]
+modulate = Color(0.82, 0.78, 0.84, 1)
+
+[node name="PromptLabel" parent="WorldSort/Player" index="4"]
+offset_left = -106.0
+offset_top = -113.0
+offset_right = 54.0
+offset_bottom = -90.0
+scale = Vector2(1.3333334, 1.3333334)
+
+[node name="FootShadow" type="Sprite2D" parent="WorldSort/Player" index="5"]
+show_behind_parent = true
+texture_filter = 1
+position = Vector2(0, -1)
+scale = Vector2(1.5, 1.8)
+texture = ExtResource("8")
+
+[node name="FrontLayer" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+position = Vector2(0, 672)
+texture = ExtResource("9")
+centered = false
+
+[node name="PropBlockers" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="ShoeShelf_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(266, 612, 303, 636, 589, 497, 589, 470)
+
+[node name="UmbrellaStand_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(669, 437, 691, 449, 713, 437, 722, 408)
+
+[node name="SchoolBag_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(722, 455, 726, 472, 768, 489, 803, 474, 800, 444, 722, 408)
+
+[node name="DoorLeafLeft_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(877, 520, 883, 528, 948, 502, 940, 494)
+
+[node name="DoorLeafRight_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(1066, 566, 1112, 616, 1121, 608, 1082, 564)
 
 [node name="Walls" type="StaticBody2D" parent="."]
 
-[node name="Wall_Top" type="CollisionShape2D" parent="Walls"]
-position = Vector2(627, 171.5)
-shape = SubResource("Shape_wall_top")
+[node name="Wall_Back" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(130, 672, 140, 668, 270, 610, 670, 438, 722, 408, 875, 478, 945, 501, 1068, 560, 1125, 587, 1292, 668, 1318, 670, 2000, 670, 2000, -600, -600, -600, -600, 672, 104, 672)
 
-[node name="Wall_Bottom" type="CollisionShape2D" parent="Walls"]
-position = Vector2(627, 1142)
-shape = SubResource("Shape_wall_bottom")
-
-[node name="Door_Frame" type="CollisionShape2D" parent="Walls"]
-position = Vector2(614, 1018)
-shape = SubResource("Shape_door_frame")
-
-[node name="Wall_Left" type="CollisionPolygon2D" parent="Walls"]
-polygon = PackedVector2Array(0, 343, 34, 343, 18, 1030, 0, 1030)
-
-[node name="Wall_Right" type="CollisionPolygon2D" parent="Walls"]
-polygon = PackedVector2Array(1219, 343, 1254, 343, 1254, 1030, 1236, 1030)
-
-[node name="PropBlockers" type="StaticBody2D" parent="."]
-
-[node name="Board_Rules_Block" type="CollisionShape2D" parent="PropBlockers"]
-position = Vector2(132, 358)
-shape = SubResource("Shape_board_block")
-
-[node name="Class_Photo_Block" type="CollisionShape2D" parent="PropBlockers"]
-position = Vector2(1128, 358)
-shape = SubResource("Shape_photo_block")
-
-[node name="Door_Leaf_Left" type="CollisionShape2D" parent="PropBlockers"]
-position = Vector2(497, 367)
-shape = SubResource("Shape_leaf_left")
-
-[node name="Door_Leaf_Right" type="CollisionShape2D" parent="PropBlockers"]
-position = Vector2(754, 367)
-shape = SubResource("Shape_leaf_right")
-
-[node name="Shoe_Cubby" type="CollisionShape2D" parent="PropBlockers"]
-position = Vector2(240, 1006)
-shape = SubResource("Shape_cubby")
-
-[node name="School_Bag" type="CollisionShape2D" parent="PropBlockers"]
-position = Vector2(1034, 963)
-shape = SubResource("Shape_bag")
-
-[node name="Umbrella_Stand" type="CollisionShape2D" parent="PropBlockers"]
-position = Vector2(1183, 989)
-shape = SubResource("Shape_umbrella")
+[node name="Wall_Front" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(130, 672, 266, 735.5, 266.4, 729, 300, 712, 333.6, 729, 334, 771.4, 336, 815, 413, 855, 415, 814.2, 415.4, 804, 447, 788, 478.6, 804, 479, 848, 668, 946.6, 668.4, 919.8, 709.5, 899, 750.6, 919.8, 751, 945, 950, 838, 1292, 672, 1318, 670, 2000, 670, 2000, 1800, -600, 1800, -600, 672, 104, 672)
 
 [node name="Spawns" type="Node2D" parent="."]
 
 [node name="Spawn_Default" type="Marker2D" parent="Spawns"]
-position = Vector2(627, 860)
+position = Vector2(405, 775)
 
 [node name="Spawn_FromCorridor" type="Marker2D" parent="Spawns"]
-position = Vector2(627, 515)
+position = Vector2(975, 590)
 
 [node name="Interactables" type="Node2D" parent="."]
 
 [node name="Board_Rules" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(132, 400)
-script = ExtResource("3_inter")
+position = Vector2(610, 500)
+script = ExtResource("10")
 dialogue_id = "school_board_rules"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Board_Rules"]
-shape = SubResource("Shape_board")
+shape = SubResource("Shape_r66")
 
 [node name="Class_Photo" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(1128, 400)
-script = ExtResource("9_closeup")
+position = Vector2(215, 665)
+script = ExtResource("11")
 dialogue_id = "school_class_photo"
 closeup_image = "res://assets/props/school/school_class_photo_closeup.png"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Class_Photo"]
-shape = SubResource("Shape_photo")
+shape = SubResource("Shape_r55")
 
 [node name="Mop_Pickup" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(430, 925)
-script = ExtResource("3_inter")
+position = Vector2(1170, 650)
+script = ExtResource("10")
 dialogue_id = "school_mop"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Mop_Pickup"]
-shape = SubResource("Shape_mop")
+shape = SubResource("Shape_r46")
 
 [node name="Exit_ToCorridor" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(627, 372)
-script = ExtResource("4_exit")
+position = Vector2(1005, 545)
+script = ExtResource("12")
 destination = "res://scenes/rooms/school_corridor.tscn"
 spawn_name = "Spawn_FromEntr"
 exit_name = "ทางเดินอาคารเรียน"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToCorridor"]
-shape = SubResource("Shape_exit")
+shape = SubResource("Shape_r58")
 
 [node name="Exit_ToChecker" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(627, 1000)
-script = ExtResource("4_exit")
+position = Vector2(380, 825)
+script = ExtResource("12")
 destination = "res://scenes/part2/checker_room.tscn"
 spawn_name = "Spawn_FromEast"
 exit_name = "ห้องหมากรุก"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToChecker"]
-shape = SubResource("Shape_exit")
+shape = SubResource("Shape_r58")
 
 [node name="Gloom" type="Node2D" parent="."]
-script = ExtResource("5_gloom")
+script = ExtResource("13")
 darkness = Color(0.52, 0.55, 0.68, 1)
 vignette_strength = 0.5
-light_positions = PackedVector2Array(132, 430, 1128, 430, 627, 650)
+light_positions = PackedVector2Array(300, 560, 1000, 480, 700, 700)
 light_colors = PackedColorArray(0.55, 0.65, 0.9, 1, 0.55, 0.65, 0.9, 1, 0.6, 0.7, 0.95, 1)
 light_energy = 0.9
 light_radius = 320.0
-dust_area = Rect2(40, 350, 1180, 660)
+dust_area = Rect2(150, 380, 1120, 540)
 dust_amount = 24
+
+[editable path="WorldSort/Player"]

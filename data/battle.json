@@ -161,72 +161,72 @@
    "enemies": ["memory_phantom"],
    "flag": "parlor_boss_done",
    "can_escape": false,
-   "backdrop": "res://assets/maps/memory_parlor.png",
-   "backdrop_region": [0, 60, 1254, 705]
+   "backdrop": "res://assets/maps/memory_parlor_iso.png",
+   "backdrop_region": [140, 262, 1120, 630]
   },
   "parlor_illusion_exposed": {
    "intro": "ภาพลวงตาแตกร้าว! เงาแห่งความทรงจำเผยร่างจริง!",
    "enemies": ["memory_phantom_cracked"],
    "flag": "parlor_boss_done",
    "can_escape": false,
-   "backdrop": "res://assets/maps/memory_parlor.png",
-   "backdrop_region": [0, 60, 1254, 705]
+   "backdrop": "res://assets/maps/memory_parlor_iso.png",
+   "backdrop_region": [140, 262, 1120, 630]
   },
   "school_corridor_shadow": {
    "intro": "สายตาเย็นชาของเงามืดหันมาจับจ้องที่อลิซ!",
    "enemies": ["school_shadow"],
    "flag": "school_shadow_corridor_1_done",
    "can_escape": true,
-   "backdrop": "res://assets/maps/school_corridor.png",
-   "backdrop_region": [0, 140, 1254, 705]
+   "backdrop": "res://assets/maps/school_corridor_iso.png",
+   "backdrop_region": [140, 262, 1120, 630]
   },
   "school_corridor_shadow_2": {
    "intro": "ผู้คุมอีกตนโผล่ออกมาจากเงาเสา จ้องเขม็งมาที่อลิซ!",
    "enemies": ["school_shadow"],
    "flag": "school_shadow_corridor_2_done",
    "can_escape": true,
-   "backdrop": "res://assets/maps/school_corridor.png",
-   "backdrop_region": [0, 140, 1254, 705]
+   "backdrop": "res://assets/maps/school_corridor_iso.png",
+   "backdrop_region": [140, 262, 1120, 630]
   },
   "school_classroom_shadow": {
    "intro": "เสียงกระซิบกล่าวหาว่าเธอทำผิดระเบียบ! เงาในห้องเรียนพุ่งเข้ามา!",
    "enemies": ["school_shadow"],
    "flag": "school_shadow_classroom_1_done",
    "can_escape": true,
-   "backdrop": "res://assets/maps/school_classroom.png",
-   "backdrop_region": [0, 120, 1254, 705]
+   "backdrop": "res://assets/maps/school_classroom_iso.png",
+   "backdrop_region": [140, 262, 1120, 630]
   },
   "school_classroom_shadow_2": {
    "intro": "ผู้คุมหลังห้องหันขวับมา! \"ใครอนุญาตให้ลุกจากที่นั่ง!\"",
    "enemies": ["school_shadow"],
    "flag": "school_shadow_classroom_2_done",
    "can_escape": true,
-   "backdrop": "res://assets/maps/school_classroom.png",
-   "backdrop_region": [0, 120, 1254, 705]
+   "backdrop": "res://assets/maps/school_classroom_iso.png",
+   "backdrop_region": [140, 262, 1120, 630]
   },
   "school_courtyard_shadow_1": {
    "intro": "ผู้คุมในลานรั้วหันมาเห็นอลิซ! \"ออกมานอกห้องเรียนทำไม!\"",
    "enemies": ["school_shadow"],
    "flag": "school_shadow_courtyard_1_done",
    "can_escape": true,
-   "backdrop": "res://assets/maps/school_courtyard.png",
-   "backdrop_region": [0, 300, 1254, 705]
+   "backdrop": "res://assets/maps/school_courtyard_iso.png",
+   "backdrop_region": [140, 262, 1120, 630]
   },
   "school_courtyard_shadow_2": {
    "intro": "ผู้คุมอีกตนดักทางไว้ข้างรูปปั้น!",
    "enemies": ["school_shadow"],
    "flag": "school_shadow_courtyard_2_done",
    "can_escape": true,
-   "backdrop": "res://assets/maps/school_courtyard.png",
-   "backdrop_region": [0, 300, 1254, 705]
+   "backdrop": "res://assets/maps/school_courtyard_iso.png",
+   "backdrop_region": [140, 262, 1120, 630]
   },
   "school_auditorium_boss": {
    "intro": "เสียงหัวเราะเยาะก้องหอประชุม! \"ไม่เข้าพวกแบบนี้... ฉีกทิ้งเสียดีกว่าไหม!\"",
    "enemies": ["mocking_echo", "school_enforcer", "mocking_echo"],
    "flag": "school_boss_done",
    "can_escape": false,
-   "backdrop": "res://assets/maps/school_auditorium.png",
-   "backdrop_region": [0, 60, 1254, 705]
+   "backdrop": "res://assets/maps/school_auditorium_iso.png",
+   "backdrop_region": [140, 262, 1120, 630]
   }
  }
 }

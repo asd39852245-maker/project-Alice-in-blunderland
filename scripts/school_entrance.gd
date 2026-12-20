@@ -1,7 +1,7 @@
 extends "res://scripts/room_base.gd"
 ## School entrance: cold hall, rules board, class photo, one-time intro.
 
-const BACKGROUND_PATH := "res://assets/maps/school_entrance.png"
+const BACKGROUND_PATH := "res://assets/maps/school_entrance_iso.png"
 
 func _ready() -> void:
 	var background := $Background as Sprite2D
