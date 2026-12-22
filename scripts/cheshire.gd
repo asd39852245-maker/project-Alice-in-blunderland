@@ -1,7 +1,7 @@
 extends Node2D
 ## เชสเชียร์ (Cheshire) ตัวละครแมวที่ไม่เดิน ใช้วิธีหายตัวและโผล่แทน
 ## ท่าใน cheshire_frames.tres: idle (ยืน), taunt (ยิ้มเยาะแล้วหัวเราะ), vanish (หายตัว เหลือรอยยิ้มเป็นอย่างสุดท้าย), appear (โผล่)
-## ภาพ 128x128 พิกเซลละเอียดกว่าอลิซครึ่งหนึ่ง จึงใช้ scale 1.111 (ครึ่งหนึ่งของอลิซ 2.222) ให้สูงเท่ากันบนจอ
+## ภาพ 128x128 ขยาย ROOM_SCALE เท่ากันทุกห้อง
 ## เท้าอยู่ที่จุด origin ของโหนดนี้ เหมือนผู้เล่น
 ## โหนดลูกที่ต้องมี: Sprite (AnimatedSprite2D)
 ## ตัวอย่างในฉาก/บทพูด:
@@ -9,11 +9,11 @@ extends Node2D
 ##   await cheshire.taunt(2.0)
 ##   await cheshire.vanish()
 
-const ALICE_BASE_SCALE := 2.2222222
+const ROOM_SCALE := 1.125
 
 @export var start_hidden := false
 @export var player_path := NodePath("../Player")
-## แต่ละห้องขยายอลิซไม่เท่ากัน (2.222, 2.5, ...) เปิดไว้เพื่อให้เชสเชียร์สูงเท่าอลิซในห้องนั้นเสมอ
+## เปิดไว้เพื่อใช้ขนาด ROOM_SCALE เมื่อมีผู้เล่นในห้อง ปิดแล้วใช้ขนาดที่ตั้งในฉาก
 @export var match_player_size := true
 ## บางห้องย้อมสีอลิซให้เข้ากับแสงห้อง (เช่นห้องรับแขก) เปิดไว้เพื่อย้อมเชสเชียร์สีเดียวกัน
 @export var match_player_tint := true
@@ -27,7 +27,7 @@ func _ready() -> void:
 	_player = get_node_or_null(player_path) as Node2D
 	var alice: Node2D = _player.get_node_or_null("Sprite") as Node2D if _player else null
 	if alice and match_player_size:
-		scale = Vector2.ONE * (absf(alice.scale.y) * absf(_player.scale.y) / ALICE_BASE_SCALE)
+		scale = Vector2.ONE * ROOM_SCALE
 	if alice and match_player_tint:
 		sprite.modulate = alice.modulate
 	if start_hidden:

@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/cutscene_player.gd" id="1_runner"]
 [ext_resource type="PackedScene" path="res://scenes/player/alice_sprite.tscn" id="2_alice"]
+[ext_resource type="PackedScene" path="res://scenes/player/alice_tall_sprite.tscn" id="5_alice_tall"]
 [ext_resource type="SpriteFrames" path="res://assets/cutscenes/prologue/alice_school_frames.tres" id="3_grace"]
 [ext_resource type="Texture2D" path="res://assets/cutscenes/school_ending/bedroom.png" id="4_room"]
 
@@ -62,7 +63,9 @@ color = Color(0.15, 0.3, 0.95, 0.4)
 position = Vector2(290, 420)
 scale = Vector2(4, 4)
 
-[node name="Sprite" parent="Actors/Alice" instance=ExtResource("2_alice")]
+[node name="Sprite" parent="Actors/Alice" instance=ExtResource("5_alice_tall")]
+position = Vector2(0, -12.2)
+scale = Vector2(0.16, 0.16)
 animation = &"stand_side"
 
 [node name="Grace" type="Node2D" parent="Actors"]
