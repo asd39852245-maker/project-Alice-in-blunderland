@@ -54,7 +54,7 @@ func _return_camera_after_dialogue() -> void:
 		_tween_camera(0.0)
 
 ## บทพูดตอนเข้าห้อง: ครั้งแรกเล่น school_auditorium_enter
-## ถ้าบอสยังไม่ตายและยังไม่มีไม้ถูพื้น จะบอกใบ้ให้กลับไปเอา (ครั้งแรก และทุกครั้งหลังเคยเจอบอสแล้ว)
+## ถ้าบอสยังไม่ตายและยังไม่มีอาวุธ จะบอกใบ้ให้หาอาวุธก่อน (ครั้งแรก และทุกครั้งหลังเคยเจอบอสแล้ว)
 func _play_arrival_lines() -> void:
 	var first_visit := not GameState.has_flag("school_auditorium_entered")
 	if first_visit:
@@ -62,15 +62,20 @@ func _play_arrival_lines() -> void:
 		await _say("school_auditorium_enter")
 	if GameState.has_flag("school_boss_done"):
 		return
-	if not GameState.has_item("mop"):
+	if not _has_weapon():
 		if first_visit or GameState.has_flag("seen_school_boss_intro"):
 			await _say("school_boss_need_weapon")
 		return
-	# Has the mop but lost with few inhalers (ยาดม, item_potion) left: point to the infirmary bed (it tops them up).
+	# Has a weapon but lost with few inhalers (ยาดม, item_potion) left: point to the infirmary bed (it tops them up).
 	if GameState.has_flag("seen_school_boss_intro") and int(GameState.get_value("item_potion", 0)) < POTION_HINT_BELOW:
 		await _say("school_boss_need_potions")
 
 const POTION_HINT_BELOW := 4
+
+## The knife (from the crying girl, coming later) is the school weapon now.
+## The mop pickup was removed, but old saves that already carry it still count.
+func _has_weapon() -> bool:
+	return GameState.has_item("knife") or GameState.has_item("mop")
 
 func _say(entry_id: String) -> void:
 	var entry := DialogueBox.get_entry(entry_id)

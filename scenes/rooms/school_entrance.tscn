@@ -4,8 +4,6 @@
 [ext_resource type="Texture2D" path="res://assets/maps/school_entrance_iso.png" id="2"]
 [ext_resource type="Script" path="res://scripts/iso_prop.gd" id="3"]
 [ext_resource type="Texture2D" path="res://assets/props/iso/school_entrance_iso_props.png" id="4"]
-[ext_resource type="Script" path="res://scripts/flag_prop.gd" id="5"]
-[ext_resource type="Texture2D" path="res://assets/props/school/mop_floor.png" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="7"]
 [ext_resource type="Texture2D" path="res://assets/props/gallery/fx_shadow_36x6.png" id="8"]
 [ext_resource type="Texture2D" path="res://assets/maps/school_entrance_iso_front.png" id="9"]
@@ -13,6 +11,10 @@
 [ext_resource type="Script" path="res://scripts/closeup_interactable.gd" id="11"]
 [ext_resource type="Script" path="res://scripts/room_exit.gd" id="12"]
 [ext_resource type="Script" path="res://scripts/gloom.gd" id="13"]
+[ext_resource type="Script" path="res://scripts/crying_girl.gd" id="14"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/crying_girl/crying_girl_frames.tres" id="15"]
+[ext_resource type="AudioStream" path="res://audio/sfx/girl_cry_loop.wav" id="16"]
+[ext_resource type="PackedScene" path="res://scenes/characters/cheshire.tscn" id="17"]
 
 [sub_resource type="CircleShape2D" id="Shape_r66"]
 radius = 66.0
@@ -20,11 +22,11 @@ radius = 66.0
 [sub_resource type="CircleShape2D" id="Shape_r55"]
 radius = 55.0
 
-[sub_resource type="CircleShape2D" id="Shape_r46"]
-radius = 46.0
-
 [sub_resource type="CircleShape2D" id="Shape_r58"]
 radius = 58.0
+
+[sub_resource type="CircleShape2D" id="Shape_girl"]
+radius = 36.0
 
 [node name="SchoolEntrance" type="Node2D"]
 script = ExtResource("1")
@@ -74,19 +76,38 @@ texture = ExtResource("4")
 region = Rect2(324, 1, 54, 231)
 sort_line = PackedVector2Array(1066, 566, 1082, 573.7, 1112, 606.92, 1121, 608)
 
-[node name="Mop_Floor" type="Node2D" parent="WorldSort"]
-position = Vector2(1190, 640)
-script = ExtResource("5")
-hide_flag = "school_mop_taken"
+[node name="CryingGirl" type="Area2D" parent="WorldSort" groups=["interactable"]]
+position = Vector2(470, 590)
+script = ExtResource("14")
+player_path = NodePath("../Player")
+cheshire_path = NodePath("../Cheshire")
 
-[node name="Art" type="Sprite2D" parent="WorldSort/Mop_Floor"]
-modulate = Color(0.8, 0.82, 0.95, 1)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldSort/CryingGirl"]
+shape = SubResource("Shape_girl")
+
+[node name="FootShadow" type="Sprite2D" parent="WorldSort/CryingGirl"]
 texture_filter = 1
-scale = Vector2(0.8, 0.8)
-texture = ExtResource("6")
-centered = false
-offset = Vector2(-27, -120)
+position = Vector2(0, -1)
+scale = Vector2(2.1, 2.2)
+texture = ExtResource("8")
 
+[node name="Sprite" type="AnimatedSprite2D" parent="WorldSort/CryingGirl"]
+texture_filter = 1
+position = Vector2(0, -36)
+scale = Vector2(1.125, 1.125)
+sprite_frames = ExtResource("15")
+animation = &"cry"
+
+[node name="CryVoice" type="AudioStreamPlayer2D" parent="WorldSort/CryingGirl"]
+stream = ExtResource("16")
+volume_db = -4.0
+max_distance = 650.0
+bus = &"SFX"
+
+[node name="Cheshire" parent="WorldSort" instance=ExtResource("17")]
+position = Vector2(592, 536)
+start_hidden = true
+player_path = NodePath("../Player")
 [node name="Player" parent="WorldSort" instance=ExtResource("7")]
 position = Vector2(405, 775)
 scale = Vector2(1.125, 1.125)
@@ -133,6 +154,9 @@ polygon = PackedVector2Array(877, 520, 883, 528, 948, 502, 940, 494)
 [node name="DoorLeafRight_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
 polygon = PackedVector2Array(1066, 566, 1112, 616, 1121, 608, 1082, 564)
 
+[node name="CryingGirl_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(438, 570, 438, 592, 470, 606, 502, 592, 502, 539)
+
 [node name="Walls" type="StaticBody2D" parent="."]
 
 [node name="Wall_Back" type="CollisionPolygon2D" parent="Walls"]
@@ -167,14 +191,6 @@ closeup_image = "res://assets/props/school/school_class_photo_closeup.png"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Class_Photo"]
 shape = SubResource("Shape_r55")
-
-[node name="Mop_Pickup" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(1170, 650)
-script = ExtResource("10")
-dialogue_id = "school_mop"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Mop_Pickup"]
-shape = SubResource("Shape_r46")
 
 [node name="Exit_ToCorridor" type="Area2D" parent="Interactables" groups=["interactable"]]
 position = Vector2(1005, 545)

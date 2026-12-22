@@ -14,6 +14,14 @@
     "description": "ไม้ถูพื้นด้ามไม้เก่า ๆ หัวผ้าแห้งกรัง หนักมือกว่าที่คิด ถือติดตัวไว้ตลอด เพิ่มพลังโจมตี +7 (ทั้งโจมตีปกติและฟันหนัก)",
     "usable_outside_battle": false
   },
+  "knife": {
+    "name": "มีดพับเล่มเล็ก",
+    "category": "weapon",
+    "attack_bonus": 7,
+    "icon": "res://assets/item/knife.png",
+    "description": "มีดพับเล่มเล็กที่เด็กผู้หญิงคนนั้นยื่นให้ ใบมีดยังมีเส้นผมสีดำติดอยู่ ถือติดตัวไว้ตลอด เพิ่มพลังโจมตี +7 (ทั้งโจมตีปกติและฟันหนัก)",
+    "usable_outside_battle": false
+  },
   "chocolate": {
     "name": "ช็อกโกแลต",
     "category": "consumable",

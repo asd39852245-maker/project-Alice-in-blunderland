@@ -1,0 +1,33 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/crying_girl/crying_girl_cry_1.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters/crying_girl/crying_girl_cry_2.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/characters/crying_girl/crying_girl_cry_3.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/characters/crying_girl/crying_girl_cry_4.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/characters/crying_girl/crying_girl_cry_5.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/characters/crying_girl/crying_girl_give_1.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/characters/crying_girl/crying_girl_give_2.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/characters/crying_girl/crying_girl_give_3.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/characters/crying_girl/crying_girl_give_4.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/characters/crying_girl/crying_girl_give_5.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/characters/crying_girl/crying_girl_give_6.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/characters/crying_girl/crying_girl_give_7.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/characters/crying_girl/crying_girl_give_8.png" id="13"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("1")}, {"duration": 1.0, "texture": ExtResource("2")}, {"duration": 1.0, "texture": ExtResource("3")}, {"duration": 1.0, "texture": ExtResource("4")}, {"duration": 1.0, "texture": ExtResource("5")}],
+"loop": true,
+"name": &"cry",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("6")}, {"duration": 1.0, "texture": ExtResource("7")}, {"duration": 1.0, "texture": ExtResource("8")}, {"duration": 1.0, "texture": ExtResource("9")}, {"duration": 1.0, "texture": ExtResource("10")}, {"duration": 1.0, "texture": ExtResource("11")}, {"duration": 1.0, "texture": ExtResource("12")}, {"duration": 1.0, "texture": ExtResource("13")}],
+"loop": false,
+"name": &"give",
+"speed": 6.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("13")}],
+"loop": true,
+"name": &"hold",
+"speed": 5.0
+}]

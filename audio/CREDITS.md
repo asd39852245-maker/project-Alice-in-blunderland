@@ -18,6 +18,7 @@ Credit is not required. It is given here as thanks.
 - Illusion crack: Till Behrend — "Glass Break" (https://opengameart.org/content/glass-break)
 - Music box chime: Kenney — Interface Sounds (glass_002) (https://kenney.nl)
 - School bell (school_bell_ring, school_bell_end): own tune, generated with code for this project by Alice
+- Crying girl (girl_cry_loop): "Muffled Female Cry.wav" by HorrorAudio, CC0, https://freesound.org/people/HorrorAudio/sounds/359154/ (filtered and levelled by Alice)
 - Music, school rooms (school_halls, school_courtyard, school_infirmary, school_auditorium): own compositions, generated with code for this project by Alice
 - Whisper voice blips: MirceaKitsune — "Dialog vocal samples" (whisper_1-4)
 
@@ -34,3 +35,4 @@ The licence note above covers audio only. Images made for this project:
 - Provided by the user (AI-generated, background keyed and resized by Alice): assets/cutscenes/prologue/sky_dusk.png, far_buildings.png, ground_sidewalk.png, foreground_dusk.png, streetlight.png, bush.png, rabbit_lunge.png
 - Provided by the user: enemy/memory_phantom/phantom_low_1.png through phantom_low_8.png
 - Provided by the user (chibi monster art, 2026-12-16; cut out, resized and animated into frames by Alice): every PNG in enemy/daddy, enemy/mommy, enemy/memory_phantom, enemy/school_shadow, enemy/school_teacher and enemy/whisper_mouths. These replace the earlier monster images listed above.
+- Provided by the user (crying girl sprites, 2026-12-22): assets/characters/crying_girl/crying_girl_cry_1.png through crying_girl_cry_5.png, crying_girl_give_1.png through crying_girl_give_8.png
