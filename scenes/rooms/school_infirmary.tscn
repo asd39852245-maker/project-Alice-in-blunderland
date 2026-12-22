@@ -176,7 +176,7 @@ position = Vector2(1175, 610)
 script = ExtResource("11")
 destination = "res://scenes/rooms/school_auditorium.tscn"
 spawn_name = "Spawn_FromInfirmary"
-exit_name = "หอประชุมเก่า"
+exit_name = "ห้องปกครอง"
 required_flag = "school_auditorium_open"
 locked_dialogue_id = "school_need_pieces"
 

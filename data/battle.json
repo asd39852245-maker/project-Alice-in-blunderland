@@ -221,11 +221,11 @@
    "backdrop_region": [140, 262, 1120, 630]
   },
   "school_auditorium_boss": {
-   "intro": "เสียงหัวเราะเยาะก้องหอประชุม! \"ไม่เข้าพวกแบบนี้... ฉีกทิ้งเสียดีกว่าไหม!\"",
+   "intro": "เสียงหัวเราะเยาะก้องห้องปกครอง! \"ไม่เข้าพวกแบบนี้... ฉีกทิ้งเสียดีกว่าไหม!\"",
    "enemies": ["mocking_echo", "school_enforcer", "mocking_echo"],
    "flag": "school_boss_done",
    "can_escape": false,
-   "backdrop": "res://assets/maps/school_auditorium_iso.png",
+   "backdrop": "res://assets/maps/school_office_iso.png",
    "backdrop_region": [140, 262, 1120, 630]
   }
  }

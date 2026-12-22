@@ -1,6 +1,6 @@
 extends "res://scripts/interactable.gd"
-## แท่นบนเวทีหอประชุม
-## - ยังไม่ชนะบอส: เล่น lines ของ dialogue_id (แท่นว่างเปล่า)
+## โต๊ะครูปกครอง (เดิมคือแท่นบนเวทีหอประชุม ชื่อไฟล์คงไว้เพื่อให้เซฟเก่าใช้ได้)
+## - ยังไม่ชนะบอส: เล่น lines ของ dialogue_id (โต๊ะว่างเปล่า)
 ## - ชนะบอสแล้ว: เล่น school_doll_assemble แล้วจบบทที่ 2 (east_arc_cleared, ได้กุญแจดอกใหม่)
 ##   แล้วกลับห้องหมากรุกที่ Spawn_FromEast (ฉากตำรวจเล่นที่นั่นเมื่อผ่านครบสามประตู ดู checker_room_spawn.gd)
 ## - จบบทแล้ว: เล่น lines_after
@@ -13,10 +13,10 @@ var _busy := false
 
 func get_prompt() -> String:
 	if GameState.has_flag("east_arc_cleared"):
-		return "ดูแท่นบนเวที"
+		return "ดูโต๊ะครูปกครอง"
 	if GameState.has_flag("school_boss_done"):
 		return "ประกอบตุ๊กตากระต่าย"
-	return "ตรวจแท่นบนเวที"
+	return "ตรวจโต๊ะครูปกครอง"
 
 func interact(_player: Node) -> void:
 	if _busy:

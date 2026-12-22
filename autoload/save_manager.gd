@@ -42,7 +42,7 @@ const ROOM_NAMES := {
 	"res://scenes/rooms/school_classroom.tscn": "ห้องเรียนร้าง",
 	"res://scenes/rooms/school_courtyard.tscn": "ลานรั้วโรงเรียน",
 	"res://scenes/rooms/school_infirmary.tscn": "ห้องพยาบาล",
-	"res://scenes/rooms/school_auditorium.tscn": "หอประชุมเก่า",
+	"res://scenes/rooms/school_auditorium.tscn": "ห้องปกครอง",
 }
 
 var _pending_position = null

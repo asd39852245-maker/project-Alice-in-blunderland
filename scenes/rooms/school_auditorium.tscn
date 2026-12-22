@@ -1,13 +1,13 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/school_auditorium.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/maps/school_auditorium_iso.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/maps/school_office_iso.png" id="2"]
 [ext_resource type="Script" path="res://scripts/iso_prop.gd" id="3"]
-[ext_resource type="Texture2D" path="res://assets/props/iso/school_auditorium_iso_props.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/props/iso/school_office_iso_props.png" id="4"]
 [ext_resource type="SpriteFrames" path="res://enemy/school_teacher/teacher_frames.tres" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6"]
 [ext_resource type="Texture2D" path="res://assets/props/gallery/fx_shadow_36x6.png" id="7"]
-[ext_resource type="Texture2D" path="res://assets/maps/school_auditorium_iso_front.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/maps/school_office_iso_front.png" id="8"]
 [ext_resource type="Script" path="res://scripts/battle_trigger.gd" id="9"]
 [ext_resource type="Script" path="res://scripts/school_pedestal.gd" id="10"]
 [ext_resource type="Script" path="res://scripts/room_exit.gd" id="11"]
@@ -32,78 +32,36 @@ centered = false
 [node name="WorldSort" type="Node2D" parent="."]
 y_sort_enabled = true
 
-[node name="Pedestal" type="Node2D" parent="WorldSort"]
-position = Vector2(943, 420)
+[node name="Cabinets" type="Node2D" parent="WorldSort"]
+position = Vector2(658, 210)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(168, 599, 62, 74)
-sort_line = PackedVector2Array(946, 476, 965, 474.5, 984, 483.5, 1003, 482)
+region = Rect2(1, 620, 166, 264)
+sort_line = PackedVector2Array(662, 403, 715, 400.6, 772, 424.79, 822, 423.5)
 
-[node name="ChairsL1" type="Node2D" parent="WorldSort"]
-position = Vector2(480, 486)
+[node name="Trophies" type="Node2D" parent="WorldSort"]
+position = Vector2(830, 202)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(1, 455, 209, 142)
-sort_line = PackedVector2Array(480.5, 545, 503.5, 543.5, 669, 620.75, 691, 621)
+region = Rect2(1, 1, 208, 310)
+sort_line = PackedVector2Array(832, 428, 1000, 475.1, 1035, 461)
 
-[node name="ChairsL2" type="Node2D" parent="WorldSort"]
-position = Vector2(409, 524)
+[node name="Sofa" type="Node2D" parent="WorldSort"]
+position = Vector2(240, 460)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(218, 307, 211, 144)
-sort_line = PackedVector2Array(409, 583, 432, 581.55, 600, 660.7, 622, 661)
+region = Rect2(169, 620, 309, 217)
+sort_line = PackedVector2Array(245, 594, 327, 604.66, 440, 555.94, 537, 545)
 
-[node name="ChairsL3" type="Node2D" parent="WorldSort"]
-position = Vector2(342, 563)
+[node name="Desk" type="Node2D" parent="WorldSort"]
+position = Vector2(890, 444)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(217, 156, 211, 146)
-sort_line = PackedVector2Array(341.5, 622.5, 364.5, 621.12, 533, 701.63, 555, 702)
-
-[node name="ChairsL4" type="Node2D" parent="WorldSort"]
-position = Vector2(267, 607)
-script = ExtResource("3")
-texture = ExtResource("4")
-region = Rect2(212, 455, 215, 142)
-sort_line = PackedVector2Array(267, 666.5, 290, 664.57, 462.5, 738.66, 484.5, 738.5)
-
-[node name="ChairsR1" type="Node2D" parent="WorldSort"]
-position = Vector2(921, 632)
-script = ExtResource("3")
-texture = ExtResource("4")
-region = Rect2(1, 599, 165, 124)
-sort_line = PackedVector2Array(921.5, 690.5, 944.5, 688.96, 1064, 744.71, 1086, 745)
-
-[node name="ChairsR2" type="Node2D" parent="WorldSort"]
-position = Vector2(836, 661)
-script = ExtResource("3")
-texture = ExtResource("4")
-region = Rect2(1, 1, 228, 153)
-sort_line = PackedVector2Array(835.5, 720, 858.5, 718.44, 1042.5, 803.32, 1064.5, 803.5)
-
-[node name="ChairsR3" type="Node2D" parent="WorldSort"]
-position = Vector2(769, 701)
-script = ExtResource("3")
-texture = ExtResource("4")
-region = Rect2(231, 1, 219, 151)
-sort_line = PackedVector2Array(769, 760.5, 792, 759.05, 965.5, 840.71, 987.5, 841)
-
-[node name="ChairsR4" type="Node2D" parent="WorldSort"]
-position = Vector2(702, 741)
-script = ExtResource("3")
-texture = ExtResource("4")
-region = Rect2(1, 156, 214, 149)
-sort_line = PackedVector2Array(701.5, 800, 724.5, 798.53, 896.5, 879.23, 918.5, 879.5)
-
-[node name="ChairsR5" type="Node2D" parent="WorldSort"]
-position = Vector2(627, 787)
-script = ExtResource("3")
-texture = ExtResource("4")
-region = Rect2(1, 307, 215, 146)
-sort_line = PackedVector2Array(627, 846.5, 650, 844.81, 821.5, 921.94, 843.5, 922)
+region = Rect2(1, 313, 424, 305)
+sort_line = PackedVector2Array(895, 637, 985, 598.14, 1000, 591.22, 1035, 575.06, 1147, 618.1, 1252, 612.04, 1315, 606.5)
 
 [node name="Boss" type="Node2D" parent="WorldSort"]
-position = Vector2(880, 462)
+position = Vector2(800, 610)
 
 [node name="FloorShadow" type="Polygon2D" parent="WorldSort/Boss"]
 scale = Vector2(0.75, 0.75)
@@ -150,46 +108,25 @@ centered = false
 [node name="PropBlockers" type="StaticBody2D" parent="."]
 collision_mask = 0
 
-[node name="Pedestal_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(946, 476, 984, 494, 1003, 482, 965, 464)
+[node name="Cabinets_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(662, 428, 772, 472, 822, 447, 822, 358, 755, 330, 715, 348, 662, 374)
 
-[node name="ChairsL1_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(480.5, 545, 669, 631, 691, 621, 503.5, 531.5)
+[node name="Trophies_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(832, 484, 1000, 512, 1035, 470, 1035, 452, 832, 372)
 
-[node name="ChairsL2_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(409, 583, 600, 671, 622, 661, 432, 569.5)
+[node name="Sofa_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(245, 612, 327, 672, 537, 590, 537, 500, 440, 484, 245, 576)
 
-[node name="ChairsL3_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(341.5, 622.5, 533, 712, 555, 702, 364.5, 609)
+[node name="Desk_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(895, 637, 1147, 747, 1252, 700, 1315, 668, 1315, 545, 1035, 452, 985, 520, 1000, 590)
 
-[node name="ChairsL4_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(267, 666.5, 462.5, 748.5, 484.5, 738.5, 290, 653)
-
-[node name="ChairsR1_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(921.5, 690.5, 1064, 755, 1086, 745, 944.5, 677)
-
-[node name="ChairsR2_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(835.5, 720, 1042.5, 813.5, 1064.5, 803.5, 858.5, 706.5)
-
-[node name="ChairsR3_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(769, 760.5, 965.5, 851, 987.5, 841, 792, 747)
-
-[node name="ChairsR4_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(701.5, 800, 896.5, 889.5, 918.5, 879.5, 724.5, 786.5)
-
-[node name="ChairsR5_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(627, 846.5, 821.5, 932, 843.5, 922, 650, 833)
-
-[node name="StageLeft" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(560, 426, 617, 447, 819, 549, 845, 536, 845, 492, 820, 480, 692, 427, 620, 398)
-
-[node name="StageRight" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(938, 540, 935, 588, 908, 604, 940, 606, 1234, 726, 1300, 690, 1272, 683)
+[node name="Plant" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(100, 600, 100, 662, 150, 694, 205, 694, 245, 612, 245, 576, 95, 647)
 
 [node name="Walls" type="StaticBody2D" parent="."]
 
 [node name="Wall_Back" type="CollisionPolygon2D" parent="Walls"]
-polygon = PackedVector2Array(95, 647, 620, 398, 715, 352, 755, 335, 895, 356, 1030, 414, 1125, 456, 1212, 508, 1297, 608, 1326, 647, 2000, 647, 2000, -600, -600, -600, -600, 658.5, 69, 658.5)
+polygon = PackedVector2Array(95, 647, 620, 398, 715, 352, 755, 335, 1035, 452, 1225, 540, 1297, 606, 1326, 646, 2000, 646, 2000, -600, -600, -600, -600, 658.5, 69, 658.5)
 
 [node name="Wall_Front" type="CollisionPolygon2D" parent="Walls"]
 polygon = PackedVector2Array(95, 670, 270, 762, 270.4, 757, 302, 741, 333.6, 757, 334, 793.7, 336, 833, 425, 872, 425, 838.8, 425.4, 830.8, 456.5, 815, 487.6, 830.8, 488, 869.9, 700, 972, 700.4, 963.5, 737, 945, 773.6, 963.5, 774, 965, 930, 885, 1300, 686, 1326, 647, 2000, 647, 2000, 1800, -600, 1800, -600, 658.5, 69, 658.5)
@@ -207,20 +144,17 @@ script = ExtResource("9")
 encounter_id = "school_auditorium_boss"
 done_flag = "school_boss_done"
 intro_dialogue = "school_boss_intro"
-prompt_text = "เสียงหัวเราะเยาะดังก้องจากบนเวทีอีกครั้ง..."
+prompt_text = "เสียงหัวเราะเยาะดังก้องไปทั่วห้องปกครองอีกครั้ง..."
 after_dialogue = "school_boss_after"
 vanish_target = NodePath("../WorldSort/Boss")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="BossTrigger"]
-polygon = PackedVector2Array(828, 568, 848, 535, 925, 570, 905, 612, 870, 625, 790, 588)
-
-[node name="StageZone" type="CollisionPolygon2D" parent="BossTrigger"]
-polygon = PackedVector2Array(848, 535, 846, 490, 625, 400, 755, 340, 895, 358, 1125, 457, 1212, 510, 1300, 615, 1290, 680, 940, 545, 925, 570)
+polygon = PackedVector2Array(690, 610, 760, 520, 830, 490, 1000, 515, 990, 590, 895, 637, 1147, 747, 1252, 700, 1300, 690, 1300, 720, 1100, 880, 880, 790, 740, 705)
 
 [node name="Interactables" type="Node2D" parent="."]
 
 [node name="Pedestal" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(985, 500)
+position = Vector2(1020, 705)
 script = ExtResource("10")
 dialogue_id = "school_pedestal"
 
@@ -241,8 +175,8 @@ shape = SubResource("Shape_r58")
 script = ExtResource("12")
 darkness = Color(0.5, 0.44, 0.54, 1)
 vignette_strength = 0.6
-light_positions = PackedVector2Array(950, 400, 650, 720)
-light_colors = PackedColorArray(0.95, 0.9, 1, 1, 0.6, 0.55, 0.75, 1)
+light_positions = PackedVector2Array(985, 490, 470, 560, 700, 760)
+light_colors = PackedColorArray(1, 0.82, 0.58, 1, 0.6, 0.66, 0.95, 1, 0.55, 0.52, 0.72, 1)
 light_energy = 0.9
 light_radius = 340.0
 dust_area = Rect2(150, 380, 1120, 560)

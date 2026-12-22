@@ -1,6 +1,6 @@
 extends "res://scripts/room_base.gd"
 ## ห้องพยาบาล (ห้องปลอดภัย): ไม่มีผู้คุม ไม่มีระฆัง
-## ประตูหอประชุมเปิดเมื่อเก็บชิ้นส่วนตุ๊กตากระต่ายชิ้นที่ 1–3 ครบ (ตั้ง flag school_auditorium_open)
+## ประตูห้องปกครองเปิดเมื่อเก็บชิ้นส่วนตุ๊กตากระต่ายชิ้นที่ 1–3 ครบ (ตั้ง flag school_auditorium_open)
 
 const PIECE_FLAGS := ["rabbit_piece_1", "rabbit_piece_2", "rabbit_piece_3"]
 
