@@ -64,13 +64,13 @@ sort_line = PackedVector2Array(895, 637, 985, 598.14, 1000, 591.22, 1035, 575.06
 position = Vector2(800, 610)
 
 [node name="FloorShadow" type="Polygon2D" parent="WorldSort/Boss"]
-scale = Vector2(0.75, 0.75)
+scale = Vector2(1.05, 1.05)
 color = Color(0.2, 0, 0.05, 0.55)
 polygon = PackedVector2Array(-46, -6, -23, -12, 23, -12, 46, -6, 46, 5, 23, 10, -23, 10, -46, 5)
 
 [node name="Body" type="AnimatedSprite2D" parent="WorldSort/Boss"]
 texture_filter = 1
-scale = Vector2(1.05, 1.05)
+scale = Vector2(1.5, 1.5)
 sprite_frames = ExtResource("5")
 animation = &"idle"
 autoplay = "idle"

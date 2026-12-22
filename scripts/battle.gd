@@ -14,6 +14,7 @@ signal menu_done(index: int)
 
 const DATA_PATH := "res://data/battle.json"
 const ENEMY_UNIT: PackedScene = preload("res://scenes/battle/enemy_unit.tscn")
+const BATTLE_FX := preload("res://scripts/battle_fx.gd")
 const GOLD := Color(0.95, 0.78, 0.35, 1)
 const PORTRAITS_PATH := "res://data/portraits.json"
 const COMMANDS := ["โจมตี", "ทักษะ", "ไอเท็ม", "หนี"]
@@ -311,6 +312,7 @@ func _enemy_turn() -> void:
 		_hp = maxi(0, _hp - dmg)
 		_refresh_status()
 		_flash_face(FACE_HURT)
+		_play_impact(e.impact_fx())
 		_float_text(str(dmg), status_panel.global_position + Vector2(160, 0), Color(1, 0.4, 0.4, 1))
 		await _shake(9.0)
 		await _wait(0.4)
@@ -529,6 +531,16 @@ func _show_banner() -> void:
 	var tw := create_tween().set_parallel()
 	tw.tween_property(banner, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(banner, "modulate:a", 1.0, 0.25)
+
+## รอยโจมตีทับรูปหน้าอลิซในช่องสถานะ
+func _play_impact(kind: String) -> void:
+	if kind == "":
+		return
+	var fx := BATTLE_FX.new()
+	fx.name = "ImpactFx"
+	root.add_child(fx)
+	fx.global_position = portrait.get_global_rect().get_center()
+	fx.play(kind)
 
 func _float_text(text: String, pos: Vector2, color: Color) -> void:
 	var l := Label.new()

@@ -19,9 +19,13 @@ var _hurt_return_animation := "idle"
 var _oneshot := false
 ## false = ทุกท่าวาดบนกรอบภาพเดียวกัน เท้าตรงกันอยู่แล้ว ไม่ต้องย่อ/เลื่อนให้ตรงท่ายืน
 var _align_frames := true
-## เอฟเฟกต์เสริมจาก battle.json: attack_fx "scream" = วงคลื่นเสียงแดงตอนโจมตี, hit_fx "red" = แฟลชแดงตอนโดนตี
+## ขนาดตัวในฉากต่อสู้จาก battle.json (battle_scale) 1 = เท่ากรอบปกติ ขยายจากพื้นขึ้นไป เท้าอยู่ที่เดิม
+var _battle_scale := 1.0
+## เอฟเฟกต์เสริมจาก battle.json (ภาพอยู่ใน battle_fx.gd): attack_fx "scream" = คลื่นเสียงหัวเราะ, "slash" = รอยฟาดหมึกแดง
+## hit_fx "red" = แฟลชแดงตอนโดนตี
 var _attack_fx := ""
 var _hit_fx := ""
+const BATTLE_FX := preload("res://scripts/battle_fx.gd")
 var _frame := 0
 var _frame_time := 0.0
 var _hurt_time_remaining := 0.0
@@ -33,6 +37,7 @@ var _hurt_time_remaining := 0.0
 @onready var hp_bar: ProgressBar = $HpBar
 @onready var arrow: Label = $Arrow
 @onready var hp_text: Label = $HpText
+@onready var shadow: Panel = $Shadow
 
 func setup(data: Dictionary) -> void:
 	display_name = str(data.get("name", "???"))
@@ -45,6 +50,9 @@ func setup(data: Dictionary) -> void:
 	_low_hp_ratio = clampf(float(data.get("low_hp_ratio", 0.5)), 0.0, 1.0)
 	_low_phase_started = false
 	_align_frames = bool(data.get("align_frames", true))
+	_battle_scale = maxf(0.1, float(data.get("battle_scale", 1.0)))
+	shadow.pivot_offset = shadow.size * 0.5
+	shadow.scale = Vector2.ONE * _battle_scale
 	_attack_fx = str(data.get("attack_fx", ""))
 	_hit_fx = str(data.get("hit_fx", ""))
 	sprite.self_modulate = Color.WHITE
@@ -71,14 +79,15 @@ func setup(data: Dictionary) -> void:
 			_frames = null
 	if _frames == null and sprite_path != "" and ResourceLoader.exists(sprite_path):
 		sprite.texture = load(sprite_path)
-		sprite.scale = Vector2.ONE
-		sprite.pivot_offset = sprite.size * 0.5
+		sprite.pivot_offset = _floor_pivot()
+		sprite.scale = Vector2.ONE * _battle_scale
 		sprite.show()
 		body.hide()
 	name_label.text = display_name
 	hp_bar.max_value = max_hp
 	hp_bar.value = hp
 	hp_text.text = "%d/%d" % [hp, max_hp]
+	arrow.move_to_front()  # ตัวที่ขยายใหญ่สูงถึงแถบข้อความ ลูกศรจึงต้องทับอยู่บนผม ไม่อยู่หลังตัว
 	arrow.hide()
 	_start_idle_motion()
 
@@ -168,14 +177,19 @@ func _figure_on_screen(m: Dictionary) -> Dictionary:
 		"center_x": origin.x + (used.position.x + used.size.x * 0.5) * fit,
 	}
 
+## จุดกลางของพื้นกรอบภาพ ใช้เป็นจุดหมุนตอนขยาย
+func _floor_pivot() -> Vector2:
+	return Vector2(sprite.size.x * 0.5, sprite.size.y)
+
 func _apply_sprite_fit() -> void:
-	if _low_hp_animation == "" or _frames == null or not _frames.has_animation(_idle_animation):
+	sprite.pivot_offset = _floor_pivot()
+	sprite.scale = Vector2.ONE * _battle_scale
+	sprite.position = Vector2.ZERO
+	if not _align_frames or _low_hp_animation == "":
+		return
+	if _frames == null or not _frames.has_animation(_idle_animation):
 		return
 	if sprite.size.x <= 0.0 or sprite.size.y <= 0.0:
-		return
-	if not _align_frames:
-		sprite.scale = Vector2.ONE
-		sprite.position = Vector2.ZERO
 		return
 	var ref_m := _figure_metrics(_idle_animation)
 	var cur_m := _figure_metrics(_anim)
@@ -187,7 +201,7 @@ func _apply_sprite_fit() -> void:
 		return
 	var k: float = ref["height"] / cur["height"]
 	sprite.pivot_offset = Vector2(cur["center_x"], cur["feet"])
-	sprite.scale = Vector2.ONE * k
+	sprite.scale = Vector2.ONE * k * _battle_scale
 	sprite.position = Vector2(ref["center_x"] - cur["center_x"], ref["feet"] - cur["feet"])
 
 func _check_low_hp_phase() -> void:
@@ -287,12 +301,11 @@ func hit_flash() -> void:
 
 func lunge() -> void:
 	var attack_time := _play_attack_animation()
+	_play_attack_fx(maxf(0.0, attack_time - 0.3))
 	var tween := create_tween()
 	if attack_time > 0.0:
 		# มีท่าโจมตี: ง้างก่อนแล้วค่อยพุ่งตอนฟัน (ช่วงท้ายของท่า)
 		tween.tween_interval(maxf(0.0, attack_time - 0.3))
-	if _attack_fx == "scream":
-		tween.tween_callback(_play_scream_fx)
 	tween.tween_property(visual, "position:y", 52.0, 0.12)
 	tween.tween_property(visual, "position:y", 28.0, 0.12)
 	await tween.finished
@@ -303,33 +316,34 @@ func _pulse_red(color: Color, fade: float) -> void:
 	var tween := create_tween()
 	tween.tween_property(sprite, "self_modulate", Color.WHITE, fade).set_trans(Tween.TRANS_SINE)
 
-## คลื่นเสียงกรีดร้อง: วงแหวนแดง 3 วงขยายออกจากกลางตัวแล้วจางหาย
-func _play_scream_fx() -> void:
+## จำนวนวินาทีที่รอยฟาดช่วงเลือดต่ำ (ฟาดสองครั้งไขว้กัน) เริ่มก่อนจังหวะพุ่ง
+const SLASH_LOW_LEAD := 0.2
+
+## เอฟเฟกต์ตอนโจมตี เริ่มหลัง delay วินาที (จังหวะเดียวกับที่ตัวเริ่มพุ่ง)
+func _play_attack_fx(delay: float) -> void:
+	if not alive or _attack_fx == "":
+		return
+	var kind := _attack_fx
+	if kind == "slash" and _low_phase_started:
+		kind = "slash_low"
+		delay = maxf(0.0, delay - SLASH_LOW_LEAD)
+	var tween := create_tween()
+	tween.tween_interval(delay)
+	tween.tween_callback(_spawn_attack_fx.bind(kind))
+
+func _spawn_attack_fx(kind: String) -> void:
 	if not alive:
 		return
-	_pulse_red(Color(2.0, 0.5, 0.55), 0.35)
-	var center := Vector2(size.x * 0.5 if size.x > 0.0 else 95.0, visual.position.y + visual.size.y * 0.48)
-	for i in 3:
-		var ring := Panel.new()
-		ring.name = "ScreamRing%d" % i
-		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var style := StyleBoxFlat.new()
-		style.draw_center = false
-		style.set_border_width_all(4 - i)
-		style.border_color = Color(1.0, 0.12 + 0.06 * i, 0.14, 0.95)
-		style.set_corner_radius_all(512)
-		style.anti_aliasing = false
-		ring.add_theme_stylebox_override("panel", style)
-		add_child(ring)
-		move_child(ring, visual.get_index() + 1)  # ทับตัวศัตรูแต่อยู่ใต้ชื่อ/หลอดเลือด
-		var grow := func(r: float) -> void:
-			ring.size = Vector2(r * 2.0, r * 1.5)
-			ring.position = center - ring.size * 0.5
-		grow.call(18.0)
-		ring.modulate.a = 0.0
-		var tween := ring.create_tween()
-		tween.tween_interval(0.09 * i)
-		tween.tween_property(ring, "modulate:a", 1.0, 0.03)
-		tween.tween_method(grow, 18.0, 125.0, 0.45).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-		tween.parallel().tween_property(ring, "modulate:a", 0.0, 0.45).set_ease(Tween.EASE_IN)
-		tween.tween_callback(ring.queue_free)
+	var fx := BATTLE_FX.new()
+	fx.name = "AttackFx"
+	visual.add_child(fx)  # อยู่ใน Visual จึงพุ่งไปพร้อมตัว และอยู่ใต้ชื่อ/หลอดเลือด
+	if kind == "scream":
+		_pulse_red(Color(1.7, 0.7, 1.1), 0.45)
+		fx.position = Vector2(visual.size.x * 0.5, visual.size.y * 0.48)
+	else:
+		fx.position = Vector2(visual.size.x * 0.5, visual.size.y * 0.5)
+	fx.play(kind)
+
+## ชื่อเอฟเฟกต์ที่ขึ้นบนตัวอลิซตอนโดนตี ("" = ไม่มี)
+func impact_fx() -> String:
+	return "" if _attack_fx == "" else _attack_fx + "_hit"
