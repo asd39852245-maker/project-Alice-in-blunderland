@@ -12,12 +12,16 @@
     {
      "id": "read_note",
      "text": "อ่านโน้ตบนโต๊ะกลางห้อง",
-     "check": {"flag": "read_note"}
+     "check": {
+      "flag": "read_note"
+     }
     },
     {
      "id": "open_first_door",
      "text": "ใช้กุญแจไขประตูบานหนึ่ง",
-     "check": {"value_nonempty": "opened_doors"}
+     "check": {
+      "value_nonempty": "opened_doors"
+     }
     }
    ]
   },
@@ -28,21 +32,34 @@
    "title": "คำเตือนของกระต่ายขาว",
    "description": "หลังประตูทิศใต้คือห้องว่างอันเงียบสงัด ดูเหมือนจะมีใครบางคนรออยู่ในความมืด",
    "summary_completed": "ได้คุยกับ The boy และมุ่งหน้าต่อเข้าไปในห้องครัว",
-   "unlock": {"value_contains": {"key": "opened_doors", "item": "south"}},
+   "unlock": {
+    "value_contains": {
+     "key": "opened_doors",
+     "item": "south"
+    }
+   },
    "objectives": [
     {
      "id": "talk_boy",
      "text": "คุยกับกระต่ายขาว (The boy) ในห้องว่าง",
-     "check": {"flag": "met_the_boy"}
+     "check": {
+      "flag": "met_the_boy"
+     }
     },
     {
      "id": "enter_kitchen",
      "text": "ตามเข้าไปสำรวจห้องครัวด้านใน",
      "check": {
       "any_of": [
-       {"flag": "visited_kitchen_room"},
-       {"flag": "seen_kitchen_parents_intro"},
-       {"flag": "kitchen_battle_done"}
+       {
+        "flag": "visited_kitchen_room"
+       },
+       {
+        "flag": "seen_kitchen_parents_intro"
+       },
+       {
+        "flag": "kitchen_battle_done"
+       }
       ]
      }
     }
@@ -57,21 +74,31 @@
    "summary_completed": "เอาชนะเงาพ่อแม่ในห้องครัวและเปิดทางไปต่อทางประตูด้านล่าง",
    "unlock": {
     "any_of": [
-     {"flag": "met_the_boy"},
-     {"flag": "visited_kitchen_room"},
-     {"flag": "kitchen_battle_done"}
+     {
+      "flag": "met_the_boy"
+     },
+     {
+      "flag": "visited_kitchen_room"
+     },
+     {
+      "flag": "kitchen_battle_done"
+     }
     ]
    },
    "objectives": [
     {
      "id": "defeat_parents",
      "text": "เอาชนะเงาพ่อแม่ในห้องครัว",
-     "check": {"flag": "kitchen_battle_done"}
+     "check": {
+      "flag": "kitchen_battle_done"
+     }
     },
     {
      "id": "enter_parlor",
      "text": "เข้าสู่ประตูด้านล่างของห้องครัว",
-     "check": {"flag": "parlor_entered"}
+     "check": {
+      "flag": "parlor_entered"
+     }
     }
    ]
   },
@@ -81,18 +108,24 @@
    "order": 4,
    "title": "ภาพลวงตาแห่งบ้าน",
    "description": "หลังห้องครัวมืดสนิทกลับเป็นห้องรับแขกที่สว่างไสวผิดปกติ ทำลายภาพลวงตานี้เพื่อหาทางออก",
-   "summary_completed": "ทำลายเงาแห่งความทรงจำ คว้ากุญแจดอกใหม่ และเปิดกระจกกลับห้องหมากรุกได้แล้ว",
-   "unlock": {"flag": "parlor_entered"},
+   "summary_completed": "เอาชนะคนในรูปถ่าย ได้กุญแจดอกใหม่ และเปิดกระจกกลับห้องหมากรุกได้แล้ว",
+   "unlock": {
+    "flag": "parlor_entered"
+   },
    "objectives": [
     {
      "id": "defeat_phantom",
-     "text": "ทำลายเงาแห่งความทรงจำที่โต๊ะกลางห้อง",
-     "check": {"flag": "parlor_boss_done"}
+     "text": "เผชิญหน้าคนในรูปถ่ายที่โต๊ะกลางห้อง",
+     "check": {
+      "flag": "parlor_boss_done"
+     }
     },
     {
      "id": "clear_south",
      "text": "รับกุญแจดอกใหม่และเปิดกระจกกลับห้องหมากรุก",
-     "check": {"flag": "south_arc_cleared"}
+     "check": {
+      "flag": "south_arc_cleared"
+     }
     }
    ]
   },
@@ -103,28 +136,38 @@
    "title": "รอยร้าวในความทรงจำ (ทางเลือก)",
    "description": "ลองสังเกตสิ่งรอบตัวในห้องรับแขกให้ละเอียด ความจริงอาจช่วยให้อ่อนแรงภาพลวงตาลงได้",
    "summary_completed": "ตรวจพบความผิดปกติทั้งหมดของห้องรับแขกแล้ว",
-   "unlock": {"flag": "parlor_entered"},
+   "unlock": {
+    "flag": "parlor_entered"
+   },
    "objectives": [
     {
      "id": "saw_window",
      "text": "ตรวจดูหน้าต่างหลังผ้าม่าน",
-     "check": {"flag": "parlor_saw_window"}
+     "check": {
+      "flag": "parlor_saw_window"
+     }
     },
     {
      "id": "saw_photo",
      "text": "ตรวจดูกรอบรูปครอบครัวบนโต๊ะ",
-     "check": {"flag": "parlor_saw_photo"}
+     "check": {
+      "flag": "parlor_saw_photo"
+     }
     },
     {
      "id": "saw_clock",
      "text": "ตรวจดูนาฬิกาตั้งพื้น",
-     "check": {"flag": "parlor_saw_clock"}
+     "check": {
+      "flag": "parlor_saw_clock"
+     }
     },
     {
      "id": "take_supply",
      "text": "ค้นหาเสบียงที่ซ่อนอยู่ในลิ้นชัก",
      "optional": true,
-     "check": {"flag": "parlor_supply_taken"}
+     "check": {
+      "flag": "parlor_supply_taken"
+     }
     }
    ]
   },
@@ -135,16 +178,124 @@
    "title": "สู่ประตูถัดไป",
    "description": "เส้นทางแรกจบลงแล้ว อลิซได้กุญแจดอกใหม่ กลับไปที่ห้องหมากรุกแล้วเปิดประตูบานอื่น",
    "summary_completed": "เลือกเปิดเส้นทางถัดไปในห้องหมากรุกแล้ว",
-   "unlock": {"any_of": [{"flag": "north_arc_cleared"}, {"flag": "south_arc_cleared"}, {"flag": "east_arc_cleared"}]},
+   "unlock": {
+    "any_of": [
+     {
+      "flag": "north_arc_cleared"
+     },
+     {
+      "flag": "south_arc_cleared"
+     },
+     {
+      "flag": "east_arc_cleared"
+     },
+     {
+      "flag": "west_arc_cleared"
+     }
+    ]
+   },
    "objectives": [
     {
      "id": "open_next_door",
-     "text": "ใช้กุญแจเปิดประตูบานอื่น (เหนือ ใต้ หรือตะวันออก)",
+     "text": "ใช้กุญแจเปิดประตูบานอื่น",
      "check": {
       "any_of": [
-       {"all_of": [{"value_contains": {"key": "opened_doors", "item": "north"}}, {"value_contains": {"key": "opened_doors", "item": "south"}}]},
-       {"all_of": [{"value_contains": {"key": "opened_doors", "item": "north"}}, {"value_contains": {"key": "opened_doors", "item": "east"}}]},
-       {"all_of": [{"value_contains": {"key": "opened_doors", "item": "south"}}, {"value_contains": {"key": "opened_doors", "item": "east"}}]}
+       {
+        "all_of": [
+         {
+          "value_contains": {
+           "key": "opened_doors",
+           "item": "north"
+          }
+         },
+         {
+          "value_contains": {
+           "key": "opened_doors",
+           "item": "south"
+          }
+         }
+        ]
+       },
+       {
+        "all_of": [
+         {
+          "value_contains": {
+           "key": "opened_doors",
+           "item": "north"
+          }
+         },
+         {
+          "value_contains": {
+           "key": "opened_doors",
+           "item": "east"
+          }
+         }
+        ]
+       },
+       {
+        "all_of": [
+         {
+          "value_contains": {
+           "key": "opened_doors",
+           "item": "north"
+          }
+         },
+         {
+          "value_contains": {
+           "key": "opened_doors",
+           "item": "west"
+          }
+         }
+        ]
+       },
+       {
+        "all_of": [
+         {
+          "value_contains": {
+           "key": "opened_doors",
+           "item": "south"
+          }
+         },
+         {
+          "value_contains": {
+           "key": "opened_doors",
+           "item": "east"
+          }
+         }
+        ]
+       },
+       {
+        "all_of": [
+         {
+          "value_contains": {
+           "key": "opened_doors",
+           "item": "south"
+          }
+         },
+         {
+          "value_contains": {
+           "key": "opened_doors",
+           "item": "west"
+          }
+         }
+        ]
+       },
+       {
+        "all_of": [
+         {
+          "value_contains": {
+           "key": "opened_doors",
+           "item": "east"
+          }
+         },
+         {
+          "value_contains": {
+           "key": "opened_doors",
+           "item": "west"
+          }
+         }
+        ]
+       }
       ]
      }
     }
@@ -154,15 +305,36 @@
    "id": "hook_north_arc",
    "category": "main",
    "order": 6,
-   "title": "งานเลี้ยงน้ำชาทิศเหนือ",
-   "description": "หลังประตูทิศเหนือ The boy ที่ไม่มีผ้าปิดตารอดวลน้ำชาอยู่ ทำให้หน้ากากของเขาแตกเพื่อเอากุญแจ",
-   "summary_completed": "หน้ากากของ The boy ตัวปลอมแตกแล้ว อลิซได้กุญแจมาหนึ่งดอก",
-   "unlock": {"value_contains": {"key": "opened_doors", "item": "north"}},
+   "title": "ร้านที่ไม่เคยถามก่อน",
+   "description": "หลังประตูทิศเหนือคือร้านตัดผมที่ไม่มีใครถามว่าเธออยากตัดไหม",
+   "summary_completed": "ช่างตัดผมหายไปแล้ว อลิซได้กุญแจดอกใหม่",
+   "unlock": {
+    "value_contains": {
+     "key": "opened_doors",
+     "item": "north"
+    }
+   },
    "objectives": [
     {
+     "id": "north_salon_boss",
+     "text": "ไปให้ถึงหลังร้าน แล้วหยุดช่างตัดผม",
+     "check": {
+      "any_of": [
+       {
+        "value_nonempty": "choice_salon"
+       },
+       {
+        "flag": "north_arc_cleared"
+       }
+      ]
+     }
+    },
+    {
      "id": "north_placeholder",
-     "text": "ชนะดวลน้ำชากับ The boy ตัวปลอม",
-     "check": {"flag": "north_arc_cleared"}
+     "text": "ตัดสินใจเรื่องช่อผมสีทอง",
+     "check": {
+      "flag": "north_arc_cleared"
+     }
     }
    ]
   },
@@ -171,34 +343,65 @@
    "category": "main",
    "order": 7,
    "title": "บทที่ 2: โรงเรียนใต้สายตาเย็นชา",
-   "description": "หลังประตูทิศตะวันออกกลับเป็นโรงเรียนอันเวิ้งว้างที่เต็มไปด้วยสายตาตัดสิน อลิซต้องคอยหลบเลี่ยงเงาผู้จับผิดและรวบรวมชิ้นส่วนตุ๊กตากระต่ายที่ถูกฉีกขาด",
+   "description": "หลังประตูทิศตะวันออกกลับเป็นโรงเรียนอันเวิ้งว้างที่เต็มไปด้วยสายตาตัดสิน อลิซต้องคอยหลบเลี่ยงเวรตรวจและรวบรวมชิ้นส่วนตุ๊กตากระต่ายที่ถูกฉีกขาด",
    "summary_completed": "รวบรวมชิ้นส่วนตุ๊กตากระต่ายครบ เผชิญหน้ากับอสุรกายในห้องปกครอง และกลับสู่ห้องหมากรุกพร้อมกุญแจดอกใหม่แล้ว",
-   "unlock": {"value_contains": {"key": "opened_doors", "item": "east"}},
+   "unlock": {
+    "value_contains": {
+     "key": "opened_doors",
+     "item": "east"
+    }
+   },
    "objectives": [
     {
      "id": "read_school_rules",
      "text": "ตรวจอ่านป้ายระเบียบโรงเรียนที่โถงทางเข้า",
-     "check": {"any_of": [{"flag": "school_read_rules"}, {"flag": "rabbit_piece_1"}, {"flag": "rabbit_piece_2"}, {"flag": "rabbit_piece_3"}, {"flag": "east_arc_cleared"}]}
+     "check": {
+      "any_of": [
+       {
+        "flag": "school_read_rules"
+       },
+       {
+        "flag": "rabbit_piece_1"
+       },
+       {
+        "flag": "rabbit_piece_2"
+       },
+       {
+        "flag": "rabbit_piece_3"
+       },
+       {
+        "flag": "east_arc_cleared"
+       }
+      ]
+     }
     },
     {
      "id": "piece_1",
      "text": "หาชิ้นส่วนตุ๊กตากระต่าย (1/4): ทางเดินอาคารเรียน",
-     "check": {"flag": "rabbit_piece_1"}
+     "check": {
+      "flag": "rabbit_piece_1"
+     }
     },
     {
      "id": "piece_2",
      "text": "หาชิ้นส่วนตุ๊กตากระต่าย (2/4): ห้องเรียนร้าง",
-     "check": {"flag": "rabbit_piece_2"}
+     "check": {
+      "flag": "rabbit_piece_2"
+     }
     },
     {
      "id": "piece_3",
      "text": "หาชิ้นส่วนตุ๊กตากระต่าย (3/4): ลานรั้วโรงเรียน",
-     "check": {"flag": "rabbit_piece_3"}
+     "check": {
+      "flag": "rabbit_piece_3"
+     }
     },
     {
      "id": "defeat_enforcer",
      "text": "เอาชนะอสุรกายและประกอบตุ๊กตาในห้องปกครอง",
-     "check": {"flag": "east_arc_cleared"}
+     "check": {
+      "flag": "east_arc_cleared"
+     }
     }
    ]
   },
@@ -206,25 +409,103 @@
    "id": "main_hub_last_door",
    "category": "main",
    "order": 8,
-   "title": "ประตูบานสุดท้าย",
-   "description": "จบไปแล้วสองเส้นทาง กุญแจดอกใหม่ยังเปิดประตูในห้องหมากรุกได้อีกบาน",
-   "summary_completed": "เปิดประตูบานสุดท้ายในห้องหมากรุกแล้ว",
+   "title": "ประตูที่เหลือ",
+   "description": "ทุกบทที่จบลงได้กุญแจมาหนึ่งดอก เปิดประตูให้ครบทั้งสี่บาน",
+   "summary_completed": "เปิดประตูครบทั้งสี่บานแล้ว",
    "unlock": {
     "any_of": [
-     {"all_of": [{"flag": "north_arc_cleared"}, {"flag": "south_arc_cleared"}]},
-     {"all_of": [{"flag": "north_arc_cleared"}, {"flag": "east_arc_cleared"}]},
-     {"all_of": [{"flag": "south_arc_cleared"}, {"flag": "east_arc_cleared"}]}
+     {
+      "all_of": [
+       {
+        "flag": "north_arc_cleared"
+       },
+       {
+        "flag": "south_arc_cleared"
+       }
+      ]
+     },
+     {
+      "all_of": [
+       {
+        "flag": "north_arc_cleared"
+       },
+       {
+        "flag": "east_arc_cleared"
+       }
+      ]
+     },
+     {
+      "all_of": [
+       {
+        "flag": "north_arc_cleared"
+       },
+       {
+        "flag": "west_arc_cleared"
+       }
+      ]
+     },
+     {
+      "all_of": [
+       {
+        "flag": "south_arc_cleared"
+       },
+       {
+        "flag": "east_arc_cleared"
+       }
+      ]
+     },
+     {
+      "all_of": [
+       {
+        "flag": "south_arc_cleared"
+       },
+       {
+        "flag": "west_arc_cleared"
+       }
+      ]
+     },
+     {
+      "all_of": [
+       {
+        "flag": "east_arc_cleared"
+       },
+       {
+        "flag": "west_arc_cleared"
+       }
+      ]
+     }
     ]
    },
    "objectives": [
     {
      "id": "open_last_door",
-     "text": "ใช้กุญแจเปิดบานที่เหลือ (เหนือ ใต้ หรือตะวันออก)",
+     "text": "ใช้กุญแจเปิดประตูที่เหลือให้ครบสี่บาน",
      "check": {
       "all_of": [
-       {"value_contains": {"key": "opened_doors", "item": "north"}},
-       {"value_contains": {"key": "opened_doors", "item": "south"}},
-       {"value_contains": {"key": "opened_doors", "item": "east"}}
+       {
+        "value_contains": {
+         "key": "opened_doors",
+         "item": "north"
+        }
+       },
+       {
+        "value_contains": {
+         "key": "opened_doors",
+         "item": "south"
+        }
+       },
+       {
+        "value_contains": {
+         "key": "opened_doors",
+         "item": "east"
+        }
+       },
+       {
+        "value_contains": {
+         "key": "opened_doors",
+         "item": "west"
+        }
+       }
       ]
      }
     }
@@ -234,15 +515,121 @@
    "id": "hook_west_arc",
    "category": "main",
    "order": 8,
-   "title": "ปริศนาทิศตะวันตก (ยังไม่เปิด)",
-   "description": "เส้นทางหลังประตูทิศตะวันตกกำลังรอการสำรวจ",
-   "summary_completed": "",
-   "unlock": {"value_contains": {"key": "opened_doors", "item": "west"}},
+   "title": "คนที่เคาะประตู",
+   "description": "หลังประตูทิศตะวันตกคือห้องนอนของเกรซ มีคนมาเคาะประตูทุกคืน",
+   "summary_completed": "ประตูไม่ได้เปิด เสียงเท้าเดินห่างออกไปแล้ว",
+   "unlock": {
+    "value_contains": {
+     "key": "opened_doors",
+     "item": "west"
+    }
+   },
    "objectives": [
     {
-     "id": "west_placeholder",
-     "text": "สำรวจพื้นที่หลังประตูทิศตะวันตก",
-     "check": {"flag": "west_arc_cleared"}
+     "id": "west_night_1",
+     "text": "ผ่านคืนแรกโดยไม่เปิดประตู",
+     "check": {
+      "flag": "bedroom_night_1_done"
+     }
+    },
+    {
+     "id": "west_night_2",
+     "text": "ปิดโคมและขวางประตูในคืนที่สอง",
+     "check": {
+      "flag": "bedroom_night_2_done"
+     }
+    },
+    {
+     "id": "west_night_3",
+     "text": "อยู่กับเกรซจนพ้นคืนที่สาม",
+     "check": {
+      "flag": "west_arc_cleared"
+     }
+    }
+   ]
+  },
+  {
+   "id": "side_tea_party",
+   "category": "side",
+   "order": 3,
+   "title": "ยังไม่ถึงเวลาน้ำชา",
+   "description": "ในซุ้มด้านขวาของห้องหมากรุก คนชงชานั่งรออยู่กับนาฬิกาพกที่ไม่ใช่ของเขา",
+   "summary_completed": "ได้นาฬิกาพกของกระต่ายคืนมาแล้ว",
+   "unlock": {
+    "any_of": [
+     {
+      "value_contains": {
+       "key": "opened_doors",
+       "item": "north"
+      }
+     },
+     {
+      "value_contains": {
+       "key": "opened_doors",
+       "item": "south"
+      }
+     },
+     {
+      "value_contains": {
+       "key": "opened_doors",
+       "item": "east"
+      }
+     },
+     {
+      "value_contains": {
+       "key": "opened_doors",
+       "item": "west"
+      }
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "win_tea",
+     "text": "ชนะดวลน้ำชาในซุ้มด้านขวา",
+     "check": {
+      "flag": "tea_watch_given"
+     }
+    }
+   ]
+  },
+  {
+   "id": "main_alley",
+   "category": "main",
+   "order": 9,
+   "title": "ตรอกในคืนนั้น",
+   "description": "ประตูครบสี่บานแล้ว ที่เหลือคือทางกลับบ้านในคืนที่ไม่มีใครเปิดหน้าต่าง",
+   "summary_completed": "เรื่องของเกรซมีตอนจบแล้ว",
+   "unlock": {
+    "flag": "alley_opened"
+   },
+   "objectives": [
+    {
+     "id": "alley_boss",
+     "text": "เดินไปให้ถึงแสงไฟ แล้วหยุดรอยยิ้ม",
+     "check": {
+      "flag": "final_boss_done"
+     }
+    },
+    {
+     "id": "alley_choice",
+     "text": "เลือกว่าจะลืมตาหรือนอนต่อ",
+     "check": {
+      "any_of": [
+       {
+        "flag": "ending_seen_sleep"
+       },
+       {
+        "flag": "ending_seen_fine"
+       },
+       {
+        "flag": "ending_seen_awake"
+       },
+       {
+        "flag": "ending_seen_in_time"
+       }
+      ]
+     }
     }
    ]
   }

@@ -1,0 +1,355 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bedroom.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/maps/bedroom_iso.png" id="2"]
+[ext_resource type="Script" path="res://scripts/iso_prop.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/props/iso/bedroom_iso_props.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/props/bedroom/lamp_off.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/props/bedroom/gift_box.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/props/gallery/fx_shadow_36x6.png" id="7"]
+[ext_resource type="SpriteFrames" path="res://assets/cutscenes/prologue/alice_school_frames.tres" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="9"]
+[ext_resource type="Texture2D" path="res://assets/maps/bedroom_iso_front.png" id="10"]
+[ext_resource type="Script" path="res://scripts/bedroom_spot.gd" id="11"]
+[ext_resource type="Script" path="res://scripts/room_exit.gd" id="12"]
+[ext_resource type="Script" path="res://scripts/gloom.gd" id="13"]
+[ext_resource type="Texture2D" path="res://assets/props/bedroom/wall_dark.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/props/bedroom/window_far.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/props/bedroom/window_near.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/props/bedroom/window_empty.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/props/bedroom/gift_floor.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/props/bedroom/door_leaf.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/props/bedroom/door_feet.png" id="20"]
+[ext_resource type="Script" path="res://scripts/bedroom_ears.gd" id="21"]
+[ext_resource type="Script" path="res://scripts/bedroom_bar.gd" id="22"]
+
+[sub_resource type="CircleShape2D" id="Shape_grace"]
+radius = 11.0
+
+[sub_resource type="CircleShape2D" id="Shape_r44"]
+radius = 44.0
+
+[sub_resource type="CircleShape2D" id="Shape_r46"]
+radius = 46.0
+
+[sub_resource type="CircleShape2D" id="Shape_r48"]
+radius = 48.0
+
+[sub_resource type="CircleShape2D" id="Shape_r50"]
+radius = 50.0
+
+[sub_resource type="CircleShape2D" id="Shape_r54"]
+radius = 54.0
+
+[node name="Bedroom" type="Node2D"]
+script = ExtResource("1")
+player_path = NodePath("WorldSort/Player")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("2")
+centered = false
+
+[node name="Events" type="Node2D" parent="."]
+z_index = -9
+
+[node name="WallDark" type="Sprite2D" parent="Events"]
+visible = false
+texture_filter = 1
+position = Vector2(430, 330)
+texture = ExtResource("14")
+centered = false
+
+[node name="WindowFar" type="Sprite2D" parent="Events"]
+visible = false
+texture_filter = 1
+position = Vector2(262, 206)
+texture = ExtResource("15")
+centered = false
+
+[node name="WindowNear" type="Sprite2D" parent="Events"]
+visible = false
+texture_filter = 1
+position = Vector2(262, 206)
+texture = ExtResource("16")
+centered = false
+
+[node name="WindowEmpty" type="Sprite2D" parent="Events"]
+visible = false
+texture_filter = 1
+position = Vector2(262, 206)
+texture = ExtResource("17")
+centered = false
+
+[node name="GiftFloor" type="Sprite2D" parent="Events"]
+visible = false
+texture_filter = 1
+position = Vector2(862, 846)
+texture = ExtResource("18")
+centered = false
+
+[node name="DoorLeaf" type="Sprite2D" parent="Events"]
+visible = false
+texture_filter = 1
+position = Vector2(1160, 338)
+texture = ExtResource("19")
+centered = false
+
+[node name="DoorFeet" type="Sprite2D" parent="Events"]
+visible = false
+texture_filter = 1
+position = Vector2(1160, 650)
+texture = ExtResource("20")
+centered = false
+
+[node name="WorldSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Bed" type="Node2D" parent="WorldSort"]
+position = Vector2(167, 473)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(1, 1, 474, 372)
+sort_line = PackedVector2Array(166, 712, 280, 714.83, 380, 716, 432, 742, 440, 744, 456, 748.24, 640, 757)
+
+[node name="Nightstand" type="Node2D" parent="WorldSort"]
+position = Vector2(494, 399)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(1, 375, 135, 205)
+sort_line = PackedVector2Array(496, 580, 552, 581.75, 560, 578.63, 628, 578)
+
+[node name="Stool" type="Node2D" parent="WorldSort"]
+position = Vector2(861, 546)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(330, 375, 91, 98)
+sort_line = PackedVector2Array(860, 624, 892, 623.52, 914, 630.28, 950, 627)
+
+[node name="Gift" type="Node2D" parent="WorldSort"]
+position = Vector2(866, 851)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(138, 375, 190, 117)
+sort_line = PackedVector2Array(868, 950, 900, 953.11, 1010, 900.62, 1056, 896)
+
+[node name="LampOff" type="Sprite2D" parent="WorldSort"]
+visible = false
+texture_filter = 1
+position = Vector2(494, 610)
+texture = ExtResource("5")
+centered = false
+offset = Vector2(0, -214)
+
+[node name="GiftDoor" type="Node2D" parent="WorldSort"]
+visible = false
+position = Vector2(1106, 614)
+script = ExtResource("3")
+texture = ExtResource("6")
+region = Rect2(0, 0, 188, 136)
+sort_line = PackedVector2Array(1106, 685, 1243, 750, 1293, 727)
+cover_alpha = 1.0
+
+[node name="Grace" type="Node2D" parent="WorldSort"]
+position = Vector2(1150, 704)
+
+[node name="FootShadow" type="Sprite2D" parent="WorldSort/Grace"]
+texture_filter = 1
+position = Vector2(0, -1)
+scale = Vector2(1.7, 2)
+texture = ExtResource("7")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="WorldSort/Grace"]
+modulate = Color(0.82, 0.78, 0.84, 1)
+texture_filter = 1
+position = Vector2(5, -35)
+scale = Vector2(2.5, 2.5)
+sprite_frames = ExtResource("8")
+animation = &"stand_side"
+autoplay = "stand_side"
+
+[node name="Body" type="StaticBody2D" parent="WorldSort/Grace"]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldSort/Grace/Body"]
+shape = SubResource("Shape_grace")
+
+[node name="Player" parent="WorldSort" instance=ExtResource("9")]
+position = Vector2(440, 890)
+scale = Vector2(1.125, 1.125)
+
+[node name="Sprite" parent="WorldSort/Player" index="3"]
+modulate = Color(0.82, 0.78, 0.84, 1)
+
+[node name="PromptLabel" parent="WorldSort/Player" index="4"]
+offset_left = -106.0
+offset_top = -113.0
+offset_right = 54.0
+offset_bottom = -90.0
+scale = Vector2(1.3333334, 1.3333334)
+
+[node name="FootShadow" type="Sprite2D" parent="WorldSort/Player" index="5"]
+show_behind_parent = true
+texture_filter = 1
+position = Vector2(0, -1)
+scale = Vector2(1.5, 1.8)
+texture = ExtResource("7")
+
+[node name="FrontLayer" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+position = Vector2(25, 320)
+texture = ExtResource("10")
+centered = false
+
+[node name="PropBlockers" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Bed_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(166, 712, 380, 610, 440, 640, 640, 746, 640, 768, 456, 848, 432, 848, 280, 772)
+
+[node name="Nightstand_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(496, 580, 560, 552, 628, 574, 628, 582, 552, 608)
+
+[node name="Stool_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(860, 624, 892, 610, 950, 622, 950, 632, 914, 646)
+
+[node name="Gift_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(868, 950, 1010, 880, 1056, 892, 1056, 900, 900, 972)
+
+[node name="GiftDoor_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(1106, 685, 1243, 750, 1293, 727, 1160, 662)
+disabled = true
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Wall_Back" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(107, 706, 180, 672, 300, 640, 470, 560, 505, 588, 648, 526, 770, 570, 826, 546, 835, 588, 1060, 632, 1060, 604, 1150, 645, 1165, 660, 1275, 710, 1303, 712, 1340, 740, 2000, 740, 2000, -600, -600, -600, -600, 711, 66, 711)
+
+[node name="Wall_Front" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(82, 716, 300, 806, 335, 793, 371, 810, 372, 912, 390, 905, 478, 942, 481, 903, 515, 890, 550, 905, 551, 936, 722, 1020, 723, 998, 761, 984, 800, 1000, 801, 1018, 1303, 768, 1340, 740, 2000, 740, 2000, 1800, -600, 1800, -600, 711, 66, 711)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Spawn_Default" type="Marker2D" parent="Spawns"]
+position = Vector2(440, 890)
+
+[node name="Spawn_FromChecker" type="Marker2D" parent="Spawns"]
+position = Vector2(440, 890)
+
+[node name="Spawn_Bed" type="Marker2D" parent="Spawns"]
+position = Vector2(700, 750)
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Window_Look" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(490, 600)
+script = ExtResource("11")
+dialogue_id = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Window_Look"]
+shape = SubResource("Shape_r44")
+
+[node name="Rabbit_Look" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(570, 625)
+script = ExtResource("11")
+dialogue_id = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Rabbit_Look"]
+shape = SubResource("Shape_r44")
+
+[node name="Wardrobe_Look" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(740, 600)
+script = ExtResource("11")
+dialogue_id = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Wardrobe_Look"]
+shape = SubResource("Shape_r44")
+
+[node name="Mirror_Look" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(960, 660)
+script = ExtResource("11")
+dialogue_id = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Mirror_Look"]
+shape = SubResource("Shape_r46")
+
+[node name="Gift_Look" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(940, 866)
+script = ExtResource("11")
+dialogue_id = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Gift_Look"]
+shape = SubResource("Shape_r48")
+
+[node name="Grace_Talk" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(1126, 718)
+script = ExtResource("11")
+dialogue_id = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Grace_Talk"]
+shape = SubResource("Shape_r46")
+
+[node name="Bed_Look" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(650, 790)
+script = ExtResource("11")
+dialogue_id = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Bed_Look"]
+shape = SubResource("Shape_r50")
+
+[node name="Exit_ToChecker" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(395, 935)
+script = ExtResource("12")
+destination = "res://scenes/part2/checker_room.tscn"
+spawn_name = "Spawn_FromWest"
+exit_name = "ห้องหมากรุก"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToChecker"]
+shape = SubResource("Shape_r54")
+
+[node name="Gloom" type="Node2D" parent="."]
+script = ExtResource("13")
+darkness = Color(0.56, 0.55, 0.72, 1)
+vignette_strength = 0.55
+light_positions = PackedVector2Array(538, 430, 1215, 690, 350, 350, 710, 660, 960, 400)
+light_colors = PackedColorArray(1, 0.8, 0.52, 1, 1, 0.9, 0.66, 1, 0.5, 0.6, 1, 1, 0.55, 0.62, 1, 1, 0.6, 0.66, 0.95, 1)
+light_energy = 0.8
+light_radius = 250.0
+dust_area = Rect2(150, 420, 1120, 560)
+dust_amount = 24
+
+[node name="Ears" type="CanvasLayer" parent="."]
+script = ExtResource("21")
+
+[node name="Bar" type="CanvasLayer" parent="."]
+script = ExtResource("22")
+
+[node name="Curtain" type="CanvasLayer" parent="."]
+layer = 96
+
+[node name="Black" type="ColorRect" parent="Curtain"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Title" type="Label" parent="Curtain"]
+visible = false
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[editable path="WorldSort/Player"]

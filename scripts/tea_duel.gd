@@ -3,14 +3,14 @@ extends Control
 ## กติกาทั้งหมดอยู่ใน scripts/tea_duel_logic.gd ตัวเลขอยู่ใน data/tea_duel.json
 ## ภาพทั้งหมดอยู่ใน assets/minigame/tea_duel/ (วาดด้วยสคริปต์ tools/pixel/tea_duel_*.gd)
 ## ควบคุม: เมาส์คลิก หรือ ลูกศร/WASD เลื่อน แล้วกด E / Enter ยืนยัน  Esc ยกเลิกการเลือกเป้าของไอเทม / ปิดวิธีเล่น
-## จบเกม: ชนะ (ทุกแบบ) จะได้กุญแจและตั้งธง north_arc_cleared แล้วกลับห้องหมากรุก
+## จบเกม: ชนะ (ทุกแบบ) ครั้งแรกจะได้นาฬิกาพกและตั้งธง tea_watch_given แล้วกลับห้องหมากรุก
 
 signal finished(ending: String)
 
 const Logic := preload("res://scripts/tea_duel_logic.gd")
 const ART := "res://assets/minigame/tea_duel/"
 const RETURN_SCENE := "res://scenes/part2/checker_room.tscn"
-const RETURN_SPAWN := "Spawn_FromNorth"
+const RETURN_SPAWN := "Spawn_FromTea"
 const HELP_FLAG := "tea_duel_help_seen"
 const GOLD := Color(0.95, 0.8, 0.42)
 const INK := Color(0.96, 0.92, 0.84)
@@ -102,7 +102,7 @@ var _over_panel: PanelContainer
 var _over_title: Label
 var _over_text: Label
 var _over_back: Button
-var _key_box: Control           ## กุญแจที่เด้งขึ้นมาตอนชนะครั้งแรก
+var _key_box: Control           ## นาฬิกาพกที่เด้งขึ้นมาตอนชนะครั้งแรก
 var _key_glow: TextureRect
 var _key_new := false
 var _ending_shown := false      ## เล่นแอนิเมชันหน้าจบแค่ครั้งเดียวต่อเกม
@@ -476,7 +476,7 @@ func _build() -> void:
 	_key_glow.pivot_offset = Vector2(64, 64)
 	_key_glow.modulate = Color(1.0, 0.82, 0.4, 0.9)
 	var key := TextureRect.new()
-	key.texture = _item_icon("key")
+	key.texture = _item_icon("pocket_watch")
 	key.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	key.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	key.position = Vector2(32, 8)
@@ -484,7 +484,7 @@ func _build() -> void:
 	key.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	key.name = "Key"
 	_key_box.add_child(key)
-	var kl := _label("ได้รับ: กุญแจ 1 ดอก", 16, GOLD)
+	var kl := _label("ได้รับ: นาฬิกาพก", 16, GOLD)
 	kl.position = Vector2(-20, 104)
 	kl.size = Vector2(200, 26)
 	kl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1360,19 +1360,19 @@ func _on_restart() -> void:
 	_target_item = ""
 	_refresh()
 
-## Returns true when this win hands Alice a new key (only the first win does).
+## Returns true when this win hands Alice the pocket watch (only the first win does).
 func _give_reward() -> bool:
 	if not is_instance_valid(GameState):
 		return false
 	GameState.set_value("tea_duel_ending", game.ending)
 	if game.ending == "secret":
 		GameState.set_flag("tea_duel_secret")
-	if GameState.has_flag("north_arc_cleared"):
-		return false   # ชนะซ้ำไม่ได้กุญแจเพิ่ม
-	GameState.set_flag("north_arc_cleared")
-	if GameState.has_item("key"):
+	if GameState.has_flag("tea_watch_given"):
+		return false   # ชนะซ้ำไม่ได้นาฬิกาเพิ่ม
+	GameState.set_flag("tea_watch_given")
+	if GameState.has_item("pocket_watch"):
 		return false
-	GameState.add_item("key")
+	GameState.add_item("pocket_watch")
 	return true
 
 ## แพ้: โหลดเซฟล่าสุด (ออโต้เซฟหรือช่องที่บันทึกเอง แล้วแต่อันไหนใหม่กว่า)

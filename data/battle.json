@@ -94,7 +94,7 @@
    "animation": "idle"
   },
   "memory_phantom": {
-   "name": "เงาแห่งความทรงจำ",
+   "name": "คนในรูปถ่าย",
    "hp": 120.0,
    "attack": 13.0,
    "color": "#7b435c",
@@ -105,7 +105,7 @@
    "low_hp_ratio": 0.5
   },
   "memory_phantom_cracked": {
-   "name": "เงาแห่งความทรงจำ (ร่างร้าว)",
+   "name": "คนไม่มีหน้า",
    "hp": 90.0,
    "attack": 11.0,
    "color": "#644b6d",
@@ -117,7 +117,7 @@
    "low_hp_ratio": 0.45
   },
   "school_shadow": {
-   "name": "เงาผู้จับผิด",
+   "name": "เวรตรวจ",
    "hp": 110.0,
    "attack": 11.0,
    "color": "#3c324a",
@@ -126,7 +126,7 @@
    "animation": "idle"
   },
   "school_enforcer": {
-   "name": "อสุรกายผู้ตรวจระเบียบ",
+   "name": "ครูฝ่ายปกครอง",
    "hp": 120.0,
    "attack": 12.0,
    "color": "#5e2438",
@@ -140,7 +140,7 @@
    "attack_fx": "slash"
   },
   "mocking_echo": {
-   "name": "เสียงหัวเราะลวง",
+   "name": "เสียงหลังห้อง",
    "hp": 25.0,
    "attack": 3.0,
    "color": "#453856",
@@ -149,6 +149,20 @@
    "animation": "idle",
    "attack_fx": "scream",
    "hit_fx": "red"
+  },
+  "alley_smile": {
+   "name": "รอยยิ้ม",
+   "hp": 100,
+   "attack": 10,
+   "color": "#4a2c66",
+   "sprite": "res://enemy/smile_grace/idle_0.png",
+   "frames": "res://enemy/smile_grace/smile_grace_frames.tres",
+   "animation": "idle",
+   "low_hp_animation": "idle_low",
+   "low_hp_ratio": 0.5,
+   "align_frames": false,
+   "battle_scale": 1.32,
+   "attack_fx": "scream"
   },
   "salon_barber": {
    "name": "ช่างตัดผม",
@@ -186,7 +200,7 @@
    "backdrop_region": [140, 262, 1120, 630]
   },
   "parlor_illusion_exposed": {
-   "intro": "ภาพลวงตาแตกร้าว! เงาแห่งความทรงจำเผยร่างจริง!",
+   "intro": "กระจกกรอบรูปแตก! คนในรูปเงยหน้าขึ้นมา แต่ตรงนั้นไม่มีหน้า",
    "enemies": ["memory_phantom_cracked"],
    "flag": "parlor_boss_done",
    "can_escape": false,
@@ -249,8 +263,66 @@
    "backdrop": "res://assets/maps/school_office_iso.png",
    "backdrop_region": [140, 262, 1120, 630]
   },
+  "alley_smile": {
+   "intro": "“ฉันไม่เป็นไร” เธอพูดทั้งที่น้ำตาไหลอยู่",
+   "enemies": [
+    "alley_smile"
+   ],
+   "flag": "final_boss_done",
+   "can_escape": false,
+   "win_text": "มีคนได้ยินแล้ว",
+   "backdrop": "res://assets/maps/alley_iso.png",
+   "backdrop_region": [
+    140,
+    262,
+    1120,
+    630
+   ],
+   "speak": {
+    "command": "พูดออกมา",
+    "habit": "ไม่เป็นไร",
+    "immune": [
+     "ตีไม่เข้า รอยยิ้มแค่กว้างขึ้น",
+     "ยิ่งตี เธอยิ่งยิ้ม"
+    ],
+    "tip": "แรงไม่ช่วยอะไร ลองเลือก “พูดออกมา”",
+    "habit_line": "รอยยิ้มกว้างขึ้นอีก มันชอบคำนี้ที่สุด",
+    "wrong_line": "คำนี้ไม่ใช่คำตอบของประโยคนั้น",
+    "quiet_line": "เสียงสั่นจนไม่มีใครได้ยิน ลองอีกครั้ง กด E ให้ตรงจังหวะ",
+    "pairs": [
+     {
+      "who": "พ่อ",
+      "said": "คิดมากไปเอง",
+      "answer": "มีคนเดินตามหนู",
+      "after": "รอยยิ้มร้าว บ้านทั้งหลังเงียบลงเพื่อฟัง"
+     },
+     {
+      "who": "ครู",
+      "said": "ก็ทำตัวให้เรียบร้อยสิ",
+      "answer": "หนูไม่ได้ทำอะไรผิด",
+      "after": "รอยยิ้มร้าว ไม่มีใครหัวเราะอีกแล้ว"
+     },
+     {
+      "who": "ช่างตัดผม",
+      "said": "เดี๋ยวมันก็ยาว",
+      "answer": "มันไม่ใช่แค่ผม",
+      "flag": "truth_north",
+      "choice": "choice_salon",
+      "after": "รอยยิ้มร้าว กรรไกรที่ไหนสักแห่งหล่นลงพื้น"
+     },
+     {
+      "who": "ทั้งซอย",
+      "said": "(ม่านปิดลงทีละบาน)",
+      "answer": "ช่วยหนูด้วย",
+      "flag": "truth_west",
+      "choice": "choice_bedroom",
+      "after": "หน้าต่างบานหนึ่งเปิดไฟขึ้นมา"
+     }
+    ]
+   }
+  },
   "salon_barber": {
-   "intro": "“นั่งนิ่งๆ นะ เดี๋ยวก็เสร็จ”",
+   "intro": "“หลับตานะ เดี๋ยวผมเข้าตา”",
    "enemies": ["salon_barber"],
    "flag": "salon_boss_done",
    "can_escape": false,

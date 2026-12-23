@@ -24,7 +24,14 @@
 		"horror_reveal": {"path": "res://audio/sfx/horror_reveal.wav", "volume_db": 12},
 		"vanish": "res://audio/sfx/vanish.wav",
 		"music_box_chime": "res://audio/sfx/music_box_chime.ogg",
-		"illusion_crack": "res://audio/sfx/illusion_crack.wav"
+		"illusion_crack": "res://audio/sfx/illusion_crack.wav",
+		"door_knock": "res://audio/sfx/door_knock.wav",
+		"door_handle": "res://audio/sfx/door_handle.wav",
+		"door_thud": "res://audio/sfx/door_thud.wav",
+		"hall_steps": "res://audio/sfx/hall_steps.wav",
+		"box_drag": "res://audio/sfx/box_drag.wav",
+		"heart_beep": "res://audio/sfx/heart_beep.wav",
+		"watch_tick": "res://audio/sfx/watch_tick.wav"
 	},
 	"music": {
 		"main_menu": {"path": "res://audio/music/main_menu.mp3", "volume_db": -4},
@@ -70,6 +77,8 @@
 		"res://scenes/rooms/school_auditorium.tscn": "school_auditorium",
 		"res://scenes/rooms/salon_front.tscn": "parlor",
 		"res://scenes/rooms/salon_back.tscn": "parlor",
+		"res://scenes/rooms/bedroom.tscn": "school_infirmary",
+		"res://scenes/rooms/alley.tscn": "school_courtyard",
 		"res://scenes/minigame/tea_duel.tscn": "parlor"
 	}
 }

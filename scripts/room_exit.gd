@@ -24,8 +24,10 @@ func _unlocked() -> bool:
 func _refresh_gate() -> void:
 	if hide_until_unlocked:
 		visible = _unlocked()
-		monitoring = visible
-		monitorable = visible
+		if visible:  # ใช้กลุ่ม ไม่ใช้ monitorable: อลิซอาจยืนอยู่ตรงนั้นพอดีตอนเปิด
+			add_to_group("interactable")
+		else:
+			remove_from_group("interactable")
 
 func _on_flag_changed(flag: String, _value: bool) -> void:
 	if flag == required_flag:

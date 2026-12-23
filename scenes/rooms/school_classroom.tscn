@@ -14,6 +14,9 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/school_bell.tscn" id="12"]
 [ext_resource type="Script" path="res://scripts/gloom.gd" id="13"]
 
+[ext_resource type="Texture2D" path="res://assets/props/man/man_classroom.png" id="man_tex"]
+[ext_resource type="Script" path="res://scripts/man_glimpse.gd" id="man_script"]
+
 [sub_resource type="CircleShape2D" id="Shape_r50"]
 radius = 50.0
 
@@ -29,6 +32,18 @@ z_index = -10
 texture_filter = 1
 texture = ExtResource("2")
 centered = false
+
+[node name="ManGlimpse" type="Sprite2D" parent="."]
+z_index = -9
+texture_filter = 1
+position = Vector2(494, 140)
+texture = ExtResource("man_tex")
+centered = false
+script = ExtResource("man_script")
+seen_flag = "man_seen_classroom"
+watch_point = Vector2(560, 480)
+near = 230.0
+over_flag = "east_arc_cleared"
 
 [node name="WorldSort" type="Node2D" parent="."]
 y_sort_enabled = true

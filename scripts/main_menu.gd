@@ -1,4 +1,6 @@
 extends Control
+
+const ENDINGS := preload("res://scripts/endings.gd")
 ## เมนูเริ่มเกม
 ## ปุ่ม: เริ่มเกม / เล่นต่อ (เลือกโหลดจาก 4 ช่อง) / ตั้งค่าเสียง / ออกเกม
 ## ควบคุม: W/S หรือลูกศร เลือก  E หรือ Enter ยืนยัน  คลิกเมาส์ได้  Esc ปิดหน้าต่าง
@@ -50,6 +52,7 @@ var _hl_width := 1.0  # 0..1 ความยาวแถบไฮไลต์ (�
 @onready var btn_continue: Button = $Left/Buttons/Continue
 @onready var btn_sound: Button = $Left/Buttons/Sound
 @onready var btn_quit: Button = $Left/Buttons/Quit
+var btn_endings: Button
 @onready var save_info: Label = $Left/SaveInfo
 @onready var sound_panel: PanelContainer = $SoundPanel
 @onready var rabbit: AnimatedSprite2D = $Rabbit
@@ -68,7 +71,8 @@ func _ready() -> void:
 	create_tween().tween_property(fade, "color:a", 0.0, 0.5)
 	create_tween().tween_method(_crt_set.bind("shutdown"), 1.0, 0.0, 0.7).set_ease(Tween.EASE_OUT)
 
-	for b in [btn_new, btn_continue, btn_sound, btn_quit]:
+	btn_endings = _endings_button()
+	for b in [btn_new, btn_continue, btn_sound, btn_endings, btn_quit]:
 		b.set_meta("label", b.text)
 		b.focus_entered.connect(_on_focus.bind(b, true))
 		b.focus_exited.connect(_on_focus.bind(b, false))
@@ -77,6 +81,7 @@ func _ready() -> void:
 	btn_new.pressed.connect(_on_new_game)
 	btn_continue.pressed.connect(_on_continue)
 	btn_sound.pressed.connect(_open_sound)
+	btn_endings.pressed.connect(_open_endings)
 	btn_quit.pressed.connect(func(): if not _busy: get_tree().quit())
 	SavePanel.closed.connect(_on_save_panel_closed)
 
@@ -91,6 +96,24 @@ func _ready() -> void:
 	_rabbit_loop()
 	_scare_loop()
 	_glitch_loop()
+
+## ปุ่มดูฉากจบ โผล่เมื่อเคยเห็นฉากจบแล้วอย่างน้อยหนึ่งแบบ
+func _endings_button() -> Button:
+	var button := btn_sound.duplicate() as Button
+	button.name = "Endings"
+	button.text = "ฉากจบ"
+	buttons.add_child(button)
+	buttons.move_child(button, btn_quit.get_index())
+	button.disabled = ENDINGS.seen().is_empty()
+	button.visible = not button.disabled
+	return button
+
+func _open_endings() -> void:
+	if _busy:
+		return
+	await _fade_out()
+	GameState.set_value(ENDINGS.NOW, "")
+	get_tree().change_scene_to_file(ENDINGS.CARD_SCENE)
 
 func _refresh_save_info() -> void:
 	btn_continue.disabled = not SaveManager.has_any_save()
@@ -346,7 +369,7 @@ func glitch_burst(corrupt_text: bool) -> void:
 		await tw.finished
 
 func _corrupt_text() -> void:
-	for b in [btn_new, btn_continue, btn_sound, btn_quit]:
+	for b in [btn_new, btn_continue, btn_sound, btn_endings, btn_quit]:
 		if randf() < 0.5:
 			b.text = _scramble(_label_for(b))
 	if randf() < 0.4:
@@ -355,7 +378,7 @@ func _corrupt_text() -> void:
 func _restore_text() -> void:
 	if not is_inside_tree():
 		return
-	for b in [btn_new, btn_continue, btn_sound, btn_quit]:
+	for b in [btn_new, btn_continue, btn_sound, btn_endings, btn_quit]:
 		b.text = _label_for(b)
 	title.text = _title_text
 

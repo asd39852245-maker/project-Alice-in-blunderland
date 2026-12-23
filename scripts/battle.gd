@@ -36,6 +36,7 @@ const RING_DEFEND_MIN := 0.75
 ## ตาที่ศัตรูตัดคำสั่ง ตีแรงขึ้นเท่านี้ / กันทันแล้วเราสวนแรงขึ้นเท่านี้
 const CUT_POWER := 1.5
 const COUNTER_POWER := 1.5
+const SPEAK_ANGER := 1.5
 const TIP_FLAG := "seen_timing_tip"
 const CUT_TIP_FLAG := "seen_cut_tip"
 ## ท่าหน้าอลิซ: ปกติ / สติต่ำกว่าครึ่ง / ตอนโดนตี / ชนะ / แพ้
@@ -69,6 +70,8 @@ var _bar_tween: Tween
 var _ring: Control
 var _guarding := false
 var _parried := false
+var _rewound := false
+const REWIND_HP := 0.45
 var _last_command := 0
 ## ท่าตัดคำสั่ง: ตัวนับเทิร์น คำสั่งที่ถูกเล็ง และคำสั่งที่ใช้ไม่ได้ในตานี้ (-1 = ไม่มี)
 var _cut_count := 0
@@ -77,6 +80,12 @@ var _cut_command := -1
 var _cut_line := 0
 var _counter := false
 var _low_line_said := false
+# บอสที่ตีไม่เข้า ต้องพูดออกมา (encounter "speak")
+var _speak_open := false
+var _speak_turns := 0
+var _quiet_tries := 0  # ครั้งที่สามผ่านเสมอ
+var _said := 0
+var _speak_anger := false
 var _error_text := ""
 var _sel_style: StyleBoxFlat
 var _plain_style: StyleBoxEmpty
@@ -179,7 +188,7 @@ func _battle_loop() -> void:
 			await _win()
 			return
 		await _enemy_turn()
-		if _hp <= 0:
+		if _hp <= 0 and not await _rewind():
 			await _lose()
 			return
 
@@ -193,6 +202,9 @@ func _command_label(index: int) -> String:
 
 func _player_turn() -> void:
 	_guarding = false
+	_speak_turns += 1
+	if _speak_turns > 2:
+		await _unlock_speak()
 	await _choose_command()
 	_cut_command = -1
 	_error_text = ""
@@ -205,9 +217,19 @@ func _choose_command() -> void:
 		for i in COMMANDS.size():
 			names.append(_command_label(i) + (" (ถูกตัด)" if i == _cut_command else ""))
 			usable.append(i != _cut_command)
+		if _speak_open:
+			message.text = _speak_prompt()
+			names.push_front(str(_encounter["speak"]["command"]))
+			usable.push_front(true)
 		_error_text = "คำสั่งนี้ถูกตัดไปแล้ว ใช้ได้อีกทีตาหน้า"
 		var cmd: int = await _menu(names, usable)
 		_error_text = ""
+		if _speak_open and cmd >= 0:
+			if cmd == 0:
+				if await _do_speak():
+					return
+				continue
+			cmd -= 1
 		if cmd >= 0:
 			_last_command = cmd
 		match cmd:
@@ -367,6 +389,9 @@ func _do_self_skill(skill: Dictionary) -> void:
 	await _restore(int(skill.get("heal", 10)), 0, "ใช้ %s" % skill["name"])
 
 func _hit(target, dmg: int, timed := false) -> void:
+	if _encounter.has("speak"):
+		await _immune(target)
+		return
 	if timed:
 		dmg = roundi(dmg * TIMED_ATTACK)
 	var countered := _counter
@@ -398,6 +423,73 @@ func _restore(hp_amount: int, mp_amount: int, text: String) -> void:
 		_float_text("+%d" % gained, status_panel.global_position + Vector2(200, 0), Color(0.5, 0.7, 1, 1))
 	await _say("%s  %s" % [text, "  ".join(parts)], 0.9)
 
+# ---------------------------------------------------------------- พูดออกมา (บอสสุดท้าย)
+
+## ประโยคที่ผู้ใหญ่เคยพูดใส่ ต้องตอบด้วยประโยคที่คู่กัน
+func _speak_pair() -> Dictionary:
+	var pairs: Array = _encounter["speak"]["pairs"]
+	return pairs[mini(_said, pairs.size() - 1)]
+
+func _speak_prompt() -> String:
+	var pair := _speak_pair()
+	var said := str(pair["said"])
+	return "%s: %s" % [pair["who"], said if said.begins_with("(") else "“%s”" % said]
+
+func _unlock_speak() -> void:
+	if _speak_open or not _encounter.has("speak"):
+		return
+	_speak_open = true
+	AudioManager.play_sfx("music_box_chime")
+	await _say(str(_encounter["speak"]["tip"]), 2.4)
+
+func _immune(target) -> void:
+	var lines: Array = _encounter["speak"]["immune"]
+	_float_text("0", target.global_position + Vector2(95, 90), Color(0.7, 0.66, 0.8, 1))
+	await _say(str(lines[_speak_turns % lines.size()]), 1.5)
+	await _unlock_speak()
+
+## คืน false เมื่อกดยกเลิก ตอบถูกแล้วรอยยิ้มร้าว ตอบผิดหรือพูดคำเดิมแล้วโดนตีแรงขึ้น
+func _do_speak() -> bool:
+	var speak: Dictionary = _encounter["speak"]
+	var pairs: Array = speak["pairs"]
+	var labels: Array = []
+	for i in range(_said, pairs.size()):
+		labels.append(str(pairs[i]["answer"]))
+	labels.shuffle()
+	labels.push_front(str(speak["habit"]))
+	var pick: int = await _menu(labels)
+	if pick < 0:
+		return false
+	var target = _alive_enemies()[0]
+	if pick == 0:
+		await _say("%s: “%s”" % [name_label.text, labels[0]], 1.0)
+		AudioManager.play_sfx("horror_reveal", -6.0)
+		_speak_anger = true
+		await _say(str(speak["habit_line"]), 1.6)
+		return true
+	var pair := _speak_pair()
+	var timed := await _timed_say("%s: “%s”" % [name_label.text, labels[pick]], target)
+	if labels[pick] != str(pair["answer"]):
+		AudioManager.play_sfx("ui_error")
+		_speak_anger = true
+		await _say(str(speak["wrong_line"]), 1.6)
+		return true
+	# เคยพูดประโยคนี้มาแล้วในเรื่อง เสียงจึงไม่สั่น ถ้ายังไม่เคย ต้องกดให้ตรงจังหวะ
+	if pair.has("flag") and not timed and not GameState.has_flag(str(pair["flag"])):
+		_quiet_tries += 1
+		if _quiet_tries < 3:
+			await _say(str(speak["quiet_line"]), 2.0)
+			return true
+	_quiet_tries = 0
+	_said += 1
+	AudioManager.play_sfx("illusion_crack")
+	await target.hit_flash()
+	_shake(12.0)
+	target.take_damage(target.hp if _said >= pairs.size() else ceili(float(target.max_hp) / pairs.size()))
+	_float_text("ได้ยินแล้ว!", target.global_position + Vector2(60, 50), GOLD)
+	await _say(str(pair["after"]), 1.8)
+	return true
+
 # ---------------------------------------------------------------- ตาศัตรู
 
 func _enemy_turn() -> void:
@@ -413,6 +505,9 @@ func _enemy_turn() -> void:
 		await e.lunge()
 		var timed := await _close_ring()
 		var dmg := _roll(e.attack)
+		if _speak_anger:
+			_speak_anger = false
+			dmg = roundi(dmg * SPEAK_ANGER)
 		if _cut_aim >= 0 and e == _enemies[0]:
 			dmg = roundi(dmg * CUT_POWER)
 		if timed:
@@ -483,7 +578,7 @@ func _cut_step() -> void:
 
 func _win() -> void:
 	AudioManager.play_sfx("battle_win")
-	banner.text = "ชัยชนะ"
+	banner.text = str(_encounter.get("win_text", "ชัยชนะ"))
 	_show_banner()
 	_set_face(FACE_WIN)
 	GameState.set_value("hp", _hp)
@@ -493,6 +588,20 @@ func _win() -> void:
 		GameState.set_flag(flag)
 	await _wait(1.8)
 	_end(true)
+
+## นาฬิกาพกจากด่านดวลน้ำชา: สติหมดแล้วเวลาถอยกลับให้หนึ่งครั้งต่อการต่อสู้
+func _rewind() -> bool:
+	if _rewound or not GameState.has_item("pocket_watch"):
+		return false
+	_rewound = true
+	AudioManager.play_sfx("music_box_chime")
+	await _say("เข็มนาฬิกาพกเดินถอยหลัง...", 1.5)
+	_hp = ceili(_max_hp * REWIND_HP)
+	_refresh_status()
+	_set_face(_default_face())
+	_float_text("ยังทัน!", status_panel.global_position + Vector2(20, -34), GOLD)
+	await _say("“ยังทัน ลุกขึ้นมา”", 1.5)
+	return true
 
 func _lose() -> void:
 	AudioManager.play_sfx("battle_lose")

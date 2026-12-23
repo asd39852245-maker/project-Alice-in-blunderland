@@ -16,6 +16,9 @@
 [ext_resource type="SpriteFrames" path="res://assets/cutscenes/prologue/alice_school_frames.tres" id="14"]
 [ext_resource type="Texture2D" path="res://assets/props/salon/mirror_comb.png" id="15"]
 
+[ext_resource type="Texture2D" path="res://assets/props/man/man_salon.png" id="man_tex"]
+[ext_resource type="Script" path="res://scripts/man_glimpse.gd" id="man_script"]
+
 [sub_resource type="ShaderMaterial" id="Mirror_material"]
 shader = ExtResource("12")
 shader_parameter/glass = ExtResource("13")
@@ -62,6 +65,18 @@ scale = Vector2(2.5, 2.5)
 sprite_frames = ExtResource("14")
 animation = &"stand_side"
 autoplay = "stand_side"
+
+[node name="ManGlimpse" type="Sprite2D" parent="."]
+z_index = -9
+texture_filter = 1
+position = Vector2(350, 240)
+texture = ExtResource("man_tex")
+centered = false
+script = ExtResource("man_script")
+seen_flag = "man_seen_salon"
+watch_point = Vector2(470, 590)
+near = 150.0
+over_flag = "north_arc_cleared"
 
 [node name="WorldSort" type="Node2D" parent="."]
 y_sort_enabled = true

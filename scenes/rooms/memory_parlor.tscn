@@ -15,6 +15,9 @@
 [ext_resource type="Script" uid="uid://7yn3mrsxjufn" path="res://scripts/room_exit.gd" id="13"]
 [ext_resource type="Script" uid="uid://cc1do6cucsvmh" path="res://scripts/gloom.gd" id="14"]
 
+[ext_resource type="Texture2D" path="res://assets/props/man/man_parlor.png" id="man_tex"]
+[ext_resource type="Script" path="res://scripts/man_glimpse.gd" id="man_script"]
+
 [sub_resource type="CircleShape2D" id="Shape_r58"]
 radius = 58.0
 
@@ -36,6 +39,18 @@ z_index = -10
 texture_filter = 1
 texture = ExtResource("2")
 centered = false
+
+[node name="ManGlimpse" type="Sprite2D" parent="."]
+z_index = -9
+texture_filter = 1
+position = Vector2(528, 205)
+texture = ExtResource("man_tex")
+centered = false
+script = ExtResource("man_script")
+seen_flag = "man_seen_parlor"
+watch_point = Vector2(520, 520)
+near = 190.0
+over_flag = "south_arc_cleared"
 
 [node name="WorldSort" type="Node2D" parent="." unique_id=2051136742]
 y_sort_enabled = true

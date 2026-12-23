@@ -85,5 +85,12 @@
     "icon": "res://assets/item/plaster.png",
     "description": "พลาสเตอร์ปิดแผลจากห้องพยาบาล แผลเล็ก ๆ ที่ได้รับการดูแลทำให้มีแรงไปต่อ ฟื้นสติ 5 และแรงใจ 4",
     "usable_outside_battle": true
+  },
+  "pocket_watch": {
+    "name": "นาฬิกาพก",
+    "category": "key",
+    "icon": "res://assets/item/pocket_watch.png",
+    "description": "นาฬิกาของคนที่มาสายเสมอ เข็มหยุดอยู่ที่คืนนั้น ถ้าสติหมดระหว่างต่อสู้ มันจะเดินถอยหลังให้หนึ่งครั้งต่อการต่อสู้",
+    "usable_outside_battle": false
   }
 }

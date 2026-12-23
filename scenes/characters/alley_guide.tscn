@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/gallery/fx_shadow_36x6.png" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/the_boy/the_boy_frames.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/alley_guide.gd" id="3"]
+
+[sub_resource type="CircleShape2D" id="Shape_person"]
+radius = 11.0
+
+[sub_resource type="CircleShape2D" id="Shape_talk"]
+radius = 52.0
+
+[node name="AlleyGuide" type="Area2D" groups=["interactable"]]
+script = ExtResource("3")
+
+[node name="FootShadow" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -1)
+scale = Vector2(1.4, 1.8)
+texture = ExtResource("1")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+modulate = Color(0.82, 0.78, 0.84, 1)
+texture_filter = 1
+position = Vector2(0, 2.5)
+scale = Vector2(2.5, 2.5)
+sprite_frames = ExtResource("2")
+animation = &"rabbit_pl_stand"
+autoplay = "rabbit_pl_stand"
+offset = Vector2(0, -11)
+
+[node name="Body" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+shape = SubResource("Shape_person")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape_talk")

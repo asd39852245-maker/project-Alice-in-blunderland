@@ -3,8 +3,8 @@ extends Area2D
 ## - โผล่มาเฉพาะเมื่อมี flag ที่ต้องการ (อ่านโน้ตแล้ว) และยังไม่เคยคุยกัน
 ## - กด E คุย: เล่นบทพูดจาก res://data/dialogues.json ตาม Dialogue Id
 ##   บทพูดแบ่งเป็นช่วง ๆ ("blocks") แต่ละช่วงมีชื่อผู้พูดและรูปของตัวเอง
-## - คุยจบ: ตั้ง flag แล้วเดินไปตามจุด Exit Path (พิกัดในห้อง) จนถึงประตู แล้วหายไป
-##   จากนั้นเล่นบทพูดช่วง "after_exit" (ถ้ามี)
+## - คุยจบ: เดินไปตามจุด Exit Path (พิกัดในห้อง) จนถึงประตู แล้วหายไป
+##   จากนั้นเล่นบทพูดช่วง "after_exit" (ถ้ามี) แล้วค่อยตั้ง flag (เซฟกลางทางแล้วโหลด จะได้คุยใหม่ตั้งแต่ต้น)
 ## - ระหว่างคุยจนจบช่วง after_exit ประตูในห้องจะกดไม่ได้ อลิซจึงออกไปก่อนบทพูดจบไม่ได้
 ## โหนดลูกที่ต้องมี: Sprite (AnimatedSprite2D ท่า rabbit_pl_stand / walk_down / walk_right), Body (StaticBody2D กันเดินทะลุ)
 
@@ -48,9 +48,9 @@ func interact(_by: Node) -> void:
 	add_to_group(SaveManager.NO_AUTOSAVE_GROUP)
 	var entry := DialogueBox.get_entry(dialogue_id)
 	await _play_blocks(entry.get("blocks", []))
-	GameState.set_flag(done_flag)
 	await _walk_out()
 	await _play_blocks(entry.get("after_exit", []))
+	GameState.set_flag(done_flag)
 	for node in paused_exits:
 		if is_instance_valid(node):
 			node.add_to_group("interactable")

@@ -5,8 +5,24 @@
 [ext_resource type="Script" uid="uid://c3kkvth13qu50" path="res://scripts/door.gd" id="2_mw4wq"]
 [ext_resource type="Script" uid="uid://7odh6m5c5og" path="res://scripts/player.gd" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/player/alice_sprite.tscn" id="3_cfnmq"]
-[ext_resource type="Script" uid="uid://503jqv0uijky" path="res://scripts/occluder.gd" id="4_occ"]
 [ext_resource type="Script" path="res://scripts/checker_room_spawn.gd" id="5_spawn"]
+[ext_resource type="Script" path="res://scripts/tea_arch.gd" id="tea_1"]
+[ext_resource type="Texture2D" path="res://assets/minigame/tea_duel/cup_rose.png" id="tea_2"]
+
+[sub_resource type="CircleShape2D" id="Shape_tea"]
+radius = 62.0
+
+[sub_resource type="Gradient" id="Grad_tea"]
+colors = PackedColorArray(1, 0.72, 0.36, 0.62, 1, 0.55, 0.3, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_tea"]
+gradient = SubResource("Grad_tea")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="CanvasItemMaterial" id="Mat_tea"]
+blend_mode = 1
 
 [sub_resource type="CircleShape2D" id="Shape_door_n"]
 radius = 50.0
@@ -45,6 +61,12 @@ position = Vector2(702, 780)
 [node name="Spawn_FromEast" type="Marker2D" parent="Spawns"]
 position = Vector2(1060, 690)
 
+[node name="Spawn_FromWest" type="Marker2D" parent="Spawns"]
+position = Vector2(345, 690)
+
+[node name="Spawn_FromTea" type="Marker2D" parent="Spawns"]
+position = Vector2(1090, 462)
+
 [node name="Spawn_FromNorth" type="Marker2D" parent="Spawns"]
 position = Vector2(700, 380)
 
@@ -68,15 +90,6 @@ position = Vector2(702, 610)
 [node name="Footprint" type="CollisionPolygon2D" parent="TableBody" unique_id=473164029]
 polygon = PackedVector2Array(-116, -10, -104, -62, -80, -65, -58, -75, -34, -88, -12, -70, 33, -85, 48, -90, 76, -66, 82, -58, 110, -38, 110, 22, 80, 30, 66, 80, 38, 82, -34, 85, -62, 80, -106, 45, -118, 30)
 
-[node name="TableFront" type="Sprite2D" parent="." unique_id=478026933]
-z_index = -9
-texture_filter = 1
-position = Vector2(575, 485)
-centered = false
-script = ExtResource("4_occ")
-texture_file = "res://assets/maps/table_front.png"
-front_line = PackedVector2Array(586, 640, 660, 690, 712, 668, 745, 690, 775, 680, 812, 628)
-
 [node name="Interactables" type="Node2D" parent="." unique_id=1505335237]
 
 [node name="Door_North" type="Area2D" parent="Interactables" unique_id=1000055646 groups=["interactable"]]
@@ -84,10 +97,29 @@ position = Vector2(700, 255)
 script = ExtResource("2_mw4wq")
 door_id = "north"
 door_name = "ประตูทิศเหนือ"
-destination = "res://scenes/minigame/tea_duel.tscn"
+destination = "res://scenes/rooms/salon_front.tscn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Door_North" unique_id=1028915784]
 shape = SubResource("Shape_door_n")
+
+[node name="TeaArch" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(1140, 420)
+script = ExtResource("tea_1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/TeaArch"]
+shape = SubResource("Shape_tea")
+
+[node name="Light" type="Sprite2D" parent="Interactables/TeaArch"]
+material = SubResource("Mat_tea")
+position = Vector2(24, -96)
+scale = Vector2(1.5, 2.4)
+texture = SubResource("Tex_tea")
+
+[node name="Cup" type="Sprite2D" parent="Interactables/TeaArch"]
+texture_filter = 1
+position = Vector2(20, -62)
+scale = Vector2(0.250, 0.250)
+texture = ExtResource("tea_2")
 
 [node name="Door_South" type="Area2D" parent="Interactables" unique_id=1161698316 groups=["interactable"]]
 position = Vector2(701, 985)
@@ -104,6 +136,7 @@ position = Vector2(135, 500)
 script = ExtResource("2_mw4wq")
 door_id = "west"
 door_name = "ประตูทิศตะวันตก"
+destination = "res://scenes/rooms/bedroom.tscn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Door_West" unique_id=1093438796]
 shape = SubResource("Shape_door_w")

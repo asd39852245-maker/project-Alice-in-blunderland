@@ -175,7 +175,10 @@ func _refresh_unlocks() -> void:
 	if shortcut:
 		shortcut.visible = unlocked
 		shortcut.monitoring = unlocked
-		shortcut.monitorable = unlocked
+		if unlocked:  # ใช้กลุ่ม ไม่ใช้ monitorable: อลิซอาจยืนอยู่ตรงนั้นพอดีตอนเปิด
+			shortcut.add_to_group("interactable")
+		else:
+			shortcut.remove_from_group("interactable")
 	if unlocked:
 		_enable_mirror_portal()
 
@@ -295,7 +298,24 @@ func _confront_altar() -> void:
 	var won: bool = await battle.finished
 	if won and GameState.has_flag("parlor_boss_done"):
 		_complete_south_arc()
-		await DialogueBox.play_blocks(DialogueBox.get_entry("parlor_boss_after").get("blocks", []), _on_parlor_effect)
+		var after: Array = DialogueBox.get_entry("parlor_boss_after").get("blocks", [])
+		await DialogueBox.play_blocks(after.slice(0, 2), _on_parlor_effect)
+		await _choose_side()
+		if is_inside_tree():
+			await DialogueBox.play_blocks(after.slice(2), _on_parlor_effect)
+
+## เก็บคำที่เกรซเคยบอกพ่อแม่ไว้ หรือลบมันทิ้ง (มีผลกับฉากจบ ดู endings.gd)
+func _choose_side() -> void:
+	await DialogueBox.play_blocks(DialogueBox.get_entry("south_choice_before").get("blocks", []))
+	var ask := DialogueBox.get_entry("south_choice")
+	var pick := -1
+	while pick < 0 and is_inside_tree():
+		pick = await DialogueBox.ask(str(ask.get("speaker", "")), str(ask.get("question", "")), ask.get("options", []))
+	if not is_inside_tree():
+		return
+	GameState.set_value("choice_south", "keep" if pick == 0 else "forget")
+	GameState.set_flag("truth_south_lost", pick != 0)
+	await DialogueBox.play_blocks(DialogueBox.get_entry("south_choice_keep" if pick == 0 else "south_choice_forget").get("blocks", []))
 
 func _play_swirl_transition() -> void:
 	var overlay := CanvasLayer.new()

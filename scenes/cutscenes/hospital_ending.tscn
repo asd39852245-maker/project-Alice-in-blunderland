@@ -1,0 +1,307 @@
+[gd_scene load_steps=40 format=3]
+
+[ext_resource type="Script" path="res://scripts/hospital_ending.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/ward.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/characters/cheshire/cheshire_vanish_12.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/door_open.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/door_police.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/door_nurse.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/door_floor.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/boy_sleep.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/boy_awake.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/boy_hand.png" id="10_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/boy_hand_move.png" id="11_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/watch.png" id="12_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/grace_sleep.png" id="13_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/grace_awake.png" id="14_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/grace_speak.png" id="15_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/grace_grin.png" id="16_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/grace_hand.png" id="17_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/man_sit.png" id="18_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/curtain.png" id="19_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/watch_big.png" id="20_r"]
+
+[sub_resource type="Gradient" id="Pulse_grad"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(0.35, 1, 0.7, 0, 0.35, 1, 0.7, 0.8, 0.85, 1, 0.92, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_skip_bg"]
+bg_color = Color(0.1, 0.08, 0.14, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.38, 0.52, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_skip_fill"]
+bg_color = Color(0.98, 0.82, 0.42, 1)
+
+[node name="HospitalEnding" type="Node2D" groups=["no_hud"]]
+script = ExtResource("1_r")
+
+[node name="World" type="Node2D" parent="."]
+texture_filter = 2
+scale = Vector2(0.62069, 0.62069)
+
+[node name="Ward" type="Sprite2D" parent="World"]
+position = Vector2(0, 0)
+centered = false
+texture = ExtResource("2_r")
+
+[node name="Pulse" type="Line2D" parent="World"]
+width = 3.0
+gradient = SubResource("Pulse_grad")
+
+[node name="WindowGrin" type="Sprite2D" parent="World"]
+modulate = Color(1, 1, 1, 0)
+texture_filter = 1
+scale = Vector2(7, 7)
+position = Vector2(443, -272)
+centered = false
+texture = ExtResource("3_r")
+
+[node name="door_open" type="Sprite2D" parent="World"]
+visible = false
+position = Vector2(1401, 111)
+centered = false
+texture = ExtResource("4_r")
+
+[node name="door_police" type="Sprite2D" parent="World"]
+visible = false
+position = Vector2(1401, 111)
+centered = false
+texture = ExtResource("5_r")
+
+[node name="door_nurse" type="Sprite2D" parent="World"]
+visible = false
+position = Vector2(1401, 111)
+centered = false
+texture = ExtResource("6_r")
+
+[node name="door_floor" type="Sprite2D" parent="World"]
+visible = false
+position = Vector2(901, 569)
+centered = false
+texture = ExtResource("7_r")
+
+[node name="boy_sleep" type="Sprite2D" parent="World"]
+visible = false
+position = Vector2(1063, 377)
+centered = false
+texture = ExtResource("8_r")
+
+[node name="boy_awake" type="Sprite2D" parent="World"]
+visible = false
+position = Vector2(1063, 377)
+centered = false
+texture = ExtResource("9_r")
+
+[node name="boy_hand" type="Sprite2D" parent="World"]
+visible = false
+position = Vector2(1073, 493)
+centered = false
+texture = ExtResource("10_r")
+
+[node name="boy_hand_move" type="Sprite2D" parent="World"]
+visible = false
+position = Vector2(1073, 485)
+centered = false
+texture = ExtResource("11_r")
+
+[node name="watch" type="Sprite2D" parent="World"]
+visible = false
+position = Vector2(559, 403)
+centered = false
+texture = ExtResource("12_r")
+
+[node name="grace_sleep" type="Sprite2D" parent="World"]
+position = Vector2(83, 369)
+centered = false
+texture = ExtResource("13_r")
+
+[node name="grace_awake" type="Sprite2D" parent="World"]
+visible = false
+position = Vector2(83, 369)
+centered = false
+texture = ExtResource("14_r")
+
+[node name="grace_speak" type="Sprite2D" parent="World"]
+visible = false
+position = Vector2(83, 369)
+centered = false
+texture = ExtResource("15_r")
+
+[node name="grace_grin" type="Sprite2D" parent="World"]
+visible = false
+position = Vector2(199, 435)
+centered = false
+texture = ExtResource("16_r")
+
+[node name="grace_hand" type="Sprite2D" parent="World"]
+position = Vector2(263, 485)
+centered = false
+texture = ExtResource("17_r")
+
+[node name="man_sit" type="Sprite2D" parent="World"]
+position = Vector2(299, 269)
+centered = false
+texture = ExtResource("18_r")
+
+[node name="curtain" type="Sprite2D" parent="World"]
+position = Vector2(1375, 33)
+centered = false
+offset = Vector2(-344, 0)
+texture = ExtResource("19_r")
+
+[node name="Actors" type="Node2D" parent="."]
+
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(480, 270)
+limit_left = 0
+limit_top = 0
+limit_right = 1017
+limit_bottom = 540
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+
+
+[node name="Lids" type="CanvasLayer" parent="."]
+layer = 89
+
+[node name="Top" type="ColorRect" parent="Lids"]
+offset_top = 0.0
+offset_right = 960.0
+offset_bottom = 272.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Bottom" type="ColorRect" parent="Lids"]
+offset_top = 268.0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Speak" type="CanvasLayer" parent="."]
+layer = 98
+
+[node name="Big" type="Label" parent="Speak"]
+visible = false
+offset_left = 40.0
+offset_top = 70.0
+offset_right = 920.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.03, 0.02, 0.07, 1)
+theme_override_constants/outline_size = 14
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hint" type="Label" parent="Speak"]
+visible = false
+offset_left = 180.0
+offset_top = 440.0
+offset_right = 780.0
+offset_bottom = 480.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Watch" type="Node2D" parent="Speak"]
+visible = false
+position = Vector2(480, 250)
+scale = Vector2(1.5, 1.5)
+
+[node name="Dial" type="Sprite2D" parent="Speak/Watch"]
+texture_filter = 1
+position = Vector2(-100, -136)
+centered = false
+texture = ExtResource("20_r")
+
+[node name="Hands" type="Node2D" parent="Speak/Watch"]
+
+
+[node name="Hour" type="Line2D" parent="Speak/Watch/Hands"]
+rotation = 4.86
+points = PackedVector2Array(0, 8, 0, -30)
+width = 7.0
+default_color = Color(0.16, 0.1, 0.2, 1)
+
+[node name="Minute" type="Line2D" parent="Speak/Watch/Hands"]
+rotation = 1.78
+points = PackedVector2Array(0, 8, 0, -46)
+width = 5.0
+default_color = Color(0.16, 0.1, 0.2, 1)
+
+[node name="Second" type="Line2D" parent="Speak/Watch/Hands"]
+rotation = 3.4
+points = PackedVector2Array(0, 8, 0, -52)
+width = 2.0
+default_color = Color(0.75, 0.16, 0.22, 1)
+
+[node name="FadeLayer" type="CanvasLayer" parent="."]
+layer = 94
+
+[node name="Fade" type="ColorRect" parent="FadeLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flash" type="ColorRect" parent="FadeLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.95, 0.25, 0.25, 0)
+
+[node name="SkipLayer" type="CanvasLayer" parent="."]
+layer = 115
+
+[node name="Hint" type="Label" parent="SkipLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -280.0
+offset_top = 14.0
+offset_right = -24.0
+offset_bottom = 30.0
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.82, 0.9, 0.75)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "กด [Esc] ค้างเพื่อข้าม"
+horizontal_alignment = 2
+
+[node name="SkipBar" type="ProgressBar" parent="SkipLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -144.0
+offset_top = 32.0
+offset_right = -24.0
+offset_bottom = 38.0
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_skip_bg")
+theme_override_styles/fill = SubResource("Style_skip_fill")
+max_value = 1.0
+step = 0.0
+show_percentage = false

@@ -45,6 +45,8 @@ const ROOM_NAMES := {
 	"res://scenes/rooms/school_auditorium.tscn": "ห้องปกครอง",
 	"res://scenes/rooms/salon_front.tscn": "ร้านตัดผม",
 	"res://scenes/rooms/salon_back.tscn": "หลังร้านตัดผม",
+	"res://scenes/rooms/bedroom.tscn": "ห้องนอนของเกรซ",
+	"res://scenes/rooms/alley.tscn": "ซอยกลับบ้าน",
 }
 
 var _pending_position = null

@@ -28,11 +28,30 @@ func interact(_player: Node) -> void:
 	elif not GameState.has_flag("school_boss_done"):
 		await _say(entry.get("lines", []), entry)
 	else:
-		await DialogueBox.play_blocks(DialogueBox.get_entry(ASSEMBLE_ENTRY).get("blocks", []))
+		await _assemble()
+		if not is_inside_tree():
+			return
 		complete_east_arc()
 		GameState.set_value("spawn", RETURN_SPAWN)
 		get_tree().change_scene_to_file(RETURN_SCENE)
 	_busy = false
+
+## ต่อตุ๊กตา แล้วเลือกว่าจะให้เห็นรอยหรือซ่อนไว้ (มีผลกับฉากจบ ดู endings.gd)
+func _assemble() -> void:
+	var blocks: Array = DialogueBox.get_entry(ASSEMBLE_ENTRY).get("blocks", [])
+	await DialogueBox.play_blocks(blocks.slice(0, 1))
+	var ask := DialogueBox.get_entry("east_choice")
+	var pick := -1
+	while pick < 0 and is_inside_tree():
+		pick = await DialogueBox.ask(str(ask.get("speaker", "")), str(ask.get("question", "")), ask.get("options", []))
+	if not is_inside_tree():
+		return
+	GameState.set_value("choice_east", "keep" if pick == 0 else "forget")
+	GameState.set_flag("truth_east_lost", pick != 0)
+	if pick != 0:
+		await DialogueBox.play_blocks(DialogueBox.get_entry("east_choice_forget").get("blocks", []))
+	# บทเดิมช่วงกลางคือคำว่า "หนูไม่ได้ทำอะไรผิด" พูดเฉพาะเมื่อเลือกให้เห็นรอย
+	await DialogueBox.play_blocks(blocks.slice(1) if pick == 0 else blocks.slice(blocks.size() - 1))
 
 func _say(lines: Array, entry: Dictionary) -> void:
 	if lines.is_empty():

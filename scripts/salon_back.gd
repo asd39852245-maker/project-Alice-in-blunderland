@@ -44,6 +44,7 @@ func begin_boss() -> void:
 	var won: bool = await battle.finished
 	if not won:
 		return
+	_lock(true)
 	await _blocks("salon_boss_after")
 	_busy = false
 	await begin_choice()
@@ -53,6 +54,7 @@ func begin_choice() -> void:
 	if _busy or choice_made() or not is_inside_tree():
 		return
 	_busy = true
+	_lock(true)
 	await _blocks("salon_choice_before")
 	var entry := DialogueBox.get_entry("salon_choice")
 	var pick := -1
@@ -64,7 +66,29 @@ func begin_choice() -> void:
 	GameState.set_value("choice_salon", "keep" if pick == 0 else "forget")
 	GameState.set_flag("truth_north", pick == 0)
 	await _blocks("salon_choice_keep" if pick == 0 else "salon_choice_forget")
+	if not is_inside_tree():
+		return
+	if not GameState.has_flag("north_arc_cleared") and not GameState.has_flag("north_key_given"):
+		await _blocks("salon_key")
+	complete_north_arc()
+	_lock(false)
 	_busy = false
+
+## กติกาเดียวกับทิศอื่น: จำว่าประตูเหนือเปิดแล้ว คืนช่องกุญแจ ให้กุญแจใหม่ครั้งเดียว
+static func complete_north_arc() -> void:
+	if GameState.has_flag("north_arc_cleared"):
+		return
+	var saved: Variant = GameState.get_value("opened_doors", [])
+	var opened: Array = (saved as Array).duplicate() if saved is Array else []
+	var chosen := str(GameState.get_value("chosen_door", ""))
+	for door: String in [chosen, "north"]:
+		if door != "" and door not in opened:
+			opened.append(door)
+	GameState.set_value("opened_doors", opened)
+	GameState.set_value("chosen_door", "")
+	GameState.set_flag("north_arc_cleared")
+	if not GameState.has_flag("north_key_given"):
+		GameState.add_item("key")
 
 func _show_barber() -> void:
 	AudioManager.play_sfx("horror_reveal")
@@ -83,6 +107,9 @@ func _show_barber() -> void:
 	tw.tween_property(_barber, "modulate:a", 1.0, 1.1)
 
 func _on_effect(effect: String, _data: Dictionary) -> void:
+	if effect == "key":
+		AudioManager.play_sfx("item_get")
+		return
 	if effect != "vanish" or not is_instance_valid(_barber):
 		return
 	AudioManager.play_sfx("vanish")
@@ -91,6 +118,20 @@ func _on_effect(effect: String, _data: Dictionary) -> void:
 	tw.tween_property(_barber, "modulate:a", 0.0, 1.2)
 	await tw.finished
 	_barber.queue_free()
+
+## หยุดอลิซและปิดเมนูกับเซฟ ตั้งแต่ชนะจนเลือกเสร็จ (ช่วงช่างจางหาย กล่องคำพูดปิดอยู่)
+func _lock(on: bool) -> void:
+	if on:
+		add_to_group("no_hud")
+	else:
+		remove_from_group("no_hud")
+	var player := $WorldSort/Player as CharacterBody2D
+	player.velocity = Vector2.ZERO
+	player.set_physics_process(not on)
+	player.set_process_unhandled_input(not on)
+	if on:
+		player.call("_update_animation", Vector2.ZERO)
+		(player.get_node("PromptLabel") as CanvasItem).hide()
 
 func _blocks(entry_id: String) -> void:
 	if is_inside_tree():

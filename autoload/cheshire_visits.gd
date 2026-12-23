@@ -125,7 +125,7 @@ func _find_bell(scene: Node) -> Node:
 			return node
 	return null
 
-## จุดว่างข้างอลิซที่ไม่ทับกำแพงหรือเฟอร์นิเจอร์ และไม่มีอะไรกั้นกลาง (null = ไม่มี)
+## จุดว่างข้างอลิซที่ไม่ทับกำแพงหรือเฟอร์นิเจอร์ ไม่มีอะไรกั้นหรือบัง (null = ไม่มี รออลิซเดินต่อ)
 func _find_spot():
 	var space := _player.get_world_2d().direct_space_state
 	var size := absf(_player.scale.y)
@@ -137,7 +137,6 @@ func _find_spot():
 	query.exclude = [_player.get_rid()]
 	var cam := _player.get_node_or_null("Camera2D") as Camera2D
 	var from := _player.global_position
-	var covered = null  # ที่ว่างแต่มีเฟอร์นิเจอร์บัง ใช้เมื่อไม่มีที่ดีกว่า
 	for offset in SPOTS:
 		var to := from + offset * size
 		if cam and (to.x < cam.limit_left + 50 or to.x > cam.limit_right - 50 or to.y < cam.limit_top + 90 or to.y > cam.limit_bottom - 20):
@@ -152,9 +151,7 @@ func _find_spot():
 			continue
 		if not _is_covered(to, size):
 			return to
-		if covered == null:
-			covered = to
-	return covered
+	return null
 
 ## มีเฟอร์นิเจอร์ที่อยู่ข้างหน้าจุดนี้บังตัวหรือเปล่า
 func _is_covered(foot: Vector2, size: float) -> bool:
@@ -206,10 +203,11 @@ func _play(visit: Dictionary, spot: Vector2) -> void:
 	_cheshire = null
 	_unlock(scene)
 
-func _still_in(scene: Node) -> bool:
+## scene ไม่ระบุชนิด: ห้องอาจถูกทิ้งไปแล้วกลางบท
+func _still_in(scene) -> bool:
 	return busy and is_instance_valid(scene) and scene.is_inside_tree() and get_tree().current_scene == scene and is_instance_valid(_cheshire)
 
-func _run_blocks(blocks: Array, scene: Node, grin: bool) -> void:
+func _run_blocks(blocks: Array, scene, grin: bool) -> void:
 	for block: Dictionary in blocks:
 		if not _still_in(scene):
 			return
@@ -222,7 +220,7 @@ func _run_blocks(blocks: Array, scene: Node, grin: bool) -> void:
 		else:
 			await DialogueBox.play_blocks([_with_count(block)])
 
-func _ask(block: Dictionary, scene: Node, grin: bool) -> void:
+func _ask(block: Dictionary, scene, grin: bool) -> void:
 	var options: Array = block.get("options", [])
 	var texts := options.map(func(o: Dictionary) -> String: return str(o.get("text", "")))
 	var pick := -1
