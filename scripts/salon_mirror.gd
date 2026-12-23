@@ -9,6 +9,8 @@ extends Node2D
 @export var wall_a := Vector2(117, 680)
 @export var wall_b := Vector2(715, 399)
 @export var lag_frames := 7
+## เลื่อนเงาจากจุดสะท้อนจริงเล็กน้อย ให้เห็นตัวเกรซเต็มบาน (กระจกแขวนสูงกว่าพื้น)
+@export var lift := Vector2.ZERO
 @export var comb_flag := "salon_clue_comb"
 
 const FOOT_OFFSET := Vector2(-1.1, -35.8)  # เท้าของภาพ 64x64 ที่ scale 2.5 (เท่ากับตัวอลิซ)
@@ -43,7 +45,7 @@ func reflect_point(p: Vector2) -> Vector2:
 func _physics_process(delta: float) -> void:
 	if _player == null:
 		return
-	var now := reflect_point(_player.global_position)
+	var now := reflect_point(_player.global_position) + lift
 	# เพิ่งเข้าห้องหรือถูกย้ายจุด: เริ่มรอยเดินใหม่ ไม่ให้เงาลากข้ามกระจก
 	if _trail.is_empty() or _trail[-1].distance_to(now) > 60.0:
 		_trail.clear()

@@ -25,6 +25,7 @@ SaveManager="*res://autoload/save_manager.gd"
 AudioManager="*res://autoload/audio_manager.gd"
 QuestManager="*res://autoload/quest_manager.gd"
 SavePanel="*res://scenes/ui/save_panel.tscn"
+CheshireVisits="*res://autoload/cheshire_visits.gd"
 
 [display]
 

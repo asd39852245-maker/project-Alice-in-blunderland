@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://scripts/salon_mirror.gd" id="11"]
 [ext_resource type="Shader" path="res://shaders/mirror_reflection.gdshader" id="12"]
 [ext_resource type="Texture2D" path="res://assets/props/salon/salon_back_mask.png" id="13"]
+[ext_resource type="Script" path="res://scripts/salon_chair.gd" id="15"]
 [ext_resource type="SpriteFrames" path="res://assets/cutscenes/prologue/alice_school_frames.tres" id="14"]
 
 [sub_resource type="ShaderMaterial" id="Mirror_material"]
@@ -52,6 +53,7 @@ z_index = -5
 script = ExtResource("11")
 wall_a = Vector2(140, 738)
 wall_b = Vector2(690, 481)
+lift = Vector2(20, -50)
 
 [node name="Grace" type="AnimatedSprite2D" parent="Mirrors"]
 texture_filter = 1
@@ -167,7 +169,7 @@ shape = SubResource("Shape_r50")
 
 [node name="Chair_Look" type="Area2D" parent="Interactables" groups=["interactable"]]
 position = Vector2(690, 790)
-script = ExtResource("8")
+script = ExtResource("15")
 dialogue_id = "salon_back_chair"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Chair_Look"]

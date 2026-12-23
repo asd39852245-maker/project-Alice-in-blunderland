@@ -29,7 +29,7 @@ func _check_clues() -> void:
 
 func _say(id: String) -> void:
 	var entry := DialogueBox.get_entry(id)
-	if entry.is_empty():
+	if (entry.get("lines", []) as Array).is_empty():  # ไม่มีบท: กล่องจะไม่เปิดและไม่ส่งสัญญาณจบ
 		return
 	DialogueBox.start(str(entry.get("speaker", "")), entry.get("lines", []), str(entry.get("portrait", "")))
 	await DialogueBox.finished

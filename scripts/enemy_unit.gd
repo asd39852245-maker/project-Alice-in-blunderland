@@ -21,7 +21,7 @@ var _oneshot := false
 var _align_frames := true
 ## ขนาดตัวในฉากต่อสู้จาก battle.json (battle_scale) 1 = เท่ากรอบปกติ ขยายจากพื้นขึ้นไป เท้าอยู่ที่เดิม
 var _battle_scale := 1.0
-## เอฟเฟกต์เสริมจาก battle.json (ภาพอยู่ใน battle_fx.gd): attack_fx "scream" = คลื่นเสียงหัวเราะ, "slash" = รอยฟาดหมึกแดง
+## เอฟเฟกต์เสริมจาก battle.json (ภาพอยู่ใน battle_fx.gd): attack_fx "scream" = คลื่นเสียงหัวเราะ, "slash" = รอยฟาดหมึกแดง, "snip" = กรรไกรงับ
 ## hit_fx "red" = แฟลชแดงตอนโดนตี
 var _attack_fx := ""
 var _hit_fx := ""
@@ -298,6 +298,17 @@ func hit_flash() -> void:
 	tween.tween_property(visual, "position:x", 0.0, 0.04)
 	tween.tween_property(visual, "modulate", Color.WHITE, 0.08)
 	await tween.finished
+
+## เวลาตั้งแต่เริ่ม lunge() จนถึงตอนโดนตัว (วงจังหวะใช้คำนวณว่าต้องปิดตอนไหน)
+func lunge_duration() -> float:
+	var animation := _phase_animation("attack")
+	var attack_time := 0.0
+	if animation != "" and _frames.get_animation_speed(animation) > 0.0:
+		attack_time = _frames.get_frame_count(animation) / _frames.get_animation_speed(animation)
+	return maxf(0.0, attack_time - 0.3) + 0.24
+
+func is_low_phase() -> bool:
+	return _low_phase_started
 
 func lunge() -> void:
 	var attack_time := _play_attack_animation()

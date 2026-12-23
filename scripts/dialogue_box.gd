@@ -24,6 +24,8 @@ const CHARS_PER_SECOND := 40.0
 const MOUTH_INTERVAL := 0.14
 
 var active := false
+## true ตลอดบทหลายช่วง (play_blocks) รวมช่วงเอฟเฟกต์ที่ไม่มีกล่องข้อความ
+var playing_blocks := false
 
 var _db: Dictionary = {}
 var _portraits: Dictionary = {}
@@ -258,6 +260,7 @@ func cancel() -> void:
 # ---------------------------------------------------------------- บทพูดหลายช่วง + เอฟเฟกต์
 
 func play_blocks(blocks: Array, on_effect: Callable = Callable()) -> void:
+	playing_blocks = true
 	for block in blocks:
 		if not block is Dictionary:
 			continue
@@ -277,6 +280,7 @@ func play_blocks(blocks: Array, on_effect: Callable = Callable()) -> void:
 			AudioManager.play_sfx(block_sfx)
 		start(str(block.get("speaker", "")), block.get("lines", []), str(block.get("portrait", "")))
 		await finished
+	playing_blocks = false
 
 ## ภาพเด้งเต็มจอ แฟลชแดง + จอสั่น แล้วค่อย ๆ จางหาย (ระหว่างนี้กดข้ามไม่ได้ และตัวละครเดินไม่ได้)
 func jumpscare(path: String) -> void:

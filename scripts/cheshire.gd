@@ -10,6 +10,8 @@ extends Node2D
 ##   await cheshire.vanish()
 
 const ALICE_BASE_SCALE := 2.2222222
+const GRIN_FRAME := 9  # เฟรมในท่า vanish ที่เหลือแค่ตากับปาก
+const GRIN_ZOOM := 1.8
 
 @export var start_hidden := false
 @export var player_path := NodePath("../Player")
@@ -21,6 +23,7 @@ const ALICE_BASE_SCALE := 2.2222222
 @onready var sprite: AnimatedSprite2D = $Sprite
 
 var _player: Node2D
+var _grinning := false
 var _action := 0 # raised by every new call, so an older one stops touching her
 
 func _ready() -> void:
@@ -48,9 +51,38 @@ func appear() -> void:
 	if await _play_to_end(&"appear"):
 		sprite.play("idle")
 
+## เห็นแค่ตากับรอยยิ้มลอยอยู่ (ช่วงหนักของเรื่อง) ขยายเพิ่มให้อ่านออก จบด้วย vanish() เหมือนเดิม
+func grin_appear() -> void:
+	_action += 1
+	_grinning = true
+	sprite.animation = &"vanish"
+	sprite.frame = GRIN_FRAME
+	sprite.pause()
+	sprite.scale *= GRIN_ZOOM
+	var glow := CanvasItemMaterial.new()  # รอยยิ้มไม่หม่นตามความมืดของห้อง
+	glow.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	sprite.material = glow
+	modulate.a = 0.0
+	show()
+	var tween := create_tween()
+	tween.tween_property(self, "modulate:a", 1.0, 0.9)
+	await tween.finished
+
 ## หายตัว: ยิ้มกว้างขึ้น ตัวจางจากเท้าขึ้นไป เหลือรอยยิ้มลอยแล้วหายไป
 func vanish() -> void:
 	if not visible:
+		return
+	if _grinning:
+		_action += 1
+		sprite.frame = GRIN_FRAME + 2  # ตาหายก่อน เหลือปาก
+		var tween := create_tween()
+		tween.tween_property(self, "modulate:a", 0.0, 0.9).set_delay(0.5)
+		await tween.finished
+		hide()
+		modulate.a = 1.0
+		sprite.scale /= GRIN_ZOOM
+		sprite.material = null
+		_grinning = false
 		return
 	if await _play_to_end(&"vanish"):
 		hide()

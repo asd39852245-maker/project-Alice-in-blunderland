@@ -1,12 +1,15 @@
 extends Sprite2D
 ## เอฟเฟกต์ภาพสั้น ๆ ในฉากต่อสู้ (แผ่นภาพแถวเดียว เล่นจบครั้งเดียวแล้วลบตัวเอง)
 ## slash / slash_low = รอยฟาดหมึกแดงของครู, scream = คลื่นเสียงกับปากลอยของเสียงกระซิบ
+## snip = กรรไกรของช่างตัดผมงับลง เส้นผมร่วง
 ## *_hit = รอยที่โดนตัวอลิซ (วางทับรูปหน้าในช่องสถานะ)
 
 const SHEETS := {
 	"slash": {"texture": preload("res://assets/battle_fx/fx_slash.png"), "frames": 8, "fps": 20.0},
 	"slash_low": {"texture": preload("res://assets/battle_fx/fx_slash_low.png"), "frames": 10, "fps": 20.0},
 	"scream": {"texture": preload("res://assets/battle_fx/fx_scream.png"), "frames": 10, "fps": 18.0},
+	"snip": {"texture": preload("res://assets/battle_fx/fx_snip.png"), "frames": 8, "fps": 18.0},
+	"snip_hit": {"texture": preload("res://assets/battle_fx/fx_snip_hit.png"), "frames": 6, "fps": 14.0},
 	"slash_hit": {"texture": preload("res://assets/battle_fx/fx_slash_hit.png"), "frames": 6, "fps": 16.0},
 	"scream_hit": {"texture": preload("res://assets/battle_fx/fx_scream_hit.png"), "frames": 6, "fps": 16.0},
 }

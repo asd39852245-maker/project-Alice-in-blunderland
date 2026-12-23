@@ -3,6 +3,10 @@ extends CanvasLayer
 ## เริ่มด้วย: battle.start("ชื่อการต่อสู้") ข้อมูลทั้งหมดอยู่ใน res://data/battle.json
 ## ควบคุม: W/S หรือลูกศรขึ้นลง เลือก  E หรือ Enter ยืนยัน  Esc ย้อนกลับ
 ## ลำดับ: เรา 1 คำสั่ง -> ศัตรูทุกตัวที่ยังมีชีวิตโจมตีทีละตัว -> วนซ้ำ
+## กดจังหวะ (timing_ring.gd): กด E ตอนวงทับกันพอดี โจมตีแรงขึ้น หรือลดความเสียหายที่โดนครึ่งหนึ่ง ไม่กดก็ไม่เสียอะไร
+## การต่อสู้ที่หนีไม่ได้ คำสั่งที่ 4 เป็น "ตั้งรับ" (โดนเบาลงกว่าครึ่งในตานั้น ได้แรงใจคืน)
+## ท่าตัดคำสั่ง: ใส่ "cut" ใน encounter (ดู salon_barber) ศัตรูจะเล็งคำสั่งที่ใช้ล่าสุด ตาที่ตัดจะตีแรงกว่าปกติ
+##   กันไม่ทัน = ตาถัดไปใช้คำสั่งนั้นไม่ได้  กันทัน = ศัตรูเสียจังหวะ เราตีครั้งถัดไปแรงขึ้น
 ## ได้แรงใจ (mp) คืน: โจมตีปกติ (mp_on_attack) หรือใช้ไอเท็มที่มี "mp"  (ในเกมเรียก HP = สติ, MP = แรงใจ)
 ## แพ้แล้วเริ่มใหม่: สติ/แรงใจ เต็ม และไอเท็มกลับไปเท่ากับตอนเริ่มสู้
 ## ฉากหลัง: ใส่ "backdrop" (ภาพห้อง) และ "backdrop_region" [x, y, กว้าง, สูง] ใน encounter ของ battle.json
@@ -15,9 +19,25 @@ signal menu_done(index: int)
 const DATA_PATH := "res://data/battle.json"
 const ENEMY_UNIT: PackedScene = preload("res://scenes/battle/enemy_unit.tscn")
 const BATTLE_FX := preload("res://scripts/battle_fx.gd")
+const TIMING_RING := preload("res://scripts/timing_ring.gd")
 const GOLD := Color(0.95, 0.78, 0.35, 1)
 const PORTRAITS_PATH := "res://data/portraits.json"
 const COMMANDS := ["โจมตี", "ทักษะ", "ไอเท็ม", "หนี"]
+const GUARD_LABEL := "ตั้งรับ"
+const GUARD_MP := 3
+const GUARD_DAMAGE := 0.4
+## กดจังหวะตอนโจมตี: ความเสียหายคูณเท่านี้ / ตอนโดนตี: เหลือเท่านี้ และได้แรงใจคืน
+const TIMED_ATTACK := 1.4
+const TIMED_DEFEND := 0.5
+const TIMED_DEFEND_MP := 1
+## วงจังหวะใช้เวลาอย่างน้อยกี่วินาที (สั้นกว่านี้กดไม่ทัน)
+const RING_ATTACK_TIME := 0.7
+const RING_DEFEND_MIN := 0.75
+## ตาที่ศัตรูตัดคำสั่ง ตีแรงขึ้นเท่านี้ / กันทันแล้วเราสวนแรงขึ้นเท่านี้
+const CUT_POWER := 1.5
+const COUNTER_POWER := 1.5
+const TIP_FLAG := "seen_timing_tip"
+const CUT_TIP_FLAG := "seen_cut_tip"
 ## ท่าหน้าอลิซ: ปกติ / สติต่ำกว่าครึ่ง / ตอนโดนตี / ชนะ / แพ้
 const FACE_NORMAL := "fear"
 const FACE_LOW_HP := "scared"
@@ -46,6 +66,18 @@ var _menu_top := 0
 var _target_candidates: Array = []
 var _faces: Dictionary = {}
 var _bar_tween: Tween
+var _ring: Control
+var _guarding := false
+var _parried := false
+var _last_command := 0
+## ท่าตัดคำสั่ง: ตัวนับเทิร์น คำสั่งที่ถูกเล็ง และคำสั่งที่ใช้ไม่ได้ในตานี้ (-1 = ไม่มี)
+var _cut_count := 0
+var _cut_aim := -1
+var _cut_command := -1
+var _cut_line := 0
+var _counter := false
+var _low_line_said := false
+var _error_text := ""
 var _sel_style: StyleBoxFlat
 var _plain_style: StyleBoxEmpty
 
@@ -134,6 +166,10 @@ func start(encounter_id: String) -> void:
 	_refresh_status(false)
 	_set_face(_default_face())
 	await _say(str(_encounter.get("intro", "")), 1.5)
+	if not GameState.has_flag(TIP_FLAG):
+		GameState.set_flag(TIP_FLAG)
+		await _say("กด E ตอนวงแหวนหดทับเป้าพอดี", 1.9)
+		await _say("ตีจะแรงขึ้น และโดนตีเบาลงครึ่งหนึ่ง", 1.9)
 	await _battle_loop()
 
 func _battle_loop() -> void:
@@ -149,10 +185,31 @@ func _battle_loop() -> void:
 
 # ---------------------------------------------------------------- ตาของเรา
 
+func _can_escape() -> bool:
+	return bool(_encounter.get("can_escape", false))
+
+func _command_label(index: int) -> String:
+	return GUARD_LABEL if index == 3 and not _can_escape() else str(COMMANDS[index])
+
 func _player_turn() -> void:
+	_guarding = false
+	await _choose_command()
+	_cut_command = -1
+	_error_text = ""
+
+func _choose_command() -> void:
 	while true:
-		message.text = "เลือกคำสั่ง"
-		var cmd: int = await _menu(COMMANDS)
+		message.text = "เลือกคำสั่ง" if _cut_aim < 0 else "กรรไกรเล็ง “%s” อยู่ ตั้งรับ หรือกด E ให้ทัน" % _command_label(_cut_aim)
+		var names: Array = []
+		var usable: Array = []
+		for i in COMMANDS.size():
+			names.append(_command_label(i) + (" (ถูกตัด)" if i == _cut_command else ""))
+			usable.append(i != _cut_command)
+		_error_text = "คำสั่งนี้ถูกตัดไปแล้ว ใช้ได้อีกทีตาหน้า"
+		var cmd: int = await _menu(names, usable)
+		_error_text = ""
+		if cmd >= 0:
+			_last_command = cmd
 		match cmd:
 			0:
 				var target = await _pick_target()
@@ -199,13 +256,14 @@ func _player_turn() -> void:
 				await _restore(int(item.get("hp", 0)), int(item.get("mp", 0)), "ใช้%s" % item["name"])
 				return
 			3:
-				if bool(_encounter.get("can_escape", false)):
+				if _can_escape():
 					await _say("หนีสำเร็จ!", 1.0)
 					GameState.set_value("hp", _hp)
 					GameState.set_value("mp", _mp)
 					_end(false)
 					return
-				await _say("หนีไม่ได้!", 1.0)
+				await _do_guard()
+				return
 			_:
 				pass
 
@@ -251,27 +309,56 @@ func _weapon() -> Dictionary:
 func _weapon_bonus() -> int:
 	return int(_weapon().get("attack", 0))
 
+## ตั้งรับ: ตานี้โดนตีเบาลงมาก กันกรรไกรได้ และได้แรงใจคืน
+func _do_guard() -> void:
+	_guarding = true
+	AudioManager.play_sfx("ui_confirm")
+	_gain_mp(GUARD_MP)
+	await _say("%s ตั้งรับ" % name_label.text, 0.7)
+
+func _gain_mp(amount: int) -> void:
+	var gain := mini(amount, _max_mp - _mp)
+	if gain <= 0:
+		return
+	_mp += gain
+	_refresh_status()
+	_float_text("แรงใจ +%d" % gain, status_panel.global_position + Vector2(40, 0), Color(0.5, 0.7, 1, 1))
+
+## ขึ้นวงจังหวะที่จุดนี้ วงจะทับกันพอดีเมื่อครบ seconds
+func _open_ring(center: Vector2, seconds: float) -> void:
+	_ring = TIMING_RING.new()
+	_ring.name = "TimingRing"
+	root.add_child(_ring)
+	_ring.global_position = center
+	_ring.begin(seconds)
+
+## ปิดรับการกด แล้วบอกว่ากดทันหรือไม่ (รอเผื่อคนที่กดช้าไปนิดเดียวก่อน)
+func _close_ring() -> bool:
+	await _wait(TIMING_RING.LATE)
+	var ok: bool = is_instance_valid(_ring) and _ring.hit
+	_ring = null
+	return ok
+
+func _timed_say(text: String, target) -> bool:
+	_open_ring(target.global_position + Vector2(95, 120), RING_ATTACK_TIME)
+	await _say(text, RING_ATTACK_TIME)
+	return await _close_ring()
+
 func _do_attack(target) -> void:
 	var weapon := _weapon()
 	var dmg := _roll(int(_db["player"]["attack"]) + int(weapon.get("attack", 0)))
 	AudioManager.play_sfx("battle_attack")
-	if weapon.is_empty():
-		await _say("%s โจมตี %s!" % [name_label.text, target.display_name], 0.5)
-	else:
-		await _say("%s %s %s!" % [name_label.text, str(weapon.get("verb", "โจมตี")), target.display_name], 0.5)
-	await _hit(target, dmg)
-	var gain := mini(int(_db["player"].get("mp_on_attack", 0)), _max_mp - _mp)
-	if gain > 0:
-		_mp += gain
-		_refresh_status()
-		_float_text("แรงใจ +%d" % gain, status_panel.global_position + Vector2(40, 0), Color(0.5, 0.7, 1, 1))
+	var verb := "โจมตี" if weapon.is_empty() else str(weapon.get("verb", "โจมตี"))
+	var timed := await _timed_say("%s %s %s!" % [name_label.text, verb, target.display_name], target)
+	await _hit(target, dmg, timed)
+	_gain_mp(int(_db["player"].get("mp_on_attack", 0)))
 
 func _do_skill(skill: Dictionary, target) -> void:
 	_mp -= int(skill["cost"])
 	_refresh_status()
 	AudioManager.play_sfx("battle_skill")
-	await _say("%s ใช้ %s!" % [name_label.text, skill["name"]], 0.6)
-	await _hit(target, _roll(int(skill.get("power", 10)) + _weapon_bonus()))
+	var timed := await _timed_say("%s ใช้ %s!" % [name_label.text, skill["name"]], target)
+	await _hit(target, _roll(int(skill.get("power", 10)) + _weapon_bonus()), timed)
 
 func _do_self_skill(skill: Dictionary) -> void:
 	_mp -= int(skill["cost"])
@@ -279,10 +366,20 @@ func _do_self_skill(skill: Dictionary) -> void:
 	AudioManager.play_sfx("battle_skill")
 	await _restore(int(skill.get("heal", 10)), 0, "ใช้ %s" % skill["name"])
 
-func _hit(target, dmg: int) -> void:
+func _hit(target, dmg: int, timed := false) -> void:
+	if timed:
+		dmg = roundi(dmg * TIMED_ATTACK)
+	var countered := _counter
+	_counter = false
+	if countered:
+		dmg = roundi(dmg * COUNTER_POWER)
 	await target.hit_flash()
-	_shake(6.0)
+	_shake(10.0 if timed else 6.0)
 	target.take_damage(dmg)
+	if timed:
+		_float_text("เข้าเป้า!", target.global_position + Vector2(60, 50), GOLD)
+	if countered:
+		_float_text("สวนกลับ!", target.global_position + Vector2(60, 14), Color(1, 0.55, 0.3, 1))
 	_float_text(str(dmg), target.global_position + Vector2(95, 90), Color(1, 0.9, 0.3, 1))
 	await _wait(0.7)
 
@@ -304,20 +401,83 @@ func _restore(hp_amount: int, mp_amount: int, text: String) -> void:
 # ---------------------------------------------------------------- ตาศัตรู
 
 func _enemy_turn() -> void:
+	await _say_low_line()
+	_parried = false
 	for e in _alive_enemies():
-		await _say("%s โจมตี!" % e.display_name, 0.4)
+		# วงจังหวะปิดพอดีตอนที่ศัตรูพุ่งถึงตัว
+		var lunge_time: float = e.lunge_duration()
+		var lead := maxf(0.4, RING_DEFEND_MIN - lunge_time)
+		_open_ring(portrait.get_global_rect().get_center(), lead + lunge_time)
+		await _say("%s โจมตี!" % e.display_name, lead)
 		AudioManager.play_sfx("battle_enemy_hit")
 		await e.lunge()
+		var timed := await _close_ring()
 		var dmg := _roll(e.attack)
+		if _cut_aim >= 0 and e == _enemies[0]:
+			dmg = roundi(dmg * CUT_POWER)
+		if timed:
+			_parried = true
+			dmg = maxi(1, roundi(dmg * TIMED_DEFEND))
+		if _guarding:
+			dmg = maxi(1, roundi(dmg * GUARD_DAMAGE))
 		_hp = maxi(0, _hp - dmg)
 		_refresh_status()
 		_flash_face(FACE_HURT)
 		_play_impact(e.impact_fx())
 		_float_text(str(dmg), status_panel.global_position + Vector2(160, 0), Color(1, 0.4, 0.4, 1))
-		await _shake(9.0)
+		if timed:
+			_float_text("กันได้!", status_panel.global_position + Vector2(20, -34), GOLD)
+			_gain_mp(TIMED_DEFEND_MP)
+		await _shake(4.0 if timed else 9.0)
 		await _wait(0.4)
 		if _hp <= 0:
 			return
+	await _cut_step()
+
+## ศัตรูเลือดต่ำครั้งแรก: พูดประโยคพิเศษจาก battle.json (cut.low_lines)
+func _say_low_line() -> void:
+	var cut: Dictionary = _encounter.get("cut", {})
+	if _low_line_said or cut.is_empty() or not _cutter_is_low():
+		return
+	_low_line_said = true
+	for line in cut.get("low_lines", []):
+		await _say(str(line), 1.6)
+
+func _cutter_is_low() -> bool:
+	return _enemies[0].alive and _enemies[0].is_low_phase()
+
+## ท่าตัดคำสั่ง ทำงานหลังศัตรูตีครบ: ตาหนึ่งเตือนก่อน ตาถัดไปค่อยตัด
+## กันได้ด้วยการตั้งรับ หรือกดจังหวะตอนโดนตีให้ทัน
+func _cut_step() -> void:
+	var cut: Dictionary = _encounter.get("cut", {})
+	if cut.is_empty() or not _enemies[0].alive:
+		return
+	if _cut_aim >= 0:
+		if _guarding or _parried:
+			_counter = true
+			await _say("กรรไกรงับลม เขาเสียจังหวะแล้ว สวนเลย!", 1.3)
+		else:
+			_cut_command = _cut_aim
+			AudioManager.play_sfx("ui_error")
+			_float_text("ฉับ!", status_panel.global_position + Vector2(20, -34), Color(1, 0.35, 0.4, 1))
+			await _say("“%s” ถูกตัดขาด ใช้ไม่ได้ 1 ตา" % _command_label(_cut_aim), 1.3)
+		_cut_aim = -1
+		_cut_count = 0
+		return
+	_cut_count += 1
+	var every := int(cut.get("every_low" if _cutter_is_low() else "every", 3))
+	if _cut_count < every - 1:
+		return
+	# ไม่เล็งคำสั่งตั้งรับ จะได้มีทางเลือกเหลือเสมอ
+	_cut_aim = _last_command if _last_command < 3 else 0
+	var lines: Array = cut.get("lines", [])
+	if not lines.is_empty():
+		await _say("%s: “%s”" % [_enemies[0].display_name, str(lines[_cut_line % lines.size()])], 1.2)
+		_cut_line += 1
+	await _say("กรรไกรเล็งไปที่ “%s”" % _command_label(_cut_aim), 1.2)
+	if not GameState.has_flag(CUT_TIP_FLAG):
+		GameState.set_flag(CUT_TIP_FLAG)
+		await _say("ตั้งรับ หรือกด E ให้ตรงจังหวะ เพื่อกันไว้", 2.0)
 
 # ---------------------------------------------------------------- จบการต่อสู้
 
@@ -377,7 +537,7 @@ func _menu(labels: Array, enabled: Array = []) -> int:
 		menu_box.add_child(l)
 		_menu_labels.append(l)
 		_menu_enabled.append(enabled[i] if i < enabled.size() else true)
-	_sel = 0
+	_sel = maxi(0, _menu_enabled.find(true))
 	_menu_top = 0
 	_refresh_menu()
 	menu_panel.show()
@@ -425,6 +585,9 @@ func _move_sel(step: int) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not _menu_open:
+		if is_instance_valid(_ring) and not _ring.pressed and event.is_action_pressed("interact"):
+			AudioManager.play_sfx("ui_confirm" if _ring.press() else "ui_back")
+			get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("move_up") or event.is_action_pressed("move_left"):
 		_move_sel(-1)
@@ -436,7 +599,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			menu_done.emit(_sel)
 		else:
 			AudioManager.play_sfx("ui_error")
-			message.text = "ใช้ไม่ได้ (แรงใจไม่พอ)"
+			message.text = _error_text if _error_text != "" else "ใช้ไม่ได้ (แรงใจไม่พอ)"
 	elif event.is_action_pressed("ui_cancel"):
 		AudioManager.play_sfx("ui_back")
 		menu_done.emit(-1)

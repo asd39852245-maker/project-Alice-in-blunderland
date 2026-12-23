@@ -149,6 +149,20 @@
    "animation": "idle",
    "attack_fx": "scream",
    "hit_fx": "red"
+  },
+  "salon_barber": {
+   "name": "ช่างตัดผม",
+   "hp": 150.0,
+   "attack": 11.0,
+   "color": "#3a2c4e",
+   "sprite": "res://enemy/salon_barber/barber_idle_1.png",
+   "frames": "res://enemy/salon_barber/barber_frames.tres",
+   "animation": "idle",
+   "low_hp_animation": "idle_low",
+   "low_hp_ratio": 0.5,
+   "align_frames": false,
+   "battle_scale": 1.32,
+   "attack_fx": "snip"
   }
  },
  "encounters": {
@@ -234,6 +248,20 @@
    "can_escape": false,
    "backdrop": "res://assets/maps/school_office_iso.png",
    "backdrop_region": [140, 262, 1120, 630]
+  },
+  "salon_barber": {
+   "intro": "“นั่งนิ่งๆ นะ เดี๋ยวก็เสร็จ”",
+   "enemies": ["salon_barber"],
+   "flag": "salon_boss_done",
+   "can_escape": false,
+   "backdrop": "res://assets/maps/salon_back_iso.png",
+   "backdrop_region": [140, 262, 1120, 630],
+   "cut": {
+    "every": 3,
+    "every_low": 2,
+    "lines": ["เดี๋ยวมันก็ยาว", "แค่ผมเอง", "อย่าขยับสิ", "ใครๆ ก็ตัดกัน"],
+    "low_lines": ["กระจกบนหน้าเขาแตกออก", "มีใครอีกคนอยู่ข้างใน...", "“ผมสวยนะ”"]
+   }
   }
  }
 }
