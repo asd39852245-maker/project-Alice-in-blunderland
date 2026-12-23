@@ -73,6 +73,7 @@ scale = Vector2(4, 4)
 [node name="Sprite" parent="Actors/Grace" instance=ExtResource("2_alice")]
 sprite_frames = ExtResource("3_grace")
 animation = &"stand_side"
+autoplay = "stand_side"
 flip_h = true
 
 [node name="Police" type="Node2D" parent="Actors"]

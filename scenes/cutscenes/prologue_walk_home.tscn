@@ -131,6 +131,7 @@ scale = Vector2(1.6, 1.6)
 [node name="Sprite" parent="Actors/Alice" instance=ExtResource("2_alice")]
 sprite_frames = ExtResource("11_alice_school")
 animation = &"stand_side"
+autoplay = "stand_side"
 
 [node name="Rabbit" type="AnimatedSprite2D" parent="Actors"]
 modulate = Color(1, 1, 1, 0)
