@@ -121,13 +121,12 @@ modulate = Color(0.82, 0.78, 0.84, 1)
 
 [node name="PromptLabel" parent="WorldSort/Player" index="4"]
 offset_left = -106.0
-offset_top = -146.0
+offset_top = -113.0
 offset_right = 54.0
-offset_bottom = -123.0
+offset_bottom = -90.0
 scale = Vector2(1.3333334, 1.3333334)
 
 [node name="FootShadow" type="Sprite2D" parent="WorldSort/Player" index="5"]
-visible = false
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)

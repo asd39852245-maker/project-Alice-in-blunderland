@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://fnbeoqfp2w4"]
 
 [ext_resource type="Script" uid="uid://7odh6m5c5og" path="res://scripts/player.gd" id="1_player"]
-[ext_resource type="PackedScene" path="res://scenes/player/alice_tall_sprite.tscn" id="2_sprite"]
+[ext_resource type="PackedScene" path="res://scenes/player/alice_sprite.tscn" id="2_sprite"]
 
 [sub_resource type="CapsuleShape2D" id="Shape_body"]
 radius = 8.0
@@ -28,14 +28,14 @@ position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
 [node name="Sprite" parent="." unique_id=1694648049 instance=ExtResource("2_sprite")]
-position = Vector2(0, 2)
-scale = Vector2(0.45333, 0.45333)
+position = Vector2(-1, -31.82)
+scale = Vector2(2.2222222, 2.2222222)
 
 [node name="PromptLabel" type="Label" parent="." unique_id=1556172695]
 z_index = 100
 z_as_relative = false
 offset_left = -79.0
-offset_top = -136.0
+offset_top = -106.0
 offset_right = 81.0
-offset_bottom = -113.0
+offset_bottom = -83.0
 text = "[E]"

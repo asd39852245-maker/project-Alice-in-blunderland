@@ -11,7 +11,7 @@ extends Area2D
 ## เอฟเฟกต์ใน school_girl_cheshire: cheshire_appear, cheshire_ask, cheshire_taunt, cheshire_idle, girl_give
 ## โหนดลูกที่ต้องมี: Sprite (AnimatedSprite2D: cry, give, hold), CryVoice (AudioStreamPlayer2D)
 
-const ROOM_SCALE := 1.125  # เท่ากับเชสเชียร์
+const ALICE_BASE_SCALE := 2.2222222
 const FRAME_HEIGHT := 64.0
 const CHESHIRE_DELAY := 2.0  # วินาทีหลังคุยครั้งแรก ก่อนเชสเชียร์โผล่
 const CHESHIRE_NEAR := 120.0  # เชสเชียร์โผล่เมื่ออลิซอยู่ใกล้เด็กสาวไม่เกินนี้ (ระยะกด E ราว 84)
@@ -57,15 +57,16 @@ func _ready() -> void:
 	if not GameState.has_flag("school_girl_seen"):
 		_first_sight.call_deferred()
 
-## ขนาดเท่าเชสเชียร์ และย้อมสีเดียวกับอลิซในห้องนี้ (ภาพ 61x64)
+## ขนาดและสีให้เข้ากับอลิซในห้องนี้ (ภาพ 61x64 ละเอียดเท่าเชสเชียร์ คือครึ่งหนึ่งของอลิซ)
 func _match_player_look() -> void:
 	if _player == null:
 		return
 	var alice := _player.get_node_or_null("Sprite") as Node2D
 	if alice == null:
 		return
-	sprite.scale = Vector2.ONE * ROOM_SCALE
-	sprite.position = Vector2(0.0, -FRAME_HEIGHT * 0.5 * ROOM_SCALE)
+	var k := absf(alice.scale.y) * absf(_player.scale.y) / ALICE_BASE_SCALE
+	sprite.scale = Vector2.ONE * k
+	sprite.position = Vector2(0.0, -FRAME_HEIGHT * 0.5 * k)
 	sprite.modulate = alice.modulate
 
 func _knife_taken() -> bool:

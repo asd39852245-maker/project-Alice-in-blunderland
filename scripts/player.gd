@@ -1,7 +1,8 @@
 extends CharacterBody2D
 ## ตัวละครผู้เล่น (อลิซ) เดินแนว isometric
-## - หันได้ 8 ทิศ: down, down_side (เฉียงลง), side, up_side (เฉียงขึ้น), up ภาพต้นฉบับหันขวา ไปทางซ้ายจะกลับด้านภาพ
-## - หยุดเดิน: เปลี่ยนเป็นท่ายืนค้างทิศล่าสุด (ปล่อยสองปุ่มไม่พร้อมกันนิดหน่อย ก็ยังค้างทิศเฉียง)
+## - เดินลง/ขึ้น: ใช้ท่า down / up
+## - เดินซ้าย/ขวา: ใช้ท่า side (ภาพต้นฉบับหันขวา ไปทางซ้ายจะกลับด้านภาพ)
+## - หยุดเดิน: เปลี่ยนเป็นท่ายืนค้างทิศล่าสุด
 ## - ยืนใกล้ของที่โต้ตอบได้ จะมีข้อความ [E] ขึ้นเหนือหัว กด E เพื่อโต้ตอบ
 ## - ระหว่างอ่านกล่องข้อความ ตัวละครจะหยุดเดิน
 ## ฮิตบล็อก กล้อง และสไปรต์ อยู่ในโหนดของฉาก แก้ในหน้า 2D ได้เลย
@@ -13,15 +14,12 @@ extends CharacterBody2D
 @onready var interact_area: Area2D = $InteractArea
 @onready var prompt_label: Label = $PromptLabel
 
-var facing := "down"  # down / down_side / side / up_side / up
-var _turn_wait := 0.0  # เวลาที่รออยู่ก่อนเปลี่ยนจากทิศเฉียงเป็นทิศตรง
+var facing := "down"  # down / side / up
 var _target: Area2D = null
 var _footstep_distance := 0.0
 var _prompt_home := Vector2.ZERO  # ตำแหน่งป้าย [E] ที่ตั้งไว้ในฉาก
 
 const PROMPT_MARGIN := 6.0  # ระยะห่างจากขอบจอและกล่อง HUD (พิกเซลจอ)
-const DIAGONAL_SLOPE := 2.41  # tan(67.5 องศา) แบ่ง 8 ทิศกว้างเท่ากัน
-const TURN_WAIT := 0.08  # วินาที
 
 func _ready() -> void:
 	process_priority = 1  # ทำงานหลังกล้องขยับ ป้ายจึงไม่ตามหลังหนึ่งเฟรม
@@ -112,38 +110,18 @@ func _update_target() -> void:
 func _update_animation(input: Vector2) -> void:
 	var moving := input.length() > 0.1
 	if moving:
-		_turn_to(input)
-	else:
-		_turn_wait = 0.0
+		if absf(input.x) >= absf(input.y):
+			facing = "side"
+			sprite.flip_h = input.x < 0.0
+		elif input.y > 0.0:
+			facing = "down"
+			sprite.flip_h = false
+		else:
+			facing = "up"
+			sprite.flip_h = false
 	var anim := ("walk_" if moving else "stand_") + facing
-	if sprite.animation == anim:
-		return
-	# เลี้ยวระหว่างเดิน: ก้าวต่อจากจังหวะเดิม ขาจะได้ไม่กระตุก
-	var keep_step := moving and sprite.animation.begins_with("walk_")
-	var step := sprite.frame
-	var progress := sprite.frame_progress
-	sprite.play(anim)
-	if keep_step:
-		sprite.set_frame_and_progress(step, progress)
-
-func _turn_to(input: Vector2) -> void:
-	var left := input.x < 0.0
-	var want := ""
-	if absf(input.x) > absf(input.y) * DIAGONAL_SLOPE:
-		want = "side"
-	elif absf(input.y) > absf(input.x) * DIAGONAL_SLOPE:
-		want = "down" if input.y > 0.0 else "up"
-		left = false
-	else:
-		want = "down_side" if input.y > 0.0 else "up_side"
-	# จากทิศเฉียงไปทิศตรงข้างๆ อาจแค่ปล่อยปุ่มไม่พร้อมกัน รอแป๊บเดียวก่อนหัน
-	var near_turn := facing.ends_with("_side") and ((want == "side" and left == sprite.flip_h) or want == facing.trim_suffix("_side"))
-	if near_turn and _turn_wait < TURN_WAIT:
-		_turn_wait += get_physics_process_delta_time()
-		return
-	_turn_wait = 0.0
-	facing = want
-	sprite.flip_h = left
+	if sprite.animation != anim:
+		sprite.play(anim)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if DialogueBox.active:
