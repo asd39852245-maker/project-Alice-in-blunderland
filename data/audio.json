@@ -68,6 +68,8 @@
 		"res://scenes/rooms/school_courtyard.tscn": "school_courtyard",
 		"res://scenes/rooms/school_infirmary.tscn": "school_infirmary",
 		"res://scenes/rooms/school_auditorium.tscn": "school_auditorium",
+		"res://scenes/rooms/salon_front.tscn": "parlor",
+		"res://scenes/rooms/salon_back.tscn": "parlor",
 		"res://scenes/minigame/tea_duel.tscn": "parlor"
 	}
 }
