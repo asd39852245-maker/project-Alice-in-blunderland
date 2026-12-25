@@ -97,7 +97,7 @@ position = Vector2(700, 255)
 script = ExtResource("2_mw4wq")
 door_id = "north"
 door_name = "ประตูทิศเหนือ"
-destination = "res://scenes/rooms/salon_front.tscn"
+destination = "res://scenes/rooms/theatre.tscn"
 metadata/prompt_at = Vector2(0, -75)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Door_North" unique_id=1028915784]

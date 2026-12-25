@@ -305,9 +305,9 @@
    "id": "hook_north_arc",
    "category": "main",
    "order": 6,
-   "title": "ร้านที่ไม่เคยถามก่อน",
-   "description": "หลังประตูทิศเหนือคือร้านตัดผมที่ไม่มีใครถามว่าเธออยากตัดไหม",
-   "summary_completed": "ช่างตัดผมหายไปแล้ว อลิซได้กุญแจดอกใหม่",
+   "title": "โรงละครที่ทุกคนยิ้ม",
+   "description": "หลังประตูทิศเหนือคือเวทีที่มีคนดูเต็มทุกที่นั่ง ทุกคนใส่หน้ากากยิ้ม",
+   "summary_completed": "คนดูกลับไปหมดแล้ว อลิซได้กุญแจดอกใหม่",
    "unlock": {
     "value_contains": {
      "key": "opened_doors",
@@ -317,9 +317,12 @@
    "objectives": [
     {
      "id": "north_salon_boss",
-     "text": "ไปให้ถึงหลังร้าน แล้วหยุดช่างตัดผม",
+     "text": "ออกมาจากเวทีให้ได้",
      "check": {
       "any_of": [
+       {
+        "value_nonempty": "choice_theatre"
+       },
        {
         "value_nonempty": "choice_salon"
        },
@@ -331,7 +334,7 @@
     },
     {
      "id": "north_placeholder",
-     "text": "ตัดสินใจเรื่องช่อผมสีทอง",
+     "text": "หากุญแจดอกใหม่",
      "check": {
       "flag": "north_arc_cleared"
      }

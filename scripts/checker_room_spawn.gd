@@ -66,11 +66,11 @@ func _play_ending(player: CharacterBody2D, spawn_name: String) -> void:
 	GameState.set_value("spawn", spawn_name)
 	get_tree().change_scene_to_file(ENDING_SCENE)
 
-## Old saves finished North when it was still the tea duel. The door leads to the salon now, so that chapter
+## Old saves finished North when it was still the tea duel. The door leads to the theatre now, so that chapter
 ## counts as not played yet. The key it gave stays given (north_key_given).
 func _reopen_old_north() -> void:
 	if GameState.has_flag("north_arc_cleared") and str(GameState.get_value("tea_duel_ending", "")) != "" \
-			and str(GameState.get_value("choice_salon", "")) == "":
+			and str(GameState.get_value("choice_salon", "")) == "" and str(GameState.get_value("choice_theatre", "")) == "":
 		GameState.set_flag("north_arc_cleared", false)
 		GameState.set_flag("north_key_given")
 

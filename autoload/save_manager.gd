@@ -43,6 +43,7 @@ const ROOM_NAMES := {
 	"res://scenes/rooms/school_courtyard.tscn": "ลานรั้วโรงเรียน",
 	"res://scenes/rooms/school_infirmary.tscn": "ห้องพยาบาล",
 	"res://scenes/rooms/school_auditorium.tscn": "ห้องปกครอง",
+	"res://scenes/rooms/theatre.tscn": "โรงละคร",
 	"res://scenes/rooms/salon_front.tscn": "ร้านตัดผม",
 	"res://scenes/rooms/salon_back.tscn": "หลังร้านตัดผม",
 	"res://scenes/rooms/bedroom.tscn": "ห้องนอนของเกรซ",

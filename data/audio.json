@@ -31,7 +31,9 @@
 		"hall_steps": "res://audio/sfx/hall_steps.wav",
 		"box_drag": "res://audio/sfx/box_drag.wav",
 		"heart_beep": "res://audio/sfx/heart_beep.wav",
-		"watch_tick": "res://audio/sfx/watch_tick.wav"
+		"watch_tick": "res://audio/sfx/watch_tick.wav",
+		"crowd_boo": {"path": "res://audio/sfx/crowd_boo.wav", "volume_db": -2},
+		"crowd_clap": {"path": "res://audio/sfx/crowd_clap.wav", "volume_db": 0}
 	},
 	"music": {
 		"main_menu": {"path": "res://audio/music/main_menu.mp3", "volume_db": -4},
@@ -43,7 +45,8 @@
 		"school_halls": "res://audio/music/school_halls.ogg",
 		"school_courtyard": "res://audio/music/school_courtyard.ogg",
 		"school_infirmary": "res://audio/music/school_infirmary.ogg",
-		"school_auditorium": "res://audio/music/school_auditorium.ogg"
+		"school_auditorium": "res://audio/music/school_auditorium.ogg",
+		"applause": {"path": "res://audio/music/applause.wav", "volume_db": 0}
 	},
 	"blips": {
 		"alice": {"paths": ["res://audio/voice/blips/alice_1.ogg", "res://audio/voice/blips/alice_2.ogg", "res://audio/voice/blips/alice_3.ogg", "res://audio/voice/blips/alice_4.ogg"], "pitch": [0.94, 1.06]},
@@ -75,6 +78,7 @@
 		"res://scenes/rooms/school_courtyard.tscn": "school_courtyard",
 		"res://scenes/rooms/school_infirmary.tscn": "school_infirmary",
 		"res://scenes/rooms/school_auditorium.tscn": "school_auditorium",
+		"res://scenes/rooms/theatre.tscn": "parlor",
 		"res://scenes/rooms/salon_front.tscn": "parlor",
 		"res://scenes/rooms/salon_back.tscn": "parlor",
 		"res://scenes/rooms/bedroom.tscn": "school_infirmary",

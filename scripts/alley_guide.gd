@@ -3,6 +3,13 @@ extends Area2D
 
 const ALLEY_SCENE := "res://scenes/rooms/alley.tscn"
 
+@onready var _alice := get_node_or_null("../Player") as Node2D
+
+func _process(_delta: float) -> void:
+	# วาดทับอลิซเมื่ออลิซอยู่ข้างหลัง (เท้าอลิซสูงกว่าเท้ากระต่าย)
+	if _alice:
+		z_index = 1 if _alice.global_position.y < global_position.y else -1
+
 func get_prompt() -> String:
 	return "คุยกับกระต่าย"
 

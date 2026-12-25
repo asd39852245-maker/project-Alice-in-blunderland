@@ -90,10 +90,11 @@ func start(speaker: String, lines: Array, portrait_id: String = "") -> void:
 	_face = ""
 	_show_line()
 
-func ask(speaker: String, question: String, options: Array) -> int:
+## first = ข้อที่เลือกไว้ให้ก่อน  -1 = ยังไม่เลือกให้ ต้องกดซ้ายหรือขวาก่อน (กัน E รัว ๆ แล้วตอบแทนผู้เล่น)
+func ask(speaker: String, question: String, options: Array, first := 0) -> int:
 	_choosing = true
 	_options = options
-	_choice = 0
+	_choice = first
 	active = true
 	_start_frame = Engine.get_process_frames()
 	name_label.text = speaker
@@ -204,15 +205,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if _choosing:
 		if event.is_action_pressed("move_left"):
-			_choice = (_choice - 1 + _options.size()) % _options.size()
+			_choice = 0 if _choice < 0 else (_choice - 1 + _options.size()) % _options.size()
 			_refresh_options()
 			AudioManager.play_sfx("ui_move")
 		elif event.is_action_pressed("move_right"):
-			_choice = (_choice + 1) % _options.size()
+			_choice = _options.size() - 1 if _choice < 0 else (_choice + 1) % _options.size()
 			_refresh_options()
 			AudioManager.play_sfx("ui_move")
 		elif event.is_action_pressed("interact"):
 			get_viewport().set_input_as_handled()
+			if _choice < 0:
+				return
 			AudioManager.play_sfx("ui_confirm")
 			choice_made.emit(_choice)
 		return
@@ -239,8 +242,12 @@ func _close() -> void:
 	portrait.hide()
 	finished.emit()
 
+var _cancels := 0  # play_blocks ที่เริ่มก่อนการยกเลิกต้องไม่เปิดบทถัดไป
+
 ## ปิดกล่องข้อความกลางบท (ใช้ตอนข้ามคัตซีน) โดยไม่ทิ้ง await ค้าง
 func cancel() -> void:
+	_cancels += 1
+	playing_blocks = false
 	if not active and not _effect_running:
 		return
 	if _tween:
@@ -261,7 +268,10 @@ func cancel() -> void:
 
 func play_blocks(blocks: Array, on_effect: Callable = Callable()) -> void:
 	playing_blocks = true
+	var cancels := _cancels
 	for block in blocks:
+		if cancels != _cancels:
+			return
 		if not block is Dictionary:
 			continue
 		if block.has("effect"):
@@ -280,7 +290,8 @@ func play_blocks(blocks: Array, on_effect: Callable = Callable()) -> void:
 			AudioManager.play_sfx(block_sfx)
 		start(str(block.get("speaker", "")), block.get("lines", []), str(block.get("portrait", "")))
 		await finished
-	playing_blocks = false
+	if cancels == _cancels:
+		playing_blocks = false
 
 ## ภาพเด้งเต็มจอ แฟลชแดง + จอสั่น แล้วค่อย ๆ จางหาย (ระหว่างนี้กดข้ามไม่ได้ และตัวละครเดินไม่ได้)
 func jumpscare(path: String) -> void:

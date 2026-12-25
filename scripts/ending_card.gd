@@ -9,15 +9,17 @@ const ART := "res://assets/ui/endings/"
 const GOLD := Color(1.0, 0.86, 0.45)
 const DIM := Color(0.62, 0.6, 0.7)
 const CARD := Vector2(148, 188)  # ภาพไพ่ 74x94 ขยาย 2 เท่า
-const CARD_GAP := 24.0
+const CARD_GAP := 10.0
 const CARDS_TOP := 172.0
 ## สีของแสงหลังไพ่ ตามฉากจบที่ได้
 const TINTS := {
 	"sleep": Color(0.34, 0.25, 0.66), "open_door": Color(0.66, 0.24, 0.2), "fine": Color(0.28, 0.46, 0.58),
 	"awake": Color(0.86, 0.5, 0.36), "in_time": Color(0.9, 0.62, 0.28),
+	"applause": Color(0.62, 0.14, 0.24),
 }
 const ALLEY := "res://scenes/rooms/alley.tscn"
 const BEDROOM := "res://scenes/rooms/bedroom.tscn"
+const THEATRE := "res://scenes/rooms/theatre.tscn"
 const MENU := "res://scenes/ui/main_menu.tscn"
 
 var ending := ""
@@ -33,6 +35,8 @@ func _ready() -> void:
 	var first_time := at >= 0 and ending not in Endings.seen()
 	if at >= 0:
 		Endings.unlock(ending)
+	if ending == "applause":  # เสียงปรบมือดังวนอยู่อย่างนั้น (รอให้เพลงประจำฉากเปลี่ยนก่อน)
+		AudioManager.play_music.call_deferred("applause", 0.4)
 	var seen := Endings.seen()
 	_backdrop(TINTS.get(ending, Color(0.4, 0.3, 0.62)))
 	var found := "พบแล้ว %d จาก %d" % [seen.size(), Endings.LIST.size()]
@@ -182,8 +186,8 @@ func _caption(slot: Control, text: String, top: float, font_size: int, color: Co
 	label.text = text
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.position = Vector2(-6, top)
-	label.size = Vector2(CARD.x + 12, 24)
+	label.position = Vector2(-2, top)
+	label.size = Vector2(CARD.x + 4, 24)
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_color_override("font_shadow_color", Color(0.02, 0.01, 0.05, 0.9))
@@ -241,6 +245,9 @@ func _go_back() -> void:
 	if ending == "open_door":
 		GameState.set_value("spawn", "Spawn_Bed")
 		_go(BEDROOM)
+		return
+	if ending == "applause":
+		_go(THEATRE)
 		return
 	GameState.set_value("spawn", "Spawn_Default")
 	GameState.set_value("alley_stage", "choice")

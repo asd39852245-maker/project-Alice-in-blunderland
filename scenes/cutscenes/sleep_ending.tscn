@@ -3,10 +3,8 @@
 [ext_resource type="Script" path="res://scripts/cutscene_player.gd" id="1_r"]
 [ext_resource type="Texture2D" path="res://assets/maps/checker_room.png" id="2_r"]
 [ext_resource type="SpriteFrames" path="res://enemy/mommy/mommy_frames.tres" id="3_r"]
-[ext_resource type="Texture2D" path="res://assets/characters/cheshire/cheshire_vanish_12.png" id="4_r"]
 [ext_resource type="SpriteFrames" path="res://enemy/school_teacher/teacher_frames.tres" id="5_r"]
 [ext_resource type="SpriteFrames" path="res://enemy/daddy/daddy_frames.tres" id="6_r"]
-[ext_resource type="SpriteFrames" path="res://enemy/salon_barber/barber_frames.tres" id="7_r"]
 [ext_resource type="PackedScene" path="res://scenes/player/alice_sprite.tscn" id="8_r"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/the_boy/the_boy_frames.tres" id="9_r"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/cheshire/cheshire_frames.tres" id="10_r"]
@@ -26,8 +24,7 @@
 [ext_resource type="Script" path="res://scripts/smile_follow.gd" id="fix25_4"]
 [ext_resource type="Texture2D" path="res://assets/cutscenes/endings/smile_daddy.png" id="fix25_5"]
 [ext_resource type="Script" path="res://scripts/smile_follow.gd" id="fix25_6"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/endings/smile_barber.png" id="fix25_7"]
-[ext_resource type="Script" path="res://scripts/smile_follow.gd" id="fix25_8"]
+[ext_resource type="Texture2D" path="res://assets/props/theatre/guest.png" id="theatre_1"]
 
 [sub_resource type="Gradient" id="Gradient_lamp"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -133,26 +130,14 @@ texture = ExtResource("fix25_5")
 script = ExtResource("fix25_6")
 bob = Array[int]([0, -1, -1, -1, 1, 1, 1])
 
-[node name="Barber" type="Node2D" parent="World/Hub"]
+[node name="Guest" type="Node2D" parent="World/Hub"]
 position = Vector2(884, 672)
 
-[node name="Sprite" type="AnimatedSprite2D" parent="World/Hub/Barber"]
+[node name="Sprite" type="Sprite2D" parent="World/Hub/Guest"]
 texture_filter = 1
-position = Vector2(0, -44.2)
-scale = Vector2(0.52, 0.52)
-sprite_frames = ExtResource("7_r")
-animation = &"idle"
-autoplay = "idle"
-flip_h = true
-
-[node name="Smile" type="Sprite2D" parent="World/Hub/Barber"]
-texture_filter = 1
-position = Vector2(-0.26, -57.72)
-scale = Vector2(0.52, 0.52)
-texture = ExtResource("fix25_7")
-flip_h = true
-script = ExtResource("fix25_8")
-bob = Array[int]([0, 0, 1, 1, 1, 1, 0, 0])
+position = Vector2(0, -29.4)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("theatre_1")
 
 [node name="Alice" type="Node2D" parent="World/Hub"]
 position = Vector2(700, 742)
