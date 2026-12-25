@@ -86,25 +86,25 @@ texture = ExtResource("7_r")
 
 [node name="boy_sleep" type="Sprite2D" parent="World"]
 visible = false
-position = Vector2(1063, 377)
+position = Vector2(1090, 366)
 centered = false
 texture = ExtResource("8_r")
 
 [node name="boy_awake" type="Sprite2D" parent="World"]
 visible = false
-position = Vector2(1063, 377)
+position = Vector2(1090, 366)
 centered = false
 texture = ExtResource("9_r")
 
 [node name="boy_hand" type="Sprite2D" parent="World"]
 visible = false
-position = Vector2(1073, 493)
+position = Vector2(1062, 452)
 centered = false
 texture = ExtResource("10_r")
 
 [node name="boy_hand_move" type="Sprite2D" parent="World"]
 visible = false
-position = Vector2(1073, 485)
+position = Vector2(1062, 452)
 centered = false
 texture = ExtResource("11_r")
 
@@ -115,35 +115,35 @@ centered = false
 texture = ExtResource("12_r")
 
 [node name="grace_sleep" type="Sprite2D" parent="World"]
-position = Vector2(83, 369)
+position = Vector2(110, 360)
 centered = false
 texture = ExtResource("13_r")
 
 [node name="grace_awake" type="Sprite2D" parent="World"]
 visible = false
-position = Vector2(83, 369)
+position = Vector2(110, 360)
 centered = false
 texture = ExtResource("14_r")
 
 [node name="grace_speak" type="Sprite2D" parent="World"]
 visible = false
-position = Vector2(83, 369)
+position = Vector2(110, 360)
 centered = false
 texture = ExtResource("15_r")
 
 [node name="grace_grin" type="Sprite2D" parent="World"]
 visible = false
-position = Vector2(199, 435)
+position = Vector2(218, 426)
 centered = false
 texture = ExtResource("16_r")
 
 [node name="grace_hand" type="Sprite2D" parent="World"]
-position = Vector2(263, 485)
+position = Vector2(240, 446)
 centered = false
 texture = ExtResource("17_r")
 
 [node name="man_sit" type="Sprite2D" parent="World"]
-position = Vector2(299, 269)
+position = Vector2(290, 296)
 centered = false
 texture = ExtResource("18_r")
 

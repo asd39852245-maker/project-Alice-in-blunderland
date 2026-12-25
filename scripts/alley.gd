@@ -7,6 +7,7 @@ extends "res://scripts/room_base.gd"
 
 const Endings := preload("res://scripts/endings.gd")
 const STAGE := "alley_stage"
+const LAP := "alley_lap"
 const SCENE := "res://scenes/rooms/alley.tscn"
 const BATTLE_SCENE := "res://scenes/battle/battle.tscn"
 const HUB_SCENE := "res://scenes/part2/checker_room.tscn"
@@ -22,7 +23,7 @@ const GRIN_WATCH := Vector2(700, 850)
 const WRONG_HP := 8
 const GRACE_SPOT := Vector2(850, 612)
 
-var lap := 1
+var lap := 1  # เก็บใน GameState ด้วย โหลดเซฟแล้วเริ่มต่อที่รอบเดิม
 var _busy := false  # CheshireVisits อ่านค่านี้ ระหว่างเหตุการณ์จะไม่โผล่
 var _walking := false
 var _start_distance := 1.0
@@ -73,6 +74,17 @@ func _process(_delta: float) -> void:
 		_walking = false
 		steps.stop()
 		_reached_lamp()
+
+## ข้อความเป้าหมายบนจอ (hud.gd)
+func goal_hint() -> String:
+	match str(GameState.get_value(STAGE, "")):
+		"":
+			return "เดินไปหาแสงไฟ รอบที่ %d จาก %d%s" % [lap, LAPS, "\n   อย่าหันกลับ อย่าหยุดเดิน" if lap > 1 else ""]
+		"grins":
+			return "จำรอยยิ้มที่มีเสียงกระดิ่ง\n   แล้วเดินไปกด E"
+		"choice":
+			return "เดินเข้าไปในแสง หรือไปหา\n   เชสเชียร์ เลือกได้ทางเดียว"
+	return ""
 
 # ---------------------------------------------------------------- จุดกด E
 
@@ -155,6 +167,8 @@ func _knock(i: int) -> void:
 
 func _walk_phase() -> void:
 	_busy = true
+	lap = clampi(int(GameState.get_value(LAP, 1)), 1, LAPS)
+	Hud.refresh_goal.call_deferred()
 	_freeze(true)
 	AudioManager.stop_music(1.5)
 	if not GameState.has_flag("alley_entered"):
@@ -193,6 +207,7 @@ func _reached_lamp() -> void:
 		if not is_inside_tree():
 			return
 		lap += 1
+		GameState.set_value(LAP, lap)
 		await _wait(0.5)
 		if is_inside_tree():
 			_begin_lap()
@@ -203,6 +218,7 @@ func _reached_lamp() -> void:
 	await _say("alley_reach_light")
 	if not is_inside_tree():
 		return
+	GameState.set_value(LAP, 1)
 	GameState.set_value(STAGE, "grins")
 	_grin_phase()
 

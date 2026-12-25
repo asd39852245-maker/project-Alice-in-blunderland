@@ -116,6 +116,7 @@ position = Vector2(1043, 566)
 script = ExtResource("3_exit")
 destination = "res://scenes/part2/checker_room.tscn"
 exit_name = "ห้องหมากรุก"
+metadata/prompt_at = Vector2(2, -150)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/Exit_ToChecker" unique_id=211962573]
 shape = SubResource("Shape_exit_checker")
@@ -125,6 +126,7 @@ position = Vector2(1021, 856)
 script = ExtResource("3_exit")
 destination = "res://scenes/rooms/kitchen_room.tscn"
 exit_name = "ห้องครัว"
+metadata/prompt_at = Vector2(15, 95)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/Exit_ToKitchen" unique_id=1940668245]
 shape = SubResource("Shape_exit_kitchen")
@@ -133,20 +135,21 @@ shape = SubResource("Shape_exit_kitchen")
 position = Vector2(858, 800)
 script = ExtResource("10_boy")
 exit_path = PackedVector2Array(1006, 796, 1020, 852)
+metadata/prompt_at = Vector2(0, -122)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="TheBoy" unique_id=1067556466]
 modulate = Color(0.82, 0.78, 0.84, 1)
 texture_filter = 1
-position = Vector2(0, 2.5)
-scale = Vector2(2.5, 2.5)
+position = Vector2(0, 0)
+scale = Vector2(1.56, 1.56)
 sprite_frames = ExtResource("11_boyframes")
 animation = &"rabbit_pl_stand"
-offset = Vector2(0, -11)
+offset = Vector2(0, -31)
 
 [node name="FootShadow" type="Sprite2D" parent="TheBoy/Sprite" unique_id=1398240577]
 show_behind_parent = true
 texture_filter = 1
-scale = Vector2(0.56, 0.9)
+scale = Vector2(0.95, 1.5)
 texture = ExtResource("16_shadow")
 
 [node name="TalkArea" type="CollisionShape2D" parent="TheBoy" unique_id=2107978517]
@@ -191,7 +194,7 @@ scale = Vector2(1.3333334, 1.3333334)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.5, 1.8)
+scale = Vector2(1.95, 2.34)
 texture = ExtResource("16_shadow")
 
 [editable path="Player"]

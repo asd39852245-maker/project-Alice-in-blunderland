@@ -61,7 +61,7 @@ texture = ExtResource("15")
 [node name="Grace" type="AnimatedSprite2D" parent="Mirrors"]
 texture_filter = 1
 material = SubResource("Mirror_material")
-scale = Vector2(2.5, 2.5)
+scale = Vector2(3.5, 3.5)
 sprite_frames = ExtResource("14")
 animation = &"stand_side"
 autoplay = "stand_side"
@@ -134,7 +134,7 @@ scale = Vector2(1.3333334, 1.3333334)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.5, 1.8)
+scale = Vector2(1.95, 2.34)
 texture = ExtResource("6")
 
 [node name="FrontLayer" type="Sprite2D" parent="."]
@@ -187,6 +187,7 @@ position = Vector2(1040, 592)
 position = Vector2(566, 516)
 script = ExtResource("8")
 dialogue_id = "salon_mirror"
+metadata/prompt_at = Vector2(-130, -80)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Mirror_Look"]
 shape = SubResource("Shape_r34")
@@ -195,6 +196,7 @@ shape = SubResource("Shape_r34")
 position = Vector2(1062, 706)
 script = ExtResource("8")
 dialogue_id = "salon_receipt"
+metadata/prompt_at = Vector2(20, -125)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Clue_Receipt"]
 shape = SubResource("Shape_r50")
@@ -203,6 +205,7 @@ shape = SubResource("Shape_r50")
 position = Vector2(828, 512)
 script = ExtResource("8")
 dialogue_id = "salon_cabinet"
+metadata/prompt_at = Vector2(20, -110)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Clue_Cabinet"]
 shape = SubResource("Shape_r50")
@@ -211,6 +214,7 @@ shape = SubResource("Shape_r50")
 position = Vector2(268, 664)
 script = ExtResource("8")
 dialogue_id = "salon_comb"
+metadata/prompt_at = Vector2(-5, -135)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Clue_Comb"]
 shape = SubResource("Shape_r46")
@@ -219,6 +223,7 @@ shape = SubResource("Shape_r46")
 position = Vector2(900, 872)
 script = ExtResource("8")
 dialogue_id = "salon_bench"
+metadata/prompt_at = Vector2(45, -70)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Bench_Look"]
 shape = SubResource("Shape_r50")
@@ -231,6 +236,7 @@ spawn_name = "Spawn_FromFront"
 exit_name = "หลังร้าน"
 required_flag = "salon_clues_done"
 locked_dialogue_id = "salon_curtain_locked"
+metadata/prompt_at = Vector2(0, -150)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToBack"]
 shape = SubResource("Shape_r50")
@@ -241,6 +247,7 @@ script = ExtResource("9")
 destination = "res://scenes/part2/checker_room.tscn"
 spawn_name = "Spawn_FromNorth"
 exit_name = "ห้องหมากรุก"
+metadata/prompt_at = Vector2(-45, 110)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToChecker"]
 shape = SubResource("Shape_r54")

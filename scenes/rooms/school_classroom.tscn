@@ -137,7 +137,7 @@ cone_range = 145.0
 player_path = NodePath("../Player")
 spawn_path = NodePath("../../Spawns/Spawn_Default")
 bell_path = NodePath("../../SchoolBell")
-sprite_scale = 1.01
+sprite_scale = 1.4
 
 [node name="SchoolShadow2" type="Node2D" parent="WorldSort"]
 position = Vector2(1130, 668)
@@ -151,7 +151,7 @@ cone_range = 145.0
 player_path = NodePath("../Player")
 spawn_path = NodePath("../../Spawns/Spawn_Default")
 bell_path = NodePath("../../SchoolBell")
-sprite_scale = 1.01
+sprite_scale = 1.4
 
 [node name="Player" parent="WorldSort" instance=ExtResource("6")]
 position = Vector2(1012, 815)
@@ -171,7 +171,7 @@ scale = Vector2(1.3333334, 1.3333334)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.5, 1.8)
+scale = Vector2(1.95, 2.34)
 texture = ExtResource("7")
 
 [node name="FrontLayer" type="Sprite2D" parent="."]
@@ -255,6 +255,7 @@ polygon = PackedVector2Array(870, 672, 930, 645, 985, 672, 925, 702)
 position = Vector2(1100, 545)
 script = ExtResource("9")
 dialogue_id = "school_classroom_board"
+metadata/prompt_at = Vector2(-5, -150)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Chalkboard"]
 shape = SubResource("Shape_r50")
@@ -263,6 +264,7 @@ shape = SubResource("Shape_r50")
 position = Vector2(940, 545)
 script = ExtResource("9")
 dialogue_id = "school_piece_2"
+metadata/prompt_at = Vector2(25, -110)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Rabbit_Piece2"]
 shape = SubResource("Shape_r50")
@@ -272,6 +274,7 @@ position = Vector2(430, 545)
 script = ExtResource("10")
 dialogue_id = "school_classroom_locker"
 ether_add = 0
+metadata/prompt_at = Vector2(-20, -130)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Supply_Locker"]
 shape = SubResource("Shape_r50")
@@ -282,6 +285,7 @@ script = ExtResource("11")
 destination = "res://scenes/rooms/school_corridor.tscn"
 spawn_name = "Spawn_FromClassroom"
 exit_name = "ทางเดินอาคารเรียน"
+metadata/prompt_at = Vector2(40, 105)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToCorridor"]
 shape = SubResource("Shape_r58")

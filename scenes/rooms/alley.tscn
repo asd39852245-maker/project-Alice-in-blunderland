@@ -32,6 +32,8 @@
 [ext_resource type="Texture2D" path="res://assets/props/alley/win_6.png" id="30"]
 [ext_resource type="Script" path="res://scripts/alley_grins.gd" id="31"]
 [ext_resource type="Script" path="res://scripts/alley_steps.gd" id="32"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/endings/smile_grace.png" id="fix25_9"]
+[ext_resource type="Script" path="res://scripts/smile_follow.gd" id="fix25_10"]
 
 [sub_resource type="CircleShape2D" id="Shape_person"]
 radius = 11.0
@@ -223,12 +225,12 @@ texture = ExtResource("6")
 [node name="Sprite" type="AnimatedSprite2D" parent="WorldSort/TheBoy"]
 modulate = Color(0.82, 0.78, 0.84, 1)
 texture_filter = 1
-position = Vector2(0, 2.5)
-scale = Vector2(2.5, 2.5)
+position = Vector2(0, 0)
+scale = Vector2(1.56, 1.56)
 sprite_frames = ExtResource("7")
 animation = &"rabbit_pl_stand"
 autoplay = "rabbit_pl_stand"
-offset = Vector2(0, -11)
+offset = Vector2(0, -31)
 
 [node name="Body" type="StaticBody2D" parent="WorldSort/TheBoy"]
 collision_mask = 0
@@ -239,18 +241,19 @@ shape = SubResource("Shape_person")
 [node name="Grace" type="Node2D" parent="WorldSort"]
 visible = false
 position = Vector2(850, 612)
+metadata/prompt_at = Vector2(0, -125)
 
 [node name="FootShadow" type="Sprite2D" parent="WorldSort/Grace"]
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.7, 2)
+scale = Vector2(2.21, 2.6)
 texture = ExtResource("6")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="WorldSort/Grace"]
 modulate = Color(0.82, 0.78, 0.84, 1)
 texture_filter = 1
-position = Vector2(-5, -35)
-scale = Vector2(2.5, 2.5)
+position = Vector2(-7, -49)
+scale = Vector2(3.5, 3.5)
 sprite_frames = ExtResource("8")
 animation = &"stand_side"
 autoplay = "stand_side"
@@ -258,9 +261,11 @@ flip_h = true
 
 [node name="Smile" type="Sprite2D" parent="WorldSort/Grace"]
 texture_filter = 1
-position = Vector2(-8, -48)
-scale = Vector2(0.75, 0.75)
-texture = ExtResource("9")
+position = Vector2(-21.88, -49)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("fix25_9")
+script = ExtResource("fix25_10")
+bob = Array[int]([0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1])
 
 [node name="Body" type="StaticBody2D" parent="WorldSort/Grace"]
 collision_mask = 0
@@ -292,7 +297,7 @@ scale = Vector2(1.3333334, 1.3333334)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.5, 1.8)
+scale = Vector2(1.95, 2.34)
 texture = ExtResource("6")
 
 [node name="FrontLayer" type="Sprite2D" parent="."]
@@ -338,6 +343,7 @@ position = Vector2(1070, 700)
 [node name="Window_0" type="Area2D" parent="Interactables" groups=["interactable"]]
 position = Vector2(262, 690)
 script = ExtResource("13")
+metadata/prompt_at = Vector2(-22, -277)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Window_0"]
 shape = SubResource("Shape_r46")
@@ -345,6 +351,7 @@ shape = SubResource("Shape_r46")
 [node name="Window_1" type="Area2D" parent="Interactables" groups=["interactable"]]
 position = Vector2(410, 625)
 script = ExtResource("13")
+metadata/prompt_at = Vector2(-11, -285)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Window_1"]
 shape = SubResource("Shape_r46")
@@ -352,6 +359,7 @@ shape = SubResource("Shape_r46")
 [node name="Window_2" type="Area2D" parent="Interactables" groups=["interactable"]]
 position = Vector2(565, 560)
 script = ExtResource("13")
+metadata/prompt_at = Vector2(-5, -296)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Window_2"]
 shape = SubResource("Shape_r46")
@@ -359,6 +367,7 @@ shape = SubResource("Shape_r46")
 [node name="Window_3" type="Area2D" parent="Interactables" groups=["interactable"]]
 position = Vector2(880, 565)
 script = ExtResource("13")
+metadata/prompt_at = Vector2(-10, -300)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Window_3"]
 shape = SubResource("Shape_r46")
@@ -366,6 +375,7 @@ shape = SubResource("Shape_r46")
 [node name="Window_4" type="Area2D" parent="Interactables" groups=["interactable"]]
 position = Vector2(975, 615)
 script = ExtResource("13")
+metadata/prompt_at = Vector2(-105, -228)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Window_4"]
 shape = SubResource("Shape_r40")
@@ -373,6 +383,7 @@ shape = SubResource("Shape_r40")
 [node name="Window_5" type="Area2D" parent="Interactables" groups=["interactable"]]
 position = Vector2(1060, 650)
 script = ExtResource("13")
+metadata/prompt_at = Vector2(-79, -331)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Window_5"]
 shape = SubResource("Shape_r40")
@@ -380,6 +391,7 @@ shape = SubResource("Shape_r40")
 [node name="Window_6" type="Area2D" parent="Interactables" groups=["interactable"]]
 position = Vector2(1150, 690)
 script = ExtResource("13")
+metadata/prompt_at = Vector2(-61, -323)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Window_6"]
 shape = SubResource("Shape_r40")
@@ -387,6 +399,7 @@ shape = SubResource("Shape_r40")
 [node name="Boy" type="Area2D" parent="Interactables" groups=["interactable"]]
 position = Vector2(395, 880)
 script = ExtResource("13")
+metadata/prompt_at = Vector2(0, -122)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Boy"]
 shape = SubResource("Shape_r58")
@@ -394,6 +407,7 @@ shape = SubResource("Shape_r58")
 [node name="Light" type="Area2D" parent="Interactables" groups=["interactable"]]
 position = Vector2(718, 585)
 script = ExtResource("13")
+metadata/prompt_at = Vector2(0, -110)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Light"]
 shape = SubResource("Shape_r62")
@@ -408,6 +422,7 @@ shape = SubResource("Shape_r44")
 [node name="Sleep" type="Area2D" parent="Interactables" groups=["interactable"]]
 position = Vector2(1070, 715)
 script = ExtResource("13")
+metadata/prompt_at = Vector2(0, -110)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Sleep"]
 shape = SubResource("Shape_r56")

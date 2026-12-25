@@ -58,11 +58,12 @@ var _max_mp := 1
 var _items_at_start: Dictionary = {}
 var _menu_open := false
 var _menu_labels: Array = []
+var _menu_more: Label  # แถบ "มีอีกกี่อย่าง" ใต้เมนู โชว์เมื่อรายการยาวเกินกรอบ
 var _menu_enabled: Array = []
 var _sel := 0
-## เมนูโชว์ได้ทีละ MENU_VISIBLE บรรทัด (กรอบไม่ขยายทับชื่อศัตรู) เกินนั้นเลื่อนตามตัวเลือก มีลูกศร ▲▼ ที่หัวเมนู
+## เมนูโชว์ได้ทีละ MENU_VISIBLE บรรทัด (กรอบไม่ขยายทับชื่อศัตรู) เกินนั้นเลื่อนตามตัวเลือก และบรรทัดสุดท้ายเป็นแถบบอกจำนวนที่เหลือ (_show_more)
 const MENU_VISIBLE := 4
-const MENU_HEADER := "— ✦ คำสั่ง ✦ —"
+const MENU_HEADER := "— ✦ คำสั่ง%s ✦ —"
 var _menu_top := 0
 var _target_candidates: Array = []
 var _faces: Dictionary = {}
@@ -656,18 +657,41 @@ func _menu(labels: Array, enabled: Array = []) -> int:
 	menu_panel.hide()
 	return result
 
+## บอกว่ามีรายการซ่อนอยู่ข้างบน/ข้างล่างอีกกี่อย่าง และกดปุ่มไหน
+func _show_more(above: int, below: int) -> void:
+	if _menu_more == null:
+		_menu_more = Label.new()
+		_menu_more.name = "More"
+		_menu_more.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_menu_more.add_theme_font_size_override("font_size", 14)
+		_menu_more.add_theme_color_override("font_color", Color(0.16, 0.09, 0.05))
+		var bar := StyleBoxFlat.new()
+		bar.bg_color = GOLD
+		bar.set_corner_radius_all(4)
+		bar.content_margin_top = 1.0
+		bar.content_margin_bottom = 1.0
+		_menu_more.add_theme_stylebox_override("normal", bar)
+		menu_box.get_parent().add_child(_menu_more)
+	_menu_more.visible = above > 0 or below > 0
+	if above > 0 and below > 0:
+		_menu_more.text = "▲ อีก %d กด W    ▼ อีก %d กด S" % [above, below]
+	elif below > 0:
+		_menu_more.text = "▼ มีอีก %d อย่าง กด S" % below
+	else:
+		_menu_more.text = "▲ มีอีก %d อย่าง กด W" % above
+
 func _refresh_menu() -> void:
 	var total := _menu_labels.size()
+	var rows := MENU_VISIBLE - 1 if total > MENU_VISIBLE else MENU_VISIBLE
 	if _sel < _menu_top:
 		_menu_top = _sel
-	elif _sel >= _menu_top + MENU_VISIBLE:
-		_menu_top = _sel - MENU_VISIBLE + 1
-	_menu_top = clampi(_menu_top, 0, maxi(0, total - MENU_VISIBLE))
-	var up := "▲ " if _menu_top > 0 else ""
-	var down := " ▼" if _menu_top + MENU_VISIBLE < total else ""
-	menu_header.text = up + MENU_HEADER + down
+	elif _sel >= _menu_top + rows:
+		_menu_top = _sel - rows + 1
+	_menu_top = clampi(_menu_top, 0, maxi(0, total - rows))
+	menu_header.text = MENU_HEADER % (" %d/%d" % [_sel + 1, total] if total > MENU_VISIBLE else "")
+	_show_more(_menu_top, total - _menu_top - rows)
 	for i in total:
-		_menu_labels[i].visible = i >= _menu_top and i < _menu_top + MENU_VISIBLE
+		_menu_labels[i].visible = i >= _menu_top and i < _menu_top + rows
 		var l: Label = _menu_labels[i]
 		var selected := i == _sel
 		var txt := str(l.text).trim_prefix("▸ ")

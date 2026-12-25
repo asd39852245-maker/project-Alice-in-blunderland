@@ -14,6 +14,7 @@ var _clock := 0.0
 func setup(number: int) -> void:
 	index = number
 	name = "Grin%d" % number
+	set_meta("prompt_at", Vector2(0, -92))
 	var shape := CollisionShape2D.new()
 	var circle := CircleShape2D.new()
 	circle.radius = 46.0
@@ -33,7 +34,7 @@ func setup(number: int) -> void:
 	_bell.name = "Bell"
 	_bell.text = "กริ๊ง"
 	_bell.size = Vector2(120, 34)
-	_bell.position = Vector2(-60, -138)
+	_bell.position = Vector2(-60, -40)  # ใต้รอยยิ้ม ข้างบนโดนกล่องเป้าหมายบัง
 	_bell.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_bell.add_theme_font_size_override("font_size", 24)
 	_bell.add_theme_color_override("font_color", GOLD)

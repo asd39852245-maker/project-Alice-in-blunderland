@@ -56,6 +56,7 @@ script = ExtResource("8_parlor_exit")
 destination = "res://scenes/rooms/vacant_room.tscn"
 spawn_name = "Spawn_FromKitchen"
 exit_name = "ห้องว่าง"
+metadata/prompt_at = Vector2(-10, -110)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/Exit_ToVacant" unique_id=1179752936]
 shape = SubResource("Shape_exit_vacant")
@@ -68,6 +69,7 @@ spawn_name = "Spawn_FromKitchen"
 exit_name = "ห้องรับแขก"
 required_flag = "kitchen_battle_done"
 locked_dialogue_id = "kitchen_exit_locked"
+metadata/prompt_at = Vector2(30, 115)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/Exit_ToParlor" unique_id=980457342]
 shape = SubResource("Shape_exit_vacant")
@@ -102,7 +104,7 @@ scale = Vector2(1.3333334, 1.3333334)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.5, 1.8)
+scale = Vector2(1.95, 2.34)
 texture = ExtResource("10_shadow")
 
 [node name="ShadowFamily" parent="." unique_id=2012450987 instance=ExtResource("6_caoi4")]

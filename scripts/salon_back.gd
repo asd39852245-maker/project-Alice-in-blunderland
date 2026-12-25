@@ -8,7 +8,7 @@ const BATTLE_SCENE := "res://scenes/battle/battle.tscn"
 const BARBER_FRAMES := "res://enemy/salon_barber/barber_frames.tres"
 ## ยืนหลังเก้าอี้ ตำแหน่ง = จุดที่เท้าแตะพื้น (ภาพกว้าง 164 สูง 172 เท้าอยู่แถวล่างสุด กลางตัวที่ช่อง 82)
 const BARBER_POS := Vector2(822, 706)
-const BARBER_SCALE := 1.25
+const BARBER_SCALE := 1.6
 const BARBER_FOOT := Vector2(82, 171)
 
 var _busy := false

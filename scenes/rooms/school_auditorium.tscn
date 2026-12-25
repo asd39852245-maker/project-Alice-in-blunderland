@@ -64,13 +64,13 @@ sort_line = PackedVector2Array(895, 637, 985, 598.14, 1000, 591.22, 1035, 575.06
 position = Vector2(800, 610)
 
 [node name="FloorShadow" type="Polygon2D" parent="WorldSort/Boss"]
-scale = Vector2(1.05, 1.05)
+scale = Vector2(1.313, 1.313)
 color = Color(0.2, 0, 0.05, 0.55)
 polygon = PackedVector2Array(-46, -6, -23, -12, 23, -12, 46, -6, 46, 5, 23, 10, -23, 10, -46, 5)
 
 [node name="Body" type="AnimatedSprite2D" parent="WorldSort/Boss"]
 texture_filter = 1
-scale = Vector2(1.5, 1.5)
+scale = Vector2(1.95, 1.95)
 sprite_frames = ExtResource("5")
 animation = &"idle"
 autoplay = "idle"
@@ -95,7 +95,7 @@ scale = Vector2(1.3333334, 1.3333334)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.5, 1.8)
+scale = Vector2(1.95, 2.34)
 texture = ExtResource("7")
 
 [node name="FrontLayer" type="Sprite2D" parent="."]
@@ -157,6 +157,7 @@ polygon = PackedVector2Array(690, 610, 760, 520, 830, 490, 1000, 515, 990, 590, 
 position = Vector2(1020, 705)
 script = ExtResource("10")
 dialogue_id = "school_pedestal"
+metadata/prompt_at = Vector2(35, -140)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Pedestal"]
 shape = SubResource("Shape_r50")
@@ -167,6 +168,7 @@ script = ExtResource("11")
 destination = "res://scenes/rooms/school_infirmary.tscn"
 spawn_name = "Spawn_FromAuditorium"
 exit_name = "ห้องพยาบาล"
+metadata/prompt_at = Vector2(-45, 115)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToInfirmary"]
 shape = SubResource("Shape_r58")

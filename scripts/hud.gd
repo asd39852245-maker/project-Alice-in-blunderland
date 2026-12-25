@@ -53,6 +53,7 @@ func _ready() -> void:
 	SaveManager.autosaved.connect(_show_autosave_note)
 	call_deferred("_connect_quest_manager")
 	get_tree().scene_changed.connect(_update_visibility)
+	get_tree().scene_changed.connect(_refresh)
 	_refresh()
 	_update_visibility()
 
@@ -268,9 +269,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		pause_menu.open()
 
+## ห้องเรียกเมื่อขั้นตอนเปลี่ยน (goal_hint คืนข้อความใหม่)
+func refresh_goal() -> void:
+	_refresh()
+
 func _refresh() -> void:
 	var tracked := QuestManager.get_tracked_objective()
-	if tracked.is_empty():
+	# ห้องที่มีหลายขั้นตอน (ห้องนอน ซอย) บอกเองได้ว่าตอนนี้ต้องทำอะไร
+	var room := get_tree().current_scene if is_inside_tree() else null
+	var step: String = room.goal_hint() if room and room.has_method("goal_hint") else ""
+	if step != "":
+		_tracker.text = "✦ ตอนนี้\n▸ %s\n(Caps) ภารกิจ · (Tab) กระเป๋า" % step
+	elif tracked.is_empty():
 		_tracker.text = "✦ เป้าหมาย\n▸ ยังไม่มีภารกิจหลัก\n(Caps) ภารกิจ · (Tab) กระเป๋า"
 	else:
 		_tracker.text = "✦ เป้าหมาย\n▸ %s\n(Caps) ภารกิจ · (Tab) กระเป๋า" % str(tracked.get("text", ""))

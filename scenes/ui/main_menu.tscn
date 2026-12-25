@@ -250,10 +250,10 @@ stretch_mode = 5
 visible = false
 texture_filter = 1
 position = Vector2(-80, 494)
-scale = Vector2(4, 4)
+scale = Vector2(2.5, 2.5)
 sprite_frames = SubResource("Rabbit_frames")
 animation = &"walk"
-offset = Vector2(0, -12)
+offset = Vector2(0, -32)
 
 [node name="Highlight" type="Control" parent="."]
 modulate = Color(1, 1, 1, 0)

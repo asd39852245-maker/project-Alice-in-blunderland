@@ -98,6 +98,7 @@ script = ExtResource("2_mw4wq")
 door_id = "north"
 door_name = "ประตูทิศเหนือ"
 destination = "res://scenes/rooms/salon_front.tscn"
+metadata/prompt_at = Vector2(0, -75)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Door_North" unique_id=1028915784]
 shape = SubResource("Shape_door_n")
@@ -105,6 +106,7 @@ shape = SubResource("Shape_door_n")
 [node name="TeaArch" type="Area2D" parent="Interactables" groups=["interactable"]]
 position = Vector2(1140, 420)
 script = ExtResource("tea_1")
+metadata/prompt_at = Vector2(26, -110)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/TeaArch"]
 shape = SubResource("Shape_tea")
@@ -127,6 +129,7 @@ script = ExtResource("2_mw4wq")
 door_id = "south"
 door_name = "ประตูทิศใต้"
 destination = "res://scenes/rooms/vacant_room.tscn"
+metadata/prompt_at = Vector2(0, -30)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Door_South" unique_id=1611799030]
 shape = SubResource("Shape_door_s")
@@ -137,6 +140,7 @@ script = ExtResource("2_mw4wq")
 door_id = "west"
 door_name = "ประตูทิศตะวันตก"
 destination = "res://scenes/rooms/bedroom.tscn"
+metadata/prompt_at = Vector2(-20, -75)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Door_West" unique_id=1093438796]
 shape = SubResource("Shape_door_w")
@@ -147,6 +151,7 @@ script = ExtResource("2_mw4wq")
 door_id = "east"
 door_name = "ประตูทิศตะวันออก"
 destination = "res://scenes/rooms/school_entrance.tscn"
+metadata/prompt_at = Vector2(20, -75)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Door_East" unique_id=536258390]
 shape = SubResource("Shape_door_e")
@@ -155,6 +160,7 @@ shape = SubResource("Shape_door_e")
 position = Vector2(702, 665)
 script = ExtResource("2_d6xm6")
 dialogue_id = "note_table"
+metadata/prompt_at = Vector2(-5, -110)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Note_Table" unique_id=561203898]
 shape = SubResource("Shape_note")
@@ -183,8 +189,8 @@ position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
 [node name="Sprite" parent="Player" unique_id=1427700979 instance=ExtResource("3_cfnmq")]
-position = Vector2(-1, -35.98)
-scale = Vector2(2.5, 2.5)
+position = Vector2(-1.4, -50.372)
+scale = Vector2(3.5, 3.5)
 
 [node name="PromptLabel" type="Label" parent="Player" unique_id=1705780805]
 offset_left = -120.0

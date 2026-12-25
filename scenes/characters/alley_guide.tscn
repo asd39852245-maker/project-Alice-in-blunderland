@@ -12,6 +12,7 @@ radius = 52.0
 
 [node name="AlleyGuide" type="Area2D" groups=["interactable"]]
 script = ExtResource("3")
+metadata/prompt_at = Vector2(0, -122)
 
 [node name="FootShadow" type="Sprite2D" parent="."]
 texture_filter = 1
@@ -22,12 +23,12 @@ texture = ExtResource("1")
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 modulate = Color(0.82, 0.78, 0.84, 1)
 texture_filter = 1
-position = Vector2(0, 2.5)
-scale = Vector2(2.5, 2.5)
+position = Vector2(0, 0)
+scale = Vector2(1.56, 1.56)
 sprite_frames = ExtResource("2")
 animation = &"rabbit_pl_stand"
 autoplay = "rabbit_pl_stand"
-offset = Vector2(0, -11)
+offset = Vector2(0, -31)
 
 [node name="Body" type="StaticBody2D" parent="."]
 collision_mask = 0

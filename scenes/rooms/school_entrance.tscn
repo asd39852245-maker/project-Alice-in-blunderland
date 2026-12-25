@@ -81,6 +81,7 @@ position = Vector2(470, 590)
 script = ExtResource("14")
 player_path = NodePath("../Player")
 cheshire_path = NodePath("../Cheshire")
+metadata/prompt_at = Vector2(0, -105)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldSort/CryingGirl"]
 shape = SubResource("Shape_girl")
@@ -88,7 +89,7 @@ shape = SubResource("Shape_girl")
 [node name="FootShadow" type="Sprite2D" parent="WorldSort/CryingGirl"]
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(2.1, 2.2)
+scale = Vector2(2.73, 2.86)
 texture = ExtResource("8")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="WorldSort/CryingGirl"]
@@ -126,7 +127,7 @@ scale = Vector2(1.3333334, 1.3333334)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.5, 1.8)
+scale = Vector2(1.95, 2.34)
 texture = ExtResource("8")
 
 [node name="FrontLayer" type="Sprite2D" parent="."]
@@ -179,6 +180,7 @@ position = Vector2(975, 590)
 position = Vector2(610, 500)
 script = ExtResource("10")
 dialogue_id = "school_board_rules"
+metadata/prompt_at = Vector2(-45, -170)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Board_Rules"]
 shape = SubResource("Shape_r66")
@@ -188,6 +190,7 @@ position = Vector2(215, 665)
 script = ExtResource("11")
 dialogue_id = "school_class_photo"
 closeup_image = "res://assets/props/school/school_class_photo_closeup.png"
+metadata/prompt_at = Vector2(15, -165)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Class_Photo"]
 shape = SubResource("Shape_r55")
@@ -198,6 +201,7 @@ script = ExtResource("12")
 destination = "res://scenes/rooms/school_corridor.tscn"
 spawn_name = "Spawn_FromEntr"
 exit_name = "ทางเดินอาคารเรียน"
+metadata/prompt_at = Vector2(10, -115)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToCorridor"]
 shape = SubResource("Shape_r58")
@@ -208,6 +212,7 @@ script = ExtResource("12")
 destination = "res://scenes/part2/checker_room.tscn"
 spawn_name = "Spawn_FromEast"
 exit_name = "ห้องหมากรุก"
+metadata/prompt_at = Vector2(-45, 120)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToChecker"]
 shape = SubResource("Shape_r58")

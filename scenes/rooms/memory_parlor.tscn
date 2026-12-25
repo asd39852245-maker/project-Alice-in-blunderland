@@ -145,7 +145,7 @@ scale = Vector2(1.3333334, 1.3333334)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.5, 1.8)
+scale = Vector2(1.95, 2.34)
 texture = ExtResource("9")
 
 [node name="FrontLayer" type="Sprite2D" parent="."]
@@ -197,6 +197,7 @@ position = Vector2(270, 690)
 position = Vector2(430, 590)
 script = ExtResource("11")
 dialogue_id = "parlor_clue_window"
+metadata/prompt_at = Vector2(-35, -150)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Clue_Window" unique_id=363925762]
 shape = SubResource("Shape_r58")
@@ -205,6 +206,7 @@ shape = SubResource("Shape_r58")
 position = Vector2(533, 548)
 script = ExtResource("11")
 dialogue_id = "parlor_clue_photo"
+metadata/prompt_at = Vector2(-5, -125)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Clue_Photo" unique_id=346004587]
 shape = SubResource("Shape_r58")
@@ -213,6 +215,7 @@ shape = SubResource("Shape_r58")
 position = Vector2(780, 505)
 script = ExtResource("11")
 dialogue_id = "parlor_clue_clock"
+metadata/prompt_at = Vector2(-5, -140)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Clue_Clock" unique_id=1773756444]
 shape = SubResource("Shape_r58")
@@ -221,6 +224,7 @@ shape = SubResource("Shape_r58")
 position = Vector2(1030, 600)
 script = ExtResource("12")
 action_id = "supply"
+metadata/prompt_at = Vector2(0, -150)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Drawer_Supply" unique_id=1654544403]
 shape = SubResource("Shape_r58")
@@ -229,6 +233,7 @@ shape = SubResource("Shape_r58")
 position = Vector2(704, 775)
 script = ExtResource("12")
 action_id = "altar"
+metadata/prompt_at = Vector2(-5, -140)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/MemoryAltar" unique_id=244801292]
 shape = SubResource("Shape_r72")
@@ -241,6 +246,7 @@ script = ExtResource("13")
 destination = "res://scenes/rooms/kitchen_room.tscn"
 spawn_name = "Spawn_FromParlor"
 exit_name = "ห้องครัว"
+metadata/prompt_at = Vector2(-5, -150)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/Exit_ToKitchen" unique_id=1063379872]
 shape = SubResource("Shape_r60")
@@ -254,6 +260,7 @@ exit_name = "ห้องหมากรุก (ทางลับ)"
 required_flag = "parlor_boss_done"
 hide_until_unlocked = true
 dialogue_id = "parlor_return_mirror"
+metadata/prompt_at = Vector2(0, -60)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/Exit_ToCheckerShortcut" unique_id=1912936570]
 shape = SubResource("Shape_r48")

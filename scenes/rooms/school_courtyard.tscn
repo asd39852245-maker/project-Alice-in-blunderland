@@ -96,7 +96,7 @@ cone_range = 145.0
 player_path = NodePath("../Player")
 spawn_path = NodePath("../../Spawns/Spawn_Default")
 bell_path = NodePath("../../SchoolBell")
-sprite_scale = 1.01
+sprite_scale = 1.4
 
 [node name="SchoolShadow2" type="Node2D" parent="WorldSort"]
 position = Vector2(1080, 640)
@@ -110,7 +110,7 @@ cone_range = 145.0
 player_path = NodePath("../Player")
 spawn_path = NodePath("../../Spawns/Spawn_Default")
 bell_path = NodePath("../../SchoolBell")
-sprite_scale = 1.01
+sprite_scale = 1.4
 
 [node name="Player" parent="WorldSort" instance=ExtResource("6")]
 position = Vector2(270, 650)
@@ -130,7 +130,7 @@ scale = Vector2(1.3333334, 1.3333334)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.5, 1.8)
+scale = Vector2(1.95, 2.34)
 texture = ExtResource("7")
 
 [node name="FrontLayer" type="Sprite2D" parent="."]
@@ -202,6 +202,7 @@ polygon = PackedVector2Array(785, 690, 905, 630, 920, 665, 857, 700, 856, 715, 8
 position = Vector2(830, 450)
 script = ExtResource("9")
 dialogue_id = "school_piece_3"
+metadata/prompt_at = Vector2(5, -60)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Rabbit_Piece3"]
 shape = SubResource("Shape_r55")
@@ -210,6 +211,7 @@ shape = SubResource("Shape_r55")
 position = Vector2(910, 740)
 script = ExtResource("9")
 dialogue_id = "school_courtyard_statue"
+metadata/prompt_at = Vector2(22, -130)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Statue_Look"]
 shape = SubResource("Shape_r45")
@@ -220,6 +222,7 @@ script = ExtResource("10")
 destination = "res://scenes/rooms/school_corridor.tscn"
 spawn_name = "Spawn_FromCourtyard"
 exit_name = "ทางเดินอาคารเรียน"
+metadata/prompt_at = Vector2(-30, -120)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToCorridor"]
 shape = SubResource("Shape_r58")

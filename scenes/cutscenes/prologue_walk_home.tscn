@@ -135,8 +135,8 @@ autoplay = "stand_side"
 
 [node name="Rabbit" type="AnimatedSprite2D" parent="Actors"]
 modulate = Color(1, 1, 1, 0)
-position = Vector2(1030, 379)
-scale = Vector2(2.2, 2.2)
+position = Vector2(1030, 393)
+scale = Vector2(1, 1)
 texture_filter = 1
 sprite_frames = ExtResource("3_boy")
 animation = &"rabbit_pl_stand"

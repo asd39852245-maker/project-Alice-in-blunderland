@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/cutscene_player.gd" id="1_runner"]
 [ext_resource type="PackedScene" path="res://scenes/player/alice_sprite.tscn" id="2_alice"]
-[ext_resource type="SpriteFrames" path="res://assets/cutscenes/prologue/alice_school_frames.tres" id="3_grace"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/cheshire/cheshire_frames.tres" id="3_cheshire"]
 [ext_resource type="Texture2D" path="res://assets/cutscenes/school_ending/bedroom.png" id="4_room"]
 
 [sub_resource type="StyleBoxFlat" id="Style_skip_bg"]
@@ -65,16 +65,18 @@ scale = Vector2(4, 4)
 [node name="Sprite" parent="Actors/Alice" instance=ExtResource("2_alice")]
 animation = &"stand_side"
 
-[node name="Grace" type="Node2D" parent="Actors"]
+[node name="Cheshire" type="Node2D" parent="Actors"]
 modulate = Color(1, 1, 1, 0)
-position = Vector2(640, 420)
+position = Vector2(650, 424)
 scale = Vector2(4, 4)
 
-[node name="Sprite" parent="Actors/Grace" instance=ExtResource("2_alice")]
-sprite_frames = ExtResource("3_grace")
-animation = &"stand_side"
-autoplay = "stand_side"
-flip_h = true
+[node name="Sprite" type="AnimatedSprite2D" parent="Actors/Cheshire"]
+texture_filter = 1
+position = Vector2(0, -28.6)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("3_cheshire")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="Police" type="Node2D" parent="Actors"]
 modulate = Color(1, 1, 1, 0)

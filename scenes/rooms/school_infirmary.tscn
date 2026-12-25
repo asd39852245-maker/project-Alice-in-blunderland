@@ -88,7 +88,7 @@ scale = Vector2(1.3333334, 1.3333334)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.5, 1.8)
+scale = Vector2(1.95, 2.34)
 texture = ExtResource("6")
 
 [node name="FrontLayer" type="Sprite2D" parent="."]
@@ -141,6 +141,7 @@ position = Vector2(1130, 630)
 position = Vector2(560, 680)
 script = ExtResource("8")
 dialogue_id = "school_infirmary_bed"
+metadata/prompt_at = Vector2(-90, -150)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Rest_Bed"]
 shape = SubResource("Shape_r55")
@@ -149,6 +150,7 @@ shape = SubResource("Shape_r55")
 position = Vector2(860, 560)
 script = ExtResource("9")
 dialogue_id = "school_infirmary_diary"
+metadata/prompt_at = Vector2(20, -135)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Lore_Diary"]
 shape = SubResource("Shape_r50")
@@ -157,6 +159,7 @@ shape = SubResource("Shape_r50")
 position = Vector2(225, 690)
 script = ExtResource("10")
 dialogue_id = "school_infirmary_shelf"
+metadata/prompt_at = Vector2(-20, -140)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Aid_Shelf"]
 shape = SubResource("Shape_r55")
@@ -167,6 +170,7 @@ script = ExtResource("11")
 destination = "res://scenes/rooms/school_corridor.tscn"
 spawn_name = "Spawn_FromInfirmary"
 exit_name = "ทางเดินอาคารเรียน"
+metadata/prompt_at = Vector2(-45, 110)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToCorridor"]
 shape = SubResource("Shape_r58")
@@ -179,6 +183,7 @@ spawn_name = "Spawn_FromInfirmary"
 exit_name = "ห้องปกครอง"
 required_flag = "school_auditorium_open"
 locked_dialogue_id = "school_need_pieces"
+metadata/prompt_at = Vector2(5, -125)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToAuditorium"]
 shape = SubResource("Shape_r58")

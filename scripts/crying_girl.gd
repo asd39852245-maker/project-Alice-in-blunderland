@@ -17,7 +17,7 @@ const CHESHIRE_DELAY := 2.0  # วินาทีหลังคุยครั�
 const CHESHIRE_NEAR := 120.0  # เชสเชียร์โผล่เมื่ออลิซอยู่ใกล้เด็กสาวไม่เกินนี้ (ระยะกด E ราว 84)
 const VOICE_DUCK_DB := -10.0  # เสียงร้องไห้เบาลงระหว่างบทพูด
 ## จุดที่อลิซเดินไปยืนก่อนคุย (ขวาหน้าเด็กสาว) ไม่ให้ตัวอลิซบังท่ายื่นมีด
-const TALK_SPOT := Vector2(62, 30)
+const TALK_SPOT := Vector2(78, 30)
 ## ถ้าอลิซอยู่ทางซ้าย ให้เดินอ้อมหน้าเด็กสาวผ่านจุดนี้ก่อน ไม่ตัดผ่านตัวเธอ
 const FRONT_SPOT := Vector2(0, 50)
 
@@ -170,7 +170,12 @@ func _on_effect(effect: String, block: Dictionary) -> void:
 				AudioManager.play_sfx("vanish", -8.0)
 				await _cheshire.appear()
 		"cheshire_ask":
-			await DialogueBox.ask(str(block.get("speaker", "")), str(block.get("question", "")), block.get("options", ["ใช่"]))
+			var who := str(block.get("speaker", ""))
+			var pick: int = await DialogueBox.ask(who, str(block.get("question", "")), block.get("options", ["ใช่"]))
+			var replies: Array = block.get("replies", [])  # คำตอบของเชสเชียร์ตามข้อที่เลือก
+			if pick >= 0 and pick < replies.size() and is_inside_tree():
+				DialogueBox.start(who, replies[pick], "")
+				await DialogueBox.finished
 		"cheshire_taunt":
 			if _cheshire:
 				_cheshire.taunt(float(block.get("seconds", 2.0)))

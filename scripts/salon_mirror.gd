@@ -13,7 +13,7 @@ extends Node2D
 @export var lift := Vector2.ZERO
 @export var comb_flag := "salon_clue_comb"
 
-const FOOT_OFFSET := Vector2(-1.1, -35.8)  # เท้าของภาพ 64x64 ที่ scale 2.5 (เท่ากับตัวอลิซ)
+const FOOT_OFFSET := Vector2(-1.54, -50.12)  # เท้าของภาพ 64x64 ที่ scale 3.5 (เท่ากับตัวอลิซ)
 const TURN_DELAY := 0.9
 
 @onready var grace: AnimatedSprite2D = $Grace

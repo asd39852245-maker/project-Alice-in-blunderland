@@ -58,7 +58,7 @@ lift = Vector2(20, -50)
 [node name="Grace" type="AnimatedSprite2D" parent="Mirrors"]
 texture_filter = 1
 material = SubResource("Mirror_material")
-scale = Vector2(2.5, 2.5)
+scale = Vector2(3.5, 3.5)
 sprite_frames = ExtResource("14")
 animation = &"stand_side"
 autoplay = "stand_side"
@@ -98,7 +98,7 @@ scale = Vector2(1.3333334, 1.3333334)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.5, 1.8)
+scale = Vector2(1.95, 2.34)
 texture = ExtResource("6")
 
 [node name="FrontLayer" type="Sprite2D" parent="."]
@@ -139,6 +139,7 @@ position = Vector2(410, 862)
 position = Vector2(440, 632)
 script = ExtResource("8")
 dialogue_id = "salon_back_mirror"
+metadata/prompt_at = Vector2(-30, -130)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Mirror_Look"]
 shape = SubResource("Shape_r56")
@@ -147,6 +148,7 @@ shape = SubResource("Shape_r56")
 position = Vector2(900, 580)
 script = ExtResource("8")
 dialogue_id = "salon_back_hair"
+metadata/prompt_at = Vector2(60, -105)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Hair_Look"]
 shape = SubResource("Shape_r60")
@@ -155,6 +157,7 @@ shape = SubResource("Shape_r60")
 position = Vector2(1080, 656)
 script = ExtResource("8")
 dialogue_id = "salon_back_bald"
+metadata/prompt_at = Vector2(15, -135)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Bald_Look"]
 shape = SubResource("Shape_r46")
@@ -163,6 +166,7 @@ shape = SubResource("Shape_r46")
 position = Vector2(1170, 752)
 script = ExtResource("8")
 dialogue_id = "salon_back_tools"
+metadata/prompt_at = Vector2(48, -165)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Tools_Look"]
 shape = SubResource("Shape_r50")
@@ -171,6 +175,7 @@ shape = SubResource("Shape_r50")
 position = Vector2(690, 790)
 script = ExtResource("15")
 dialogue_id = "salon_back_chair"
+metadata/prompt_at = Vector2(30, -150)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Chair_Look"]
 shape = SubResource("Shape_r50")
@@ -181,6 +186,7 @@ script = ExtResource("9")
 destination = "res://scenes/rooms/salon_front.tscn"
 spawn_name = "Spawn_FromBack"
 exit_name = "หน้าร้าน"
+metadata/prompt_at = Vector2(-40, 100)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToFront"]
 shape = SubResource("Shape_r54")

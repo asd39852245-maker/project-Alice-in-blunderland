@@ -20,6 +20,14 @@
 [ext_resource type="Texture2D" path="res://assets/cutscenes/prologue/streetlight.png" id="18_r"]
 [ext_resource type="SpriteFrames" path="res://assets/cutscenes/endings/girl_frames.tres" id="19_r"]
 [ext_resource type="Texture2D" path="res://assets/cutscenes/prologue/foreground_dusk.png" id="20_r"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/endings/smile_mommy.png" id="fix25_1"]
+[ext_resource type="Script" path="res://scripts/smile_follow.gd" id="fix25_2"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/endings/smile_teacher.png" id="fix25_3"]
+[ext_resource type="Script" path="res://scripts/smile_follow.gd" id="fix25_4"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/endings/smile_daddy.png" id="fix25_5"]
+[ext_resource type="Script" path="res://scripts/smile_follow.gd" id="fix25_6"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/endings/smile_barber.png" id="fix25_7"]
+[ext_resource type="Script" path="res://scripts/smile_follow.gd" id="fix25_8"]
 
 [sub_resource type="Gradient" id="Gradient_lamp"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -79,10 +87,11 @@ autoplay = "idle"
 
 [node name="Smile" type="Sprite2D" parent="World/Hub/Mommy"]
 texture_filter = 1
-position = Vector2(0, -60)
-scale = Vector2(0.62, 0.62)
-offset = Vector2(-2, -2)
-texture = ExtResource("4_r")
+position = Vector2(1.08, -49.68)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("fix25_1")
+script = ExtResource("fix25_2")
+bob = Array[int]([0, -1, -1, -1, 1, 1, 1])
 
 [node name="Teacher" type="Node2D" parent="World/Hub"]
 position = Vector2(846, 566)
@@ -98,10 +107,12 @@ flip_h = true
 
 [node name="Smile" type="Sprite2D" parent="World/Hub/Teacher"]
 texture_filter = 1
-position = Vector2(0, -62)
-scale = Vector2(0.62, 0.62)
-offset = Vector2(-2, -2)
-texture = ExtResource("4_r")
+position = Vector2(-1.11, -46.99)
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("fix25_3")
+flip_h = true
+script = ExtResource("fix25_4")
+bob = Array[int]([0, -1, -1, -1, 0, 1, 1, 1])
 
 [node name="Daddy" type="Node2D" parent="World/Hub"]
 position = Vector2(548, 664)
@@ -116,10 +127,11 @@ autoplay = "idle"
 
 [node name="Smile" type="Sprite2D" parent="World/Hub/Daddy"]
 texture_filter = 1
-position = Vector2(0, -66)
-scale = Vector2(0.62, 0.62)
-offset = Vector2(-2, -2)
-texture = ExtResource("4_r")
+position = Vector2(0, -54)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("fix25_5")
+script = ExtResource("fix25_6")
+bob = Array[int]([0, -1, -1, -1, 1, 1, 1])
 
 [node name="Barber" type="Node2D" parent="World/Hub"]
 position = Vector2(884, 672)
@@ -135,10 +147,12 @@ flip_h = true
 
 [node name="Smile" type="Sprite2D" parent="World/Hub/Barber"]
 texture_filter = 1
-position = Vector2(0, -64)
-scale = Vector2(0.62, 0.62)
-offset = Vector2(-2, -2)
-texture = ExtResource("4_r")
+position = Vector2(-0.26, -57.72)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("fix25_7")
+flip_h = true
+script = ExtResource("fix25_8")
+bob = Array[int]([0, 0, 1, 1, 1, 1, 0, 0])
 
 [node name="Alice" type="Node2D" parent="World/Hub"]
 position = Vector2(700, 742)
@@ -150,8 +164,8 @@ autoplay = "stand_side"
 
 [node name="Rabbit" type="AnimatedSprite2D" parent="World/Hub"]
 texture_filter = 1
-position = Vector2(812, 728)
-scale = Vector2(2.1, 2.1)
+position = Vector2(806, 712.2)
+scale = Vector2(1, 1)
 sprite_frames = ExtResource("9_r")
 animation = &"rabbit_pl_stand"
 autoplay = "rabbit_pl_stand"
@@ -181,12 +195,12 @@ centered = false
 texture = ExtResource("11_r")
 
 [node name="grace_sleep" type="Sprite2D" parent="World/Ward"]
-position = Vector2(83, 369)
+position = Vector2(110, 360)
 centered = false
 texture = ExtResource("12_r")
 
 [node name="grace_hand" type="Sprite2D" parent="World/Ward"]
-position = Vector2(263, 485)
+position = Vector2(240, 446)
 centered = false
 texture = ExtResource("13_r")
 

@@ -20,7 +20,10 @@ const PLAYER_BOX := Vector2(1206, 772)
 
 var night := 1
 var _busy := false  # CheshireVisits อ่านค่านี้ ระหว่างเหตุการณ์จะไม่โผล่
-var _stage := "look"
+var _stage := "look":
+	set(value):
+		_stage = value
+		Hud.refresh_goal.call_deferred()
 var _looked: Array[String] = []
 var _lamp_on := true
 var _box_moved := false
@@ -62,6 +65,30 @@ func _process(delta: float) -> void:
 		door_leaf.position.x = 1160.0 + (randf_range(-2.0, 2.0) if _shake_left > 0.0 else 0.0)
 	door_leaf.visible = _shake_left > 0.0
 
+## ข้อความเป้าหมายบนจอ (hud.gd): บอกว่าขั้นนี้ต้องทำอะไร ว่าง = ใช้เป้าหมายของภารกิจ
+func goal_hint() -> String:
+	match _stage:
+		"look":
+			return "เดินไปกด E ดูของในห้อง\n   ให้ครบ %d อย่าง (ดูแล้ว %d)" % [LOOKS_NEEDED, _looked.size()]
+		"intro":
+			return "ฟังเกรซก่อน"
+		"knock":
+			return "มีคนมาเคาะ ปล่อยทุกปุ่ม\n   ยืนนิ่งจนเสียงเงียบ"
+		"sleep":
+			return "เดินไปที่เตียง กด E เพื่อนอน"
+		"tasks":
+			var jobs: Array[String] = []
+			if _lamp_on:
+				jobs.append("ปิดโคมกระต่าย")
+			if not _box_moved:
+				jobs.append("ดันกล่องไปขวางประตู")
+			return "%s\n   ขยับได้เฉพาะตอนมีเสียงเท้า" % " และ".join(jobs)
+		"voices":
+			return "ฟังเสียงหลังประตู"
+		"choice":
+			return "ช่วยเกรซกันประตูไว้"
+	return ""
+
 # ---------------------------------------------------------------- จุดกด E
 
 func spot_prompt(spot: String) -> String:
@@ -85,7 +112,7 @@ func spot_dialogue(spot: String) -> String:
 				return "bedroom_grace_sleep_%d" % night
 			if _stage == "done" and str(GameState.get_value(CHOICE, "")) == "alone":
 				return "bedroom_grace_done_alone"
-			return "bedroom_grace_%s" % (_stage if _stage != "look" else "1")
+			return "bedroom_grace_%s" % ("1" if _stage in ["look", "intro"] else _stage)
 		"Bed_Look":
 			return "bedroom_bed_done" if _stage == "done" else "bedroom_bed"
 	return {"Rabbit_Look": "bedroom_rabbit", "Gift_Look": "bedroom_gift", "Mirror_Look": "bedroom_mirror",
@@ -118,6 +145,7 @@ func spot_looked(spot: String) -> void:
 	if _stage != "look" or spot in ["Grace_Talk", "Bed_Look"] or spot in _looked:
 		return
 	_looked.append(spot)
+	Hud.refresh_goal()
 	if _looked.size() == LOOKS_NEEDED:
 		_knock_event()
 
@@ -182,6 +210,7 @@ func _night_two() -> void:
 	_place_grace(GRACE_DOOR)
 	_set_lamp(false)
 	$Events/WindowFar.show()
+	_stage = "intro"  # ยังไม่ใช่ขั้นดูของในห้อง ป้ายเป้าหมายจะได้ไม่ขึ้นของคืนแรก
 	_lock_room(true)
 	await _open_night("คืนที่สอง")
 	if not is_inside_tree():
@@ -421,6 +450,7 @@ func _shake(seconds: float) -> void:
 
 func _set_lamp(on: bool) -> void:
 	_lamp_on = on
+	Hud.refresh_goal.call_deferred()
 	$Events/WallDark.visible = not on
 	$WorldSort/LampOff.visible = not on
 	var gloom := $Gloom
@@ -429,6 +459,7 @@ func _set_lamp(on: bool) -> void:
 
 func _set_box(at_door: bool) -> void:
 	_box_moved = at_door
+	Hud.refresh_goal.call_deferred()
 	$WorldSort/Gift.visible = not at_door
 	$WorldSort/GiftDoor.visible = at_door
 	$Events/GiftFloor.visible = at_door
