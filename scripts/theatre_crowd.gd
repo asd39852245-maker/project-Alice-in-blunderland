@@ -5,12 +5,16 @@ extends Node2D
 enum Mood { SMILE, LAUGH, FROWN }
 
 const SHEET := preload("res://assets/props/theatre/audience.png")
+const CLAP := preload("res://assets/props/theatre/audience_clap.png")  # ยืนปรบมือ หน้าละ 2 ช่อง: มือชิด มือแยก
 const HAT_MAN := preload("res://assets/props/theatre/hat_man.png")
 const CELL := Vector2(22, 28)
 const LOOKS := 8
 const PIXEL := 3.5  # ขนาดพิกเซลเดียวกับอลิซ
 ## ความมืดของแต่ละชั้น ล่างสุดได้แสงจากเวทีมากที่สุด
 const TIERS: Array[Color] = [Color(1, 1, 1), Color(0.8, 0.76, 0.88), Color(0.6, 0.55, 0.72)]
+const REACH := 7.0  # ลุกสูงสุดกี่พิกเซลก่อนเท้าลอยพ้นราว
+const RAIL_BOTTOM := 114.0  # ขอบล่างราวของแถวถัดขึ้นไป วัดจากเส้นพื้น
+const CURTAIN := Vector2(667, 758)  # ม่านกลางอยู่หน้าสุดเสมอ
 const HAT_X := 1110.0
 const HAT_DIM := Color(2.3, 2.15, 2.7)  # เห็นเลือน ๆ ตั้งแต่แรก
 const HAT_LIT := Color(3.4, 3.2, 3.9)  # ตอนที่คนอื่นลุกไปหมดแล้ว
@@ -18,13 +22,19 @@ const HAT_LIT := Color(3.4, 3.2, 3.9)  # ตอนที่คนอื่นล
 var mood := Mood.SMILE
 var bounce := 2.0  # พิกเซลของตัวละคร 0 = นั่งนิ่ง
 var tempo := 1.0
+var standing := 0.0  # พิกเซลที่ลุกขึ้นจากที่นั่ง
 
 var _seats: Array[Dictionary] = []
 var _clock := 0.0
 var _shown := -1
+var _over := Node2D.new()  # หัวแถวหน้าต้องบังราวของแถวหลัง ราวเป็นภาพเดียวจึงวาดหัวซ้ำทับ
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_over.name = "Heads"
+	_over.z_index = 2
+	_over.draw.connect(_draw_heads)
+	add_child(_over)
 	# ชั้นบนอยู่ไกลสุด วาดก่อน
 	for tier: int in [2, 1, 0]:
 		var lift := 22.0 + tier * 102.0 + 10.0
@@ -76,13 +86,17 @@ func set_mood(to: Mood, jump := 2.0, speed := 1.0) -> void:
 	mood = to
 	bounce = jump
 	tempo = speed
-	queue_redraw()
+	_redraw()
+
+## ทั้งโรงลุกขึ้นยืนปรบมือ
+func stand_up() -> void:
+	create_tween().tween_property(self, "standing", 5.0, 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 func empty() -> void:
 	for seat in _seats:
 		seat["gone"] = true
 	(get_node("HatMan") as CanvasItem).hide()
-	queue_redraw()
+	_redraw()
 
 ## ที่นั่งว่างลงทีละคน คนใส่หมวกลุกทีหลังสุด
 func leave(seconds: float) -> void:
@@ -92,7 +106,7 @@ func leave(seconds: float) -> void:
 		if _seats[i]["hat"]:
 			continue
 		_seats[i]["gone"] = true
-		queue_redraw()
+		_redraw()
 		await get_tree().create_timer(seconds / _seats.size()).timeout
 		if not is_inside_tree():
 			return
@@ -104,7 +118,35 @@ func _process(delta: float) -> void:
 	var step := int(_clock * 10.0)
 	if step != _shown:
 		_shown = step
-		queue_redraw()
+		_redraw()
+
+func _redraw() -> void:
+	queue_redraw()
+	_over.queue_redraw()
+
+func _lift(seat: Dictionary) -> float:
+	var up := roundf(maxf(0.0, sin((_clock * 1.6 + float(seat["beat"])) * TAU)) * minf(bounce, REACH - standing)) * PIXEL if bounce > 0.0 else 0.0
+	return up + roundf(standing) * PIXEL
+
+## เส้นพื้นของผนังที่ตำแหน่ง x
+func _floor_line(x: float) -> float:
+	return 736.0 - (x - 112.0) * 0.4416 if x < 712.0 else 484.0 + (x - 750.0) * 0.418
+
+func _draw_heads() -> void:
+	for seat in _seats:
+		if seat["hat"] or seat["gone"]:
+			continue
+		var tier := int(seat["tier"])
+		var corner: Vector2 = seat["at"] - Vector2(CELL.x / 2.0 * PIXEL, CELL.y * PIXEL + _lift(seat))
+		for i in int(CELL.x):
+			var x := corner.x + i * PIXEL
+			if x + PIXEL > CURTAIN.x and x < CURTAIN.y:
+				continue
+			var rows := ceilf((_floor_line(x) - RAIL_BOTTOM - tier * 102.0 - corner.y) / PIXEL)
+			if rows <= 0.0:
+				continue
+			rows = minf(rows, CELL.y)
+			_over.draw_texture_rect_region(_sheet(), Rect2(x, corner.y, PIXEL, rows * PIXEL), Rect2(_cell(seat) + Vector2(i, 0), Vector2(1, rows)), TIERS[tier])
 
 func _draw() -> void:
 	for seat in _seats:
@@ -114,6 +156,15 @@ func _draw() -> void:
 			continue  # เป็นโหนดแยก
 		if seat["gone"]:
 			continue
-		var up := roundf(maxf(0.0, sin((_clock * 1.6 + float(seat["beat"])) * TAU)) * bounce) * PIXEL if bounce > 0.0 else 0.0
-		var from := Rect2(Vector2(mood * CELL.x, int(seat["look"]) * CELL.y), CELL)
-		draw_texture_rect_region(SHEET, Rect2(at - Vector2(art.x / 2.0, art.y + up), art), from, TIERS[seat["tier"]])
+		var up := _lift(seat)
+		draw_texture_rect_region(_sheet(), Rect2(at - Vector2(art.x / 2.0, art.y + up), art), Rect2(_cell(seat), CELL), TIERS[seat["tier"]])
+
+func _sheet() -> Texture2D:
+	return CLAP if standing > 0.0 else SHEET
+
+## ช่องภาพของคนนี้ตอนนี้ ตอนยืนมือชิดแล้วแยกตามจังหวะของแต่ละคน
+func _cell(seat: Dictionary) -> Vector2:
+	var column := int(mood)
+	if standing > 0.0:
+		column = column * 2 + (0 if fmod(_clock * 2.6 + float(seat["beat"]), 1.0) < 0.45 else 1)
+	return Vector2(column * CELL.x, int(seat["look"]) * CELL.y)

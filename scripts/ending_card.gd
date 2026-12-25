@@ -43,7 +43,7 @@ func _ready() -> void:
 	if at >= 0:
 		_text("ฉากจบที่ %d  ·  %s" % [at + 1, found], 20, 16, GOLD)
 		_text(Endings.LIST[at]["title"], 42, 46, Color.WHITE)
-		_text(Endings.LIST[at]["line"], 110, 19, Color(0.9, 0.86, 0.95))
+		_text(str(Endings.LIST[at]["line"]).replace("\n", " "), 110, 19, Color(0.9, 0.86, 0.95))
 	else:
 		_text("ฉากจบ", 34, 42, Color.WHITE)
 		_text(found, 106, 18, GOLD)

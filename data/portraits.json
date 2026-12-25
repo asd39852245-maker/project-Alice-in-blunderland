@@ -9,6 +9,9 @@
   "fear": "res://player/manner/alice_fear.png",
   "cry": "res://player/manner/alice_cry.png",
   "smile2": "res://player/manner/alice_smile2.png",
+  "smile_forced": "res://player/manner/alice_smile_forced.png",
+  "laugh": "res://player/manner/alice_laugh.png",
+  "smile_empty": "res://player/manner/alice_smile_empty.png",
   "jumpscare": "res://player/manner/alice_jumpscare.png"
  },
  "alice_school": {

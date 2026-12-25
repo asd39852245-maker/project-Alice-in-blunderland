@@ -18,6 +18,9 @@ radius = 54.0
 [sub_resource type="CircleShape2D" id="Shape_r60"]
 radius = 60.0
 
+[sub_resource type="CircleShape2D" id="Shape_r30"]
+radius = 30.0
+
 [node name="Theatre" type="Node2D"]
 script = ExtResource("1")
 player_path = NodePath("WorldSort/Player")
@@ -59,6 +62,12 @@ texture_filter = 1
 position = Vector2(0, -47)
 scale = Vector2(3.5, 3.5)
 texture = ExtResource("11")
+
+[node name="Body" type="StaticBody2D" parent="WorldSort/Shadow"]
+
+[node name="Shape" type="CollisionShape2D" parent="WorldSort/Shadow/Body"]
+shape = SubResource("Shape_r30")
+disabled = true
 
 [node name="Player" parent="WorldSort" instance=ExtResource("5")]
 position = Vector2(712, 745)
@@ -129,8 +138,8 @@ layer = 4
 script = ExtResource("10")
 darkness = Color(0.6, 0.55, 0.68, 1)
 vignette_strength = 0.55
-light_positions = PackedVector2Array(712, 700, 712, 745, 330, 560, 1090, 560, 392, 890)
-light_colors = PackedColorArray(1, 0.88, 0.7, 1, 1, 0.9, 0.72, 1, 0.8, 0.4, 0.42, 1, 0.8, 0.4, 0.42, 1, 0.5, 0.58, 0.95, 1)
+light_positions = PackedVector2Array(712, 720, 330, 560, 1090, 560, 392, 890)
+light_colors = PackedColorArray(1.35, 1.2, 0.98, 1, 0.8, 0.4, 0.42, 1, 0.8, 0.4, 0.42, 1, 0.5, 0.58, 0.95, 1)
 light_energy = 0.55
 light_radius = 300.0
 dust_area = Rect2(380, 380, 660, 520)

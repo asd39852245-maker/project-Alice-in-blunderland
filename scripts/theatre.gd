@@ -18,8 +18,22 @@ const STEP_SECONDS := 3.2
 const KILL_HITS := 3
 const KILL_SECONDS := 13.0
 const LINGER_SECONDS := 24.0
+const KNIFE := preload("res://assets/props/theatre/knife.png")
+const KNIFE_DOWN := preload("res://assets/props/theatre/knife_down.png")
+## มือขวาของอลิซในแต่ละเฟรม (พิกเซลของสไปรต์ 64x64) มีดต้องอยู่ในมือตลอดที่เดิน
+const HAND_X := {
+	"stand_down": [25], "walk_down": [26, 26, 25, 25, 26, 26, 25, 25],
+	"stand_side": [31], "walk_side": [29, 30, 30, 31, 31, 31, 30, 29],
+	"stand_up": [41], "walk_up": [40, 39, 38, 39, 41, 41, 41, 41]}
+const HAND_Y := 37
 const GOLD := Color(1.0, 0.86, 0.45)
-const SWALLOW: Array[float] = [0.0, 0.34, 0.62, 1.0]
+const SWALLOW: Array[float] = [0.0, 0.11, 0.19, 0.32]  # รองเท้า เอว คาง (มิดหัวตอนหน้ากากร่วง)
+const STAB_GAP := 84.0  # อลิซยืนห่างเงาเท่านี้ตอนแทง ตัวไม่ซ้อนกัน
+## หน้ากากที่คนดูทิ้งไว้ เว้นตรงที่อลิซกับเงายืนคุยกัน
+const MASKS: Array[Vector2] = [Vector2(398, 740), Vector2(520, 706), Vector2(462, 790), Vector2(494, 818), Vector2(566, 768),
+	Vector2(536, 654), Vector2(592, 628), Vector2(676, 604), Vector2(778, 588), Vector2(872, 640), Vector2(906, 690), Vector2(944, 706),
+	Vector2(1062, 738), Vector2(898, 786), Vector2(988, 800), Vector2(842, 848), Vector2(610, 862), Vector2(752, 916)]
+const KEY_MASK := Vector2(712, 806)  # กุญแจอยู่ใต้ใบนี้
 
 @onready var player := $WorldSort/Player as CharacterBody2D
 @onready var crowd := $Crowd
@@ -35,6 +49,7 @@ var _left := false  # เดินออกจากเวทีแล้ว
 var _hits := 0
 var _since_hit := 0.0
 var _swallow := ShaderMaterial.new()
+var _thrust := 0.0  # มีดพุ่งไปข้างหน้ากี่พิกเซลตอนแทง
 var _order: Label
 var _dots: Label
 var _vague: Label
@@ -47,10 +62,13 @@ func _ready() -> void:
 	super._ready()
 	_swallow.shader = preload("res://shaders/swallow.gdshader")
 	_swallow.set_shader_parameter("level", 0.0)
+	_swallow.set_shader_parameter("hands", 0.0)
 	(player.get_node("Sprite") as CanvasItem).material = _swallow
 	_build_labels()
-	shadow.hide()
+	_show_shadow(false)
 	if done():
+		if GameState.has_flag("theatre_done"):
+			_drop_masks(false)
 		crowd.empty()
 		_busy = false
 		return
@@ -153,7 +171,7 @@ func _kill() -> bool:
 	shadow.position = Vector2(860 if player.global_position.x < 712.0 else 560, 742)
 	victim.position = shadow.position
 	shadow.modulate.a = 0.0
-	shadow.show()
+	_show_shadow(true)
 	AudioManager.play_sfx("horror_reveal", -10.0)
 	await _fade(shadow, 1.0, 1.0)
 	await _blocks("theatre_kill")
@@ -175,6 +193,7 @@ func _kill() -> bool:
 	_say_order("")
 	_lock(true)
 	if killed:
+		create_tween().tween_method(func(on: float) -> void: _swallow.set_shader_parameter("hands", on), 0.0, 1.0, 0.8)
 		await _react(true, "theatre_kill_done")
 		return true
 	await _react(false, "theatre_kill_no" if _hits == 0 else "theatre_kill_stop")
@@ -185,12 +204,21 @@ func _stab() -> void:
 	_lock(true)
 	_hits += 1
 	_since_hit = 0.0
-	var toward := signf(shadow.position.x - player.global_position.x)
-	var knife := player.get_node("Knife") as Sprite2D
+	var toward := await _step_beside()
+	if not is_inside_tree():
+		return
 	AudioManager.play_sfx("battle_attack", -4.0)
+	var stand := player.global_position.x
 	var tween := create_tween()
-	tween.tween_property(knife, "position:x", knife.position.x + toward * 26.0, 0.07)
-	tween.tween_property(knife, "position:x", knife.position.x, 0.2)
+	tween.tween_property(player, "global_position:x", stand + toward * 18.0, 0.08)
+	tween.parallel().tween_property(self, "_thrust", 4.0, 0.08)
+	tween.tween_interval(0.06)
+	tween.tween_property(self, "_thrust", 0.0, 0.2)
+	tween.parallel().tween_property(player, "global_position:x", stand, 0.2)
+	await _wait(0.08)
+	if not is_inside_tree():
+		return
+	_splatter(toward)
 	var hurt := create_tween()
 	for i in 6:
 		hurt.tween_property(shadow.get_node("Sprite"), "position:x", 7.0 * (1 if i % 2 == 0 else -1) * (1.0 - i / 6.0), 0.045)
@@ -211,10 +239,53 @@ func _stab() -> void:
 		await _wait(1.5)
 		if not is_inside_tree():
 			return
-		shadow.hide()
+		_show_shadow(false)
 	else:
 		_lock(false)
 	_busy = false
+
+## อลิซก้าวไปยืนข้างเงาก่อนแทง คืนทิศที่หันไปหาเงา (1 ขวา -1 ซ้าย)
+func _step_beside() -> float:
+	var gap := player.global_position.x - shadow.position.x
+	var side := signf(gap) if absf(gap) > 12.0 else signf(712.0 - shadow.position.x)
+	var spot := shadow.position + Vector2(STAB_GAP * side, 3.0)
+	var way := spot - player.global_position
+	if way.length() > 4.0:
+		player.set("facing", "side")
+		player.call("_update_animation", Vector2(way.x if absf(way.x) > 1.0 else -side, 0.0))
+		var walk := create_tween()
+		walk.tween_property(player, "global_position", spot, clampf(way.length() / 260.0, 0.08, 0.4))
+		await walk.finished
+	player.set("facing", "side")
+	player.call("_update_animation", Vector2.ZERO)
+	(player.get_node("Sprite") as AnimatedSprite2D).flip_h = side > 0.0
+	return -side
+
+## หยดสีดำกระเด็นออกจากเงา ไปทางเดียวกับที่แทง
+func _splatter(toward: float) -> void:
+	var drops := CPUParticles2D.new()
+	drops.position = shadow.position + Vector2(-18.0 * toward, -46.0)
+	drops.z_index = 1
+	drops.one_shot = true
+	drops.explosiveness = 0.95
+	drops.amount = 12 + 6 * _hits
+	drops.lifetime = 0.7
+	drops.direction = Vector2(toward, -1.0)
+	drops.spread = 65.0
+	drops.gravity = Vector2(0, 620)
+	drops.initial_velocity_min = 90.0
+	drops.initial_velocity_max = 250.0
+	drops.scale_amount_min = 5.0
+	drops.scale_amount_max = 10.5
+	drops.color = Color(0.13, 0.05, 0.2)
+	drops.finished.connect(drops.queue_free)
+	add_child(drops)
+	drops.emitting = true
+
+## เงามีตัวให้ชนเฉพาะตอนที่ยืนอยู่บนเวที
+func _show_shadow(on: bool) -> void:
+	shadow.visible = on
+	(shadow.get_node("Body/Shape") as CollisionShape2D).set_deferred("disabled", not on)
 
 ## สามคำสั่งสุดท้าย ปฏิเสธคำไหนก็จบตรงนั้น
 func _smile() -> bool:
@@ -288,12 +359,13 @@ func _closing() -> void:
 	_back_on_stage()
 	_camera_back()
 	crowd.empty()
+	_drop_masks(_gets_key())
 	await _wait(0.8)
 	if killed:
-		await _darken(0.14)
+		# สีดำที่ตัวจางไป แต่ที่มือไม่ออก
+		await _darken(0.0)
 		await _blocks("theatre_end_killed")
 	else:
-		_drop_masks()
 		_darken(0.0)
 		await _stand_beside()
 		await _blocks("theatre_end_quiet", _on_effect)
@@ -302,7 +374,7 @@ func _closing() -> void:
 	# จำผลก่อนแจกกุญแจ แล้วค่อยเปิดให้เซฟ
 	GameState.set_value("choice_theatre", "killed" if killed else "quiet")
 	GameState.set_flag("truth_north", not killed)
-	if not GameState.has_flag("north_arc_cleared") and not GameState.has_flag("north_key_given"):
+	if _gets_key():
 		await _blocks("theatre_key", _on_effect)
 		if not is_inside_tree():
 			return
@@ -312,6 +384,9 @@ func _closing() -> void:
 	remove_from_group("no_hud")
 	_lock(false)
 	_busy = false
+
+func _gets_key() -> bool:
+	return not GameState.has_flag("north_arc_cleared") and not GameState.has_flag("north_key_given")
 
 ## ตอนจอมืด อลิซกลับมายืนกลางเวที (อาจเดินลงบันไดไปแล้ว) เว้นที่ข้างตัวให้เงา
 func _back_on_stage() -> void:
@@ -326,23 +401,35 @@ func _stand_beside() -> void:
 	if not shadow.visible:
 		shadow.position = spot
 		shadow.modulate.a = 0.0
-		shadow.show()
+		_show_shadow(true)
 		await _fade(shadow, 1.0, 1.0)
 		return
 	var tween := create_tween()
 	tween.tween_property(shadow, "position", spot, clampf(shadow.position.distance_to(spot) / 130.0, 0.2, 2.4))
 	await tween.finished
 
-func _drop_masks() -> void:
-	for at: Vector2 in [Vector2(620, 700), Vector2(790, 660), Vector2(905, 775)]:
-		var mask := Sprite2D.new()
-		mask.texture = preload("res://assets/props/theatre/mask.png")
-		mask.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		mask.scale = Vector2(3.5, 2.4)
-		mask.position = at
-		mask.z_index = -3
-		mask.modulate = Color(0.75, 0.7, 0.85)
-		add_child(mask)
+## หน้ากากของคนดูตกอยู่เต็มพื้น with_key = มีกุญแจโผล่ออกมาจากใต้ใบหนึ่ง
+func _drop_masks(with_key: bool) -> void:
+	if with_key:
+		var key := _on_floor(preload("res://assets/props/theatre/floor_key.png"), KEY_MASK + Vector2(36, 10))
+		key.name = "FloorKey"
+	for i in MASKS.size() + 1:
+		var mask := _on_floor(preload("res://assets/props/theatre/floor_masks.png"), KEY_MASK if i == MASKS.size() else MASKS[i])
+		mask.hframes = 6
+		mask.frame = 0 if i == MASKS.size() else (i * 5 + i / 6) % 6
+		mask.flip_h = i % 3 == 1
+		mask.add_to_group("floor_masks")
+
+func _on_floor(art: Texture2D, at: Vector2) -> Sprite2D:
+	var thing := Sprite2D.new()
+	thing.texture = art
+	thing.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	thing.scale = Vector2.ONE * Crowd.PIXEL
+	thing.position = at
+	thing.z_index = -3
+	thing.modulate = Color(0.86, 0.82, 0.92)
+	add_child(thing)
+	return thing
 
 func _swallowed() -> void:
 	_lock(true)
@@ -363,7 +450,12 @@ func _swallowed() -> void:
 	var tween := create_tween()
 	tween.tween_property(mask, "modulate:a", 1.0, 0.2)
 	tween.parallel().tween_property(mask, "position:y", -9.0, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	await _wait(2.4)
+	_darken(1.0)
+	await _wait(1.6)
+	if not is_inside_tree():
+		return
+	crowd.stand_up()
+	await _wait(0.8)
 	await _blocks("theatre_applause")
 	if not is_inside_tree():
 		return
@@ -517,27 +609,51 @@ func _lock(on: bool) -> void:
 		(player.get_node("PromptLabel") as CanvasItem).hide()
 
 func _hold_knife(on: bool) -> void:
-	var old := player.get_node_or_null("Knife")
+	var sprite := player.get_node("Sprite")
+	var old := sprite.get_node_or_null("Knife")
 	if old:
-		player.remove_child(old)
+		sprite.remove_child(old)
 		old.queue_free()
 	if not on:
 		return
 	var knife := Sprite2D.new()
 	knife.name = "Knife"
-	knife.texture = preload("res://assets/props/theatre/knife.png")
 	knife.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	knife.scale = Vector2(3.111, 3.111)
-	knife.position = Vector2(30, -26)
-	player.add_child(knife)
+	knife.centered = false
+	_thrust = 0.0
+	sprite.add_child(knife)
+	_pose_knife()
+
+## มีดอยู่ในมือขวาทุกทิศทุกเฟรม หันหลังแล้วตัวกับผมบังมีดไว้ เห็นแค่ปลาย
+func _pose_knife() -> void:
+	var sprite := player.get_node("Sprite") as AnimatedSprite2D
+	var knife := sprite.get_node_or_null("Knife") as Sprite2D
+	if knife == null:
+		return
+	var anim := str(sprite.animation)
+	var side := anim.ends_with("side")
+	var steps: Array = HAND_X.get(anim, [31])
+	var hand: int = steps[sprite.frame % steps.size()]
+	var left := sprite.flip_h if side else anim.ends_with("down")
+	if side and left:
+		hand = 62 - hand
+	knife.texture = KNIFE if side else KNIFE_DOWN
+	knife.flip_h = left
+	knife.show_behind_parent = anim.ends_with("up")
+	# ตำแหน่งนิ้วในภาพมีด ช่องซ้ายบนของนิ้วต้องทับช่องซ้ายบนของมือ
+	var grip := Vector2(1, 1 if side else 2)
+	if left:
+		grip.x = knife.texture.get_width() - 2 - grip.x
+	var push := roundf(_thrust) * (-1.0 if left else 1.0) if side else 0.0
+	knife.position = Vector2(hand + push, HAND_Y) - grip - Vector2(32, 32)
 
 func _process(_delta: float) -> void:
-	# มีดอยู่ข้างที่อลิซหันไป
-	var knife := player.get_node_or_null("Knife") as Sprite2D
-	if knife and not _busy:
-		var left: bool = (player.get_node("Sprite") as AnimatedSprite2D).flip_h
-		knife.flip_h = left
-		knife.position = Vector2(-30 if left else 30, -26)
+	_pose_knife()
+	# อลิซยืนหลังเงา ป้ายปุ่มไปอยู่ใต้เท้าเงา ไม่ทับหน้าอลิซ
+	if act == 2:
+		var gap := player.global_position - shadow.position
+		var behind := absf(gap.x) < 70.0 and gap.y < -12.0
+		victim.set_meta("prompt_at", Vector2(0, 72) if behind else Vector2(0, -118))
 
 func _flash(color: Color, seconds := 0.25) -> void:
 	var layer := CanvasLayer.new()
@@ -605,10 +721,27 @@ func _on_effect(effect: String, _data: Dictionary) -> void:
 	match effect:
 		"key":
 			AudioManager.play_sfx("item_get")
+			var key := get_node_or_null("FloorKey")
+			if key:
+				key.queue_free()
+		"reveal_shadow":
+			# สีดำจางออก ข้างใต้คือเกรซตัวเล็ก ผมสั้นสีทอง
+			var grace := Sprite2D.new()
+			grace.name = "Grace"
+			grace.texture = preload("res://assets/props/theatre/stand_in_hair.png")
+			grace.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			var black := shadow.get_node("Sprite") as Sprite2D
+			grace.position = black.position
+			grace.scale = black.scale
+			grace.modulate = Color(0.9, 0.86, 0.92, 0.0)
+			shadow.add_child(grace)
+			AudioManager.play_sfx("music_box_chime", -4.0)
+			await _fade(grace, 1.0, 1.4)
+			await _fade(black, 0.0, 0.3)
 		"fade_shadow":
 			AudioManager.play_sfx("music_box_chime")
 			await _fade(shadow, 0.0, 1.8)
-			shadow.hide()
+			_show_shadow(false)
 
 func _blocks(entry_id: String, on_effect := Callable()) -> void:
 	if is_inside_tree():
