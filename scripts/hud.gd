@@ -214,6 +214,11 @@ func _in_gameplay() -> bool:
 	var scene := get_tree().current_scene
 	return scene != null and not scene.is_in_group("no_hud")
 
+## ฉากที่ต้องการความเงียบอยู่ในกลุ่ม hold_toasts ป้ายภารกิจจะรอขึ้นหลังจบ
+func _toasts_held() -> bool:
+	var scene := get_tree().current_scene
+	return scene != null and scene.is_in_group("hold_toasts")
+
 func _can_open_menus() -> bool:
 	return _in_gameplay() and SaveManager.can_save() and not get_tree().paused \
 		and not DialogueBox.active and not SavePanel.visible and not pause_menu.visible \
@@ -292,8 +297,9 @@ func _show_quest_toast(quest_id: String, kind: String) -> void:
 
 func _drain_toasts() -> void:
 	_draining_toasts = true
+	await get_tree().process_frame  # เผื่อฉากที่กำลังจะเริ่มขอพักป้ายไว้ก่อน
 	while not _toast_queue.is_empty():
-		while get_tree().paused:
+		while get_tree().paused or _toasts_held():
 			await get_tree().process_frame
 		if not _in_gameplay():
 			_toast_queue.clear()
@@ -304,6 +310,9 @@ func _drain_toasts() -> void:
 		var title := str(quest.get("title", event["quest_id"]))
 		_toast_label.text = "✦ ภารกิจสำเร็จ: %s" % title if kind == "completed" else "✦ อัปเดตภารกิจ: %s" % title
 		AudioManager.play_sfx("item_get" if kind == "completed" else "note_read")
+		# ป้ายก่อนจบพร้อมตัวจับเวลาพอดี ถ้าไม่หยุดมันก่อน มันจะซ่อนป้ายใบใหม่
+		if _toast_tween and _toast_tween.is_valid():
+			_toast_tween.kill()
 		_toast.show()
 		_toast.modulate.a = 0.0
 		_toast.position.y = 4

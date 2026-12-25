@@ -33,7 +33,9 @@
 		"heart_beep": "res://audio/sfx/heart_beep.wav",
 		"watch_tick": "res://audio/sfx/watch_tick.wav",
 		"crowd_boo": {"path": "res://audio/sfx/crowd_boo.wav", "volume_db": -2},
-		"crowd_clap": {"path": "res://audio/sfx/crowd_clap.wav", "volume_db": 0}
+		"crowd_clap": {"path": "res://audio/sfx/crowd_clap.wav", "volume_db": 0},
+		"box_stop": "res://audio/sfx/box_stop.wav",
+		"box_open": "res://audio/sfx/box_open.wav"
 	},
 	"music": {
 		"main_menu": {"path": "res://audio/music/main_menu.mp3", "volume_db": -4},
@@ -46,7 +48,8 @@
 		"school_courtyard": "res://audio/music/school_courtyard.ogg",
 		"school_infirmary": "res://audio/music/school_infirmary.ogg",
 		"school_auditorium": "res://audio/music/school_auditorium.ogg",
-		"applause": {"path": "res://audio/music/applause.wav", "volume_db": 0}
+		"applause": {"path": "res://audio/music/applause.wav", "volume_db": 0},
+		"parlor_quiet": {"path": "res://audio/music/parlor_quiet.wav", "volume_db": -8}
 	},
 	"blips": {
 		"alice": {"paths": ["res://audio/voice/blips/alice_1.ogg", "res://audio/voice/blips/alice_2.ogg", "res://audio/voice/blips/alice_3.ogg", "res://audio/voice/blips/alice_4.ogg"], "pitch": [0.94, 1.06]},
@@ -84,5 +87,8 @@
 		"res://scenes/rooms/bedroom.tscn": "school_infirmary",
 		"res://scenes/rooms/alley.tscn": "school_courtyard",
 		"res://scenes/minigame/tea_duel.tscn": "parlor"
+	},
+	"scenes_after": {
+		"res://scenes/rooms/memory_parlor.tscn": {"flag": "parlor_boss_done", "music": "parlor_quiet"}
 	}
 }

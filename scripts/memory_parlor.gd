@@ -71,7 +71,8 @@ func _ready() -> void:
 	_create_contact_shadows()
 	if not GameState.has_flag("parlor_boss_done"):
 		_start_box_glow()
-	if GameState.has_flag("parlor_boss_done"):
+	else:
+		_box().modulate = BOX_DEAD
 		_complete_south_arc()
 		$Interactables/MemoryAltar.remove_from_group("interactable")
 	_refresh_unlocks()
@@ -134,10 +135,63 @@ func _start_box_glow() -> void:
 	_box_glow.tween_property(box, "modulate", Color(1.12, 0.92, 1.24, 1.0), 0.9).set_trans(Tween.TRANS_SINE)
 	_box_glow.tween_property(box, "modulate", Color.WHITE, 0.9).set_trans(Tween.TRANS_SINE)
 
-func _stop_box_glow() -> void:
+func _box() -> Sprite2D:
+	return $WorldSort/CenterTableAnchor/PandoraBox as Sprite2D
+
+## กล่องแพนโดราพังหลังชนะ: เพลงยังเล่นอยู่แล้วสปริงขาด แสงวาบ กล่องสั่นแล้วดับ (ระหว่างนี้อลิซขยับไม่ได้)
+const BOX_DEAD := Color(0.66, 0.62, 0.74, 1.0)
+const BOX_LIT := Color(1.5, 1.12, 1.85, 1.0)
+const BOX_FLASH := Color(2.3, 1.9, 2.6, 1.0)
+# จังหวะในไฟล์ box_stop.wav (วินาที): สปริงขาด, ชิ้นส่วนหล่น
+const BOX_SNAP := 2.19
+const BOX_DROP := 3.74
+
+func _break_box(sfx: String) -> void:
 	if _box_glow and _box_glow.is_running():
 		_box_glow.kill()
-	$WorldSort/CenterTableAnchor/PandoraBox.modulate = Color.WHITE
+	_freeze_player(true)
+	# ให้ได้ยินแต่กล่อง: ปิดเพลงห้อง เมนู การเซฟ และพักป้ายภารกิจไว้ก่อน (เซฟตรงนี้แล้วบทเลือกหลังบอสจะหาย)
+	add_to_group("no_hud")
+	add_to_group("hold_toasts")
+	AudioManager.stop_music(0.3)
+	AudioManager.play_sfx(sfx)
+	var box := _box()
+	var rest := box.position
+	var t := create_tween()
+	# เพลงยังเล่น แสงยังเต้นเป็นปกติ
+	for i in 2:
+		t.tween_property(box, "modulate", BOX_LIT, BOX_SNAP * 0.25)
+		t.tween_property(box, "modulate", Color.WHITE, BOX_SNAP * 0.25)
+	# สปริงขาด: วาบแล้วสั่นแรง ก่อนจะอ่อนลงเรื่อย ๆ
+	t.tween_property(box, "modulate", BOX_FLASH, 0.05)
+	t.parallel().tween_property(box, "position", rest + Vector2(4.0, -3.0), 0.05)
+	var shakes := 14
+	var step := (BOX_DROP - BOX_SNAP - 0.05) / shakes
+	for i in shakes:
+		var left := 1.0 - (i + 1) / float(shakes)
+		var side := -1.0 if i % 2 == 0 else 1.0
+		var glow := BOX_DEAD.lerp(BOX_LIT, left) if i % 2 == 1 else BOX_DEAD
+		t.tween_property(box, "position", rest + Vector2(4.0 * left * side, 0.0), step)
+		t.parallel().tween_property(box, "modulate", glow, step)
+	# ชิ้นส่วนหล่น: กระตุกครั้งสุดท้าย แล้วนิ่งสนิท
+	t.tween_property(box, "position", rest + Vector2(0.0, 2.0), 0.04)
+	t.tween_property(box, "position", rest, 0.12)
+	t.tween_interval(1.0)
+	await t.finished
+	remove_from_group("no_hud")
+	remove_from_group("hold_toasts")
+	AudioManager.play_scene_music(scene_file_path, 1.6)
+	_freeze_player(false)
+
+func _freeze_player(on: bool) -> void:
+	var alice := get_node_or_null("WorldSort/Player")
+	if alice == null:
+		return
+	alice.velocity = Vector2.ZERO
+	alice.set_physics_process(not on)
+	alice.set_process_unhandled_input(not on)
+	if on:
+		alice.prompt_label.hide()
 
 func _make_radial_texture(center_color: Color, edge_color: Color) -> GradientTexture2D:
 	var gradient := Gradient.new()
@@ -373,7 +427,5 @@ func _add_glass_shards(parent: CanvasLayer) -> void:
 		shard_tween.parallel().tween_property(shard, "modulate:a", 0.0, 1.2)
 
 func _on_parlor_effect(effect: String, data: Dictionary) -> void:
-	if effect != "vanish":
-		return
-	AudioManager.play_sfx(str(data.get("sfx", "vanish")))
-	_stop_box_glow()
+	if effect == "box_stop":
+		await _break_box(str(data.get("sfx", "box_stop")))

@@ -19,9 +19,11 @@ var _hurt_return_animation := "idle"
 var _oneshot := false
 ## false = ทุกท่าวาดบนกรอบภาพเดียวกัน เท้าตรงกันอยู่แล้ว ไม่ต้องย่อ/เลื่อนให้ตรงท่ายืน
 var _align_frames := true
+## true = ภาพท่าโจมตีวาดบนผืนกว้างกว่าท่ายืน (เผื่อที่ให้เหวี่ยงแขน) ต้องปรับให้ตัวเท่าเดิม
+var _wide_attack := false
 ## ขนาดตัวในฉากต่อสู้จาก battle.json (battle_scale) 1 = เท่ากรอบปกติ ขยายจากพื้นขึ้นไป เท้าอยู่ที่เดิม
 var _battle_scale := 1.0
-## เอฟเฟกต์เสริมจาก battle.json (ภาพอยู่ใน battle_fx.gd): attack_fx "scream" = คลื่นเสียงหัวเราะ, "slash" = รอยฟาดหมึกแดง, "snip" = กรรไกรงับ
+## เอฟเฟกต์เสริมจาก battle.json (ภาพอยู่ใน battle_fx.gd): attack_fx "scream" = คลื่นเสียงหัวเราะ, "slash" = รอยฟาดหมึกแดง, "snip" = กรรไกรงับ, "slam" / "plates" / "photo" / "cane" / "grin" ดู battle_fx.gd
 ## hit_fx "red" = แฟลชแดงตอนโดนตี
 var _attack_fx := ""
 var _hit_fx := ""
@@ -71,6 +73,7 @@ func setup(data: Dictionary) -> void:
 		_frames = load(frames_path) as SpriteFrames
 		if _frames and _frames.has_animation(_anim) and _frames.get_frame_count(_anim) > 0:
 			sprite.texture = _frames.get_frame_texture(_anim, 0)
+			_wide_attack = _has_wide_attack()
 			_warm_figure_cache()
 			_apply_sprite_fit()
 			sprite.show()
@@ -144,10 +147,18 @@ var _figure_cache := {}
 ## เกมจะสะดุด และเวลาท่าโดนตีจะสั้นลงเพราะเฟรมถัดไปมี delta ยาว
 func _warm_figure_cache() -> void:
 	_figure_cache.clear()
-	if _low_hp_animation == "" or _frames == null or not _align_frames:
+	if _frames == null or not _needs_fit():
 		return
-	for animation in [_idle_animation, "hurt", _low_hp_animation]:
+	for animation in [_idle_animation, "hurt", _low_hp_animation, "attack", "attack_low"]:
 		_figure_metrics(animation)
+
+func _needs_fit() -> bool:
+	return _align_frames and (_low_hp_animation != "" or _wide_attack)
+
+func _has_wide_attack() -> bool:
+	if not _frames.has_animation("attack") or _frames.get_frame_count("attack") <= 0:
+		return false
+	return _frames.get_frame_texture("attack", 0).get_size() != _frames.get_frame_texture(_idle_animation, 0).get_size()
 
 func _figure_metrics(animation: String) -> Dictionary:
 	if _figure_cache.has(animation):
@@ -185,7 +196,7 @@ func _apply_sprite_fit() -> void:
 	sprite.pivot_offset = _floor_pivot()
 	sprite.scale = Vector2.ONE * _battle_scale
 	sprite.position = Vector2.ZERO
-	if not _align_frames or _low_hp_animation == "":
+	if not _needs_fit():
 		return
 	if _frames == null or not _frames.has_animation(_idle_animation):
 		return

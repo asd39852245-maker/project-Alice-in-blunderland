@@ -336,6 +336,7 @@ func _weapon_bonus() -> int:
 func _do_guard() -> void:
 	_guarding = true
 	AudioManager.play_sfx("ui_confirm")
+	_play_impact("guard")
 	_gain_mp(GUARD_MP)
 	await _say("%s ตั้งรับ" % name_label.text, 0.7)
 
@@ -373,7 +374,7 @@ func _do_attack(target) -> void:
 	AudioManager.play_sfx("battle_attack")
 	var verb := "โจมตี" if weapon.is_empty() else str(weapon.get("verb", "โจมตี"))
 	var timed := await _timed_say("%s %s %s!" % [name_label.text, verb, target.display_name], target)
-	await _hit(target, dmg, timed)
+	await _hit(target, dmg, timed, str(weapon.get("fx", "a_hit")))
 	_gain_mp(int(_db["player"].get("mp_on_attack", 0)))
 
 func _do_skill(skill: Dictionary, target) -> void:
@@ -381,15 +382,17 @@ func _do_skill(skill: Dictionary, target) -> void:
 	_refresh_status()
 	AudioManager.play_sfx("battle_skill")
 	var timed := await _timed_say("%s ใช้ %s!" % [name_label.text, skill["name"]], target)
-	await _hit(target, _roll(int(skill.get("power", 10)) + _weapon_bonus()), timed)
+	await _hit(target, _roll(int(skill.get("power", 10)) + _weapon_bonus()), timed, str(skill.get("fx", "a_hit")))
 
 func _do_self_skill(skill: Dictionary) -> void:
 	_mp -= int(skill["cost"])
 	_refresh_status()
 	AudioManager.play_sfx("battle_skill")
+	_play_impact(str(skill.get("fx", "")))
 	await _restore(int(skill.get("heal", 10)), 0, "ใช้ %s" % skill["name"])
 
-func _hit(target, dmg: int, timed := false) -> void:
+func _hit(target, dmg: int, timed := false, fx := "a_hit") -> void:
+	await _strike(target, fx)
 	if _encounter.has("speak"):
 		await _immune(target)
 		return
@@ -403,6 +406,7 @@ func _hit(target, dmg: int, timed := false) -> void:
 	_shake(10.0 if timed else 6.0)
 	target.take_damage(dmg)
 	if timed:
+		_play_fx("a_crit", _middle_of(target))
 		_float_text("เข้าเป้า!", target.global_position + Vector2(60, 50), GOLD)
 	if countered:
 		_float_text("สวนกลับ!", target.global_position + Vector2(60, 14), Color(1, 0.55, 0.3, 1))
@@ -519,8 +523,9 @@ func _enemy_turn() -> void:
 		_hp = maxi(0, _hp - dmg)
 		_refresh_status()
 		_flash_face(FACE_HURT)
-		_play_impact(e.impact_fx())
-		_float_text(str(dmg), status_panel.global_position + Vector2(160, 0), Color(1, 0.4, 0.4, 1))
+		_play_impact("parry" if timed else e.impact_fx())
+		# ห่างจาก "แรงใจ +n" ที่ขึ้นพร้อมกันตอนกันทัน ไม่ให้อ่านติดกันเป็นเลขเดียว
+		_float_text(str(dmg), status_panel.global_position + Vector2(250, 0), Color(1, 0.4, 0.4, 1))
 		if timed:
 			_float_text("กันได้!", status_panel.global_position + Vector2(20, -34), GOLD)
 			_gain_mp(TIMED_DEFEND_MP)
@@ -830,13 +835,26 @@ func _show_banner() -> void:
 
 ## รอยโจมตีทับรูปหน้าอลิซในช่องสถานะ
 func _play_impact(kind: String) -> void:
+	_play_fx(kind, portrait.get_global_rect().get_center())
+
+func _play_fx(kind: String, center: Vector2) -> void:
 	if kind == "":
 		return
 	var fx := BATTLE_FX.new()
 	fx.name = "ImpactFx"
 	root.add_child(fx)
-	fx.global_position = portrait.get_global_rect().get_center()
+	fx.global_position = center
 	fx.play(kind)
+
+func _middle_of(target) -> Vector2:
+	return target.visual.get_global_rect().get_center()
+
+## ท่าของอลิซลงบนตัวศัตรู รอให้คมมาถึงก่อนแล้วศัตรูจึงสะดุ้ง
+const STRIKE_LEAD := 0.12
+
+func _strike(target, kind: String) -> void:
+	_play_fx(kind, _middle_of(target))
+	await _wait(STRIKE_LEAD)
 
 func _float_text(text: String, pos: Vector2, color: Color) -> void:
 	var l := Label.new()

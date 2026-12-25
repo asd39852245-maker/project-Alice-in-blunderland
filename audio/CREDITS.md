@@ -20,6 +20,7 @@ Credit is not required. It is given here as thanks.
 - School bell (school_bell_ring, school_bell_end): own tune, generated with code for this project by Alice
 - Crying girl (girl_cry_loop): "Muffled Female Cry.wav" by HorrorAudio, CC0, https://freesound.org/people/HorrorAudio/sounds/359154/ (filtered and levelled by Alice)
 - Music, school rooms (school_halls, school_courtyard, school_infirmary, school_auditorium): own compositions, generated with code for this project by Alice
+- Pandora box breaking down and opening (box_stop, box_open) and the quiet parlor afterwards (parlor_quiet): own tune and sounds, generated with code for this project by Alice
 - Whisper voice blips: MirceaKitsune — "Dialog vocal samples" (whisper_1-4)
 
 ## Images

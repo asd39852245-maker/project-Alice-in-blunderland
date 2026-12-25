@@ -1,6 +1,15 @@
-[gd_resource type="SpriteFrames" load_steps=2 format=3]
+[gd_resource type="SpriteFrames" load_steps=11 format=3]
 
 [ext_resource type="Texture2D" path="res://enemy/school_shadow/shadow.png" id="1"]
+[ext_resource type="Texture2D" path="res://enemy/school_shadow/shadow_attack_1.png" id="2"]
+[ext_resource type="Texture2D" path="res://enemy/school_shadow/shadow_attack_2.png" id="3"]
+[ext_resource type="Texture2D" path="res://enemy/school_shadow/shadow_attack_3.png" id="4"]
+[ext_resource type="Texture2D" path="res://enemy/school_shadow/shadow_attack_4.png" id="5"]
+[ext_resource type="Texture2D" path="res://enemy/school_shadow/shadow_attack_5.png" id="6"]
+[ext_resource type="Texture2D" path="res://enemy/school_shadow/shadow_attack_6.png" id="7"]
+[ext_resource type="Texture2D" path="res://enemy/school_shadow/shadow_attack_7.png" id="8"]
+[ext_resource type="Texture2D" path="res://enemy/school_shadow/shadow_attack_8.png" id="9"]
+[ext_resource type="Texture2D" path="res://enemy/school_shadow/shadow_attack_9.png" id="10"]
 
 [resource]
 animations = [{
@@ -8,4 +17,9 @@ animations = [{
 "loop": true,
 "name": &"idle",
 "speed": 1.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("2")}, {"duration": 1.0, "texture": ExtResource("3")}, {"duration": 1.0, "texture": ExtResource("4")}, {"duration": 1.0, "texture": ExtResource("5")}, {"duration": 1.0, "texture": ExtResource("6")}, {"duration": 1.0, "texture": ExtResource("7")}, {"duration": 1.0, "texture": ExtResource("8")}, {"duration": 1.0, "texture": ExtResource("9")}, {"duration": 1.0, "texture": ExtResource("10")}],
+"loop": false,
+"name": &"attack",
+"speed": 12.0
 }]

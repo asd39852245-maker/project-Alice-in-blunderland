@@ -52,12 +52,14 @@
   "knife": {
    "name": "มีดพับ",
    "attack": 7,
-   "verb": "แทงมีดพับใส่"
+   "verb": "แทงมีดพับใส่",
+   "fx": "a_knife"
   },
   "mop": {
    "name": "ไม้ถูพื้น",
    "attack": 7,
-   "verb": "ฟาดไม้ถูพื้นใส่"
+   "verb": "ฟาดไม้ถูพื้นใส่",
+   "fx": "a_mop"
   }
  },
  "skills": [
@@ -65,13 +67,15 @@
    "name": "ฟันหนัก",
    "cost": 4.0,
    "power": 18.0,
-   "target": "enemy"
+   "target": "enemy",
+   "fx": "a_heavy"
   },
   {
    "name": "ฟื้นฟู",
    "cost": 5.0,
    "heal": 20.0,
-   "target": "self"
+   "target": "self",
+   "fx": "heal"
   }
  ],
  "enemies": {
@@ -82,7 +86,8 @@
    "color": "#6b8fb5",
    "sprite": "",
    "frames": "res://enemy/daddy/daddy_frames.tres",
-   "animation": "idle"
+   "animation": "idle",
+   "attack_fx": "slam"
   },
   "mother": {
    "name": "แม่",
@@ -91,7 +96,8 @@
    "color": "#b56b8f",
    "sprite": "",
    "frames": "res://enemy/mommy/mommy_frames.tres",
-   "animation": "idle"
+   "animation": "idle",
+   "attack_fx": "plates"
   },
   "memory_phantom": {
    "name": "คนในรูปถ่าย",
@@ -102,7 +108,8 @@
    "frames": "res://enemy/memory_phantom/phantom_frames.tres",
    "animation": "idle",
    "low_hp_animation": "idle_low",
-   "low_hp_ratio": 0.5
+   "low_hp_ratio": 0.5,
+   "attack_fx": "photo"
   },
   "memory_phantom_cracked": {
    "name": "คนไม่มีหน้า",
@@ -114,7 +121,8 @@
    "animation": "idle",
    "modulate": "#d6c9e6",
    "low_hp_animation": "idle_low",
-   "low_hp_ratio": 0.45
+   "low_hp_ratio": 0.45,
+   "attack_fx": "photo"
   },
   "school_shadow": {
    "name": "เวรตรวจ",
@@ -123,7 +131,8 @@
    "color": "#3c324a",
    "sprite": "res://enemy/school_shadow/shadow.png",
    "frames": "res://enemy/school_shadow/shadow_frames.tres",
-   "animation": "idle"
+   "animation": "idle",
+   "attack_fx": "cane"
   },
   "school_enforcer": {
    "name": "ครูฝ่ายปกครอง",
@@ -162,7 +171,7 @@
    "low_hp_ratio": 0.5,
    "align_frames": false,
    "battle_scale": 1.32,
-   "attack_fx": "scream"
+   "attack_fx": "grin"
   },
   "salon_barber": {
    "name": "ช่างตัดผม",

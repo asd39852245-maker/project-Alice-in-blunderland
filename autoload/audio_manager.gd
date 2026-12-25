@@ -56,6 +56,10 @@ func _current_scene_path() -> String:
 
 func play_scene_music(scene_path: String, fade_seconds: float = 0.8) -> void:
 	var music_id := str(_data.get("scenes", {}).get(scene_path, ""))
+	# ห้องที่เสียงเปลี่ยนไปหลังเหตุการณ์สำคัญ (audio.json "scenes_after")
+	var after: Dictionary = _data.get("scenes_after", {}).get(scene_path, {})
+	if not after.is_empty() and GameState.has_flag(str(after.get("flag", ""))):
+		music_id = str(after.get("music", ""))
 	if music_id == "":
 		stop_music(fade_seconds)
 	else:
