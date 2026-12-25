@@ -165,7 +165,8 @@ autoplay = "stand_side"
 [node name="Rabbit" type="AnimatedSprite2D" parent="World/Hub"]
 texture_filter = 1
 position = Vector2(806, 712.2)
-scale = Vector2(1, 1)
+scale = Vector2(0.91, 0.91)
+offset = Vector2(0, -5)
 sprite_frames = ExtResource("9_r")
 animation = &"rabbit_pl_stand"
 autoplay = "rabbit_pl_stand"

@@ -226,11 +226,11 @@ texture = ExtResource("6")
 modulate = Color(0.82, 0.78, 0.84, 1)
 texture_filter = 1
 position = Vector2(0, 0)
-scale = Vector2(1.56, 1.56)
+scale = Vector2(1.42, 1.42)
 sprite_frames = ExtResource("7")
 animation = &"rabbit_pl_stand"
 autoplay = "rabbit_pl_stand"
-offset = Vector2(0, -31)
+offset = Vector2(0, -39)
 
 [node name="Body" type="StaticBody2D" parent="WorldSort/TheBoy"]
 collision_mask = 0

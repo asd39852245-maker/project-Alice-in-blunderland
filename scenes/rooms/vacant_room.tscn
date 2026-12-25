@@ -134,22 +134,23 @@ shape = SubResource("Shape_exit_kitchen")
 [node name="TheBoy" type="Area2D" parent="." unique_id=1164868447 groups=["interactable"]]
 position = Vector2(858, 800)
 script = ExtResource("10_boy")
+walk_speed = 100.0
 exit_path = PackedVector2Array(1006, 796, 1020, 852)
-metadata/prompt_at = Vector2(0, -122)
+metadata/prompt_at = Vector2(0, -132)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="TheBoy" unique_id=1067556466]
 modulate = Color(0.82, 0.78, 0.84, 1)
 texture_filter = 1
 position = Vector2(0, 0)
-scale = Vector2(1.56, 1.56)
+scale = Vector2(1.42, 1.42)
 sprite_frames = ExtResource("11_boyframes")
 animation = &"rabbit_pl_stand"
-offset = Vector2(0, -31)
+offset = Vector2(0, -39)
 
 [node name="FootShadow" type="Sprite2D" parent="TheBoy/Sprite" unique_id=1398240577]
 show_behind_parent = true
 texture_filter = 1
-scale = Vector2(0.95, 1.5)
+scale = Vector2(1.04, 1.65)
 texture = ExtResource("16_shadow")
 
 [node name="TalkArea" type="CollisionShape2D" parent="TheBoy" unique_id=2107978517]

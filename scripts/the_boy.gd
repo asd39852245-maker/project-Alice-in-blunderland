@@ -6,7 +6,8 @@ extends Area2D
 ## - คุยจบ: เดินไปตามจุด Exit Path (พิกัดในห้อง) จนถึงประตู แล้วหายไป
 ##   จากนั้นเล่นบทพูดช่วง "after_exit" (ถ้ามี) แล้วค่อยตั้ง flag (เซฟกลางทางแล้วโหลด จะได้คุยใหม่ตั้งแต่ต้น)
 ## - ระหว่างคุยจนจบช่วง after_exit ประตูในห้องจะกดไม่ได้ อลิซจึงออกไปก่อนบทพูดจบไม่ได้
-## โหนดลูกที่ต้องมี: Sprite (AnimatedSprite2D ท่า rabbit_pl_stand / walk_down / walk_right), Body (StaticBody2D กันเดินทะลุ)
+## - ช่วงที่มี "pose" (เช่น "look_watch") จะเล่นท่านั้นพร้อมบทพูด แล้วรอให้เล่นจบก่อนไปต่อ
+## โหนดลูกที่ต้องมี: Sprite (AnimatedSprite2D ท่า rabbit_pl_stand / walk_down / walk_left / walk_right), Body (StaticBody2D กันเดินทะลุ)
 
 @export var dialogue_id := "the_boy_meet"
 @export var required_flag := "read_note"
@@ -58,8 +59,16 @@ func interact(_by: Node) -> void:
 
 func _play_blocks(blocks: Array) -> void:
 	for block in blocks:
+		var pose := str(block.get("pose", ""))
+		if pose != "" and sprite.sprite_frames.has_animation(pose):
+			sprite.play(pose)
+		else:
+			pose = ""
 		DialogueBox.start(str(block.get("speaker", "")), block.get("lines", []), str(block.get("portrait", "")))
 		await DialogueBox.finished
+		# กดข้ามบทเร็วก็ยังเห็นท่าจนจบ (ท่าที่วนซ้ำไม่ต้องรอ)
+		if pose != "" and sprite.is_playing() and not sprite.sprite_frames.get_animation_loop(pose):
+			await sprite.animation_finished
 
 func _walk_out() -> void:
 	for shape in body.get_children():
@@ -68,11 +77,10 @@ func _walk_out() -> void:
 	for target in exit_path:
 		var diff := target - global_position
 		if absf(diff.x) >= absf(diff.y):
-			sprite.play("walk_right")
-			sprite.flip_h = diff.x < 0.0
+			# ผ้าพันตาอยู่ข้างเดียว หันซ้ายจึงใช้ภาพของตัวเอง ไม่กลับด้านภาพ
+			sprite.play("walk_left" if diff.x < 0.0 else "walk_right")
 		else:
 			sprite.play("walk_down")
-			sprite.flip_h = false
 		var tween := create_tween()
 		tween.tween_property(self, "global_position", target, diff.length() / walk_speed)
 		await tween.finished

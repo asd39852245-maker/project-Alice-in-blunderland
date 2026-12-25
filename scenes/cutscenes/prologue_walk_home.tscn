@@ -134,14 +134,21 @@ animation = &"stand_side"
 autoplay = "stand_side"
 
 [node name="Rabbit" type="AnimatedSprite2D" parent="Actors"]
+z_index = 2
 modulate = Color(1, 1, 1, 0)
-position = Vector2(1030, 393)
-scale = Vector2(1, 1)
+position = Vector2(975, 378)
+scale = Vector2(0.91, 0.91)
+offset = Vector2(0, -5)
 texture_filter = 1
 sprite_frames = ExtResource("3_boy")
 animation = &"rabbit_pl_stand"
 autoplay = "rabbit_pl_stand"
-flip_h = true
+
+[node name="Shadow" type="Polygon2D" parent="Actors/Rabbit"]
+show_behind_parent = true
+position = Vector2(0, 34)
+color = Color(0.05, 0.03, 0.1, 0.5)
+polygon = PackedVector2Array(-16, -1, -12, -1, -12, -2, 12, -2, 12, -1, 16, -1, 16, 1, 12, 1, 12, 2, -12, 2, -12, 1, -16, 1)
 
 [node name="Lunge" type="Sprite2D" parent="Actors"]
 z_index = 20

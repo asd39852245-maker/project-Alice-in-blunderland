@@ -134,7 +134,7 @@ animations = [{
 "frames": [{"duration": 1.0, "texture": ExtResource("5_rab0")}, {"duration": 1.0, "texture": ExtResource("5_rab1")}, {"duration": 1.0, "texture": ExtResource("5_rab2")}, {"duration": 1.0, "texture": ExtResource("5_rab3")}, {"duration": 1.0, "texture": ExtResource("5_rab4")}, {"duration": 1.0, "texture": ExtResource("5_rab5")}],
 "loop": true,
 "name": &"walk",
-"speed": 8.0
+"speed": 12.0
 }]
 
 [node name="MainMenu" type="Control"]
@@ -250,10 +250,10 @@ stretch_mode = 5
 visible = false
 texture_filter = 1
 position = Vector2(-80, 494)
-scale = Vector2(2.5, 2.5)
+scale = Vector2(2.28, 2.28)
 sprite_frames = SubResource("Rabbit_frames")
 animation = &"walk"
-offset = Vector2(0, -32)
+offset = Vector2(0, -40)
 
 [node name="Highlight" type="Control" parent="."]
 modulate = Color(1, 1, 1, 0)

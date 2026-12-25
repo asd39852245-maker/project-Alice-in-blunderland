@@ -43,8 +43,9 @@
 
   {"id": "beat6", "type": "walk", "node": "Actors/Alice", "to_x": 870, "seconds": 4.5, "anim": "walk_side", "footstep": 0.6},
   {"type": "wait", "seconds": 1.5},
-  {"type": "anim", "node": "Actors/Rabbit", "name": "walk_right"},
-  {"type": "tween", "seconds": 1.2, "tracks": [{"node": "Actors/Rabbit", "property": "position", "to": [920, 393]}]},
+  {"type": "anim", "node": "Actors/Rabbit", "name": "walk_left"},
+  {"type": "tween", "seconds": 0.7, "tracks": [{"node": "Actors/Rabbit", "property": "position", "to": [920, 378]}]},
+  {"type": "anim", "node": "Actors/Rabbit", "name": "rabbit_pl_stand"},
   {"type": "sfx", "name": "note_read"},
   {"type": "dialogue", "entry": "prologue_beat6"},
   {"type": "wait", "seconds": 0.5},
