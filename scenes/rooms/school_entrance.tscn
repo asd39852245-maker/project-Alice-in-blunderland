@@ -270,6 +270,7 @@ position = Vector2(930, 730)
 script = ExtResource("r_spot")
 dialogue_id = "room_umbrella"
 metadata/prompt_at = Vector2(0, -52)
+metadata/prompt_under = 92.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Look_Umbrella"]
 shape = SubResource("Shape_look")
@@ -279,6 +280,7 @@ position = Vector2(715, 825)
 script = ExtResource("r_spot")
 dialogue_id = "room_shoe"
 metadata/prompt_at = Vector2(-15, 4)
+metadata/prompt_under = 34.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Look_Shoe"]
 shape = SubResource("Shape_look")

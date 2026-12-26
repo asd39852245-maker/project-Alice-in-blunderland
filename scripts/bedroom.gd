@@ -14,7 +14,7 @@ const LOOKS_NEEDED := 2
 const MISTAKES_MAX := 3
 const PUSH_SECONDS := 3.6
 const GRACE_DOOR := Vector2(1150, 704)
-const GRACE_BOX := Vector2(1086, 738)
+const GRACE_BOX := Vector2(1068, 740)
 const GRACE_DONE := Vector2(720, 700)
 const PLAYER_BOX := Vector2(1206, 772)
 

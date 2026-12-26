@@ -5,7 +5,7 @@ extends CharacterBody2D
 ## - หยุดเดิน: เปลี่ยนเป็นท่ายืนค้างทิศล่าสุด
 ## - ยืนใกล้ของที่โต้ตอบได้ จะมีป้ายปุ่ม E ลอยอยู่ที่ของชิ้นนั้น กด E เพื่อโต้ตอบ
 ##   จุดที่ป้ายชี้: เมธอด get_prompt_anchor() ของของชิ้นนั้น หรือ metadata "prompt_at" (ระยะจากจุดกลางของ Area2D)
-##   metadata "prompt_under": ป้ายอยู่ใต้จุดนั้นและลูกศรชี้ขึ้น (ระยะลงมาจากจุด) ใช้กับขั้นบันไดทางออกด้านหน้าห้อง
+##   metadata "prompt_under": ป้ายอยู่ใต้จุดนั้นและลูกศรชี้ขึ้น (ระยะลงมาจากจุด) ใช้กับขั้นบันไดทางออกด้านหน้าห้องและของเตี้ยบนพื้น
 ##   ที่จุดนั้นมีประกายทองเล็กๆ (_glint) ให้เห็นว่ากดกับของชิ้นไหน แม้ป้ายจะต้องหลบไปที่อื่น
 ## - ระหว่างอ่านกล่องข้อความ ตัวละครจะหยุดเดิน
 ## ฮิตบล็อก กล้อง และสไปรต์ อยู่ในโหนดของฉาก แก้ในหน้า 2D ได้เลย
@@ -44,6 +44,16 @@ func _ready() -> void:
 	_style_prompt()
 	prompt_label.hide()
 	_make_glint()
+	_ink_hands()
+
+## ฆ่าเงาในโรงละครแล้ว สีดำติดมือไปทุกห้อง (โรงละครใส่ของตัวเองทับอีกที)
+func _ink_hands() -> void:
+	if GameState.get_value("choice_theatre", "") != "killed":
+		return
+	var ink := ShaderMaterial.new()
+	ink.shader = preload("res://shaders/swallow.gdshader")
+	ink.set_shader_parameter("hands", 1.0)
+	($Sprite as CanvasItem).material = ink
 
 ## ป้ายอยู่ในพิกัดห้อง (top_level) ไม่ติดหัวอลิซ และไม่มืดตามห้อง
 func _style_prompt() -> void:
@@ -205,6 +215,8 @@ func _keep_prompt_on_screen() -> void:
 	var away := (PROMPT_TIP + PROMPT_GAP + 2.0 * sin(_prompt_clock * 3.6)) * unit.y
 	var anchor := _prompt_anchor()
 	var under := float(_target.get_meta("prompt_under", 0.0)) if is_instance_valid(_target) else 0.0
+	if under > 0.0: # ของเตี้ยบนพื้น: ป้ายอยู่ใต้เท้าเสมอ ไม่ทับตัวอลิซ
+		under = maxf(under, global_position.y - anchor.y + 16.0)
 	_glint.position = anchor
 	_glint.scale = unit
 	if _prompt_below != (under > 0.0):

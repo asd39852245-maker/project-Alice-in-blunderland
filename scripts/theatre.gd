@@ -21,11 +21,13 @@ const LINGER_SECONDS := 24.0
 const KNIFE := preload("res://assets/props/theatre/knife.png")
 const KNIFE_DOWN := preload("res://assets/props/theatre/knife_down.png")
 ## มือขวาของอลิซในแต่ละเฟรม (พิกเซลของสไปรต์ 64x64) มีดต้องอยู่ในมือตลอดที่เดิน
-const HAND_X := {
-	"stand_down": [25], "walk_down": [26, 26, 25, 25, 26, 26, 25, 25],
-	"stand_side": [31], "walk_side": [29, 30, 30, 31, 31, 31, 30, 29],
-	"stand_up": [41], "walk_up": [40, 39, 38, 39, 41, 41, 41, 41]}
-const HAND_Y := 37
+const HAND := {
+	"stand_down": [Vector2i(28, 36)],
+	"walk_down": [Vector2i(28, 38), Vector2i(28, 36), Vector2i(28, 37), Vector2i(28, 36), Vector2i(28, 38), Vector2i(28, 36), Vector2i(28, 37), Vector2i(28, 36)],
+	"stand_side": [Vector2i(31, 37)],
+	"walk_side": [Vector2i(30, 37), Vector2i(30, 37), Vector2i(31, 37), Vector2i(32, 37), Vector2i(32, 37), Vector2i(32, 37), Vector2i(31, 37), Vector2i(30, 37)],
+	"stand_up": [Vector2i(36, 36)],
+	"walk_up": [Vector2i(36, 37), Vector2i(36, 36), Vector2i(36, 38), Vector2i(36, 36), Vector2i(36, 37), Vector2i(36, 36), Vector2i(36, 38), Vector2i(36, 36)]}
 const GOLD := Color(1.0, 0.86, 0.45)
 const SWALLOW: Array[float] = [0.0, 0.11, 0.19, 0.32]  # รองเท้า เอว คาง (มิดหัวตอนหน้ากากร่วง)
 const STAB_GAP := 96.6  # อลิซยืนห่างเงาเท่านี้ตอนแทง ตัวไม่ซ้อนกัน
@@ -62,7 +64,7 @@ func _ready() -> void:
 	super._ready()
 	_swallow.shader = preload("res://shaders/swallow.gdshader")
 	_swallow.set_shader_parameter("level", 0.0)
-	_swallow.set_shader_parameter("hands", 0.0)
+	_swallow.set_shader_parameter("hands", 1.0 if GameState.get_value("choice_theatre", "") == "killed" else 0.0)
 	(player.get_node("Sprite") as CanvasItem).material = _swallow
 	_build_labels()
 	_show_shadow(false)
@@ -210,8 +212,8 @@ func _stab() -> void:
 	AudioManager.play_sfx("battle_attack", -4.0)
 	var stand := player.global_position.x
 	var tween := create_tween()
-	tween.tween_property(player, "global_position:x", stand + toward * 18.0, 0.08)
-	tween.parallel().tween_property(self, "_thrust", 4.0, 0.08)
+	tween.tween_property(player, "global_position:x", stand + toward * 26.0, 0.08)
+	tween.parallel().tween_property(self, "_thrust", 1.0, 0.08)
 	tween.tween_interval(0.06)
 	tween.tween_property(self, "_thrust", 0.0, 0.2)
 	tween.parallel().tween_property(player, "global_position:x", stand, 0.2)
@@ -632,11 +634,11 @@ func _pose_knife() -> void:
 		return
 	var anim := str(sprite.animation)
 	var side := anim.ends_with("side")
-	var steps: Array = HAND_X.get(anim, [31])
-	var hand: int = steps[sprite.frame % steps.size()]
+	var steps: Array = HAND.get(anim, HAND["stand_side"])
+	var hand: Vector2i = steps[sprite.frame % steps.size()]
 	var left := sprite.flip_h if side else anim.ends_with("down")
 	if side and left:
-		hand = 62 - hand
+		hand.x = 62 - hand.x
 	knife.texture = KNIFE if side else KNIFE_DOWN
 	knife.flip_h = left
 	knife.show_behind_parent = anim.ends_with("up")
@@ -645,7 +647,7 @@ func _pose_knife() -> void:
 	if left:
 		grip.x = knife.texture.get_width() - 2 - grip.x
 	var push := roundf(_thrust) * (-1.0 if left else 1.0) if side else 0.0
-	knife.position = Vector2(hand + push, HAND_Y) - grip - Vector2(32, 32)
+	knife.position = Vector2(hand.x + push, hand.y) - grip - Vector2(32, 32)
 
 func _process(_delta: float) -> void:
 	_pose_knife()

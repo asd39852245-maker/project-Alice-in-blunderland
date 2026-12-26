@@ -108,8 +108,8 @@ position = Vector2(300, 640)
 scale = Vector2(1.125, 1.125)
 
 [node name="Sprite" parent="Player" index="3"]
-position = Vector2(-2.03, -64.153)
-scale = Vector2(4.511, 4.511)
+position = Vector2(-1.89, -59.798)
+scale = Vector2(4.2, 4.2)
 modulate = Color(0.82, 0.78, 0.84, 1)
 
 [node name="PromptLabel" parent="Player" index="4"]
@@ -123,7 +123,7 @@ scale = Vector2(1.3333334, 1.3333334)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(2.827, 3.393)
+scale = Vector2(2.633, 3.159)
 texture = ExtResource("10_shadow")
 
 [node name="DinnerTable" type="Sprite2D" parent="."]

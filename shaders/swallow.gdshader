@@ -18,7 +18,13 @@ void fragment() {
 	if (hands > 0.0 && own.a > 0.6 && px.y >= 35.0 && px.y <= 41.0) {
 		vec3 raw = texture(TEXTURE, UV).rgb;
 		// เริ่มแถว 36 ไม่ให้โดนคาง เฉดที่สามเป็นเงาบนมือ เทียบแคบไว้ไม่ให้ติดสีผม
-		bool skin = px.y >= 36.0 && (distance(raw, vec3(1.0, 0.953, 0.914)) < 0.06 || distance(raw, vec3(0.737, 0.682, 0.584)) < 0.06 || distance(raw, vec3(0.922, 0.824, 0.741)) < 0.03);
+		bool skin = px.y >= 36.0 && (distance(raw, vec3(1.0, 0.953, 0.914)) < 0.06 || distance(raw, vec3(0.737, 0.682, 0.584)) < 0.06 || distance(raw, vec3(0.922, 0.824, 0.741)) < 0.03
+			|| distance(raw, vec3(1.0, 0.886, 0.784)) < 0.03);
+		// มือด้านข้างครึ่งหลังสีเดียวกับผม นับเฉพาะที่ติดกับผิวทางซ้าย
+		if (px.y >= 36.0 && distance(raw, vec3(0.953, 0.784, 0.631)) < 0.03) {
+			vec4 beside = texture(TEXTURE, UV - vec2(TEXTURE_PIXEL_SIZE.x, 0.0));
+			skin = skin || (beside.a > 0.6 && distance(beside.rgb, vec3(0.957, 0.941, 0.929)) < 0.03);
+		}
 		bool apron = min(raw.r, min(raw.g, raw.b)) > 0.8 && raw.b >= raw.r;
 		if (skin || (apron && px.y >= 38.0 && abs(px.x - 31.5) > 1.5 && hash(px) < 0.42)) {
 			own.rgb = mix(own.rgb, INK, hands);
