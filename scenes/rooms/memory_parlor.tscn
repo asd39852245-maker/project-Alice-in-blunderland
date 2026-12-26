@@ -132,6 +132,8 @@ position = Vector2(270, 690)
 scale = Vector2(1.125, 1.125)
 
 [node name="Sprite" parent="WorldSort/Player" index="3"]
+position = Vector2(-2.1, -66.331)
+scale = Vector2(4.667, 4.667)
 modulate = Color(0.82, 0.78, 0.84, 1)
 
 [node name="PromptLabel" parent="WorldSort/Player" index="4"]
@@ -145,7 +147,7 @@ scale = Vector2(1.3333334, 1.3333334)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.95, 2.34)
+scale = Vector2(2.925, 3.51)
 texture = ExtResource("9")
 
 [node name="FrontLayer" type="Sprite2D" parent="."]
@@ -206,7 +208,7 @@ shape = SubResource("Shape_r58")
 position = Vector2(533, 548)
 script = ExtResource("11")
 dialogue_id = "parlor_clue_photo"
-metadata/prompt_at = Vector2(-5, -125)
+metadata/prompt_at = Vector2(0, -117)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Clue_Photo" unique_id=346004587]
 shape = SubResource("Shape_r58")
@@ -233,7 +235,7 @@ shape = SubResource("Shape_r58")
 position = Vector2(704, 775)
 script = ExtResource("12")
 action_id = "altar"
-metadata/prompt_at = Vector2(-5, -140)
+metadata/prompt_at = Vector2(-5, -120)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/MemoryAltar" unique_id=244801292]
 shape = SubResource("Shape_r72")
@@ -246,7 +248,7 @@ script = ExtResource("13")
 destination = "res://scenes/rooms/kitchen_room.tscn"
 spawn_name = "Spawn_FromParlor"
 exit_name = "ห้องครัว"
-metadata/prompt_at = Vector2(-5, -150)
+metadata/prompt_at = Vector2(-5, -94)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/Exit_ToKitchen" unique_id=1063379872]
 shape = SubResource("Shape_r60")

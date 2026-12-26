@@ -28,7 +28,7 @@ const HAND_X := {
 const HAND_Y := 37
 const GOLD := Color(1.0, 0.86, 0.45)
 const SWALLOW: Array[float] = [0.0, 0.11, 0.19, 0.32]  # รองเท้า เอว คาง (มิดหัวตอนหน้ากากร่วง)
-const STAB_GAP := 84.0  # อลิซยืนห่างเงาเท่านี้ตอนแทง ตัวไม่ซ้อนกัน
+const STAB_GAP := 96.6  # อลิซยืนห่างเงาเท่านี้ตอนแทง ตัวไม่ซ้อนกัน
 ## หน้ากากที่คนดูทิ้งไว้ เว้นตรงที่อลิซกับเงายืนคุยกัน
 const MASKS: Array[Vector2] = [Vector2(398, 740), Vector2(520, 706), Vector2(462, 790), Vector2(494, 818), Vector2(566, 768),
 	Vector2(536, 654), Vector2(592, 628), Vector2(676, 604), Vector2(778, 588), Vector2(872, 640), Vector2(906, 690), Vector2(944, 706),
@@ -264,7 +264,7 @@ func _step_beside() -> float:
 ## หยดสีดำกระเด็นออกจากเงา ไปทางเดียวกับที่แทง
 func _splatter(toward: float) -> void:
 	var drops := CPUParticles2D.new()
-	drops.position = shadow.position + Vector2(-18.0 * toward, -46.0)
+	drops.position = shadow.position + Vector2(-20.7 * toward, -52.9)
 	drops.z_index = 1
 	drops.one_shot = true
 	drops.explosiveness = 0.95
@@ -653,7 +653,7 @@ func _process(_delta: float) -> void:
 	if act == 2:
 		var gap := player.global_position - shadow.position
 		var behind := absf(gap.x) < 70.0 and gap.y < -12.0
-		victim.set_meta("prompt_at", Vector2(0, 72) if behind else Vector2(0, -118))
+		victim.set_meta("prompt_at", Vector2(0, 72) if behind else Vector2(0, -135.7))
 
 func _flash(color: Color, seconds := 0.25) -> void:
 	var layer := CanvasLayer.new()

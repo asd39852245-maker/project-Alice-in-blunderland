@@ -219,14 +219,14 @@ position = Vector2(395, 868)
 [node name="FootShadow" type="Sprite2D" parent="WorldSort/TheBoy"]
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.4, 1.8)
+scale = Vector2(1.96, 2.52)
 texture = ExtResource("6")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="WorldSort/TheBoy"]
 modulate = Color(0.82, 0.78, 0.84, 1)
 texture_filter = 1
 position = Vector2(0, 0)
-scale = Vector2(1.42, 1.42)
+scale = Vector2(1.988, 1.988)
 sprite_frames = ExtResource("7")
 animation = &"rabbit_pl_stand"
 autoplay = "rabbit_pl_stand"
@@ -241,19 +241,19 @@ shape = SubResource("Shape_person")
 [node name="Grace" type="Node2D" parent="WorldSort"]
 visible = false
 position = Vector2(850, 612)
-metadata/prompt_at = Vector2(0, -125)
+metadata/prompt_at = Vector2(0, -175)
 
 [node name="FootShadow" type="Sprite2D" parent="WorldSort/Grace"]
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(2.21, 2.6)
+scale = Vector2(3.094, 3.64)
 texture = ExtResource("6")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="WorldSort/Grace"]
 modulate = Color(0.82, 0.78, 0.84, 1)
 texture_filter = 1
-position = Vector2(-7, -49)
-scale = Vector2(3.5, 3.5)
+position = Vector2(-9.8, -68.6)
+scale = Vector2(4.9, 4.9)
 sprite_frames = ExtResource("8")
 animation = &"stand_side"
 autoplay = "stand_side"
@@ -261,8 +261,8 @@ flip_h = true
 
 [node name="Smile" type="Sprite2D" parent="WorldSort/Grace"]
 texture_filter = 1
-position = Vector2(-21.88, -49)
-scale = Vector2(1.75, 1.75)
+position = Vector2(-30.632, -68.6)
+scale = Vector2(2.45, 2.45)
 texture = ExtResource("fix25_9")
 script = ExtResource("fix25_10")
 bob = Array[int]([0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1])
@@ -284,6 +284,8 @@ position = Vector2(455, 930)
 scale = Vector2(1.125, 1.125)
 
 [node name="Sprite" parent="WorldSort/Player" index="3"]
+position = Vector2(-1.96, -61.976)
+scale = Vector2(4.355, 4.355)
 modulate = Color(0.82, 0.78, 0.84, 1)
 
 [node name="PromptLabel" parent="WorldSort/Player" index="4"]
@@ -297,7 +299,7 @@ scale = Vector2(1.3333334, 1.3333334)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.95, 2.34)
+scale = Vector2(2.73, 3.276)
 texture = ExtResource("6")
 
 [node name="FrontLayer" type="Sprite2D" parent="."]
@@ -330,10 +332,10 @@ polygon = PackedVector2Array(100, 698, 300, 788, 332, 778, 363, 795, 363, 905, 3
 [node name="Spawns" type="Node2D" parent="."]
 
 [node name="Spawn_Default" type="Marker2D" parent="Spawns"]
-position = Vector2(455, 930)
+position = Vector2(505, 935)
 
 [node name="Cheshire_Lamp" type="Marker2D" parent="Spawns"]
-position = Vector2(770, 580)
+position = Vector2(806, 592)
 
 [node name="Cheshire_Choice" type="Marker2D" parent="Spawns"]
 position = Vector2(1070, 700)
@@ -399,7 +401,7 @@ shape = SubResource("Shape_r40")
 [node name="Boy" type="Area2D" parent="Interactables" groups=["interactable"]]
 position = Vector2(395, 880)
 script = ExtResource("13")
-metadata/prompt_at = Vector2(0, -122)
+metadata/prompt_at = Vector2(0, -170.8)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Boy"]
 shape = SubResource("Shape_r58")
@@ -415,6 +417,7 @@ shape = SubResource("Shape_r62")
 [node name="Grace" type="Area2D" parent="Interactables" groups=["interactable"]]
 position = Vector2(850, 625)
 script = ExtResource("13")
+metadata/prompt_at = Vector2(0, -189)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Grace"]
 shape = SubResource("Shape_r44")

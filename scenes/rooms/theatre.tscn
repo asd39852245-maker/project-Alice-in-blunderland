@@ -54,13 +54,13 @@ position = Vector2(860, 742)
 [node name="FootShadow" type="Sprite2D" parent="WorldSort/Shadow"]
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(2.1, 2.5)
+scale = Vector2(2.415, 2.875)
 texture = ExtResource("7")
 
 [node name="Sprite" type="Sprite2D" parent="WorldSort/Shadow"]
 texture_filter = 1
-position = Vector2(0, -47)
-scale = Vector2(3.5, 3.5)
+position = Vector2(0, -54.05)
+scale = Vector2(4.025, 4.025)
 texture = ExtResource("11")
 
 [node name="Body" type="StaticBody2D" parent="WorldSort/Shadow"]
@@ -74,6 +74,8 @@ position = Vector2(712, 745)
 scale = Vector2(1.125, 1.125)
 
 [node name="Sprite" parent="WorldSort/Player" index="3"]
+position = Vector2(-1.61, -51.087)
+scale = Vector2(3.578, 3.578)
 modulate = Color(0.82, 0.78, 0.84, 1)
 
 [node name="PromptLabel" parent="WorldSort/Player" index="4"]
@@ -87,7 +89,7 @@ scale = Vector2(1.3333334, 1.3333334)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.95, 2.34)
+scale = Vector2(2.242, 2.691)
 texture = ExtResource("7")
 
 [node name="FrontLayer" type="Sprite2D" parent="."]
@@ -118,7 +120,8 @@ position = Vector2(410, 862)
 [node name="Exit" type="Area2D" parent="Interactables" groups=["interactable"]]
 position = Vector2(392, 908)
 script = ExtResource("6")
-metadata/prompt_at = Vector2(-40, 100)
+metadata/prompt_at = Vector2(-32, 25)
+metadata/prompt_under = 66.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit"]
 shape = SubResource("Shape_r54")
@@ -126,7 +129,7 @@ shape = SubResource("Shape_r54")
 [node name="Victim" type="Area2D" parent="Interactables" groups=["interactable"]]
 position = Vector2(860, 742)
 script = ExtResource("6")
-metadata/prompt_at = Vector2(0, -118)
+metadata/prompt_at = Vector2(0, -135.7)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Victim"]
 shape = SubResource("Shape_r60")

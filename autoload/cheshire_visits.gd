@@ -129,6 +129,7 @@ func _find_bell(scene: Node) -> Node:
 func _find_spot():
 	var space := _player.get_world_2d().direct_space_state
 	var size := absf(_player.scale.y)
+	var tall := size * _body_factor()
 	var foot := CircleShape2D.new()
 	foot.radius = FOOT_RADIUS * size
 	var query := PhysicsShapeQueryParameters2D.new()
@@ -138,7 +139,7 @@ func _find_spot():
 	var cam := _player.get_node_or_null("Camera2D") as Camera2D
 	var from := _player.global_position
 	for offset in SPOTS:
-		var to := from + offset * size
+		var to := from + offset * tall
 		if cam and (to.x < cam.limit_left + 50 or to.x > cam.limit_right - 50 or to.y < cam.limit_top + 90 or to.y > cam.limit_bottom - 20):
 			continue
 		query.transform = Transform2D(0.0, to)
@@ -149,9 +150,14 @@ func _find_spot():
 		var ray := PhysicsRayQueryParameters2D.create(from, to, _player.collision_mask, [_player.get_rid()])
 		if not space.intersect_ray(ray).is_empty():
 			continue
-		if not _is_covered(to, size):
+		if not _is_covered(to, tall):
 			return to
 	return null
+
+## ห้องนี้ปรับตัวอลิซใหญ่กว่าขนาดตั้งต้นใน player.tscn กี่เท่า
+func _body_factor() -> float:
+	var sprite := _player.get_node_or_null("Sprite") as Node2D
+	return maxf(1.0, absf(sprite.scale.y * _player.scale.y) / 3.5) if sprite else 1.0
 
 ## มีเฟอร์นิเจอร์ที่อยู่ข้างหน้าจุดนี้บังตัวหรือเปล่า
 func _is_covered(foot: Vector2, size: float) -> bool:

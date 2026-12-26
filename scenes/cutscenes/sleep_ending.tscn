@@ -1,13 +1,13 @@
-[gd_scene load_steps=40 format=3]
+[gd_scene load_steps=35 format=3]
 
 [ext_resource type="Script" path="res://scripts/cutscene_player.gd" id="1_r"]
 [ext_resource type="Texture2D" path="res://assets/maps/checker_room.png" id="2_r"]
-[ext_resource type="SpriteFrames" path="res://enemy/mommy/mommy_frames.tres" id="3_r"]
-[ext_resource type="SpriteFrames" path="res://enemy/school_teacher/teacher_frames.tres" id="5_r"]
-[ext_resource type="SpriteFrames" path="res://enemy/daddy/daddy_frames.tres" id="6_r"]
+[ext_resource type="SpriteFrames" path="res://assets/cutscenes/endings/smile/mommy_smile.tres" id="3_r"]
+[ext_resource type="SpriteFrames" path="res://assets/cutscenes/endings/smile/teacher_smile.tres" id="5_r"]
+[ext_resource type="SpriteFrames" path="res://assets/cutscenes/endings/smile/daddy_smile.tres" id="6_r"]
 [ext_resource type="PackedScene" path="res://scenes/player/alice_sprite.tscn" id="8_r"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/the_boy/the_boy_frames.tres" id="9_r"]
-[ext_resource type="SpriteFrames" path="res://assets/characters/cheshire/cheshire_frames.tres" id="10_r"]
+[ext_resource type="SpriteFrames" path="res://assets/cutscenes/endings/smile/cheshire_smile.tres" id="10_r"]
 [ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/ward.png" id="11_r"]
 [ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/grace_sleep.png" id="12_r"]
 [ext_resource type="Texture2D" path="res://assets/cutscenes/hospital/grace_hand.png" id="13_r"]
@@ -18,13 +18,8 @@
 [ext_resource type="Texture2D" path="res://assets/cutscenes/prologue/streetlight.png" id="18_r"]
 [ext_resource type="SpriteFrames" path="res://assets/cutscenes/endings/girl_frames.tres" id="19_r"]
 [ext_resource type="Texture2D" path="res://assets/cutscenes/prologue/foreground_dusk.png" id="20_r"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/endings/smile_mommy.png" id="fix25_1"]
-[ext_resource type="Script" path="res://scripts/smile_follow.gd" id="fix25_2"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/endings/smile_teacher.png" id="fix25_3"]
-[ext_resource type="Script" path="res://scripts/smile_follow.gd" id="fix25_4"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/endings/smile_daddy.png" id="fix25_5"]
-[ext_resource type="Script" path="res://scripts/smile_follow.gd" id="fix25_6"]
 [ext_resource type="Texture2D" path="res://assets/props/theatre/guest.png" id="theatre_1"]
+[ext_resource type="SpriteFrames" path="res://assets/cutscenes/endings/smile/alice_smile.tres" id="smile_alice"]
 
 [sub_resource type="Gradient" id="Gradient_lamp"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -82,14 +77,6 @@ sprite_frames = ExtResource("3_r")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="Smile" type="Sprite2D" parent="World/Hub/Mommy"]
-texture_filter = 1
-position = Vector2(1.08, -49.68)
-scale = Vector2(0.72, 0.72)
-texture = ExtResource("fix25_1")
-script = ExtResource("fix25_2")
-bob = Array[int]([0, -1, -1, -1, 1, 1, 1])
-
 [node name="Teacher" type="Node2D" parent="World/Hub"]
 position = Vector2(846, 566)
 
@@ -102,15 +89,6 @@ animation = &"idle"
 autoplay = "idle"
 flip_h = true
 
-[node name="Smile" type="Sprite2D" parent="World/Hub/Teacher"]
-texture_filter = 1
-position = Vector2(-1.11, -46.99)
-scale = Vector2(0.74, 0.74)
-texture = ExtResource("fix25_3")
-flip_h = true
-script = ExtResource("fix25_4")
-bob = Array[int]([0, -1, -1, -1, 0, 1, 1, 1])
-
 [node name="Daddy" type="Node2D" parent="World/Hub"]
 position = Vector2(548, 664)
 
@@ -121,14 +99,6 @@ scale = Vector2(0.8, 0.8)
 sprite_frames = ExtResource("6_r")
 animation = &"idle"
 autoplay = "idle"
-
-[node name="Smile" type="Sprite2D" parent="World/Hub/Daddy"]
-texture_filter = 1
-position = Vector2(0, -54)
-scale = Vector2(0.8, 0.8)
-texture = ExtResource("fix25_5")
-script = ExtResource("fix25_6")
-bob = Array[int]([0, -1, -1, -1, 1, 1, 1])
 
 [node name="Guest" type="Node2D" parent="World/Hub"]
 position = Vector2(884, 672)
@@ -144,8 +114,9 @@ position = Vector2(700, 742)
 scale = Vector2(1.5, 1.5)
 
 [node name="Sprite" parent="World/Hub/Alice" instance=ExtResource("8_r")]
-animation = &"stand_side"
-autoplay = "stand_side"
+sprite_frames = ExtResource("smile_alice")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="Rabbit" type="AnimatedSprite2D" parent="World/Hub"]
 texture_filter = 1

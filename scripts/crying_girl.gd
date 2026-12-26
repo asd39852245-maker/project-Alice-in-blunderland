@@ -14,12 +14,12 @@ extends Area2D
 const ALICE_BASE_SCALE := 2.2222222
 const FRAME_HEIGHT := 64.0
 const CHESHIRE_DELAY := 2.0  # วินาทีหลังคุยครั้งแรก ก่อนเชสเชียร์โผล่
-const CHESHIRE_NEAR := 120.0  # เชสเชียร์โผล่เมื่ออลิซอยู่ใกล้เด็กสาวไม่เกินนี้ (ระยะกด E ราว 84)
+const CHESHIRE_NEAR := 144.0  # เชสเชียร์โผล่เมื่ออลิซอยู่ใกล้เด็กสาวไม่เกินนี้ (ระยะกด E ราว 108)
 const VOICE_DUCK_DB := -10.0  # เสียงร้องไห้เบาลงระหว่างบทพูด
 ## จุดที่อลิซเดินไปยืนก่อนคุย (ขวาหน้าเด็กสาว) ไม่ให้ตัวอลิซบังท่ายื่นมีด
-const TALK_SPOT := Vector2(78, 30)
+const TALK_SPOT := Vector2(100, 34)
 ## ถ้าอลิซอยู่ทางซ้าย ให้เดินอ้อมหน้าเด็กสาวผ่านจุดนี้ก่อน ไม่ตัดผ่านตัวเธอ
-const FRONT_SPOT := Vector2(0, 50)
+const FRONT_SPOT := Vector2(0, 66)
 
 @export var player_path := NodePath("../Player")
 @export var cheshire_path := NodePath("../Cheshire")

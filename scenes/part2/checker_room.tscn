@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c0pow21g6yifa"]
 
-[ext_resource type="Texture2D" uid="uid://b5vhiajc5jkce" path="res://assets/maps/checker_room.png" id="1_map"]
+[ext_resource type="Texture2D" path="res://assets/maps/checker_hall.png" id="1_map"]
 [ext_resource type="Script" uid="uid://pqw862456isj" path="res://scripts/interactable.gd" id="2_d6xm6"]
 [ext_resource type="Script" uid="uid://c3kkvth13qu50" path="res://scripts/door.gd" id="2_mw4wq"]
 [ext_resource type="Script" uid="uid://7odh6m5c5og" path="res://scripts/player.gd" id="2_player"]
@@ -8,6 +8,8 @@
 [ext_resource type="Script" path="res://scripts/checker_room_spawn.gd" id="5_spawn"]
 [ext_resource type="Script" path="res://scripts/tea_arch.gd" id="tea_1"]
 [ext_resource type="Texture2D" path="res://assets/minigame/tea_duel/cup_rose.png" id="tea_2"]
+[ext_resource type="Script" path="res://scripts/hub_void.gd" id="h_void"]
+[ext_resource type="Script" path="res://scripts/gloom.gd" id="h_gloom"]
 
 [sub_resource type="CircleShape2D" id="Shape_tea"]
 radius = 62.0
@@ -46,6 +48,10 @@ radius = 48.0
 
 [node name="CheckerRoom" type="Node2D" unique_id=276159973]
 script = ExtResource("5_spawn")
+
+[node name="Void" type="Node2D" parent="."]
+z_index = -30
+script = ExtResource("h_void")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=149626484]
 z_index = -10
@@ -90,6 +96,16 @@ position = Vector2(702, 610)
 [node name="Footprint" type="CollisionPolygon2D" parent="TableBody" unique_id=473164029]
 polygon = PackedVector2Array(-116, -10, -104, -62, -80, -65, -58, -75, -34, -88, -12, -70, 33, -85, 48, -90, 76, -66, 82, -58, 110, -38, 110, 22, 80, 30, 66, 80, 38, 82, -34, 85, -62, 80, -106, 45, -118, 30)
 
+[node name="Gloom" type="Node2D" parent="."]
+script = ExtResource("h_gloom")
+darkness = Color(0.7, 0.65, 0.78, 1)
+vignette_strength = 0.5
+light_positions = PackedVector2Array(327, 277, 579, 194, 821, 194, 1075, 277, 184, 367, 1216, 367, 105, 600, 1296, 600, 578, 956, 824, 956, 772, 535)
+light_energy = 0.5
+light_radius = 230.0
+dust_area = Rect2(200, 300, 1000, 600)
+dust_amount = 34
+
 [node name="Interactables" type="Node2D" parent="." unique_id=1505335237]
 
 [node name="Door_North" type="Area2D" parent="Interactables" unique_id=1000055646 groups=["interactable"]]
@@ -129,7 +145,7 @@ script = ExtResource("2_mw4wq")
 door_id = "south"
 door_name = "ประตูทิศใต้"
 destination = "res://scenes/rooms/vacant_room.tscn"
-metadata/prompt_at = Vector2(0, -30)
+metadata/prompt_at = Vector2(0, 50)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Door_South" unique_id=1611799030]
 shape = SubResource("Shape_door_s")
@@ -160,7 +176,7 @@ shape = SubResource("Shape_door_e")
 position = Vector2(702, 665)
 script = ExtResource("2_d6xm6")
 dialogue_id = "note_table"
-metadata/prompt_at = Vector2(-5, -110)
+metadata/prompt_at = Vector2(-32, -92)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Note_Table" unique_id=561203898]
 shape = SubResource("Shape_note")
@@ -189,8 +205,9 @@ position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
 [node name="Sprite" parent="Player" unique_id=1427700979 instance=ExtResource("3_cfnmq")]
-position = Vector2(-1.4, -50.372)
-scale = Vector2(3.5, 3.5)
+modulate = Color(0.97, 0.94, 0.98, 1)
+position = Vector2(-1.733, -55.272)
+scale = Vector2(3.85, 3.85)
 
 [node name="PromptLabel" type="Label" parent="Player" unique_id=1705780805]
 offset_left = -120.0

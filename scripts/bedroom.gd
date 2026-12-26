@@ -14,7 +14,7 @@ const LOOKS_NEEDED := 2
 const MISTAKES_MAX := 3
 const PUSH_SECONDS := 3.6
 const GRACE_DOOR := Vector2(1150, 704)
-const GRACE_BOX := Vector2(1150, 746)
+const GRACE_BOX := Vector2(1086, 738)
 const GRACE_DONE := Vector2(720, 700)
 const PLAYER_BOX := Vector2(1206, 772)
 
@@ -524,4 +524,4 @@ func _effect(effect: String, _block: Dictionary) -> void:
 			$Events/WindowNear.show()
 			await _wait(0.7)
 		"grace_let_go":
-			await _walk_grace(Vector2(1064, 762))
+			await _walk_grace(Vector2(1010, 768))

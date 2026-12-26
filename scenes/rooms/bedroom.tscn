@@ -157,14 +157,14 @@ position = Vector2(1150, 704)
 [node name="FootShadow" type="Sprite2D" parent="WorldSort/Grace"]
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(2.21, 2.6)
+scale = Vector2(3.646, 4.29)
 texture = ExtResource("7")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="WorldSort/Grace"]
 modulate = Color(0.82, 0.78, 0.84, 1)
 texture_filter = 1
-position = Vector2(7, -49)
-scale = Vector2(3.5, 3.5)
+position = Vector2(11.55, -80.85)
+scale = Vector2(5.775, 5.775)
 sprite_frames = ExtResource("8")
 animation = &"stand_side"
 autoplay = "stand_side"
@@ -180,6 +180,8 @@ position = Vector2(440, 890)
 scale = Vector2(1.125, 1.125)
 
 [node name="Sprite" parent="WorldSort/Player" index="3"]
+position = Vector2(-2.31, -72.864)
+scale = Vector2(5.133, 5.133)
 modulate = Color(0.82, 0.78, 0.84, 1)
 
 [node name="PromptLabel" parent="WorldSort/Player" index="4"]
@@ -193,7 +195,7 @@ scale = Vector2(1.3333334, 1.3333334)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.95, 2.34)
+scale = Vector2(3.217, 3.861)
 texture = ExtResource("7")
 
 [node name="FrontLayer" type="Sprite2D" parent="."]
@@ -247,7 +249,7 @@ position = Vector2(700, 750)
 position = Vector2(490, 600)
 script = ExtResource("11")
 dialogue_id = ""
-metadata/prompt_at = Vector2(-110, -150)
+metadata/prompt_at = Vector2(-85, -190)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Window_Look"]
 shape = SubResource("Shape_r44")
@@ -274,7 +276,7 @@ shape = SubResource("Shape_r44")
 position = Vector2(960, 660)
 script = ExtResource("11")
 dialogue_id = ""
-metadata/prompt_at = Vector2(0, -195)
+metadata/prompt_at = Vector2(0, -240)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Mirror_Look"]
 shape = SubResource("Shape_r46")
@@ -283,7 +285,7 @@ shape = SubResource("Shape_r46")
 position = Vector2(940, 866)
 script = ExtResource("11")
 dialogue_id = ""
-metadata/prompt_at = Vector2(20, -15)
+metadata/prompt_at = Vector2(20, 23)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Gift_Look"]
 shape = SubResource("Shape_r48")
@@ -292,7 +294,7 @@ shape = SubResource("Shape_r48")
 position = Vector2(1126, 718)
 script = ExtResource("11")
 dialogue_id = ""
-metadata/prompt_at = Vector2(0, -125)
+metadata/prompt_at = Vector2(27, -193.05)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Grace_Talk"]
 shape = SubResource("Shape_r46")
@@ -312,7 +314,8 @@ script = ExtResource("12")
 destination = "res://scenes/part2/checker_room.tscn"
 spawn_name = "Spawn_FromWest"
 exit_name = "ห้องหมากรุก"
-metadata/prompt_at = Vector2(-10, 90)
+metadata/prompt_at = Vector2(-5, 14)
+metadata/prompt_under = 70.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToChecker"]
 shape = SubResource("Shape_r54")

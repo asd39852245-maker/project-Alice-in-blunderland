@@ -4,7 +4,10 @@ extends "res://scripts/interactable.gd"
 
 func get_prompt() -> String:
 	var special: String = owner.spot_prompt(name)
-	return special if special != "" else super.get_prompt()
+	if special != "":
+		return special
+	dialogue_id = owner.spot_dialogue(name)
+	return super.get_prompt()
 
 func interact(player: Node) -> void:
 	if await owner.use_spot(name):

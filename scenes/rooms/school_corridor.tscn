@@ -76,7 +76,7 @@ cone_range = 145.0
 player_path = NodePath("../Player")
 spawn_path = NodePath("../../Spawns/Spawn_Default")
 bell_path = NodePath("../../SchoolBell")
-sprite_scale = 1.4
+sprite_scale = 1.82
 
 [node name="SchoolShadow2" type="Node2D" parent="WorldSort"]
 position = Vector2(680, 810)
@@ -90,13 +90,15 @@ cone_range = 145.0
 player_path = NodePath("../Player")
 spawn_path = NodePath("../../Spawns/Spawn_Default")
 bell_path = NodePath("../../SchoolBell")
-sprite_scale = 1.4
+sprite_scale = 1.82
 
 [node name="Player" parent="WorldSort" instance=ExtResource("6")]
 position = Vector2(400, 782)
 scale = Vector2(1.125, 1.125)
 
 [node name="Sprite" parent="WorldSort/Player" index="3"]
+position = Vector2(-1.82, -57.62)
+scale = Vector2(4.044, 4.044)
 modulate = Color(0.82, 0.78, 0.84, 1)
 
 [node name="PromptLabel" parent="WorldSort/Player" index="4"]
@@ -110,7 +112,7 @@ scale = Vector2(1.3333334, 1.3333334)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.95, 2.34)
+scale = Vector2(2.535, 3.042)
 texture = ExtResource("7")
 
 [node name="FrontLayer" type="Sprite2D" parent="."]
@@ -178,7 +180,7 @@ polygon = PackedVector2Array(300, 545, 350, 572, 530, 484, 495, 455)
 position = Vector2(1180, 650)
 script = ExtResource("9")
 dialogue_id = "school_piece_1"
-metadata/prompt_at = Vector2(20, -110)
+metadata/prompt_at = Vector2(20, -130)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Rabbit_Piece1"]
 shape = SubResource("Shape_r58")
@@ -189,7 +191,8 @@ script = ExtResource("10")
 destination = "res://scenes/rooms/school_entrance.tscn"
 spawn_name = "Spawn_FromCorridor"
 exit_name = "โถงทางเข้าโรงเรียน"
-metadata/prompt_at = Vector2(-45, 110)
+metadata/prompt_at = Vector2(-40, 35)
+metadata/prompt_under = 70.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToEntr"]
 shape = SubResource("Shape_r58")
@@ -200,7 +203,7 @@ script = ExtResource("10")
 destination = "res://scenes/rooms/school_classroom.tscn"
 spawn_name = "Spawn_FromCorridor"
 exit_name = "ห้องเรียนร้าง"
-metadata/prompt_at = Vector2(-20, -140)
+metadata/prompt_at = Vector2(-20, -94)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToClassroom"]
 shape = SubResource("Shape_r58")
@@ -222,7 +225,8 @@ script = ExtResource("10")
 destination = "res://scenes/rooms/school_courtyard.tscn"
 spawn_name = "Spawn_FromCorridor"
 exit_name = "ลานรั้วโรงเรียน"
-metadata/prompt_at = Vector2(40, 105)
+metadata/prompt_at = Vector2(40, 45)
+metadata/prompt_under = 62.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToCourtyard"]
 shape = SubResource("Shape_r58")

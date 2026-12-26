@@ -14,7 +14,7 @@ var _clock := 0.0
 func setup(number: int) -> void:
 	index = number
 	name = "Grin%d" % number
-	set_meta("prompt_at", Vector2(0, -92))
+	set_meta("prompt_at", Vector2(0, -128.8))
 	var shape := CollisionShape2D.new()
 	var circle := CircleShape2D.new()
 	circle.radius = 46.0
@@ -24,8 +24,8 @@ func setup(number: int) -> void:
 	_sprite.name = "Sprite"
 	_sprite.texture = TEXTURE
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_sprite.scale = Vector2(2.4, 2.4)
-	_sprite.position = Vector2(0, -62)
+	_sprite.scale = Vector2(3.36, 3.36)
+	_sprite.position = Vector2(0, -86.8)
 	var bright := CanvasItemMaterial.new()
 	bright.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	_sprite.material = bright

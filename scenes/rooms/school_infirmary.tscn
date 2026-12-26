@@ -75,6 +75,8 @@ position = Vector2(400, 785)
 scale = Vector2(1.125, 1.125)
 
 [node name="Sprite" parent="WorldSort/Player" index="3"]
+position = Vector2(-2.03, -64.153)
+scale = Vector2(4.511, 4.511)
 modulate = Color(0.82, 0.78, 0.84, 1)
 
 [node name="PromptLabel" parent="WorldSort/Player" index="4"]
@@ -88,7 +90,7 @@ scale = Vector2(1.3333334, 1.3333334)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(0, -1)
-scale = Vector2(1.95, 2.34)
+scale = Vector2(2.827, 3.393)
 texture = ExtResource("6")
 
 [node name="FrontLayer" type="Sprite2D" parent="."]
@@ -159,7 +161,7 @@ shape = SubResource("Shape_r50")
 position = Vector2(225, 690)
 script = ExtResource("10")
 dialogue_id = "school_infirmary_shelf"
-metadata/prompt_at = Vector2(-20, -140)
+metadata/prompt_at = Vector2(-15, -94)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Aid_Shelf"]
 shape = SubResource("Shape_r55")
@@ -170,7 +172,8 @@ script = ExtResource("11")
 destination = "res://scenes/rooms/school_corridor.tscn"
 spawn_name = "Spawn_FromInfirmary"
 exit_name = "ทางเดินอาคารเรียน"
-metadata/prompt_at = Vector2(-45, 110)
+metadata/prompt_at = Vector2(-48, 35)
+metadata/prompt_under = 68.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToCorridor"]
 shape = SubResource("Shape_r58")
