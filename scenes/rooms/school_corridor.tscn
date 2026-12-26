@@ -12,6 +12,10 @@
 [ext_resource type="Script" path="res://scripts/room_exit.gd" id="10"]
 [ext_resource type="PackedScene" path="res://scenes/ui/school_bell.tscn" id="11"]
 [ext_resource type="Script" path="res://scripts/gloom.gd" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/characters/school_student.tscn" id="student"]
+[ext_resource type="Texture2D" path="res://assets/characters/students/whisper.png" id="st_whisper"]
+[ext_resource type="Texture2D" path="res://assets/characters/students/ponytail.png" id="st_ponytail"]
+[ext_resource type="Texture2D" path="res://assets/characters/students/headphones.png" id="st_headphones"]
 
 [sub_resource type="CircleShape2D" id="Shape_r58"]
 radius = 58.0
@@ -91,6 +95,21 @@ player_path = NodePath("../Player")
 spawn_path = NodePath("../../Spawns/Spawn_Default")
 bell_path = NodePath("../../SchoolBell")
 sprite_scale = 1.82
+
+[node name="StudentWhisper" parent="WorldSort" instance=ExtResource("student")]
+position = Vector2(800, 855)
+look = ExtResource("st_whisper")
+dialogue_id = "student_whisper"
+
+[node name="StudentPonytail" parent="WorldSort" instance=ExtResource("student")]
+position = Vector2(882, 830)
+look = ExtResource("st_ponytail")
+dialogue_id = "student_ponytail"
+
+[node name="StudentHeadphones" parent="WorldSort" instance=ExtResource("student")]
+position = Vector2(415, 585)
+look = ExtResource("st_headphones")
+dialogue_id = "student_headphones"
 
 [node name="Player" parent="WorldSort" instance=ExtResource("6")]
 position = Vector2(400, 782)

@@ -12,6 +12,10 @@
 [ext_resource type="Script" path="res://scripts/room_exit.gd" id="10"]
 [ext_resource type="PackedScene" path="res://scenes/ui/school_bell.tscn" id="11"]
 [ext_resource type="Script" path="res://scripts/gloom.gd" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/characters/school_student.tscn" id="student"]
+[ext_resource type="Texture2D" path="res://assets/characters/students/scissors.png" id="st_scissors"]
+[ext_resource type="Texture2D" path="res://assets/characters/students/ball.png" id="st_ball"]
+[ext_resource type="Texture2D" path="res://assets/characters/students/small.png" id="st_small"]
 
 [sub_resource type="CircleShape2D" id="Shape_r55"]
 radius = 55.0
@@ -111,6 +115,21 @@ player_path = NodePath("../Player")
 spawn_path = NodePath("../../Spawns/Spawn_Default")
 bell_path = NodePath("../../SchoolBell")
 sprite_scale = 1.918
+
+[node name="StudentScissors" parent="WorldSort" instance=ExtResource("student")]
+position = Vector2(722, 526)
+look = ExtResource("st_scissors")
+dialogue_id = "student_scissors"
+
+[node name="StudentBall" parent="WorldSort" instance=ExtResource("student")]
+position = Vector2(640, 850)
+look = ExtResource("st_ball")
+dialogue_id = "student_ball"
+
+[node name="StudentSmall" parent="WorldSort" instance=ExtResource("student")]
+position = Vector2(1140, 700)
+look = ExtResource("st_small")
+dialogue_id = "student_small"
 
 [node name="Player" parent="WorldSort" instance=ExtResource("6")]
 position = Vector2(270, 650)

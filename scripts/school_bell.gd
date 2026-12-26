@@ -167,6 +167,10 @@ func _shadow_alive() -> bool:
 func is_inspecting() -> bool:
 	return _phase == Phase.INSPECTION and not _menu_hold and _reentry_left <= 0.0
 
+## กริ่งยังไม่จบ รวมช่วงเปิดเมนูและช่วงผ่อนผันหลังปิดเมนู
+func is_ringing() -> bool:
+	return _phase != Phase.IDLE
+
 func is_warning() -> bool:
 	return _phase == Phase.WARNING
 

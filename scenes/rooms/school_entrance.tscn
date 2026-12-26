@@ -22,6 +22,9 @@
 [ext_resource type="Texture2D" path="res://assets/props/rooms/shoe_a.png" id="r_shoe_a"]
 [ext_resource type="Script" path="res://scripts/floor_piece.gd" id="r_piece"]
 [ext_resource type="Script" path="res://scripts/floor_piece_spot.gd" id="r_spot"]
+[ext_resource type="PackedScene" path="res://scenes/characters/school_student.tscn" id="student"]
+[ext_resource type="Texture2D" path="res://assets/characters/students/phone.png" id="st_phone"]
+[ext_resource type="Texture2D" path="res://assets/characters/students/tall.png" id="st_tall"]
 
 [sub_resource type="CircleShape2D" id="Shape_look"]
 radius = 54.0
@@ -137,6 +140,17 @@ bus = &"SFX"
 position = Vector2(650, 545)
 start_hidden = true
 player_path = NodePath("../Player")
+[node name="StudentPhone" parent="WorldSort" instance=ExtResource("student")]
+position = Vector2(698, 708)
+look = ExtResource("st_phone")
+face_left = true
+dialogue_id = "student_phone"
+
+[node name="StudentTall" parent="WorldSort" instance=ExtResource("student")]
+position = Vector2(815, 575)
+look = ExtResource("st_tall")
+dialogue_id = "student_tall"
+
 [node name="Player" parent="WorldSort" instance=ExtResource("7")]
 position = Vector2(405, 775)
 scale = Vector2(1.125, 1.125)

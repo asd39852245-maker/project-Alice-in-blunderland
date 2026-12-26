@@ -61,6 +61,11 @@ var btn_endings: Button
 @onready var highlight: Control = $Highlight
 @onready var crt: ColorRect = $Crt
 
+## เมนูยังไม่รับปุ่มตกลงช่วงจอเพิ่งเปิด กันการกดข้าม opening รัว ๆ ไปโดนปุ่มเริ่มเกมใหม่
+const GUARD_TIME := 1.4
+const GUARD_AGAIN := 0.35
+var _guard := GUARD_TIME
+
 func _ready() -> void:
 	add_to_group("no_hud")
 	get_tree().paused = false
@@ -139,11 +144,18 @@ func _slide_highlight_to(b: Button) -> void:
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func _input(event: InputEvent) -> void:
+	if _guard > 0.0 and _is_confirm(event):
+		_guard = maxf(_guard, GUARD_AGAIN)
+		get_viewport().set_input_as_handled()
+		return
 	# อะไรก็ตามที่ผู้เล่นแตะ = ไม่ได้ปล่อยทิ้งไว้ ความน่ากลัวกลับไปเริ่มใหม่
 	if event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton:
 		_idle = 0.0
 	elif event is InputEventMouseMotion and (event as InputEventMouseMotion).relative.length() > 2.0:
 		_idle = 0.0
+
+func _is_confirm(event: InputEvent) -> bool:
+	return event.is_action("interact") or event.is_action("ui_accept") or event is InputEventMouseButton
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _busy or SavePanel.visible:
@@ -248,6 +260,7 @@ func _close_sound() -> void:
 # ---------------------------------------------------------------- ขยับทุกเฟรม
 
 func _process(delta: float) -> void:
+	_guard = maxf(_guard - delta, 0.0)
 	_time += delta
 	if not _busy:
 		_idle += delta

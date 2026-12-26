@@ -2,8 +2,10 @@ extends Node2D
 ## สคริปต์กลางของห้องทั่วไป (ห้องว่าง ห้องครัว ฯลฯ)
 ## - วางตัวละครที่จุดเกิดใน Spawns/ ตามชื่อที่ทางออกก่อนหน้าส่งมา
 ##   ถ้าไม่มีชื่อ จะใช้จุด default_spawn (Spawn_Default)
-## - ตั้งขอบเขตกล้องตามขนาดภาพพื้นหลังอัตโนมัติ
+## - ตั้งขอบเขตกล้องตามขนาดภาพพื้นหลังอัตโนมัติ และให้เห็นห้องข้างเคียงราง ๆ (far_rooms.gd)
 ## โครงที่ต้องมีในฉาก: Background (Sprite2D), Spawns (Node2D ที่มี Marker2D), Player
+
+const FarRooms := preload("res://scripts/far_rooms.gd")
 
 @export var default_spawn := "Spawn_Default"
 @export var player_path := NodePath("Player")
@@ -31,6 +33,7 @@ func _ready() -> void:
 		cam.limit_top = 0
 		cam.limit_right = bg.texture.get_width()
 		cam.limit_bottom = bg.texture.get_height()
+		FarRooms.attach(self, bg, cam)
 	cam.reset_smoothing()
 
 func _mark_room_visited() -> void:

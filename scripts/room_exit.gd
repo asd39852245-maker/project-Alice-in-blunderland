@@ -5,6 +5,8 @@ extends Area2D
 ##   Spawn Name   ชื่อจุดเกิดในห้องปลายทาง (Marker2D ใน Spawns/) เว้นว่าง = จุดเริ่มต้นของห้อง
 ##   Exit Name    ชื่อห้องที่แสดงในป้าย เช่น "ห้องครัว"
 
+const FarRooms := preload("res://scripts/far_rooms.gd")
+
 @export_file("*.tscn") var destination := ""
 @export var spawn_name := ""
 @export var exit_name := "ห้องถัดไป"
@@ -37,6 +39,9 @@ func get_prompt() -> String:
 	return "ไป" + exit_name
 
 func interact(_player: Node) -> void:
+	var far := get_tree().get_first_node_in_group("far_rooms")
+	if far and far.is_arriving():  # จอยังมืดอยู่ตอนเพิ่งเข้าห้อง อย่าเพิ่งเด้งกลับ
+		return
 	if not _unlocked():
 		if locked_dialogue_id != "":
 			await _play_dialogue(locked_dialogue_id)
@@ -47,6 +52,10 @@ func interact(_player: Node) -> void:
 		return
 	if dialogue_id != "":
 		await _play_dialogue(dialogue_id)
+	if far:
+		await far.leave(destination)
+	else:
+		FarRooms.leaving(get_tree().current_scene)
 	GameState.set_value("spawn", spawn_name)
 	get_tree().change_scene_to_file(destination)
 

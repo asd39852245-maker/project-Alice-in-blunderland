@@ -16,6 +16,11 @@
 
 [ext_resource type="Texture2D" path="res://assets/props/man/man_classroom.png" id="man_tex"]
 [ext_resource type="Script" path="res://scripts/man_glimpse.gd" id="man_script"]
+[ext_resource type="PackedScene" path="res://scenes/characters/school_student.tscn" id="student"]
+[ext_resource type="Texture2D" path="res://assets/characters/students/book_sit.png" id="st_book_sit"]
+[ext_resource type="Texture2D" path="res://assets/characters/students/small_sit.png" id="st_small_sit"]
+[ext_resource type="Texture2D" path="res://assets/characters/students/headphones_sit.png" id="st_headphones_sit"]
+[ext_resource type="Texture2D" path="res://assets/characters/students/president.png" id="st_president"]
 
 [sub_resource type="CircleShape2D" id="Shape_r50"]
 radius = 50.0
@@ -152,6 +157,29 @@ player_path = NodePath("../Player")
 spawn_path = NodePath("../../Spawns/Spawn_Default")
 bell_path = NodePath("../../SchoolBell")
 sprite_scale = 1.89
+
+[node name="StudentBookSeat" parent="WorldSort" instance=ExtResource("student")]
+position = Vector2(649, 597)
+look = ExtResource("st_book_sit")
+seated = true
+dialogue_id = "student_book_seat"
+
+[node name="StudentSmallSeat" parent="WorldSort" instance=ExtResource("student")]
+position = Vector2(806, 670)
+look = ExtResource("st_small_sit")
+seated = true
+dialogue_id = "student_small_seat"
+
+[node name="StudentHeadphonesSeat" parent="WorldSort" instance=ExtResource("student")]
+position = Vector2(608, 749)
+look = ExtResource("st_headphones_sit")
+seated = true
+dialogue_id = "student_headphones_seat"
+
+[node name="StudentPresident" parent="WorldSort" instance=ExtResource("student")]
+position = Vector2(440, 800)
+look = ExtResource("st_president")
+dialogue_id = "student_president"
 
 [node name="Player" parent="WorldSort" instance=ExtResource("6")]
 position = Vector2(1012, 815)

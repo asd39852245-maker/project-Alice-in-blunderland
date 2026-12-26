@@ -44,6 +44,7 @@
 		"kitchen": "res://audio/music/kitchen.ogg",
 		"battle": "res://audio/music/battle.ogg",
 		"parlor": "res://audio/music/parlor.ogg",
+		"opening": {"path": "res://audio/music/opening.ogg", "volume_db": -2},
 		"school_halls": "res://audio/music/school_halls.ogg",
 		"school_courtyard": "res://audio/music/school_courtyard.ogg",
 		"school_infirmary": "res://audio/music/school_infirmary.ogg",
