@@ -8,6 +8,7 @@ extends Control
 signal finished(ending: String)
 
 const Logic := preload("res://scripts/tea_duel_logic.gd")
+const RoomMotion := preload("res://scripts/tea_room_motion.gd")
 const ART := "res://assets/minigame/tea_duel/"
 const RETURN_SCENE := "res://scenes/part2/checker_room.tscn"
 const RETURN_SPAWN := "Spawn_FromTea"
@@ -29,9 +30,10 @@ const SPOTS := {
 	"side_table": Rect2(208, 176, 104, 120),
 	"clock_shelf": Rect2(646, 86, 120, 92),
 	"empty_chair": Rect2(770, 70, 132, 226),
-	"teapot": Rect2(768, 248, 96, 80),
+	"teapot": Rect2(778, 328, 148, 112),
 }
 const CUP_Y := 312
+const BUST_POS := Vector2(350, 34)
 ## ลักษณะที่มองเห็นของถ้วย: ข้อความใบ้ -> [ภาพถ้วย, ภาพซ้อน]
 const HINT_LOOK := {
 	"ใสจนเห็นก้นถ้วย": ["water", ""],
@@ -53,7 +55,7 @@ const HELP_LINES := [
 	"อลิซแพ้รอบ: กุหลาบร่วง 1 ดอก  หมด 3 ดอก = แพ้",
 	"เขาแพ้รอบ: หน้ากากร้าว 1 ชิ้น  ครบ 3 ชิ้น = ชนะ",
 	"ดูถ้วยให้ดี: สี กลีบกุหลาบ ไอน้ำ ก้อนน้ำตาล กลิ่น บอกว่าเป็นชาอะไร",
-	"ทุก 3 ถ้วยที่เขาดื่ม เขาจะเพิ่มกติกาใหม่ 1 ข้อ",
+	"ทุก 3 ถ้วยที่เขาดื่ม เขาจะเปลี่ยนกติกา 1 ข้อ ข้อเก่าเลิกใช้ มีผลทีละข้อ",
 	"ช่วงพัก: คลิกของในห้องเพื่อค้นหาไอเทมและเบาะแส",
 	"ปุ่ม: WASD/ลูกศร เลื่อน · E เลือก · Esc ยกเลิก หรือเปิดหน้านี้อีกครั้ง",
 ]
@@ -72,7 +74,12 @@ var _seen_rules := 0
 var _rule_box: Control          ## การ์ดกติกาใหม่ที่กำลังโชว์อยู่
 var _tex: Dictionary = {}
 
+var _room: RoomMotion           ## ของที่ขยับเองในห้อง (เมฆ ม่าน เปลวเทียน นาฬิกา)
 var _bust: TextureRect
+var _blink: TextureRect
+var _alive := 0.0
+var _blink_at := 2.5
+var _roses_shown := -1
 var _alice_bar: TextureProgressBar
 var _alice_val: Label
 var _vase: TextureRect
@@ -143,11 +150,20 @@ func tex(name: String) -> Texture2D:
 		_tex[name] = load(ART + name + ".png")
 	return _tex[name]
 
-func _nine(name: String, m: int, pad := -1) -> StyleBoxTexture:
+func _nine(name: String, m: int, pad := -1, my := -1) -> StyleBoxTexture:
 	var s := StyleBoxTexture.new()
 	s.texture = tex(name)
 	s.set_texture_margin_all(m)
 	s.set_content_margin_all(m if pad < 0 else pad)
+	if my >= 0:
+		s.texture_margin_top = my
+		s.texture_margin_bottom = my
+	if name == "frame_panel":
+		# repeat the briar instead of stretching it
+		s.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
+	elif name.begins_with("btn_") or (name == "frame_tag" and pad > 8):
+		s.content_margin_left = 14
+		s.content_margin_right = 14
 	return s
 
 func _label(text := "", fsize := 14, color := INK, outline := true) -> Label:
@@ -203,11 +219,11 @@ func _panel(style: StyleBox, pos: Vector2, psize: Vector2, parent: Node = self) 
 	return p
 
 func _brass(b: Button, fsize := 14) -> void:
-	b.add_theme_stylebox_override("normal", _nine("btn_normal", 10, 8))
-	b.add_theme_stylebox_override("hover", _nine("btn_hover", 10, 8))
-	b.add_theme_stylebox_override("focus", _nine("btn_hover", 10, 8))
-	b.add_theme_stylebox_override("pressed", _nine("btn_pressed", 10, 8))
-	b.add_theme_stylebox_override("disabled", _nine("btn_disabled", 10, 8))
+	b.add_theme_stylebox_override("normal", _nine("btn_normal", 16, 8, 13))
+	b.add_theme_stylebox_override("hover", _nine("btn_hover", 16, 8, 13))
+	b.add_theme_stylebox_override("focus", _nine("btn_hover", 16, 8, 13))
+	b.add_theme_stylebox_override("pressed", _nine("btn_pressed", 16, 8, 13))
+	b.add_theme_stylebox_override("disabled", _nine("btn_disabled", 16, 8, 13))
 	b.add_theme_font_size_override("font_size", fsize)
 	b.add_theme_color_override("font_color", Color(0.93, 0.87, 0.74))
 	b.add_theme_color_override("font_hover_color", GOLD)
@@ -242,15 +258,20 @@ func _hoverable(c: Control, text: String) -> void:
 
 func _build() -> void:
 	var th := Theme.new()
-	th.set_stylebox("panel", "TooltipPanel", _nine("frame_paper", 12, 8))
+	th.set_stylebox("panel", "TooltipPanel", _nine("frame_tag", 18, 9, 9))
 	th.set_color("font_color", "TooltipLabel", PAPER_INK)
 	th.set_font_size("font_size", "TooltipLabel", 13)
 	theme = th
 
 	_pic("tea_bg", Vector2.ZERO)
-	_bust = _pic("boy_bust_0", Vector2(350, 34))
+	_room = RoomMotion.new()
+	add_child(_room)
+	_bust = _pic("boy_bust_0", BUST_POS)
+	_blink = _pic("boy_blink", Vector2.ZERO, _bust)
+	_blink.visible = false
 	_pic("tea_table_front", Vector2(0, 294))
-	_pic("teapot_silver", Vector2(768, 248))
+	_room.strip("pot_steam", Vector2(760, 290), self, 7.0)  # out of the spout
+	_pic("teapot_silver", Vector2(772, 324))
 
 	# --- meters: Alice left (purple), him right (red) ---
 	_alice_bar = _tube("gauge_fill_alice", Vector2(10, 40))
@@ -280,7 +301,9 @@ func _build() -> void:
 	_hoverable(_boy_bar, "ความเพี้ยนของเขา ถ้าล้นหลอด หน้ากากของเขาร้าว 1 ชิ้น")
 
 	# roses (Alice's lives) and mask shards (his)
-	_vase = _pic("rose_vase_3", Vector2(46, 318))
+	_vase = _pic("rose_vase_3", Vector2(26, 304))
+	_vase.material = ShaderMaterial.new()
+	_vase.material.shader = preload("res://shaders/tea_sway.gdshader")
 	_vase.mouse_filter = Control.MOUSE_FILTER_PASS
 	_hoverable(_vase, "กุหลาบของอลิซ: แพ้รอบละ 1 ดอก ถ้าร่วงหมดคือแพ้")
 	_shards = HBoxContainer.new()
@@ -291,7 +314,7 @@ func _build() -> void:
 	_hoverable(_shards, "เศษหน้ากาก: ทำให้หลอดของเขาล้นครบ 3 ครั้งเพื่อชนะ")
 
 	# tea menu (what each tea does, and how many are on the table)
-	var menu := _panel(_nine("frame_paper", 12, 8), Vector2(198, 22), Vector2(116, 0))
+	var menu := _panel(_nine("frame_paper", 26, 8), Vector2(198, 22), Vector2(116, 0))
 	var mv := VBoxContainer.new()
 	mv.add_theme_constant_override("separation", 0)
 	menu.add_child(mv)
@@ -319,7 +342,7 @@ func _build() -> void:
 		var cnt := _label("", 12, Color(0.42, 0.16, 0.12), false)
 		vh.add_child(cnt)
 		_menu_rows[t] = {"row": row, "value": vl, "count": cnt}
-	_hoverable(menu, "ความเพี้ยนที่ชาแต่ละแบบเพิ่มให้คนดื่ม  ×N = มีบนโต๊ะตานี้กี่ถ้วย (ไม่นับถ้วยของแขก)")
+	_hoverable(menu, "ชาแต่ละแบบเพิ่มความเพี้ยนเท่าไร  ×N = มีกี่ถ้วยบนโต๊ะ (ไม่นับของแขก)")
 
 	_round_label = _label("", 13, GOLD)
 	_round_label.position = Vector2(380, 2)
@@ -330,7 +353,7 @@ func _build() -> void:
 	# speech bubble next to his head
 	# Thai fonts keep room above the line for upper vowels, so the text needs less
 	# padding on top and more below to look centred (and descenders stay inside)
-	var bub := _nine("bubble", 14, 12)
+	var bub := _nine("bubble", 20, 12)
 	bub.content_margin_top = 6
 	bub.content_margin_bottom = 12
 	_bubble = _panel(bub, Vector2(560, 18), Vector2(240, 0))
@@ -355,7 +378,7 @@ func _build() -> void:
 	add_child(_cups_box)
 
 	# --- bottom strip: items | what to do + log | his rules ---
-	var ip := _panel(_nine("frame_panel", 14, 10), Vector2(6, 448), Vector2(266, 88))
+	var ip := _panel(_nine("frame_panel", 28, 10), Vector2(6, 448), Vector2(266, 88))
 	var iv := VBoxContainer.new()
 	iv.add_theme_constant_override("separation", 2)
 	ip.add_child(iv)
@@ -364,7 +387,7 @@ func _build() -> void:
 	_items_box.add_theme_constant_override("separation", 0)
 	iv.add_child(_items_box)
 
-	var lp := _panel(_nine("frame_panel", 14, 10), Vector2(278, 448), Vector2(388, 88))
+	var lp := _panel(_nine("frame_panel", 28, 10), Vector2(278, 448), Vector2(388, 88))
 	var lv := VBoxContainer.new()
 	lv.add_theme_constant_override("separation", 0)
 	lp.add_child(lv)
@@ -379,7 +402,7 @@ func _build() -> void:
 	_log.clip_text = true
 	lv.add_child(_log)
 
-	var rp := _panel(_nine("frame_panel", 14, 10), Vector2(672, 448), Vector2(282, 88))
+	var rp := _panel(_nine("frame_panel", 28, 10), Vector2(672, 448), Vector2(282, 88))
 	var rv := VBoxContainer.new()
 	rv.add_theme_constant_override("separation", 0)
 	rp.add_child(rv)
@@ -400,7 +423,7 @@ func _build() -> void:
 	_spots_box.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_spots_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_spots_box)
-	_break_panel = _panel(_nine("frame_paper", 12, 9), Vector2(196, 300), Vector2(568, 0))
+	_break_panel = _panel(_nine("frame_paper_big", 26, 12), Vector2(196, 300), Vector2(568, 0))
 	var bk := VBoxContainer.new()
 	bk.add_theme_constant_override("separation", 2)
 	_break_panel.add_child(bk)
@@ -441,7 +464,7 @@ func _build() -> void:
 	_over_shade.color = Color(0.02, 0.01, 0.03, 0.55)
 	_over_shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_over_shade)
-	_over_panel = _panel(_nine("frame_paper", 12, 18), Vector2(220, 150), Vector2(520, 0))
+	_over_panel = _panel(_nine("frame_paper_big", 26, 20), Vector2(220, 150), Vector2(520, 0))
 	var ov := VBoxContainer.new()
 	ov.add_theme_constant_override("separation", 10)
 	_over_panel.add_child(ov)
@@ -551,7 +574,7 @@ func _build() -> void:
 	qb.pressed.connect(func() -> void: _show_help(not _help.visible))
 	add_child(qb)
 	_help_btn = qb
-	_help = _panel(_nine("frame_paper", 12, 18), Vector2(170, 60), Vector2(620, 0))
+	_help = _panel(_nine("frame_paper_big", 26, 20), Vector2(170, 60), Vector2(620, 0))
 	var hv := VBoxContainer.new()
 	hv.add_theme_constant_override("separation", 3)
 	_help.add_child(hv)
@@ -608,6 +631,9 @@ func _refresh() -> void:
 	_alice_val.add_theme_color_override("font_color", BOY_COL if game.alice >= game.max_meter - 5 else INK)
 	_boy_val.add_theme_color_override("font_color", BOY_COL if game.boy >= game.max_meter - 5 else INK)
 	_vase.texture = tex("rose_vase_%d" % clampi(game.roses, 0, 3))
+	if game.roses < _roses_shown:
+		_drop_petals(game.roses)
+	_roses_shown = game.roses
 	for ch in _shards.get_children():
 		ch.queue_free()
 	for i in int(game.db.get("cracks_to_win", 3)):
@@ -772,6 +798,8 @@ func _build_cups() -> void:
 		if c["guest"] and not open:
 			cup_name = "cup_guest_lid"
 		var cup := _pic(cup_name, Vector2(15, 0), b)
+		if not cup_name.ends_with("lid"):
+			_room.strip("tea_shine", Vector2(0, -10), cup, 7.0, i * 4.0)
 		var ov := str(look[1])
 		if ov != "":
 			_overlay(cup, ov)
@@ -787,7 +815,7 @@ func _build_cups() -> void:
 			tw.tween_property(hold, "position:y", -20.0, 0.45).set_trans(Tween.TRANS_SINE)
 			tw.tween_property(hold, "position:y", -12.0, 0.45).set_trans(Tween.TRANS_SINE)
 		var tag_w := minf(150.0, gap - 10.0)
-		var tag := _panel(_nine("frame_paper", 12, 4), Vector2((150.0 - tag_w) * 0.5, 100), Vector2(tag_w, 0), b)
+		var tag := _panel(_nine("frame_tag", 18, 4, 9), Vector2((150.0 - tag_w) * 0.5, 100), Vector2(tag_w, 0), b)
 		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tag.name = "Tag"
 		var tl := _label(_cup_tag(c, i, open), 12 if n <= 3 else 11, PAPER_INK, false)
@@ -817,30 +845,15 @@ func _build_cups() -> void:
 				b.add_child(ml)
 			b.set_meta("tag", tl.text + " " + mark)
 
-## ภาพซ้อนบนถ้วย ตามจุดสังเกต (ผิวชาอยู่ราว (60, 38) ของภาพถ้วย 120x102)
+## ของที่อยู่ในถ้วย ตามจุดสังเกต (แถบภาพ 12 เฟรม ขนาด 120x112 วางเหนือภาพถ้วย 10 จุด)
 func _overlay(cup: TextureRect, id: String) -> void:
+	var pic := "tell_smell" if id == "smell_sweet" else "tell_" + id
+	var s := _room.strip(pic, Vector2(0, -10), cup, 8.0, cup.get_parent().get_index() * 5.0)
 	match id:
-		"petal":
-			_pic("tell_petal", Vector2(46, 30), cup)
-		"sugar":
-			_pic("tell_sugar", Vector2(60, 30), cup)
-		"smell", "smell_sweet":
-			var s := _pic("tell_smell", Vector2(48, 2), cup)
-			s.modulate = Color(1.0, 0.62, 0.78) if id == "smell_sweet" else Color(0.85, 0.82, 0.78)
-			var tw := s.create_tween().set_loops()
-			tw.tween_property(s, "position:y", -4.0, 0.9)
-			tw.tween_property(s, "position:y", 2.0, 0.9)
-		"steam":
-			# ink: the steam sinks over the rim and down to the cloth
-			for k in 2:
-				var s := _pic("tell_steam", Vector2(50 + k * 10, 28), cup)
-				s.modulate.a = 0.0
-				var tw := s.create_tween().set_loops()
-				tw.tween_interval(k * 0.8)
-				tw.tween_property(s, "modulate:a", 0.9, 0.3)
-				tw.parallel().tween_property(s, "position", Vector2(82 + k * 8, 70), 1.3)
-				tw.tween_property(s, "modulate:a", 0.0, 0.3)
-				tw.tween_callback(func() -> void: s.position = Vector2(50 + k * 10, 28))
+		"smell":
+			s.modulate = Color(0.93, 0.80, 0.60, 0.85)
+		"smell_sweet":
+			s.modulate = Color(1.0, 0.58, 0.80)
 
 func _build_items() -> void:
 	for ch in _items_box.get_children():
@@ -861,12 +874,7 @@ func _build_items() -> void:
 		if slot >= shown.size():
 			b.disabled = true
 			b.focus_mode = Control.FOCUS_NONE
-			var e := ColorRect.new()
-			e.color = Color(0, 0, 0, 0.3)
-			e.position = Vector2(6, 6)
-			e.size = Vector2(37, 38)
-			e.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			b.add_child(e)
+			_pic("item_slot", Vector2(5, 6), b)
 			continue
 		var id: String = shown[slot]
 		var info: Dictionary = game.db["items"][id]
@@ -892,21 +900,31 @@ func _build_rules() -> void:
 		var t := TextureRect.new()
 		t.mouse_filter = Control.MOUSE_FILTER_PASS
 		_rules_box.add_child(t)
-		if i < game.rules.size():
-			var id := str(game.rules[i])
+		var id := str(all_rules[i]["id"])
+		if id in game.rules:
 			var r := game.rule_info(id)
+			var live: bool = game.has_rule(id)
 			t.texture = tex("badge_" + id)
-			_hoverable(t, "%s: %s" % [r.get("name", id), r.get("desc", "")])
+			# มีผลแค่ข้อเดียว: ข้อที่ใช้อยู่สว่างและมีแสงรอบป้าย ข้อเก่าหม่นลง
+			var base := Color.WHITE if live else Color(0.5, 0.46, 0.54, 0.75)
+			t.modulate = base
+			if live:
+				var g := _pic("glow", Vector2(-9, -9), t)
+				g.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				g.size = t.texture.get_size() + Vector2(18, 18)
+				g.modulate = Color(1.0, 0.82, 0.45, 0.8)
+				g.show_behind_parent = true
+			_hoverable(t, "%s%s: %s" % ["ใช้อยู่ · " if live else "เลิกใช้แล้ว · ", r.get("name", id), r.get("desc", "")])
 			# keyboard users can step onto an open rule to re-read it in the hint line
 			t.focus_mode = Control.FOCUS_ALL
 			t.focus_entered.connect(func() -> void: t.modulate = Color(1.35, 1.25, 0.95))
-			t.focus_exited.connect(func() -> void: t.modulate = Color.WHITE)
+			t.focus_exited.connect(func() -> void: t.modulate = base)
 		else:
 			t.texture = tex("badge_none")
 			t.modulate = Color(1, 1, 1, 0.55)
-			_hoverable(t, "กติกาที่ยังไม่เปิด เขาจะเพิ่มทุก 3 ถ้วยที่ดื่ม")
+			_hoverable(t, "กติกาที่ยังไม่เปิด เขาจะเปลี่ยนกติกาทุก 3 ถ้วยที่ดื่ม")
 	var every := int(game.db.get("rule_every", 3))
-	_rule_next.text = "" if game.rules.size() >= all_rules.size() else "ข้อใหม่ในอีก %d ถ้วย" % (every - game.boy_cups % every)
+	_rule_next.text = ("เปลี่ยนในอีก %d ถ้วย" if not game.rules.is_empty() else "ข้อแรกในอีก %d ถ้วย") % (every - game.boy_cups % every)
 	# a new rule waits until the drink result has been shown, so the two never overlap
 	if game.rules.size() > _seen_rules and not _busy:
 		var id := str(game.rules[-1])
@@ -1085,7 +1103,7 @@ func _float_icon(name: String, pos: Vector2) -> void:
 func _big_banner(text: String, col: Color) -> void:
 	# two banners at once (spin + crack) stack instead of covering each other
 	var k := _fx.get_children().filter(func(n: Node) -> bool: return n.name.begins_with("Banner") and not n.is_queued_for_deletion()).size()
-	var p := _panel(_nine("frame_panel", 14, 12), Vector2(280, 216 + 58 * k), Vector2(400, 0), _fx)
+	var p := _panel(_nine("frame_panel", 28, 12), Vector2(280, 216 + 58 * k), Vector2(400, 0), _fx)
 	p.name = "Banner"
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var l := _label(text, 22, col)
@@ -1113,11 +1131,16 @@ func _rule_popup(id: String) -> void:
 	nl.size = Vector2(184, 30)
 	nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(nl)
-	var dp := _panel(_nine("frame_paper", 12, 8), Vector2(-48, 132), Vector2(280, 0), box)
+	var dp := _panel(_nine("frame_tag", 18, 9, 9), Vector2(-56, 132), Vector2(296, 0), box)
 	dp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var dl := _label("กติกาใหม่: " + str(r.get("desc", "")), 13, PAPER_INK, false)
+	# a long rule breaks at its last space (between Thai phrases), not inside a phrase
+	var desc := str(r.get("desc", ""))
+	if get_theme_font("font", "Label").get_string_size(desc, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x > 268.0 and desc.rfind(" ") > 0:
+		desc = desc.substr(0, desc.rfind(" ")) + "\n" + desc.substr(desc.rfind(" ") + 1)
+	var dl := _label(("กติกาใหม่\n" if game.rules.size() <= 1 else "ใช้แทนข้อเดิม\n") + desc, 13, PAPER_INK, false)
 	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	dl.custom_minimum_size = Vector2(264, 0)
+	dl.custom_minimum_size = Vector2(268, 0)
+	dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	dp.add_child(dl)
 	box.modulate.a = 0.0
 	box.scale = Vector2(0.8, 0.8)
@@ -1134,6 +1157,37 @@ func _shake_bust() -> void:
 	for k in 4:
 		tw.tween_property(_bust, "position:x", 350.0 + (3.0 if k % 2 == 0 else -3.0), 0.05)
 	tw.tween_property(_bust, "position:x", 350.0, 0.05)
+
+## a lost rose sheds its petals onto the cloth (roses = how many are left)
+func _drop_petals(roses: int) -> void:
+	var from: Vector2 = _vase.position + [Vector2(56, 22), Vector2(29, 33), Vector2(82, 36)][clampi(roses, 0, 2)]
+	for k in 7:
+		var p := _pic("petal_fall", from + Vector2(randf_range(-24, 14), randf_range(-16, 12)), _fx)
+		p.modulate = Color(0.86, 0.66, 0.68)
+		p.pivot_offset = Vector2(8, 7)
+		p.rotation = randf() * TAU
+		var y0 := p.position.y
+		var x0 := p.position.x
+		var y1 := 428.0 + randf() * 14.0
+		var turn := randf_range(-3.0, 3.0)
+		var r0 := p.rotation
+		var tw := p.create_tween()
+		tw.tween_interval(k * 0.15)
+		tw.tween_method(func(t: float) -> void:
+			p.position = Vector2(x0 + sin(t * 7.0 + k) * 12.0 + t * (k - 3) * 9.0, lerpf(y0, y1, t * t * 0.5 + t * 0.5)).round()
+			p.rotation = r0 + turn * t, 0.0, 1.0, 1.5 + randf() * 0.5)
+		tw.tween_interval(1.2)
+		tw.tween_property(p, "modulate:a", 0.0, 0.8)
+		tw.tween_callback(p.queue_free)
+
+## he breathes, and now and then he blinks
+func _live(delta: float) -> void:
+	_alive += delta
+	_bust.position.y = BUST_POS.y + roundf(1.0 + sin(_alive * 1.7))
+	_blink_at -= delta
+	if _blink_at <= -0.13:
+		_blink_at = randf_range(2.4, 5.5)
+	_blink.visible = _blink_at <= 0.0
 
 func _show_help(on: bool) -> void:
 	_help.visible = on
@@ -1217,6 +1271,8 @@ func _drink(result: Dictionary) -> void:
 	_target_item = ""   # a clock timeout can land while an item target is open
 	_sfx("ui_confirm")
 	_reveal_cups = result.get("cups", [])
+	if is_instance_valid(_rule_box):
+		_rule_box.queue_free()   # already read; the result banners use the same spot
 	_refresh()
 	var n := _reveal_cups.size()
 	var gap := 180.0 if n <= 3 else 150.0
@@ -1252,6 +1308,7 @@ func _drink(result: Dictionary) -> void:
 	_refresh()
 
 func _process(delta: float) -> void:
+	_live(delta)
 	if game == null or _busy or game.phase != "turn" or not game.has_rule("clock") or _help.visible:
 		return
 	_clock_left -= delta

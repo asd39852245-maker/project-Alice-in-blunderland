@@ -19,7 +19,7 @@ var roses := 3
 var cracks := 0
 var rounds_played := 0
 var boy_cups := 0
-var rules: Array = []          ## id ของกติกาที่เพิ่มแล้ว เรียงตามลำดับ
+var rules: Array = []          ## id ของกติกาที่เคยประกาศ เรียงตามลำดับ มีผลแค่ข้อสุดท้าย
 var items: Array = []          ## id ของไอเทมที่อลิซถือ
 var clues: Array = []          ## id ของเบาะแสที่เจอแล้ว
 var cups: Array = []           ## [{tea, value, hint, known, diluted, guest}]
@@ -76,7 +76,11 @@ func difficulty() -> int:
 	return clampi(cracks, 0, 2)
 
 func has_rule(id: String) -> bool:
-	return id in rules
+	return id == active_rule()
+
+## กติกาไม่ซ้อนกัน: ข้อล่าสุดแทนข้อก่อนหน้าเสมอ
+func active_rule() -> String:
+	return "" if rules.is_empty() else str(rules[-1])
 
 func clue_total() -> int:
 	return (db.get("clues", {}) as Dictionary).size()
@@ -316,12 +320,13 @@ func _maybe_add_rule() -> void:
 		return
 	var all_rules: Array = db.get("rules", [])
 	var n := boy_cups / every
-	if n > all_rules.size() or rules.size() >= n:
+	if all_rules.is_empty() or rules.size() >= n:
 		return
-	var r: Dictionary = all_rules[n - 1]
+	# ครบทุกข้อแล้ววนกลับไปข้อแรก จะได้ไม่ติดข้อเดิมไปจนจบเกม
+	var r: Dictionary = all_rules[(n - 1) % all_rules.size()]
 	rules.append(str(r["id"]))
 	boy_line = str(r.get("line", ""))
-	_log("กติกาใหม่: " + str(r["name"]) + " — " + str(r.get("desc", "")))
+	_log(("กติกาใหม่: " if rules.size() == 1 else "เปลี่ยนกติกาเป็น: ") + str(r["name"]) + " — " + str(r.get("desc", "")))
 	var cid := str(r.get("clue", ""))
 	if cid != "" and cid not in clues:
 		clues.append(cid)
