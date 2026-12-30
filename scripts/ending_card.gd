@@ -17,7 +17,8 @@ const TINTS := {
 	"awake": Color(0.86, 0.5, 0.36), "in_time": Color(0.9, 0.62, 0.28),
 	"applause": Color(0.62, 0.14, 0.24),
 }
-const ALLEY := "res://scenes/rooms/alley.tscn"
+const ALLEY := "res://scenes/rooms/house_front_red.tscn"
+const MAZE := "res://scenes/rooms/house_maze.tscn"
 const BEDROOM := "res://scenes/rooms/bedroom.tscn"
 const THEATRE := "res://scenes/rooms/theatre.tscn"
 const MENU := "res://scenes/ui/main_menu.tscn"
@@ -249,8 +250,16 @@ func _go_back() -> void:
 	if ending == "applause":
 		_go(THEATRE)
 		return
-	GameState.set_value("spawn", "Spawn_Default")
-	GameState.set_value("alley_stage", "choice")
+	GameState.set_value("house_seen", [])
+	GameState.set_value("house_maze", [0, 0])
+	if not GameState.has_flag("house_done"):
+		# เซฟเก่าที่จบจากบทตรอก ยังไม่เคยเล่นบทบ้าน: เริ่มบทบ้านจากต้น ไม่ข้ามไปตอนจบ
+		GameState.set_value("spawn", "Spawn_Default")
+		GameState.set_value("house_stage", "")
+		_go(MAZE)
+		return
+	GameState.set_value("spawn", "Spawn_Door")
+	GameState.set_value("house_stage", "end")
 	_go(ALLEY)
 
 func _go(scene: String) -> void:

@@ -186,6 +186,21 @@
    "align_frames": false,
    "battle_scale": 1.32,
    "attack_fx": "snip"
+  },
+  "house_old_man": {
+   "name": "ลุง",
+   "hp": 300,
+   "attack": 8,
+   "low_hp_attack": 12,
+   "color": "#5a2430",
+   "sprite": "res://enemy/old_man/idle_0.png",
+   "frames": "res://enemy/old_man/old_man_frames.tres",
+   "animation": "idle",
+   "low_hp_animation": "idle_low",
+   "low_hp_ratio": 0.5,
+   "align_frames": false,
+   "battle_scale": 1.15,
+   "attack_fx": "slam"
   }
  },
  "encounters": {
@@ -342,6 +357,26 @@
     "every_low": 2,
     "lines": ["เดี๋ยวมันก็ยาว", "แค่ผมเอง", "อย่าขยับสิ", "ใครๆ ก็ตัดกัน"],
     "low_lines": ["กระจกบนหน้าเขาแตกออก", "มีใครอีกคนอยู่ข้างใน...", "“ผมสวยนะ”"]
+   }
+  },
+  "house_old_man": {
+   "intro": "เขาทิ้งบุหรี่ลงพื้น แล้วหันมาทั้งตัว",
+   "enemies": ["house_old_man"],
+   "flag": "final_boss_done",
+   "can_escape": false,
+   "win_text": "เขาล้มลง และไม่ลุกขึ้นอีก",
+   "backdrop": "res://assets/maps/house_study_iso.png",
+   "backdrop_region": [140, 262, 1120, 630],
+   "hero": {
+    "name": "เกรซ",
+    "portrait": "alice_school",
+    "lose": "res://player/manner/grace_jumpscare.png",
+    "weapon": {
+     "name": "คัตเตอร์",
+     "attack": 15,
+     "verb": "กรีดคัตเตอร์ใส่",
+     "fx": "a_knife"
+    }
    }
   }
  }

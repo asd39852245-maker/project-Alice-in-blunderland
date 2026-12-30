@@ -3,14 +3,14 @@ extends Node2D
 ## The South shortcut keeps working; every other named marker under Spawns/ now works too.
 ## Once the North, South and East arcs are all finished (in any order), the police scene
 ## plays from here one time, and Alice wakes up at the same spot.
-## Once all four arcs are finished the hub sends Alice to the alley (final boss) one time.
+## Once all four arcs are finished the hub sends Alice to The House (chapter 4) one time.
 ## After that the boy waits here and can take her back.
 
 const ENDING_SCENE := "res://scenes/cutscenes/school_ending.tscn"
 const ENDING_SEEN_FLAG := "school_ending_seen"
 const ENDING_ARC_FLAGS: Array[String] = ["north_arc_cleared", "south_arc_cleared", "east_arc_cleared"]
 const ENDING_LINES := "hub_three_doors_done"
-const ALLEY_SCENE := "res://scenes/rooms/alley.tscn"
+const ALLEY_SCENE := "res://scenes/rooms/house_maze.tscn"  # บทที่ 4 The House แทนตรอกเดิม
 const ALLEY_SEEN_FLAG := "alley_opened"
 const ALLEY_LINES := "hub_four_doors_done"
 const ALLEY_GUIDE := "res://scenes/characters/alley_guide.tscn"

@@ -4,6 +4,7 @@ extends Control
 
 var display_name := ""
 var attack := 5
+var _low_hp_attack := 0  # แรงตีหลังเลือดต่ำกว่าครึ่ง 0 = เท่าเดิม
 var hp := 1
 var max_hp := 1
 var alive := true
@@ -44,6 +45,7 @@ var _hurt_time_remaining := 0.0
 func setup(data: Dictionary) -> void:
 	display_name = str(data.get("name", "???"))
 	attack = int(data.get("attack", 5))
+	_low_hp_attack = int(data.get("low_hp_attack", 0))
 	max_hp = int(data.get("hp", 10))
 	hp = max_hp
 	alive = true
@@ -223,6 +225,8 @@ func _check_low_hp_phase() -> void:
 	if _frames == null or not _frames.has_animation(_low_hp_animation) or _frames.get_frame_count(_low_hp_animation) <= 0:
 		return
 	_low_phase_started = true
+	if _low_hp_attack > 0:
+		attack = _low_hp_attack
 	_hurt_return_animation = _low_hp_animation
 	if not _oneshot:
 		_set_animation(_low_hp_animation)

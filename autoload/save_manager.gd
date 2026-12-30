@@ -48,6 +48,14 @@ const ROOM_NAMES := {
 	"res://scenes/rooms/salon_back.tscn": "หลังร้านตัดผม",
 	"res://scenes/rooms/bedroom.tscn": "ห้องนอนของเกรซ",
 	"res://scenes/rooms/alley.tscn": "ซอยกลับบ้าน",
+	"res://scenes/rooms/house_maze.tscn": "เขาวงกต",
+	"res://scenes/rooms/house_front_moon.tscn": "หน้าคฤหาสน์",
+	"res://scenes/rooms/house_front_red.tscn": "หน้าคฤหาสน์",
+	"res://scenes/rooms/house_living.tscn": "ห้องนั่งเล่น",
+	"res://scenes/rooms/house_bedroom.tscn": "ห้องที่ล็อกอยู่",
+	"res://scenes/rooms/house_play_day.tscn": "สนามเด็กเล่น",
+	"res://scenes/rooms/house_play_night.tscn": "สนามเด็กเล่นยามดึก",
+	"res://scenes/rooms/house_study.tscn": "ห้องสีแดง",
 }
 
 var _pending_position = null

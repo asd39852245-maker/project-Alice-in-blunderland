@@ -61,6 +61,10 @@
 		"whisper": {"paths": ["res://audio/voice/blips/whisper_1.ogg", "res://audio/voice/blips/whisper_2.ogg", "res://audio/voice/blips/whisper_3.ogg", "res://audio/voice/blips/whisper_4.ogg"], "pitch": [0.9, 1.05]}
 	},
 	"speaker_aliases": {
+    "หมอ": "father",
+    "ลุง": "father",
+    "เด็กสาว": "alice",
+    "■■": "alice",
 		"อลิซ": "alice",
 		"alice_school": "alice",
 		"The boy": "the_boy",
@@ -87,6 +91,14 @@
 		"res://scenes/rooms/salon_back.tscn": "parlor",
 		"res://scenes/rooms/bedroom.tscn": "school_infirmary",
 		"res://scenes/rooms/alley.tscn": "school_courtyard",
+    "res://scenes/rooms/house_maze.tscn": "school_halls",
+    "res://scenes/rooms/house_front_moon.tscn": "school_courtyard",
+    "res://scenes/rooms/house_front_red.tscn": "vacant",
+    "res://scenes/rooms/house_living.tscn": "parlor_quiet",
+    "res://scenes/rooms/house_bedroom.tscn": "vacant",
+    "res://scenes/rooms/house_play_day.tscn": "opening",
+    "res://scenes/rooms/house_play_night.tscn": "school_courtyard",
+    "res://scenes/rooms/house_study.tscn": "school_infirmary",
 		"res://scenes/minigame/tea_duel.tscn": "parlor"
 	},
 	"scenes_after": {

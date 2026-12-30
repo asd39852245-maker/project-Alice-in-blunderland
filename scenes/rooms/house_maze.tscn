@@ -1,0 +1,159 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/house_maze.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/maps/house_mansion_iso.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/maps/house_maze_iso.png" id="3"]
+[ext_resource type="Script" path="res://scripts/house_eyes.gd" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="5"]
+[ext_resource type="Texture2D" path="res://assets/props/gallery/fx_shadow_36x6.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/maps/house_maze_iso_front.png" id="7"]
+[ext_resource type="Script" path="res://scripts/gloom.gd" id="8"]
+
+[sub_resource type="CircleShape2D" id="Shape_person"]
+radius = 13.0
+
+[node name="HouseMaze" type="Node2D"]
+script = ExtResource("1")
+player_path = NodePath("WorldSort/Player")
+
+[node name="Night" type="ColorRect" parent="."]
+z_index = -13
+offset_left = -1600.0
+offset_top = -1800.0
+offset_right = 3000.0
+offset_bottom = 2400.0
+mouse_filter = 2
+color = Color(0.035, 0.022, 0.075, 1)
+
+[node name="Mansion" type="Sprite2D" parent="."]
+z_index = -11
+texture_filter = 1
+position = Vector2(702, 300)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-705, -948)
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("3")
+centered = false
+
+[node name="Eyes" type="Node2D" parent="."]
+z_index = -9
+script = ExtResource("4")
+
+[node name="WorldSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="WorldSort" instance=ExtResource("5")]
+position = Vector2(702, 879.2)
+scale = Vector2(1.125, 1.125)
+
+[node name="Sprite" parent="WorldSort/Player" index="3"]
+position = Vector2(-1.96, -61.976)
+scale = Vector2(4.355, 4.355)
+
+[node name="PromptLabel" parent="WorldSort/Player" index="4"]
+offset_left = -106.0
+offset_top = -113.0
+offset_right = 54.0
+offset_bottom = -90.0
+scale = Vector2(1.3333334, 1.3333334)
+
+[node name="FootShadow" type="Sprite2D" parent="WorldSort/Player" index="5"]
+show_behind_parent = true
+texture_filter = 1
+position = Vector2(0, -1)
+scale = Vector2(2.73, 3.276)
+texture = ExtResource("6")
+
+[node name="FrontLayer" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+position = Vector2(30, 735)
+texture = ExtResource("7")
+centered = false
+
+[node name="PropBlockers" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Wall_BackRight_A" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(702, -292, 1754, 213, 938, 604.6, -114, 99.7)
+
+[node name="Wall_BackRight_B" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1878, 272.5, 2942, 783.2, 2126, 1174.9, 1062, 664.2)
+
+[node name="Wall_BackLeft_A" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(702, -292, 1518, 99.7, 466, 604.6, -350, 213)
+
+[node name="Wall_BackLeft_B" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(-474, 272.5, 342, 664.2, -722, 1174.9, -1538, 783.2)
+
+[node name="Wall_FrontLeft_A" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(-690, 376.2, 362, 881.1, -486, 1288.2, -1538, 783.2)
+
+[node name="Wall_FrontLeft_B" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(486, 940.6, 1550, 1451.4, 702, 1858.4, -362, 1347.7)
+
+[node name="Wall_FrontRight_A" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2090, 374.2, 2938, 781.3, 1886, 1286.2, 1038, 879.2)
+
+[node name="Wall_FrontRight_B" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(914, 938.7, 1762, 1345.8, 698, 1856.5, -150, 1449.4)
+
+[node name="Cap_BackRight" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1714, 193.8, 1918, 291.7, 1238, 618.1, 1034, 520.2)
+
+[node name="Cap_BackLeft" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(-310, 193.8, 370, 520.2, 166, 618.1, -514, 291.7)
+
+[node name="Cap_FrontLeft" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(214, 913.8, 418, 1011.7, -322, 1366.9, -526, 1269)
+
+[node name="Cap_FrontRight" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1186, 911.8, 1926, 1267, 1722, 1365, 982, 1009.8)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Spawn_Default" type="Marker2D" parent="Spawns"]
+position = Vector2(702, 879.2)
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Gloom" type="Node2D" parent="."]
+script = ExtResource("8")
+darkness = Color(0.62, 0.6, 0.86, 1)
+vignette_strength = 0.62
+light_positions = PackedVector2Array(702, 777.4)
+light_colors = PackedColorArray(0.6, 0.62, 1, 1)
+light_energy = 0.55
+light_radius = 420.0
+dust_area = Rect2(120, 350, 1180, 640)
+dust_amount = 46
+
+[node name="Curtain" type="CanvasLayer" parent="."]
+layer = 92
+
+[node name="Black" type="ColorRect" parent="Curtain"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flash" type="ColorRect" parent="Curtain"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.8, 0.05, 0.1, 0)
+
+[editable path="WorldSort/Player"]

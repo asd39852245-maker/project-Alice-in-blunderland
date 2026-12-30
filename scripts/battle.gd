@@ -164,6 +164,13 @@ func start(encounter_id: String) -> void:
 			GameState.set_value(key, int(item.get("count", 0)))
 		_items_at_start[key] = int(GameState.get_value(key))
 	name_label.text = str(p["name"])
+	# ฉากที่เล่นเป็นคนอื่น (บท The House เล่นเป็นเกรซ) บอกชื่อ หน้า และอาวุธใน "hero" ของฉากต่อสู้
+	var hero: Dictionary = _encounter.get("hero", {})
+	if not hero.is_empty():
+		name_label.text = str(hero.get("name", name_label.text))
+		var all_faces = JSON.parse_string(FileAccess.get_file_as_string(PORTRAITS_PATH))
+		if all_faces is Dictionary:
+			_faces = all_faces.get(str(hero.get("portrait", "alice")), _faces)
 	for enemy_id in _encounter["enemies"]:
 		var unit = ENEMY_UNIT.instantiate()
 		enemies_box.add_child(unit)
@@ -322,6 +329,9 @@ func _pick_target() -> Variant:
 
 ## Best weapon Alice carries (battle.json "weapons", owned = GameState.has_item(id)). Empty when none.
 func _weapon() -> Dictionary:
+	var hero: Dictionary = _encounter.get("hero", {})
+	if hero.has("weapon"):
+		return hero["weapon"]
 	var best := {}
 	var weapons: Dictionary = _db.get("weapons", {})
 	for id in weapons:
@@ -621,7 +631,7 @@ func _lose() -> void:
 		GameState.set_value(key, _items_at_start[key])
 	await _wait(1.4)
 	# แพ้: หน้า jumpscare เด้งเต็มจอก่อนเริ่มใหม่
-	await DialogueBox.jumpscare(LOSE_JUMPSCARE)
+	await DialogueBox.jumpscare(str(_encounter.get("hero", {}).get("lose", LOSE_JUMPSCARE)))
 	AudioManager.play_scene_music(get_tree().current_scene.scene_file_path)
 	get_tree().paused = false
 	_set_hud(true)

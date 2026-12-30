@@ -1,0 +1,163 @@
+[gd_resource type="SpriteFrames" load_steps=33 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/house/doctor_1.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/doctor_2.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/doctor_3.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/doctor_4.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/doctor_5.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/doctor_6.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/doctor_7.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/doctor_8.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/doctor_talk_1.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/doctor_talk_2.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/doctor_talk_3.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/doctor_talk_4.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/police_1.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/police_2.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/police_3.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/police_4.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/police_5.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/police_6.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/police_7.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/police_8.png" id="20"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/patient_1.png" id="21"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/patient_2.png" id="22"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/patient_3.png" id="23"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/patient_4.png" id="24"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/patient_nod_1.png" id="25"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/patient_nod_2.png" id="26"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/patient_nod_3.png" id="27"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/patient_nod_4.png" id="28"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/patient_hands_1.png" id="29"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/patient_hands_2.png" id="30"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/patient_hands_3.png" id="31"]
+[ext_resource type="Texture2D" path="res://assets/characters/house/patient_hands_4.png" id="32"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8")
+}],
+"loop": true,
+"name": &"doctor",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12")
+}],
+"loop": true,
+"name": &"doctor_talk",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20")
+}],
+"loop": true,
+"name": &"police",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24")
+}],
+"loop": true,
+"name": &"patient",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28")
+}],
+"loop": true,
+"name": &"patient_nod",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32")
+}],
+"loop": true,
+"name": &"patient_hands",
+"speed": 9.0
+}]

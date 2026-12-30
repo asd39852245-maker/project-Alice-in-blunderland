@@ -2922,13 +2922,13 @@
     "speaker": "The boy",
     "lines": [
      "เพราะยังเหลืออีกที่หนึ่ง",
-     "ที่ที่ไม่มีใครเปิดประตูให้เธอเลยสักบาน"
+     "บ้านกลางเขาวงกต เธอรู้จักมันดี แค่จำไม่ได้"
     ]
    },
    {
     "speaker": "",
     "lines": [
-     "ตารางหมากรุกมืดลงทีละช่อง เสียงฝนดังขึ้นเรื่อยๆ"
+     "ตารางหมากรุกมืดลงทีละช่อง พุ่มไม้สูงงอกขึ้นมาแทนที่"
     ]
    }
   ]
@@ -2938,7 +2938,7 @@
    {
     "speaker": "The boy",
     "lines": [
-     "ซอยนั้นยังรออยู่",
+	 "บ้านหลังนั้นยังรออยู่",
      "ถ้าพร้อมแล้ว ข้าจะพาไป"
     ]
    }
@@ -4395,5 +4395,51 @@
 	"theatre_hat": {"blocks":[{"speaker":"","lines":["เหลืออยู่คนเดียว ทางขวา ใส่หมวก ไม่ได้ใส่หน้ากาก"]},{"speaker":"","lines":["เขาไม่ได้โห่ และไม่ได้ปรบมือเลยตั้งแต่ต้น เขาแค่มอง"]},{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"...เขาไม่ได้มาดูการแสดง","face":"scared"}]}]},
 	"theatre_end_quiet": {"blocks":[{"speaker":"","lines":["หน้ากากตกอยู่เต็มพื้น ข้างในทุกใบมีตัวหนังสือเขียนไว้","“คิดมากไปเองรึเปล่า”","“ยิ้มหน่อยสิ จะได้ไม่มีใครว่า”","“อย่าพูดเลย เดี๋ยวแม่ไม่สบายใจ”"]},{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"เธอบอกพวกเขาแล้ว... บอกตั้งหลายครั้ง","face":"pity"},{"text":"แต่พวกเขาขอให้เธอยิ้มแทน","face":"cry"}]},{"speaker":"เงาสีดำ","lines":["หนูไม่อยากยิ้ม"]},{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"งั้นก็ไม่ต้องยิ้ม","face":"talk"}]},{"effect":"reveal_shadow"},{"speaker":"","lines":["สีดำจางลงจนเห็นผมสั้นสีทองอยู่ข้างใต้ ปลายผมเบี้ยวไปมา เหมือนคนตัดเองตอนมือสั่น"]},{"effect":"fade_shadow"}]},
 	"theatre_end_killed": {"blocks":[{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"บนมือฉันมีสีดำติดอยู่ เช็ดยังไงก็ไม่ออก","face":"fear"}]},{"speaker":"","lines":["บนเวทีไม่มีเงาแล้ว ไม่มีใครเหลือให้พูดต่อ"]},{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"คนที่พยายามจะบอก... ฉันเป็นคนทำให้เธอเงียบเอง","face":"cry"}]}]},
-	"theatre_key": {"blocks":[{"speaker":"","lines":["ใต้หน้ากากใบหนึ่ง มีกุญแจวางอยู่"]},{"effect":"key"},{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"กลับห้องหมากรุกกันเถอะ","face":"talk"}]}]}
+	"theatre_key": {"blocks":[{"speaker":"","lines":["ใต้หน้ากากใบหนึ่ง มีกุญแจวางอยู่"]},{"effect":"key"},{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"กลับห้องหมากรุกกันเถอะ","face":"talk"}]}]},
+	"house_maze_in": {"blocks":[{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"ที่นี่คือ... เขาวงกตเหรอ","face":"talk"}]},{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"เงียบจัง ไม่มีใครอยู่เลย","face":"fear"}]}]},
+	"house_maze_loop_1": {"blocks":[{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"เอ๊ะ... ตรงนี้ฉันเพิ่งเดินผ่านมา","face":"shock"}]}]},
+	"house_maze_loop_3": {"blocks":[{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"กลับมาที่เดิมอีกแล้ว","face":"pity"}]}]},
+	"house_maze_loop_5": {"blocks":[{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"ตาพวกนั้น... ก่อนจะหลับ มันมองไปทางไหนกันนะ","face":"fear"}]}]},
+	"house_maze_roof": {"blocks":[{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"ตรงโน้นมีหลังคา... บ้านเหรอ","face":"talk1"}]}]},
+	"house_maze_found": {"blocks":[{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"คฤหาสน์... อยู่กลางเขาวงกตแบบนี้เนี่ยนะ","face":"shock"}]},{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"มีใครบางคนยืนรออยู่ตรงนั้น","face":"talk"}]}]},
+	"house_white_a1": {"blocks":[{"speaker":"","lines":["ห้องสีขาว ไม่มีอะไรเลยนอกจากกระจกกับลูกกรงที่กั้นคนสองคนไว้"]},{"speaker":"หมอ","lines":["ตอนนี้เธอคืออลิซ หรือเกรซ"]},{"speaker":"เด็กสาว","lines":["หนูไม่รู้..."]},{"speaker":"หมอ","lines":["เธอไม่รู้งั้นเหรอ"]},{"speaker":"เด็กสาว","lines":["ไม่ ฉันไม่รู้จริงๆ"]},{"speaker":"หมอ","lines":["แสดงว่าเธอคือ ■■ ■■ สินะ"]}]},
+	"house_white_a2": {"blocks":[{"speaker":"หมอ","lines":["คุณเป็นคนสร้างพวกเธอขึ้นมาหรอ"]},{"speaker":"เด็กสาว","lines":["ฉันไม่รู้"]},{"speaker":"หมอ","lines":["งั้นคุณช่วยเล่าเรื่องราวที่เหลือของเธอให้ผมฟังหน่อยได้ไหม"]},{"speaker":"เด็กสาว","lines":["มันจำเป็นหรอ"]},{"speaker":"หมอ","lines":["จำเป็นสิ เพราะผมจะรับฟังเอง แค่คุณเล่ามันออกมา"]},{"speaker":"เด็กสาว","lines":["ได้ค่ะ"]}]},
+	"house_meet": {"blocks":[{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"เธอมาทำอะไรที่นี่","face":"talk"}]},{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"เธอนั่นแหละที่มาทำอะไรที่นี่!?","face":"shock"}]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"...ฉันแค่หลงเข้ามาน่ะ ไม่มีอะไรหรอก","face":"talk1"}]},{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"รู้ไหมว่าการวิ่งวุ่นตามหาเธอมันยากขนาดไหน!","face":"shock"}]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"จริงหรอ?","face":"talk"}]},{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"จริงสิ ระหว่างทางต้องเจอกับอะไรบ้างก็ไม่รู้ เหนื่อยแทบแย่ =_=","face":"pity"}]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"ฮ่า ฮ่า ขอโทษด้วยนะ ก็ฉันว่างนี่นา ระหว่างรอเธอก็เลยเดินเล่นไปเรื่อยๆ","face":"smile2"}]},{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"รอฉันงั้นเหรอ?","face":"talk1"}]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"ช่ายย ไอ้แมวนั่นไม่ได้บอกเธอหรอ","face":"smile"}]},{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"ไม่อ่ะ","face":"talk"}]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"ใช้การไม่ได้จริงๆ ไอ้แมวนั่น อุตส่าห์บอกมันไปแล้วแท้ๆ เชียว","face":"pity"}]},{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"เรื่องอะไรหรอ?","face":"talk1"}]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"ช่างเถอะ... ไหนๆ เธอก็มาแล้ว เข้าไปข้างในกันเถอะ","face":"smile"}]},{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"เธอจะเข้าไปในบ้านหลังนั้นหรอ?","face":"fear"}]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"ช่ายย เข้าไปพร้อมกันนั่นแหละ","face":"smile2"}]},{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"อืม ไปกันเถอะ... ว่าแต่เธอรู้ไหมว่าอะไรอยู่ข้างใน","face":"talk"}]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"ไม่รู้อ่ะ","face":"smile"}]},{"speaker":"อลิซ","portrait":"alice","lines":[{"text":"ห๊ะ","face":"shock"}]}]},
+	"house_bed_in": {"blocks":[{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"ต่อจากนี้เป็นเรื่องของฉันแล้ว ไม่ใช่เธอ","face":"talk"}]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"...เด็กน้อย","face":"pity"}]}]},
+	"house_bed": {"blocks":[{"speaker":"","lines":["อลิซหลับสนิท ลมหายใจเบาจนแทบไม่ได้ยิน"]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"นอนไปเถอะ ตื่นมาเธอจะได้ไม่ต้องจำอะไร","face":"pity"}]}]},
+	"house_window": {"blocks":[{"speaker":"","lines":["หน้าต่างถูกตอกไม้ปิดจากข้างนอก"]}]},
+	"house_door": {"blocks":[{"speaker":"","lines":["ประตูล็อกด้วยรหัสสี่ตัว"]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"ไม่พ้นจากห้องนี้สักที","face":"pity"}]}]},
+	"house_door_open": {"blocks":[{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"...เปิดแล้ว","face":"talk"}]}]},
+	"house_rabbit": {"blocks":[{"speaker":"","lines":["ตุ๊กตากระต่ายตัวเก่า ป้ายที่หูเขียนเลข 1","ที่ท้องมีรอยเย็บอยู่สามรอย"]}]},
+	"house_clock": {"blocks":[{"speaker":"","lines":["ใต้หน้าปัดนาฬิกามีเลข 2 ขีดไว้","เข็มทุกอันชี้ไปที่เลขเก้า"]}]},
+	"house_painting": {"blocks":[{"speaker":"","lines":["ภาพวาดเด็กสาวสองคนยืนจับมือกันกลางแปลงดอกไม้","มุมกระดาษมีเลข 3 เขียนด้วยสีเทียน"]}]},
+	"house_note": {"blocks":[{"speaker":"","lines":["โน้ตหมายเลข 4 มีแต่คำเดิมเขียนซ้ำๆ","“ขอโทษ ขอโทษ ขอโทษ ขอโทษ ขอโทษ ขอโทษ ขอโทษ”"]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"เจ็ดครั้ง... ลายมือฉันเอง","face":"pity"}]}]},
+	"house_play_mound": {"blocks":[{"speaker":"","lines":["เนินดินเล็กๆ เหมือนฝังอะไรบางอย่างไว้","ป้ายไม้เขียนว่า “เชส”"]}]},
+	"house_play_mound_night": {"blocks":[{"speaker":"","lines":["ป้ายไม้เขียนว่า “เชส” มีดอกไม้วางไว้ใหม่ ดินยังชื้นอยู่"]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"...","face":"pity"}]}]},
+	"house_play_swing": {"blocks":[{"speaker":"","lines":["ชิงช้าแกว่งเบาๆ ทั้งที่ไม่มีลม"]}]},
+	"house_play_bench": {"blocks":[{"speaker":"","lines":["ม้านั่งว่างเปล่า ไม่มีผู้ใหญ่คนไหนนั่งเฝ้าอยู่"]}]},
+	"house_child_day": {"blocks":[{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"กำลังก่ออะไรอยู่หรอ","face":"talk"}]},{"speaker":"เด็กสาว","lines":["ปราสาททรายค่ะ"]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"ไม่มีเพื่อนหรอ","face":"talk1"}]},{"effect":"shake"},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"พี่ขอเล่นด้วยได้ไหม","face":"smile"}]},{"effect":"nod"}]},
+	"house_child_heal": {"blocks":[{"speaker":"","lines":["ทรายเย็นๆ ติดปลายนิ้ว ใจค่อยๆ สงบลง","เลือดและสติกลับมาเต็ม"]}]},
+	"house_child_night": {"blocks":[{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"เธอไม่กลับบ้านหรอ","face":"talk"}]},{"speaker":"เด็กสาว","lines":["ไม่เอา"]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"ทำไมล่ะ","face":"talk1"}]},{"speaker":"เด็กสาว","lines":["เพราะแม่ชอบไล่หนู ให้หนูไปไกลๆ จากเธอ"]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"เธอเลยมาอยู่ตรงนี้หรอ","face":"pity"}]},{"effect":"nod"},{"speaker":"เด็กสาว","lines":["อื้ม!"]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"เธอชื่ออะไรหรอ","face":"smile"}]},{"effect":"name"},{"speaker":"เด็กสาว","lines":["■■"]},{"effect":"still"},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"...","face":"shock"}]}]},
+	"house_white_b": {"blocks":[{"speaker":"หมอ","lines":["อรุณสวัสดิ์ ■■ เธอได้นอนเต็มอิ่มไหม"]},{"speaker":"เด็กสาว","lines":["ค่ะ"]},{"speaker":"หมอ","lines":["งั้นเราเริ่มกันเลยไหม พร้อมหรือเปล่า ■■"]},{"speaker":"เด็กสาว","lines":["พร้อมแล้วค่ะ!"]},{"speaker":"หมอ","lines":["เธอเข้มแข็งกว่าที่คิดนะ"]}]},
+	"house_front_not_yet": {"blocks":[{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"ให้เด็กคนนี้รอข้างนอกก่อนดีกว่า","face":"talk"}]}]},
+	"house_bench": {"blocks":[{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"หนูช่วยรออยู่ที่ม้านั่งหน้าบ้านก่อนได้ไหม พอดีพี่มีเรื่องจะคุยกับคนที่บ้านนิดหน่อยนะ","face":"smile"}]},{"speaker":"เด็กสาว","lines":["พี่รู้จักแม่กับคุณลุงหรอ?"]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"อืม รู้จักดีเลยล่ะ","face":"talk"}]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"แต่เธอเข้าไปข้างในไม่ได้นะ เพราะมันเป็นเรื่องของผู้ใหญ่อย่างเรา เข้าใจไหม","face":"talk1"}]},{"effect":"pat"}]},
+	"house_mother": {"blocks":[{"speaker":"แม่","lines":["แกไปไหนมา!"]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"...","face":"fear"}]},{"speaker":"แม่","lines":["ฉันถามว่าแกไปไหนมา!!"]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"...","face":"fear"}]},{"speaker":"แม่","lines":["นี่แกกล้าเมินฉันงั้นเหรอ!"]},{"effect":"slap"},{"speaker":"แม่","lines":["ชิ! แค่เห็นหน้าแกก็หงุดหงิดล่ะ","ขึ้นไปข้างบนเลย ลุงแกกำลังโมโหเรื่องแมวตัวนั้นอยู่"]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"...ค่ะ","face":"pity"}]},{"speaker":"แม่","lines":["ทีนี้แกก็ไปให้พ้นหน้าฉันได้แล้ว!"]}]},
+	"house_red_in": {"blocks":[{"speaker":"","lines":["ทุกอย่างในห้องเป็นสีขาว แต่ถูกแสงสีแดงอาบจนมองไม่ออก","เด็กสาวนั่งกอดเข่าร้องไห้อยู่มุมห้อง ข้อมือช้ำเป็นรอยนิ้ว","ชายแก่ยืนสูบบุหรี่อยู่อีกฝั่งอย่างสบายใจ"]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"(สวะ... ชิบหาย)","face":"scared"},{"text":"(สมแล้วที่นอนอยู่ในหลุม ยังมีหน้ามาโผล่ให้เห็นอีก)","face":"scared"}]}]},
+	"house_red_child": {"blocks":[{"speaker":"","lines":["เธอไม่เงยหน้าขึ้นมา รอบตัวมีแต่ของเล่นที่ถูกเหยียบจนพัง"]}]},
+	"house_red_desk": {"blocks":[{"speaker":"","lines":["ปลอกคอแมวสีม่วงกับกระดิ่งใบเล็ก วางทิ้งไว้ข้างที่เขี่ยบุหรี่"]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"เชส...","face":"cry"}]}]},
+	"house_red_cutter": {"blocks":[{"speaker":"","lines":["คัตเตอร์สีชมพู ใบมีดยังคมอยู่"]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"(เดินตอนที่เขาไม่มอง ถ้าเขาเริ่มขยับ ให้หยุดนิ่ง)","face":"scared"}]}]},
+	"house_red_caught": {"blocks":[{"speaker":"ลุง","lines":["ใครใช้ให้แกขยับ"]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"(ต้องหยุดก่อนที่เขาจะหันมา)","face":"fear"}]}]},
+	"house_red_go": {"blocks":[{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"(จะยืนอยู่ตรงนี้ไปตลอดไม่ได้)","face":"talk"}]}]},
+	"house_red_reach": {"blocks":[{"speaker":"ลุง","lines":["แก...!"]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"จำฉันได้ไหม","face":"scared"}]}]},
+	"house_red_win": {"blocks":[{"speaker":"","lines":["เสียงร้องไห้หยุดลง เด็กสาวหันมามอง"]},{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"ช่วยตายไปอีกรอบก็แล้วกัน...","face":"talk"}]}]},
+	"house_white_c1": {"blocks":[{"speaker":"","lines":["หมอนั่งอยู่ที่เดิม ข้างกายมีชายในเครื่องแบบยืนถือแฟ้ม","เด็กสาวตัวสั่น"]},{"speaker":"เด็กสาว","lines":["ทุกอย่างมันสับสนไปหมด หนูไม่รู้เลยว่าต้องทำยังไง"]}]},
+	"house_white_c2": {"blocks":[{"speaker":"เด็กสาว","lines":["เลือดของเขายังติดอยู่บนมือหนูอยู่เลย","หนูกลัว... กลัวมากๆ","ภาพพวกนั้น... เสียงพวกนั้น... มันยังวนเวียนอยู่ในหัวหนูตลอดเวลา","หนูไม่อยากนึกถึงมันอีกแล้ว..."]}]},
+	"house_white_c3": {"blocks":[{"speaker":"หมอ","lines":["ไม่เป็นไรนะ เธอไม่จำเป็นต้องเร่งรีบ","ลองสูดหายใจเข้าลึกๆ แล้วค่อยๆ ผ่อนลมหายใจออกนะ","ดีแล้ว ค่อยๆ ทำไป ไม่ต้องฝืนตัวเอง"]}]},
+	"house_white_c4": {"blocks":[{"speaker":"หมอ","lines":["ผมจะอยู่ตรงนี้กับเธอ เรามีเวลาอีกมาก","เชื่อผมนะ ตอนนี้เธอแค่ต้องพักก่อน เมื่อเธอพร้อมก็ค่อยบอกหมอนะ"]},{"speaker":"เด็กสาว","lines":["...อืม"]}]},
+	"house_mother_end": {"blocks":[{"speaker":"แม่","lines":["ลงมาทำไม! ใครบอกให้แก..."]}]},
+	"house_mirror": {"blocks":[{"speaker":"","lines":["ในกระจกมีหญิงสาวยืนอยู่คนหนึ่ง","ชุดสีขาวของเธอเปื้อนสีแดงไปทั้งตัว"]}]},
+	"house_self": {"blocks":[{"speaker":"","lines":["บนม้านั่งไม่มีเด็กสาวอีกแล้ว","มีแต่ตัวเธอเองที่โตแล้วยืนอยู่ตรงนั้น"]},{"speaker":"■■","lines":["สุดท้ายก็เป็นอย่างงี้นี่เอง"]}]},
+	"house_words_give": {"blocks":[{"speaker":"■■","lines":["มีคำที่เธอเคยถูกบอกให้ลืม","เธอลืมมันได้จริงๆ นะ แต่ข้างในมันยังโหวงอยู่เลยใช่ไหม"]}]},
+	"house_words_given": {"blocks":[{"speaker":"เกรซ","portrait":"alice_school","lines":[{"text":"...ฉันจำได้แล้ว","face":"cry"},{"text":"ครั้งนี้ฉันจะพูดให้ครบทุกคำเลย","face":"talk"}]}]}
 }

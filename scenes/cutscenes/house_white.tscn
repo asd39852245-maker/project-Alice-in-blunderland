@@ -1,0 +1,193 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/house_white.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/maps/house_white_iso.png" id="2"]
+[ext_resource type="Script" path="res://scripts/iso_prop.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/props/iso/house_white_iso_props.png" id="4"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/house/white_frames.tres" id="5"]
+[ext_resource type="Texture2D" path="res://assets/props/gallery/fx_shadow_36x6.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/maps/house_white_iso_front.png" id="7"]
+[ext_resource type="Script" path="res://scripts/gloom.gd" id="8"]
+
+[sub_resource type="CircleShape2D" id="Shape_person"]
+radius = 13.0
+
+[sub_resource type="StyleBoxFlat" id="Style_skip_bg"]
+bg_color = Color(0.1, 0.08, 0.14, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.38, 0.52, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_skip_fill"]
+bg_color = Color(0.98, 0.82, 0.42, 1)
+
+[node name="HouseWhite" type="Node2D"]
+process_mode = 3
+script = ExtResource("1")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("2")
+centered = false
+
+[node name="WorldSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Prop_glass" type="Node2D" parent="WorldSort"]
+position = Vector2(368, 309)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(1, 1, 660, 603)
+sort_line = PackedVector2Array(367.2, 932.4, 383.2, 940.1, 1028.8, 630.2)
+cover_alpha = 1
+
+[node name="Prop_chairA" type="Node2D" parent="WorldSort"]
+position = Vector2(462, 571)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(662, 1, 128, 168)
+sort_line = PackedVector2Array(466, 710.2, 526, 739, 586, 710.2)
+
+[node name="Prop_chairB" type="Node2D" parent="WorldSort"]
+position = Vector2(782, 733)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(791, 1, 128, 159)
+sort_line = PackedVector2Array(786, 863.8, 846, 892.6, 906, 863.8)
+
+[node name="Patient" type="Node2D" parent="WorldSort"]
+position = Vector2(490, 739)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="WorldSort/Patient"]
+texture_filter = 1
+position = Vector2(0, -90)
+scale = Vector2(4.9, 4.9)
+sprite_frames = ExtResource("5")
+animation = &"patient"
+autoplay = "patient"
+
+[node name="Doctor" type="Node2D" parent="WorldSort"]
+position = Vector2(828, 896)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="WorldSort/Doctor"]
+texture_filter = 1
+position = Vector2(0, -106)
+scale = Vector2(4.9, 4.9)
+sprite_frames = ExtResource("5")
+animation = &"doctor"
+autoplay = "doctor"
+
+[node name="Police" type="Node2D" parent="WorldSort"]
+visible = false
+position = Vector2(986, 842.7)
+
+[node name="FootShadow" type="Sprite2D" parent="WorldSort/Police"]
+texture_filter = 1
+position = Vector2(0, -1)
+scale = Vector2(3.09, 3.6)
+texture = ExtResource("6")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="WorldSort/Police"]
+texture_filter = 1
+position = Vector2(0, -68)
+scale = Vector2(4.9, 4.9)
+sprite_frames = ExtResource("5")
+animation = &"police"
+autoplay = "police"
+
+[node name="ChairBack" type="Sprite2D" parent="WorldSort"]
+texture_filter = 1
+position = Vector2(840, 897)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, -164)
+region_enabled = true
+region_rect = Rect2(849, 1, 70, 159)
+
+[node name="FrontLayer" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+position = Vector2(54, 739)
+texture = ExtResource("7")
+centered = false
+
+[node name="Gloom" type="Node2D" parent="."]
+script = ExtResource("8")
+darkness = Color(0.98, 0.98, 1, 1)
+vignette_strength = 0.35
+light_positions = PackedVector2Array()
+light_colors = PackedColorArray()
+light_energy = 0.7
+light_radius = 250.0
+dust_area = Rect2(120, 350, 1180, 640)
+dust_amount = 20
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(702, 780)
+
+[node name="FadeLayer" type="CanvasLayer" parent="."]
+layer = 94
+
+[node name="Fade" type="ColorRect" parent="FadeLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flash" type="ColorRect" parent="FadeLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.95, 0.25, 0.25, 0)
+
+[node name="SkipLayer" type="CanvasLayer" parent="."]
+layer = 115
+
+[node name="Hint" type="Label" parent="SkipLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -280.0
+offset_top = 14.0
+offset_right = -24.0
+offset_bottom = 30.0
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.82, 0.9, 0.75)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "กด [Esc] ค้างเพื่อข้าม"
+horizontal_alignment = 2
+
+[node name="SkipBar" type="ProgressBar" parent="SkipLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -144.0
+offset_top = 32.0
+offset_right = -24.0
+offset_bottom = 38.0
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_skip_bg")
+theme_override_styles/fill = SubResource("Style_skip_fill")
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
