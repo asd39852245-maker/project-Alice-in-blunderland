@@ -14,6 +14,8 @@ var _anim := "idle"
 var _idle_animation := "idle"
 var _low_hp_animation := ""
 var _low_hp_ratio := 0.5
+## ท่าเปลี่ยนร่างตอนเลือดต่ำกว่าครึ่ง เล่นครั้งเดียวก่อนเข้าท่ายืนใหม่ ("" = เปลี่ยนทันที)
+var _low_start_animation := ""
 var _low_phase_started := false
 var _hurt_return_animation := "idle"
 ## true ขณะเล่นท่าครั้งเดียว (hurt / attack และ *_low) ค้างเฟรมสุดท้ายแล้วกลับท่ายืน
@@ -57,6 +59,8 @@ func setup(data: Dictionary) -> void:
 	_battle_scale = maxf(0.1, float(data.get("battle_scale", 1.0)))
 	shadow.pivot_offset = shadow.size * 0.5
 	shadow.scale = Vector2.ONE * _battle_scale
+	shadow.visible = bool(data.get("shadow", true))  # false = เงาวาดอยู่ในภาพแล้ว
+	_low_start_animation = str(data.get("low_hp_start", ""))
 	_attack_fx = str(data.get("attack_fx", ""))
 	_hit_fx = str(data.get("hit_fx", ""))
 	sprite.self_modulate = Color.WHITE
@@ -228,7 +232,7 @@ func _check_low_hp_phase() -> void:
 	if _low_hp_attack > 0:
 		attack = _low_hp_attack
 	_hurt_return_animation = _low_hp_animation
-	if not _oneshot:
+	if play_once(_low_start_animation) <= 0.0 and not _oneshot:
 		_set_animation(_low_hp_animation)
 	AudioManager.play_sfx("horror_reveal")
 	_play_low_phase_transition()
@@ -253,6 +257,23 @@ func _phase_animation(base: String) -> String:
 	if _frames.has_animation(base) and _frames.get_frame_count(base) > 0:
 		return base
 	return ""
+
+## เล่นท่าครั้งเดียว (เช่น คำราม) แล้วกลับท่ายืน คืนความยาวเป็นวินาที 0 = ไม่มีท่านี้
+func play_once(base: String) -> float:
+	var animation := "" if base == "" or not alive else _phase_animation(base)
+	if animation == "" or _frames.get_animation_speed(animation) <= 0.0:
+		return 0.0
+	_hurt_return_animation = _low_hp_animation if _low_phase_started else _idle_animation
+	_set_animation(animation, true)
+	_hurt_time_remaining = _frames.get_frame_count(animation) / _frames.get_animation_speed(animation)
+	return _hurt_time_remaining
+
+## กำลังเปลี่ยนร่างอยู่ ฉากต่อสู้รอให้จบก่อนถึงตาถัดไป
+func is_changing() -> bool:
+	return _oneshot and _low_start_animation != "" and _anim == _low_start_animation
+
+func change_time_left() -> float:
+	return _hurt_time_remaining if is_changing() else 0.0
 
 func _is_hurting() -> bool:
 	return _oneshot and _anim.begins_with("hurt")
@@ -297,7 +318,7 @@ func take_damage(amount: int) -> void:
 		tween.tween_property(self, "modulate:a", 0.0, 0.4)
 	else:
 		_check_low_hp_phase()
-		if not _is_hurting():
+		if not _is_hurting() and not is_changing():
 			_play_hurt_animation()
 
 func hit_flash() -> void:

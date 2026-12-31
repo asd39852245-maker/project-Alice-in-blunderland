@@ -2,10 +2,8 @@ extends "res://scripts/house_room.gd"
 ## หน้าบ้าน ใช้ทั้งฉากแสงจันทร์และฉากแสงแดง
 ## "front" พบเกรซ / "front2" เกรซเดินมาส่งเด็ก ให้รอที่ม้านั่ง / "end" ออกมาแล้วพบตัวเอง
 
-const Endings := preload("res://scripts/endings.gd")
 const FOLLOW := 74.0
-const WAKE_SCENE := "res://scenes/cutscenes/hospital_ending.tscn"
-const SLEEP_SCENE := "res://scenes/cutscenes/sleep_ending.tscn"
+const NEXT_SCENE := "res://scenes/rooms/ep5_wake.tscn"  # Ep 5 "ปลายทาง"
 
 var _following := false
 var _trail: Array[Vector2] = []
@@ -179,25 +177,8 @@ func _face_self() -> void:
 	await _title("The House", "จบบทที่ 4", 2.0)
 	if not is_inside_tree(): return
 	GameState.set_flag("house_done")
-	await _give_words()
-	if not is_inside_tree(): return
-	var pick: int = await DialogueBox.ask("", "เธอจะทำอะไรต่อ", ["ลืมตา", "อยู่ที่นี่ต่อ"], 0)
-	if not is_inside_tree(): return
-	if pick == 1:
-		GameState.set_value(Endings.NOW, "sleep")
-	get_tree().change_scene_to_file(SLEEP_SCENE if pick == 1 else WAKE_SCENE)
-
-## เคยเห็นฉากจบแล้วและยังมีคำที่หายไป = รับคำนั้นคืนจากตัวเองได้ จะได้ไม่ต้องเล่นใหม่ทั้งเกม
-func _give_words() -> void:
-	if Endings.missing().is_empty() or Endings.seen().is_empty():
-		return
-	await _say("house_words_give")
-	if not is_inside_tree() or await DialogueBox.ask("", "จะรับคำที่หายไปกลับมาไหม", ["รับคืน", "ไว้ก่อน"]) != 0:
-		return
-	for side: String in Endings.missing():
-		GameState.set_flag("truth_" + side)
-		GameState.set_flag("truth_%s_lost" % side, false)
-	await _say("house_words_given")
+	GameState.set_value("spawn", "Spawn_Default")
+	get_tree().change_scene_to_file(NEXT_SCENE)
 
 func goal_hint() -> String:
 	match stage:

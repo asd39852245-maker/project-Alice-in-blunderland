@@ -1,0 +1,247 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ep5_sea.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/sky_night.png" id="sky_night"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/sand_night.png" id="sand_night"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/sea_night.png" id="sea_night"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/sky_grey.png" id="sky_grey"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/sand_grey.png" id="sand_grey"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/sea_grey.png" id="sea_grey"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/sky_rise.png" id="sky_rise"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/sand_rise.png" id="sand_rise"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/sea_rise.png" id="sea_rise"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/charles.png" id="charles"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/bouquet.png" id="bouquet"]
+[ext_resource type="Texture2D" path="res://assets/props/gallery/fx_shadow_36x6.png" id="shadow"]
+[ext_resource type="Shader" path="res://shaders/sea_glitter.gdshader" id="glitter"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/ep5/wiltshire_frames.tres" id="girl"]
+
+[sub_resource type="ShaderMaterial" id="Mat_night"]
+shader = ExtResource("glitter")
+shader_parameter/spark = Color(1, 0.96, 0.82, 1)
+shader_parameter/power = 1
+
+[sub_resource type="ShaderMaterial" id="Mat_grey"]
+shader = ExtResource("glitter")
+shader_parameter/spark = Color(0.86, 0.88, 0.94, 1)
+shader_parameter/power = 0.35
+
+[sub_resource type="ShaderMaterial" id="Mat_rise"]
+shader = ExtResource("glitter")
+shader_parameter/spark = Color(1, 0.86, 0.62, 1)
+shader_parameter/power = 1
+
+[sub_resource type="StyleBoxFlat" id="Style_skip_bg"]
+bg_color = Color(0.1, 0.08, 0.14, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.38, 0.52, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_skip_fill"]
+bg_color = Color(0.98, 0.82, 0.42, 1)
+
+[node name="Ep5Sea" type="Node2D"]
+texture_filter = 1
+process_mode = 3
+script = ExtResource("script")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Rise" type="Node2D" parent="World"]
+visible = false
+
+[node name="Sky" type="Sprite2D" parent="World/Rise"]
+position = Vector2(0, 0)
+scale = Vector2(4, 4)
+texture = ExtResource("sky_rise")
+centered = false
+
+[node name="Sand" type="Sprite2D" parent="World/Rise"]
+position = Vector2(0, 384)
+scale = Vector2(4, 4)
+texture = ExtResource("sand_rise")
+centered = false
+
+[node name="SandNear" type="Sprite2D" parent="World/Rise"]
+position = Vector2(0, 540)
+scale = Vector2(4, 4)
+texture = ExtResource("sand_rise")
+centered = false
+flip_v = true
+
+[node name="Sea" type="Sprite2D" parent="World/Rise"]
+position = Vector2(0, 232)
+scale = Vector2(4, 4)
+texture = ExtResource("sea_rise")
+centered = false
+vframes = 8
+material = SubResource("Mat_rise")
+
+[node name="Grey" type="Node2D" parent="World"]
+visible = false
+
+[node name="Sky" type="Sprite2D" parent="World/Grey"]
+position = Vector2(0, 0)
+scale = Vector2(4, 4)
+texture = ExtResource("sky_grey")
+centered = false
+
+[node name="Sand" type="Sprite2D" parent="World/Grey"]
+position = Vector2(0, 384)
+scale = Vector2(4, 4)
+texture = ExtResource("sand_grey")
+centered = false
+
+[node name="SandNear" type="Sprite2D" parent="World/Grey"]
+position = Vector2(0, 540)
+scale = Vector2(4, 4)
+texture = ExtResource("sand_grey")
+centered = false
+flip_v = true
+
+[node name="Sea" type="Sprite2D" parent="World/Grey"]
+position = Vector2(0, 232)
+scale = Vector2(4, 4)
+texture = ExtResource("sea_grey")
+centered = false
+vframes = 8
+material = SubResource("Mat_grey")
+
+[node name="Night" type="Node2D" parent="World"]
+
+[node name="Sky" type="Sprite2D" parent="World/Night"]
+position = Vector2(0, 0)
+scale = Vector2(4, 4)
+texture = ExtResource("sky_night")
+centered = false
+
+[node name="Sand" type="Sprite2D" parent="World/Night"]
+position = Vector2(0, 384)
+scale = Vector2(4, 4)
+texture = ExtResource("sand_night")
+centered = false
+
+[node name="SandNear" type="Sprite2D" parent="World/Night"]
+position = Vector2(0, 540)
+scale = Vector2(4, 4)
+texture = ExtResource("sand_night")
+centered = false
+flip_v = true
+
+[node name="Sea" type="Sprite2D" parent="World/Night"]
+position = Vector2(0, 232)
+scale = Vector2(4, 4)
+texture = ExtResource("sea_night")
+centered = false
+vframes = 8
+material = SubResource("Mat_night")
+
+[node name="Dream" type="Node2D" parent="World"]
+
+[node name="Shore" type="Node2D" parent="World"]
+
+[node name="Charles" type="Node2D" parent="World"]
+visible = false
+position = Vector2(300, 478)
+
+[node name="Shadow" type="Sprite2D" parent="World/Charles"]
+scale = Vector2(2.6, 3)
+texture = ExtResource("shadow")
+
+[node name="Sprite" type="Sprite2D" parent="World/Charles"]
+position = Vector2(0, -60)
+scale = Vector2(4, 4)
+texture = ExtResource("charles")
+hframes = 9
+
+[node name="Girl" type="Node2D" parent="World"]
+position = Vector2(120, 474)
+
+[node name="Shadow" type="Sprite2D" parent="World/Girl"]
+scale = Vector2(2.3, 3)
+texture = ExtResource("shadow")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="World/Girl"]
+position = Vector2(0, -60)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("girl")
+animation = &"stand_side"
+autoplay = "stand_side"
+
+[node name="Bouquet" type="Sprite2D" parent="World/Girl"]
+position = Vector2(48, -52)
+scale = Vector2(4, 4)
+texture = ExtResource("bouquet")
+hframes = 2
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(480, 270)
+
+[node name="PoemLayer" type="CanvasLayer" parent="."]
+layer = 95
+
+[node name="FadeLayer" type="CanvasLayer" parent="."]
+layer = 94
+
+[node name="Fade" type="ColorRect" parent="FadeLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flash" type="ColorRect" parent="FadeLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.97, 0.94, 0)
+
+[node name="SkipLayer" type="CanvasLayer" parent="."]
+layer = 115
+
+[node name="Hint" type="Label" parent="SkipLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -280.0
+offset_top = 14.0
+offset_right = -24.0
+offset_bottom = 30.0
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.82, 0.9, 0.75)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "กด [Esc] ค้างเพื่อข้าม"
+horizontal_alignment = 2
+
+[node name="SkipBar" type="ProgressBar" parent="SkipLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -144.0
+offset_top = 32.0
+offset_right = -24.0
+offset_bottom = 38.0
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_skip_bg")
+theme_override_styles/fill = SubResource("Style_skip_fill")
+max_value = 1.0
+step = 0.0
+show_percentage = false
+

@@ -1,6 +1,7 @@
 extends Control
 
 const ENDINGS := preload("res://scripts/endings.gd")
+const ContentNote := preload("res://scripts/content_note.gd")
 ## เมนูเริ่มเกม
 ## ปุ่ม: เริ่มเกม / เล่นต่อ (เลือกโหลดจาก 4 ช่อง) / ตั้งค่าเสียง / ออกเกม
 ## ควบคุม: W/S หรือลูกศร เลือก  E หรือ Enter ยืนยัน  คลิกเมาส์ได้  Esc ปิดหน้าต่าง
@@ -191,7 +192,15 @@ func _on_new_game() -> void:
 	if _busy:
 		return
 	await _fade_out()
-	SaveManager.new_game(start_scene)
+	var note := ContentNote.new()
+	add_child(note)
+	var go: bool = await note.open()
+	if not is_inside_tree():
+		return
+	if go:
+		SaveManager.new_game(start_scene)
+	else:
+		get_tree().reload_current_scene()
 
 func _on_continue() -> void:
 	if _busy or btn_continue.disabled:   # _busy = กำลังเริ่มเกมใหม่ จอกำลังดับ

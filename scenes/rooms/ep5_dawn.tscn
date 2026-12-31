@@ -1,0 +1,157 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ep5_dawn.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/maps/ep5_dawn_iso.png" id="2"]
+[ext_resource type="Script" path="res://scripts/iso_prop.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6"]
+[ext_resource type="Texture2D" path="res://assets/props/gallery/fx_shadow_36x6.png" id="7"]
+[ext_resource type="Script" path="res://scripts/alley_spot.gd" id="8"]
+[ext_resource type="Texture2D" path="res://assets/props/iso/ep5_dawn_iso_props.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/maps/ep5_dawn_iso_front.png" id="front"]
+[ext_resource type="Texture2D" path="res://assets/props/ep5/ep5_roses.png" id="roses"]
+
+[sub_resource type="CircleShape2D" id="Shape_r30"]
+radius = 30.0
+
+[sub_resource type="CircleShape2D" id="Shape_person"]
+radius = 13.0
+
+[node name="Ep5Dawn" type="Node2D"]
+script = ExtResource("1")
+player_path = NodePath("WorldSort/Player")
+origin = Vector2(702, 476)
+
+[node name="Backdrop" type="ColorRect" parent="."]
+z_index = -13
+offset_left = -2400.0
+offset_top = -2400.0
+offset_right = 4600.0
+offset_bottom = 4000.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("2")
+centered = false
+
+[node name="WorldSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Prop_Lamp" type="Node2D" parent="WorldSort"]
+position = Vector2(690, 194)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(1, 1, 119, 339)
+sort_line = PackedVector2Array(692, 514, 718, 515, 746, 514)
+cover_alpha = 1.0
+
+[node name="Prop_Bin" type="Node2D" parent="WorldSort"]
+position = Vector2(760, 391)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(130, 1, 82, 126)
+sort_line = PackedVector2Array(764, 490, 800, 492.36, 820, 502.79, 838, 500)
+cover_alpha = 1.0
+
+[node name="Prop_Crate" type="Node2D" parent="WorldSort"]
+position = Vector2(1168, 640)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(214, 1, 99, 108)
+sort_line = PackedVector2Array(1172, 722, 1218, 725, 1222, 726.74, 1264, 722)
+cover_alpha = 1.0
+
+[node name="Player" parent="WorldSort" instance=ExtResource("6")]
+position = Vector2(640, 770)
+scale = Vector2(1.125, 1.125)
+
+[node name="Sprite" parent="WorldSort/Player" index="3"]
+position = Vector2(-1.96, -61.976)
+scale = Vector2(4.355, 4.355)
+
+[node name="PromptLabel" parent="WorldSort/Player" index="4"]
+offset_left = -106.0
+offset_top = -113.0
+offset_right = 54.0
+offset_bottom = -90.0
+scale = Vector2(1.3333334, 1.3333334)
+
+[node name="FootShadow" type="Sprite2D" parent="WorldSort/Player" index="5"]
+show_behind_parent = true
+texture_filter = 1
+position = Vector2(0, -1)
+scale = Vector2(2.73, 3.276)
+texture = ExtResource("7")
+
+[node name="Roses" type="Sprite2D" parent="WorldSort/Player" index="6"]
+texture_filter = 1
+position = Vector2(34, -40)
+scale = Vector2(3.2, 3.2)
+texture = ExtResource("roses")
+
+[node name="FrontLayer" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+position = Vector2(0, 322)
+texture = ExtResource("front")
+centered = false
+
+[node name="PropBlockers" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Lamp_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(692, 514, 718, 500, 746, 514, 718, 530)
+
+[node name="Bin_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(764, 490, 800, 478, 838, 500, 820, 516)
+
+[node name="Crate_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(1172, 722, 1218, 705, 1264, 722, 1222, 747)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Wall_1" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(118, 706, 250, 650, 503, 546, 692, 470, 745, 470, 870, 524, 1000, 582, 1131, 634, 1160, 646, 1300, 706, 1340, 710, 2000, 710, 2000, -600, -600, -600, -600, 702, 66, 702)
+
+[node name="Wall_2" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(100, 698, 300, 788, 332, 778, 363, 795, 363, 905, 373, 906, 374, 926, 527, 1000, 527, 990, 532, 985, 532, 908, 563, 893, 597, 912, 597, 932, 712, 986, 712, 972, 748, 955, 783, 972, 783, 984, 1330, 714, 1340, 710, 2000, 710, 2000, 1800, -600, 1800, -600, 702, 66, 702)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Spawn_Default" type="Marker2D" parent="Spawns"]
+position = Vector2(640, 770)
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Self" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(640, 770)
+script = ExtResource("8")
+metadata/prompt_at = Vector2(0, -150)
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Self"]
+shape = SubResource("Shape_r30")
+
+[node name="Curtain" type="CanvasLayer" parent="."]
+layer = 92
+
+[node name="Black" type="ColorRect" parent="Curtain"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flash" type="ColorRect" parent="Curtain"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.97, 0.94, 0)
+
+[editable path="WorldSort/Player"]

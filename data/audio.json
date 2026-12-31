@@ -22,6 +22,7 @@
 		"battle_lose": "res://audio/sfx/battle_lose.ogg",
 		"jumpscare": {"path": "res://audio/sfx/jumpscare.wav", "volume_db": 24},
 		"horror_reveal": {"path": "res://audio/sfx/horror_reveal.wav", "volume_db": 12},
+		"mother_roar": {"path": "res://audio/sfx/mother_roar.wav", "volume_db": -6},
 		"vanish": "res://audio/sfx/vanish.wav",
 		"music_box_chime": "res://audio/sfx/music_box_chime.ogg",
 		"illusion_crack": "res://audio/sfx/illusion_crack.wav",
@@ -38,6 +39,8 @@
 		"box_open": "res://audio/sfx/box_open.wav"
 	},
 	"music": {
+		"sea": {"path": "res://audio/music/sea.ogg", "volume_db": -6},
+		"sea_song": {"path": "res://audio/music/sea_song.ogg", "volume_db": -4},
 		"main_menu": {"path": "res://audio/music/main_menu.mp3", "volume_db": -4},
 		"checker": {"path": "res://audio/music/checker.ogg", "volume_db": -9},
 		"vacant": "res://audio/music/vacant.ogg",
@@ -72,7 +75,15 @@
 		"แม่": "mother",
 		"": "narrator",
 		"เสียงกระซิบ": "whisper",
-		"เกรซ": "alice"
+		"เกรซ": "alice",
+		"ชาร์ล วิลต์เชอร์": "father",
+		"เพื่อนร่วมงาน": "father",
+		"พยาบาล": "mother",
+		"ผู้ช่วย": "mother",
+		"อลิซ วิลต์เชอร์": "alice",
+		"อลิซ ลิดเดลล์": "alice",
+		"แมวดำ": "whisper",
+		"แมวขาว": "whisper"
 	},
 	"scenes": {
 		"res://scenes/ui/main_menu.tscn": "main_menu",
@@ -99,6 +110,21 @@
     "res://scenes/rooms/house_play_day.tscn": "opening",
     "res://scenes/rooms/house_play_night.tscn": "school_courtyard",
     "res://scenes/rooms/house_study.tscn": "school_infirmary",
+		"res://scenes/rooms/ep5_hub.tscn": "parlor_quiet",
+		"res://scenes/rooms/ep5_hall.tscn": "school_halls",
+		"res://scenes/rooms/ep5_room1.tscn": "parlor_quiet",
+		"res://scenes/rooms/ep5_secret.tscn": "vacant",
+		"res://scenes/rooms/ep5_room2.tscn": "school_infirmary",
+		"res://scenes/rooms/ep5_room3.tscn": "vacant",
+		"res://scenes/rooms/ep5_room3b.tscn": "parlor_quiet",
+		"res://scenes/rooms/ep5_room3c.tscn": "vacant",
+		"res://scenes/rooms/ep5_wake.tscn": "vacant",
+		"res://scenes/rooms/ep5_play.tscn": "opening",
+		"res://scenes/rooms/ep5_front.tscn": "vacant",
+		"res://scenes/rooms/ep5_ward.tscn": "school_infirmary",
+		"res://scenes/rooms/ep5_r4tv.tscn": "vacant",
+		"res://scenes/rooms/ep5_dawn.tscn": "school_courtyard",
+		"res://scenes/rooms/ep5_r4cage.tscn": "parlor_quiet",
 		"res://scenes/minigame/tea_duel.tscn": "parlor"
 	},
 	"scenes_after": {

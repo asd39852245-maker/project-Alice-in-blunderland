@@ -56,6 +56,21 @@ const ROOM_NAMES := {
 	"res://scenes/rooms/house_play_day.tscn": "สนามเด็กเล่น",
 	"res://scenes/rooms/house_play_night.tscn": "สนามเด็กเล่นยามดึก",
 	"res://scenes/rooms/house_study.tscn": "ห้องสีแดง",
+	"res://scenes/rooms/ep5_wake.tscn": "ห้องพักที่ไม่คุ้นตา",
+	"res://scenes/rooms/ep5_play.tscn": "สนามเด็กเล่นในฝัน",
+	"res://scenes/rooms/ep5_front.tscn": "หน้าคฤหาสน์ยามดึก",
+	"res://scenes/rooms/ep5_ward.tscn": "โรงพยาบาลสีขาว",
+	"res://scenes/rooms/ep5_hub.tscn": "ห้องพักสีขาว",
+	"res://scenes/rooms/ep5_hall.tscn": "ทางเดินสี่ประตู",
+	"res://scenes/rooms/ep5_room1.tscn": "ห้องที่ 1",
+	"res://scenes/rooms/ep5_secret.tscn": "ใต้ปล่องไฟ",
+	"res://scenes/rooms/ep5_room2.tscn": "ห้องที่ 2",
+	"res://scenes/rooms/ep5_room3.tscn": "ห้องที่ 3",
+	"res://scenes/rooms/ep5_room3b.tscn": "ห้องกระดาน XO",
+	"res://scenes/rooms/ep5_room3c.tscn": "ห้องเก็บหนังสือ",
+	"res://scenes/rooms/ep5_r4tv.tscn": "ห้องที่มีแค่ทีวี",
+	"res://scenes/rooms/ep5_dawn.tscn": "ตรอกตอนรุ่งสาง",
+	"res://scenes/rooms/ep5_r4cage.tscn": "ห้องที่ 4",
 }
 
 var _pending_position = null

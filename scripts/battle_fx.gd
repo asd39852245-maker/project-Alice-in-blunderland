@@ -5,6 +5,7 @@ extends Sprite2D
 ## slam = พ่อทุบโต๊ะ, plates = จานของแม่แตก, photo = เศษรูปถ่าย, cane = ไม้เรียวของเวรตรวจ, grin = รอยยิ้มงับ
 ## a_* = ท่าของอลิซที่ลงบนตัวศัตรู (มือเปล่า มีด ไม้ถูพื้น ฟันหนัก และ a_crit ตอนกดตรงจังหวะ)
 ## heal / guard / parry = ฟื้นฟู ตั้งรับ และกันได้ (วางทับรูปหน้าอลิซ)
+## slap_hit = รอยมือของแม่, stun = ดาวหมุนตอนมึน, roar = คลื่นคำราม (ฉากสู้สองคน)
 ## *_hit = รอยที่โดนตัวอลิซ (วางทับรูปหน้าในช่องสถานะ)
 
 const SHEETS := {
@@ -32,6 +33,9 @@ const SHEETS := {
 	"grin_hit": {"texture": preload("res://assets/battle_fx/fx_grin_hit.png"), "frames": 8, "fps": 16.0},
 	"heal": {"texture": preload("res://assets/battle_fx/fx_heal.png"), "frames": 10, "fps": 14.0},
 	"guard": {"texture": preload("res://assets/battle_fx/fx_guard.png"), "frames": 8, "fps": 16.0},
+	"slap_hit": {"texture": preload("res://assets/battle_fx/fx_slap_hit.png"), "frames": 7, "fps": 13.0},
+	"stun": {"texture": preload("res://assets/battle_fx/fx_stun.png"), "frames": 12, "fps": 11.0},
+	"roar": {"texture": preload("res://assets/battle_fx/fx_roar.png"), "frames": 11, "fps": 11.0},
 	"parry": {"texture": preload("res://assets/battle_fx/fx_parry.png"), "frames": 6, "fps": 14.0},
 }
 ## 1 พิกเซลของภาพ = 2 หน่วยบนจอ ใกล้เคียงพิกเซลของตัวศัตรู

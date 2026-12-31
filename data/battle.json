@@ -1,51 +1,51 @@
 {
  "player": {
   "name": "อลิซ",
-  "max_hp": 80.0,
-  "max_mp": 12.0,
-  "attack": 10.0,
-  "mp_on_attack": 1.0
+  "max_hp": 80,
+  "max_mp": 12,
+  "attack": 10,
+  "mp_on_attack": 1
  },
  "items": [
   {
    "id": "chocolate",
    "name": "ช็อกโกแลต",
-   "hp": 15.0,
-   "mp": 2.0,
-   "count": 2.0
+   "hp": 15,
+   "mp": 2,
+   "count": 2
   },
   {
    "id": "milk_box",
    "name": "นมกล่อง",
-   "hp": 10.0,
-   "mp": 3.0,
-   "count": 2.0
+   "hp": 10,
+   "mp": 3,
+   "count": 2
   },
   {
    "id": "potion",
    "name": "ยาดม",
-   "hp": 25.0,
-   "mp": 1.0,
-   "count": 0.0
+   "hp": 25,
+   "mp": 1,
+   "count": 0
   },
   {
    "id": "ether",
    "name": "พลาสเตอร์",
-   "hp": 5.0,
-   "mp": 4.0,
-   "count": 0.0
+   "hp": 5,
+   "mp": 4,
+   "count": 0
   },
   {
    "id": "painkiller",
    "name": "ยาแก้ปวด",
-   "hp": 35.0,
-   "count": 0.0
+   "hp": 35,
+   "count": 0
   },
   {
    "id": "antidepressant",
    "name": "ยาต้านเศร้า",
-   "mp": 6.0,
-   "count": 0.0
+   "mp": 6,
+   "count": 0
   }
  ],
  "weapons": {
@@ -65,15 +65,15 @@
  "skills": [
   {
    "name": "ฟันหนัก",
-   "cost": 4.0,
-   "power": 18.0,
+   "cost": 4,
+   "power": 18,
    "target": "enemy",
    "fx": "a_heavy"
   },
   {
    "name": "ฟื้นฟู",
-   "cost": 5.0,
-   "heal": 20.0,
+   "cost": 5,
+   "heal": 20,
    "target": "self",
    "fx": "heal"
   }
@@ -81,8 +81,8 @@
  "enemies": {
   "father": {
    "name": "พ่อ",
-   "hp": 55.0,
-   "attack": 7.0,
+   "hp": 55,
+   "attack": 7,
    "color": "#6b8fb5",
    "sprite": "",
    "frames": "res://enemy/daddy/daddy_frames.tres",
@@ -91,8 +91,8 @@
   },
   "mother": {
    "name": "แม่",
-   "hp": 40.0,
-   "attack": 9.0,
+   "hp": 40,
+   "attack": 9,
    "color": "#b56b8f",
    "sprite": "",
    "frames": "res://enemy/mommy/mommy_frames.tres",
@@ -101,8 +101,8 @@
   },
   "memory_phantom": {
    "name": "คนในรูปถ่าย",
-   "hp": 120.0,
-   "attack": 13.0,
+   "hp": 120,
+   "attack": 13,
    "color": "#7b435c",
    "sprite": "res://enemy/memory_phantom/phantom.png",
    "frames": "res://enemy/memory_phantom/phantom_frames.tres",
@@ -113,8 +113,8 @@
   },
   "memory_phantom_cracked": {
    "name": "คนไม่มีหน้า",
-   "hp": 90.0,
-   "attack": 11.0,
+   "hp": 90,
+   "attack": 11,
    "color": "#644b6d",
    "sprite": "res://enemy/memory_phantom/phantom.png",
    "frames": "res://enemy/memory_phantom/phantom_frames.tres",
@@ -126,8 +126,8 @@
   },
   "school_shadow": {
    "name": "เวรตรวจ",
-   "hp": 110.0,
-   "attack": 11.0,
+   "hp": 110,
+   "attack": 11,
    "color": "#3c324a",
    "sprite": "res://enemy/school_shadow/shadow.png",
    "frames": "res://enemy/school_shadow/shadow_frames.tres",
@@ -136,8 +136,8 @@
   },
   "school_enforcer": {
    "name": "ครูฝ่ายปกครอง",
-   "hp": 120.0,
-   "attack": 12.0,
+   "hp": 120,
+   "attack": 12,
    "color": "#5e2438",
    "sprite": "res://enemy/school_teacher/teacher_idle_1.png",
    "frames": "res://enemy/school_teacher/teacher_frames.tres",
@@ -150,8 +150,8 @@
   },
   "mocking_echo": {
    "name": "เสียงหลังห้อง",
-   "hp": 25.0,
-   "attack": 3.0,
+   "hp": 25,
+   "attack": 3,
    "color": "#453856",
    "sprite": "res://enemy/whisper_mouths/whisper_idle_1.png",
    "frames": "res://enemy/whisper_mouths/whisper_frames.tres",
@@ -175,8 +175,8 @@
   },
   "salon_barber": {
    "name": "ช่างตัดผม",
-   "hp": 150.0,
-   "attack": 11.0,
+   "hp": 150,
+   "attack": 11,
    "color": "#3a2c4e",
    "sprite": "res://enemy/salon_barber/barber_idle_1.png",
    "frames": "res://enemy/salon_barber/barber_frames.tres",
@@ -201,6 +201,38 @@
    "align_frames": false,
    "battle_scale": 1.15,
    "attack_fx": "slam"
+  },
+  "ep5_the_mother": {
+   "name": "The Mother",
+   "hp": 1500,
+   "attack": 14,
+   "low_hp_attack": 17,
+   "color": "#2a2036",
+   "sprite": "res://enemy/the_mother/idle_0.png",
+   "frames": "res://enemy/the_mother/the_mother_frames.tres",
+   "animation": "idle",
+   "low_hp_animation": "idle_low",
+   "low_hp_start": "stretch",
+   "low_hp_ratio": 0.5,
+   "align_frames": false,
+   "shadow": false,
+   "battle_scale": 2.2,
+   "moves": {
+    "slap": {
+     "name": "ตบ",
+     "chance": 0.4,
+     "chance_low": 0.51,
+     "hits": 2,
+     "stun": 0.3
+    },
+    "roar": {
+     "name": "คำราม",
+     "at": 0.75,
+     "hp_cut": 0.2,
+     "mp_cut": 0.15,
+     "next_power": 1.5
+    }
+   }
   }
  },
  "encounters": {
@@ -213,79 +245,149 @@
    "flag": "kitchen_battle_done",
    "can_escape": false,
    "backdrop": "res://assets/maps/kitchen_room_iso.png",
-   "backdrop_region": [140, 262, 1120, 630]
+   "backdrop_region": [
+    140,
+    262,
+    1120,
+    630
+   ]
   },
   "parlor_illusion": {
    "intro": "ความทรงจำจอมปลอมพุ่งเข้าใส่!",
-   "enemies": ["memory_phantom"],
+   "enemies": [
+    "memory_phantom"
+   ],
    "flag": "parlor_boss_done",
    "can_escape": false,
    "backdrop": "res://assets/maps/memory_parlor_iso.png",
-   "backdrop_region": [140, 262, 1120, 630]
+   "backdrop_region": [
+    140,
+    262,
+    1120,
+    630
+   ]
   },
   "parlor_illusion_exposed": {
    "intro": "กระจกกรอบรูปแตก! คนในรูปเงยหน้าขึ้นมา แต่ตรงนั้นไม่มีหน้า",
-   "enemies": ["memory_phantom_cracked"],
+   "enemies": [
+    "memory_phantom_cracked"
+   ],
    "flag": "parlor_boss_done",
    "can_escape": false,
    "backdrop": "res://assets/maps/memory_parlor_iso.png",
-   "backdrop_region": [140, 262, 1120, 630]
+   "backdrop_region": [
+    140,
+    262,
+    1120,
+    630
+   ]
   },
   "school_corridor_shadow": {
    "intro": "สายตาเย็นชาของเงามืดหันมาจับจ้องที่อลิซ!",
-   "enemies": ["school_shadow"],
+   "enemies": [
+    "school_shadow"
+   ],
    "flag": "school_shadow_corridor_1_done",
    "can_escape": true,
    "backdrop": "res://assets/maps/school_corridor_iso.png",
-   "backdrop_region": [140, 262, 1120, 630]
+   "backdrop_region": [
+    140,
+    262,
+    1120,
+    630
+   ]
   },
   "school_corridor_shadow_2": {
    "intro": "ผู้คุมอีกตนโผล่ออกมาจากเงาเสา จ้องเขม็งมาที่อลิซ!",
-   "enemies": ["school_shadow"],
+   "enemies": [
+    "school_shadow"
+   ],
    "flag": "school_shadow_corridor_2_done",
    "can_escape": true,
    "backdrop": "res://assets/maps/school_corridor_iso.png",
-   "backdrop_region": [140, 262, 1120, 630]
+   "backdrop_region": [
+    140,
+    262,
+    1120,
+    630
+   ]
   },
   "school_classroom_shadow": {
    "intro": "เสียงกระซิบกล่าวหาว่าเธอทำผิดระเบียบ! เงาในห้องเรียนพุ่งเข้ามา!",
-   "enemies": ["school_shadow"],
+   "enemies": [
+    "school_shadow"
+   ],
    "flag": "school_shadow_classroom_1_done",
    "can_escape": true,
    "backdrop": "res://assets/maps/school_classroom_iso.png",
-   "backdrop_region": [140, 262, 1120, 630]
+   "backdrop_region": [
+    140,
+    262,
+    1120,
+    630
+   ]
   },
   "school_classroom_shadow_2": {
    "intro": "ผู้คุมหลังห้องหันขวับมา! \"ใครอนุญาตให้ลุกจากที่นั่ง!\"",
-   "enemies": ["school_shadow"],
+   "enemies": [
+    "school_shadow"
+   ],
    "flag": "school_shadow_classroom_2_done",
    "can_escape": true,
    "backdrop": "res://assets/maps/school_classroom_iso.png",
-   "backdrop_region": [140, 262, 1120, 630]
+   "backdrop_region": [
+    140,
+    262,
+    1120,
+    630
+   ]
   },
   "school_courtyard_shadow_1": {
    "intro": "ผู้คุมในลานรั้วหันมาเห็นอลิซ! \"ออกมานอกห้องเรียนทำไม!\"",
-   "enemies": ["school_shadow"],
+   "enemies": [
+    "school_shadow"
+   ],
    "flag": "school_shadow_courtyard_1_done",
    "can_escape": true,
    "backdrop": "res://assets/maps/school_courtyard_iso.png",
-   "backdrop_region": [140, 262, 1120, 630]
+   "backdrop_region": [
+    140,
+    262,
+    1120,
+    630
+   ]
   },
   "school_courtyard_shadow_2": {
    "intro": "ผู้คุมอีกตนดักทางไว้ข้างรูปปั้น!",
-   "enemies": ["school_shadow"],
+   "enemies": [
+    "school_shadow"
+   ],
    "flag": "school_shadow_courtyard_2_done",
    "can_escape": true,
    "backdrop": "res://assets/maps/school_courtyard_iso.png",
-   "backdrop_region": [140, 262, 1120, 630]
+   "backdrop_region": [
+    140,
+    262,
+    1120,
+    630
+   ]
   },
   "school_auditorium_boss": {
    "intro": "เสียงหัวเราะเยาะก้องห้องปกครอง! \"ไม่เข้าพวกแบบนี้... ฉีกทิ้งเสียดีกว่าไหม!\"",
-   "enemies": ["mocking_echo", "school_enforcer", "mocking_echo"],
+   "enemies": [
+    "mocking_echo",
+    "school_enforcer",
+    "mocking_echo"
+   ],
    "flag": "school_boss_done",
    "can_escape": false,
    "backdrop": "res://assets/maps/school_office_iso.png",
-   "backdrop_region": [140, 262, 1120, 630]
+   "backdrop_region": [
+    140,
+    262,
+    1120,
+    630
+   ]
   },
   "alley_smile": {
    "intro": "“ฉันไม่เป็นไร” เธอพูดทั้งที่น้ำตาไหลอยู่",
@@ -347,26 +449,49 @@
   },
   "salon_barber": {
    "intro": "“หลับตานะ เดี๋ยวผมเข้าตา”",
-   "enemies": ["salon_barber"],
+   "enemies": [
+    "salon_barber"
+   ],
    "flag": "salon_boss_done",
    "can_escape": false,
    "backdrop": "res://assets/maps/salon_back_iso.png",
-   "backdrop_region": [140, 262, 1120, 630],
+   "backdrop_region": [
+    140,
+    262,
+    1120,
+    630
+   ],
    "cut": {
     "every": 3,
     "every_low": 2,
-    "lines": ["เดี๋ยวมันก็ยาว", "แค่ผมเอง", "อย่าขยับสิ", "ใครๆ ก็ตัดกัน"],
-    "low_lines": ["กระจกบนหน้าเขาแตกออก", "มีใครอีกคนอยู่ข้างใน...", "“ผมสวยนะ”"]
+    "lines": [
+     "เดี๋ยวมันก็ยาว",
+     "แค่ผมเอง",
+     "อย่าขยับสิ",
+     "ใครๆ ก็ตัดกัน"
+    ],
+    "low_lines": [
+     "กระจกบนหน้าเขาแตกออก",
+     "มีใครอีกคนอยู่ข้างใน...",
+     "“ผมสวยนะ”"
+    ]
    }
   },
   "house_old_man": {
    "intro": "เขาทิ้งบุหรี่ลงพื้น แล้วหันมาทั้งตัว",
-   "enemies": ["house_old_man"],
+   "enemies": [
+    "house_old_man"
+   ],
    "flag": "final_boss_done",
    "can_escape": false,
    "win_text": "เขาล้มลง และไม่ลุกขึ้นอีก",
    "backdrop": "res://assets/maps/house_study_iso.png",
-   "backdrop_region": [140, 262, 1120, 630],
+   "backdrop_region": [
+    140,
+    262,
+    1120,
+    630
+   ],
    "hero": {
     "name": "เกรซ",
     "portrait": "alice_school",
@@ -378,6 +503,100 @@
      "fx": "a_knife"
     }
    }
+  },
+  "ep5_the_mother": {
+   "intro": "แม่ลุกขึ้นยืน ผมของเธอขยับเองได้",
+   "enemies": [
+    "ep5_the_mother"
+   ],
+   "flag": "ep5_mother_done",
+   "can_escape": false,
+   "backdrop": "res://assets/maps/house_white_iso.png",
+   "backdrop_region": [
+    140,
+    262,
+    1120,
+    630
+   ],
+   "party": [
+    {
+     "id": "grace",
+     "name": "เกรซ",
+     "portrait": "alice_school",
+     "max_hp": 80,
+     "max_mp": 12,
+     "attack": 30,
+     "weapon": {
+      "name": "คัตเตอร์",
+      "attack": 15,
+      "verb": "กรีดคัตเตอร์ใส่",
+      "fx": "a_knife"
+     },
+     "skills": [
+      {
+       "kind": "endure",
+       "name": "ยืนหยัด",
+       "cost": 3,
+       "steps": [
+        0.2,
+        0.3,
+        0.55
+       ],
+       "fx": "guard"
+      },
+      {
+       "kind": "attack",
+       "name": "ฟันหนัก",
+       "cost": 4,
+       "power": 50,
+       "fx": "a_heavy"
+      },
+      {
+       "kind": "heal",
+       "name": "ฟื้นฟู",
+       "cost": 5,
+       "heal": 20,
+       "fx": "heal"
+      }
+     ]
+    },
+    {
+     "id": "alice",
+     "name": "อลิซ",
+     "portrait": "alice",
+     "max_hp": 80,
+     "max_mp": 12,
+     "attack": 40,
+     "skills": [
+      {
+       "kind": "dodge",
+       "name": "หลบ",
+       "cost": 2,
+       "steps": [
+        1,
+        0.7,
+        0.5,
+        0.4
+       ],
+       "fx": "parry"
+      },
+      {
+       "kind": "attack",
+       "name": "ฟันหนัก",
+       "cost": 4,
+       "power": 60,
+       "fx": "a_heavy"
+      },
+      {
+       "kind": "heal",
+       "name": "ฟื้นฟู",
+       "cost": 5,
+       "heal": 20,
+       "fx": "heal"
+      }
+     ]
+    }
+   ]
   }
  }
 }

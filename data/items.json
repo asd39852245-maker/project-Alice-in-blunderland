@@ -92,5 +92,33 @@
     "icon": "res://assets/item/pocket_watch.png",
     "description": "นาฬิกาของคนที่มาสายเสมอ เข็มหยุดอยู่ที่คืนนั้น ถ้าสติหมดระหว่างต่อสู้ มันจะเดินถอยหลังให้หนึ่งครั้งต่อการต่อสู้",
     "usable_outside_battle": false
+  },
+  "ep5_key": {
+    "name": "กุญแจห้อง",
+    "category": "key",
+    "icon": "res://assets/props/ep5/ep5_hub_key.png",
+    "description": "กุญแจห้องพักสีขาว",
+    "usable_outside_battle": false
+  },
+  "ep5_lighter": {
+    "name": "ไฟแช็ก",
+    "category": "key",
+    "icon": "res://assets/props/ep5/ep5_hub_lighter.png",
+    "description": "ไฟแช็กเก่าๆ ยังจุดติดอยู่",
+    "usable_outside_battle": false
+  },
+  "ep5_flask": {
+    "name": "กระติกน้ำ",
+    "category": "key",
+    "icon": "res://assets/props/ep5/ep5_flask.png",
+    "description": "กระติกใส่น้ำ ยังเย็นอยู่เลย",
+    "usable_outside_battle": false
+  },
+  "ep5_rope": {
+    "name": "เชือก",
+    "category": "key",
+    "icon": "res://assets/props/ep5/ep5_rope.png",
+    "description": "เชือกม้วนหนึ่ง เหนียวและเบา",
+    "usable_outside_battle": false
   }
 }

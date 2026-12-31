@@ -11,8 +11,8 @@ const LAP := "alley_lap"
 const SCENE := "res://scenes/rooms/alley.tscn"
 const BATTLE_SCENE := "res://scenes/battle/battle.tscn"
 const HUB_SCENE := "res://scenes/part2/checker_room.tscn"
-const WAKE_SCENE := "res://scenes/cutscenes/hospital_ending.tscn"
-const SLEEP_SCENE := "res://scenes/cutscenes/sleep_ending.tscn"
+## เซฟเก่าที่ค้างอยู่ในตรอก: ทั้งสองทางไปต่อที่ Ep 5
+const NEXT_SCENE := "res://scenes/rooms/ep5_wake.tscn"
 const LAMP := Vector2(718, 545)
 const LAPS := 3
 const CLOSE_ORDER: Array[int] = [0, 6, 5, 1, 4, 2, 3]
@@ -112,8 +112,8 @@ func use_spot(spot: String) -> void:
 				_: await _say("alley_boy_later")
 			await _ask_leave()
 		"Grace": await _talk_grace()
-		"Light": await _ask_ending("alley_light_ask", "จะลืมตาไหม", ["ลืมตา", "ยังก่อน"], WAKE_SCENE)
-		"Sleep": await _ask_ending("alley_sleep_ask", "จะอยู่ที่นี่ต่อไหม", ["นอนต่อ", "ยังก่อน"], SLEEP_SCENE)
+		"Light": await _ask_ending("alley_light_ask", "จะลืมตาไหม", ["ลืมตา", "ยังก่อน"], NEXT_SCENE)
+		"Sleep": await _ask_ending("alley_sleep_ask", "จะอยู่ที่นี่ต่อไหม", ["นอนต่อ", "ยังก่อน"], NEXT_SCENE)
 
 ## เคยเห็นฉากจบแล้วและยังมีคำที่หายไป = คืนคำนั้นให้เธอได้ จะได้ไม่ต้องเล่นใหม่ทั้งเกม
 func _talk_grace() -> void:
@@ -340,8 +340,7 @@ func _ask_ending(line: String, question: String, options: Array, scene: String) 
 	await _fade(1.0, 1.4)
 	if not is_inside_tree():
 		return
-	if scene == SLEEP_SCENE:
-		GameState.set_value(Endings.NOW, "sleep")
+	GameState.set_value("spawn", "Spawn_Default")
 	if not ResourceLoader.exists(scene):
 		push_warning("ยังไม่มีฉากจบ: " + scene)
 		await _fade(0.0, 0.8)

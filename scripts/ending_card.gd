@@ -9,21 +9,20 @@ const ART := "res://assets/ui/endings/"
 const GOLD := Color(1.0, 0.86, 0.45)
 const DIM := Color(0.62, 0.6, 0.7)
 const CARD := Vector2(148, 188)  # ภาพไพ่ 74x94 ขยาย 2 เท่า
-const CARD_GAP := 10.0
+const CARD_GAP := 190.0
+const CAPTION := 320.0  # คำใต้ไพ่กว้างกว่าไพ่ เพราะมีแค่สองใบ
 const CARDS_TOP := 172.0
 ## สีของแสงหลังไพ่ ตามฉากจบที่ได้
 const TINTS := {
-	"sleep": Color(0.34, 0.25, 0.66), "open_door": Color(0.66, 0.24, 0.2), "fine": Color(0.28, 0.46, 0.58),
-	"awake": Color(0.86, 0.5, 0.36), "in_time": Color(0.9, 0.62, 0.28),
-	"applause": Color(0.62, 0.14, 0.24),
+	"wiltshire": Color(0.36, 0.34, 0.62), "liddell": Color(0.9, 0.56, 0.36),
+	"open_door": Color(0.66, 0.24, 0.2), "applause": Color(0.62, 0.14, 0.24),
 }
-const ALLEY := "res://scenes/rooms/house_front_red.tscn"
-const MAZE := "res://scenes/rooms/house_maze.tscn"
 const BEDROOM := "res://scenes/rooms/bedroom.tscn"
 const THEATRE := "res://scenes/rooms/theatre.tscn"
 const MENU := "res://scenes/ui/main_menu.tscn"
 
 var ending := ""
+var side := {}  # ตอนจบกลางทาง ไม่นับเป็นฉากจบของเรื่อง
 var _busy := true  # ยังไม่รับปุ่มจนกว่าการ์ดจะขึ้นเต็ม กันคนกด E รัวแล้วข้ามการ์ดไป
 var _buttons: HBoxContainer
 
@@ -33,16 +32,20 @@ func _ready() -> void:
 	ending = str(GameState.get_value(Endings.NOW, ""))
 	GameState.set_value(Endings.NOW, "")
 	var at := Endings.index_of(ending)
-	var first_time := at >= 0 and ending not in Endings.seen()
-	if at >= 0:
-		Endings.unlock(ending)
+	side = Endings.side(ending)
+	var first_time := ending not in Endings.found()
+	Endings.unlock(ending)
 	if ending == "applause":  # เสียงปรบมือดังวนอยู่อย่างนั้น (รอให้เพลงประจำฉากเปลี่ยนก่อน)
 		AudioManager.play_music.call_deferred("applause", 0.4)
 	var seen := Endings.seen()
 	_backdrop(TINTS.get(ending, Color(0.4, 0.3, 0.62)))
 	var found := "พบแล้ว %d จาก %d" % [seen.size(), Endings.LIST.size()]
-	if at >= 0:
-		_text("ฉากจบที่ %d  ·  %s" % [at + 1, found], 20, 16, GOLD)
+	if not side.is_empty():
+		_text("ยังไม่ใช่ตอนจบของเรื่องนี้", 20, 16, GOLD)
+		_text(side["title"], 42, 46, Color.WHITE)
+		_text(str(side["line"]).replace("\n", " "), 110, 19, Color(0.9, 0.86, 0.95))
+	elif at >= 0:
+		_text("%s  ·  %s" % [Endings.LIST[at]["name"], found], 20, 16, GOLD)
 		_text(Endings.LIST[at]["title"], 42, 46, Color.WHITE)
 		_text(str(Endings.LIST[at]["line"]).replace("\n", " "), 110, 19, Color(0.9, 0.86, 0.95))
 	else:
@@ -50,6 +53,8 @@ func _ready() -> void:
 		_text(found, 106, 18, GOLD)
 	_divider(152.0)
 	_slots(seen, at, first_time)
+	if ending == "wiltshire":  # คนที่กดข้ามฉากก็ต้องเห็น
+		_text("ถ้าในใจหนักเหมือนเธอ สายด่วนสุขภาพจิต 1323 โทรฟรี ตลอด 24 ชั่วโมง", 440, 15, Color(0.86, 0.83, 0.92))
 	_buttons = HBoxContainer.new()
 	_buttons.name = "Buttons"
 	_buttons.position = Vector2(160, 474)
@@ -57,7 +62,7 @@ func _ready() -> void:
 	_buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	_buttons.add_theme_constant_override("separation", 28)
 	add_child(_buttons)
-	if at >= 0:
+	if at >= 0 or not side.is_empty():
 		_button("Back", "ย้อนกลับไปก่อนเลือก", _go_back)
 	_button("Menu", "กลับหน้าหลัก", _go.bind(MENU))
 	modulate.a = 0.0
@@ -130,11 +135,14 @@ func _slots(seen: Array, now: int, first_time: bool) -> void:
 	row.set_anchors_preset(Control.PRESET_FULL_RECT)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(row)
-	var count := Endings.LIST.size()
+	var list: Array = Endings.LIST if side.is_empty() else [side]
+	if not side.is_empty():
+		now = 0
+	var count := list.size()
 	var left := (960.0 - count * CARD.x - (count - 1) * CARD_GAP) / 2.0
 	for i in count:
-		var info: Dictionary = Endings.LIST[i]
-		var known: bool = info["id"] in seen
+		var info: Dictionary = list[i]
+		var known: bool = i == now or info["id"] in seen
 		var slot := Control.new()
 		slot.name = str(info["id"])
 		slot.position = Vector2(left + i * (CARD.x + CARD_GAP), CARDS_TOP)
@@ -147,8 +155,9 @@ func _slots(seen: Array, now: int, first_time: bool) -> void:
 		card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		slot.add_child(card)
 		_face(card, str(info["id"]) if known else "back", "gold" if i == now else "known" if known else "locked")
-		var title := _caption(slot, info["title"] if known else "? ? ?", 196.0, 17, GOLD if i == now else Color.WHITE if known else DIM)
-		_caption(slot, info["line"] if known else info["hint"], 222.0, 13, Color(0.84, 0.81, 0.9) if known else DIM)
+		var title := _caption(slot, info["title"] if known else "? ? ?", 198.0, 20, GOLD if i == now else Color.WHITE if known else DIM)
+		if side.is_empty():
+			_caption(slot, str(info["line"] if known else info["hint"]).replace("\n", " "), 228.0, 15, Color(0.84, 0.81, 0.9) if known else DIM)
 		if i == now:
 			Shine.new().setup(card, 6.0, 4.0)
 			card.position.y = -4.0
@@ -187,8 +196,8 @@ func _caption(slot: Control, text: String, top: float, font_size: int, color: Co
 	label.text = text
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.position = Vector2(-2, top)
-	label.size = Vector2(CARD.x + 4, 24)
+	label.position = Vector2((CARD.x - CAPTION) / 2.0, top)
+	label.size = Vector2(CAPTION, 24)
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_color_override("font_shadow_color", Color(0.02, 0.01, 0.05, 0.9))
@@ -250,17 +259,8 @@ func _go_back() -> void:
 	if ending == "applause":
 		_go(THEATRE)
 		return
-	GameState.set_value("house_seen", [])
-	GameState.set_value("house_maze", [0, 0])
-	if not GameState.has_flag("house_done"):
-		# เซฟเก่าที่จบจากบทตรอก ยังไม่เคยเล่นบทบ้าน: เริ่มบทบ้านจากต้น ไม่ข้ามไปตอนจบ
-		GameState.set_value("spawn", "Spawn_Default")
-		GameState.set_value("house_stage", "")
-		_go(MAZE)
-		return
-	GameState.set_value("spawn", "Spawn_Door")
-	GameState.set_value("house_stage", "end")
-	_go(ALLEY)
+	GameState.set_value("ep5_sea_at", "choice")
+	_go(Endings.SEA_SCENE)
 
 func _go(scene: String) -> void:
 	if _busy:

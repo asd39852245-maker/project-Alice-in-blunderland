@@ -1,0 +1,198 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ep5_r4cage.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/maps/ep5_r4cage_iso.png" id="2"]
+[ext_resource type="Script" path="res://scripts/iso_prop.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6"]
+[ext_resource type="Texture2D" path="res://assets/props/gallery/fx_shadow_36x6.png" id="7"]
+[ext_resource type="Script" path="res://scripts/alley_spot.gd" id="8"]
+[ext_resource type="Texture2D" path="res://assets/props/ep5/ep5_r4cage_bars.png" id="bars"]
+[ext_resource type="Texture2D" path="res://assets/props/ep5/ep5_flask.png" id="flask"]
+[ext_resource type="Texture2D" path="res://assets/props/ep5/ep5_rope.png" id="rope"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/house/grace_frames.tres" id="grace"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/ep5/wiltshire_crown_frames.tres" id="girl"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/cheshire/cheshire_frames.tres" id="cat"]
+
+[sub_resource type="CircleShape2D" id="Shape_r44"]
+radius = 44.0
+
+[sub_resource type="CircleShape2D" id="Shape_r48"]
+radius = 48.0
+
+[sub_resource type="CircleShape2D" id="Shape_person"]
+radius = 13.0
+
+[node name="Ep5R4cage" type="Node2D"]
+script = ExtResource("1")
+player_path = NodePath("WorldSort/Player")
+origin = Vector2(624, 600)
+
+[node name="Backdrop" type="ColorRect" parent="."]
+z_index = -13
+offset_left = -2400.0
+offset_top = -2400.0
+offset_right = 4600.0
+offset_bottom = 4000.0
+mouse_filter = 2
+color = Color(0.0549, 0.0471, 0.0706, 1)
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("2")
+centered = false
+
+[node name="WorldSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Flask" type="Sprite2D" parent="WorldSort"]
+texture_filter = 1
+position = Vector2(470, 810)
+scale = Vector2(4, 4)
+offset = Vector2(0, -11)
+texture = ExtResource("flask")
+
+[node name="Rope" type="Sprite2D" parent="WorldSort"]
+texture_filter = 1
+position = Vector2(796, 922)
+scale = Vector2(4, 4)
+offset = Vector2(0, -8)
+texture = ExtResource("rope")
+
+[node name="Grace" type="Node2D" parent="WorldSort"]
+position = Vector2(772, 812)
+
+[node name="FootShadow" type="Sprite2D" parent="WorldSort/Grace"]
+texture_filter = 1
+scale = Vector2(3.09, 3.6)
+texture = ExtResource("7")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="WorldSort/Grace"]
+texture_filter = 1
+position = Vector2(0, -68)
+scale = Vector2(4.9, 4.9)
+sprite_frames = ExtResource("grace")
+animation = &"stand_side"
+autoplay = "stand_side"
+flip_h = true
+
+[node name="Body" type="StaticBody2D" parent="WorldSort/Grace"]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="WorldSort/Grace/Body"]
+shape = SubResource("Shape_person")
+
+[node name="Wiltshire" type="Node2D" parent="WorldSort"]
+visible = false
+position = Vector2(1128, 868)
+
+[node name="FootShadow" type="Sprite2D" parent="WorldSort/Wiltshire"]
+texture_filter = 1
+scale = Vector2(3.09, 3.6)
+texture = ExtResource("7")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="WorldSort/Wiltshire"]
+texture_filter = 1
+position = Vector2(0, -68)
+scale = Vector2(4.9, 4.9)
+sprite_frames = ExtResource("girl")
+animation = &"stand_side"
+autoplay = "stand_side"
+flip_h = true
+
+[node name="Player" parent="WorldSort" instance=ExtResource("6")]
+position = Vector2(560, 886)
+scale = Vector2(1.125, 1.125)
+
+[node name="Sprite" parent="WorldSort/Player" index="3"]
+position = Vector2(-1.96, -61.976)
+scale = Vector2(4.355, 4.355)
+
+[node name="PromptLabel" parent="WorldSort/Player" index="4"]
+offset_left = -106.0
+offset_top = -113.0
+offset_right = 54.0
+offset_bottom = -90.0
+scale = Vector2(1.3333334, 1.3333334)
+
+[node name="FootShadow" type="Sprite2D" parent="WorldSort/Player" index="5"]
+show_behind_parent = true
+texture_filter = 1
+position = Vector2(0, -1)
+scale = Vector2(2.73, 3.276)
+texture = ExtResource("7")
+
+[node name="Bars" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+position = Vector2(176, 0)
+scale = Vector2(4, 4)
+texture = ExtResource("bars")
+centered = false
+hframes = 3
+vframes = 2
+
+[node name="Cat" type="AnimatedSprite2D" parent="."]
+visible = false
+z_index = 3
+texture_filter = 1
+scale = Vector2(2.5, 2.5)
+sprite_frames = ExtResource("cat")
+animation = &"idle"
+
+[node name="PropBlockers" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Wall_1" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(942, 856, 938, 833, 926, 810, 907, 788, 881, 768, 849, 750, 811, 735, 768, 722, 722, 713, 674, 708, 624, 706, 574, 708, 526, 713, 480, 722, 437, 735, 399, 750, 367, 768, 341, 788, 322, 810, 310, 833, 306, 856, -600, 856, -600, -344, 1900, -344, 1900, 856)
+
+[node name="Wall_2" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(942, 856, 938, 879, 926, 902, 907, 924, 881, 944, 849, 962, 811, 977, 768, 990, 722, 999, 674, 1004, 624, 1006, 574, 1004, 526, 999, 480, 990, 437, 977, 399, 962, 367, 944, 341, 924, 322, 902, 310, 879, 306, 856, -600, 856, -600, 2056, 1900, 2056, 1900, 856)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Spawn_Default" type="Marker2D" parent="Spawns"]
+position = Vector2(560, 886)
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Flask" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(470, 816)
+script = ExtResource("8")
+metadata/prompt_at = Vector2(0, -96)
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Flask"]
+shape = SubResource("Shape_r48")
+
+[node name="Rope" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(796, 924)
+script = ExtResource("8")
+metadata/prompt_at = Vector2(0, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Rope"]
+shape = SubResource("Shape_r48")
+
+[node name="Curtain" type="CanvasLayer" parent="."]
+layer = 92
+
+[node name="Black" type="ColorRect" parent="Curtain"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flash" type="ColorRect" parent="Curtain"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.97, 0.94, 0)
+
+[editable path="WorldSort/Player"]

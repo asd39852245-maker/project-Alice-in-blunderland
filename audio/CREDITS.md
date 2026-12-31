@@ -22,6 +22,8 @@ Credit is not required. It is given here as thanks.
 - Music, school rooms (school_halls, school_courtyard, school_infirmary, school_auditorium): own compositions, generated with code for this project by Alice
 - Pandora box breaking down and opening (box_stop, box_open) and the quiet parlor afterwards (parlor_quiet): own tune and sounds, generated with code for this project by Alice
 - Music, opening (opening): own composition, generated with code for this project by Alice
+- Music and waves, the sea endings (sea, sea_song): own composition and sound, generated with code for this project by Alice
+- The Mother roar (mother_roar): "Monster screams.wav" by gpag1, CC0, https://freesound.org/people/gpag1/sounds/391552/ and "Demonic Woman Scream.wav" by nick121087, CC0, https://freesound.org/people/nick121087/sounds/333832/ (cut, slowed and mixed by Alice)
 - Whisper voice blips: MirceaKitsune — "Dialog vocal samples" (whisper_1-4)
 
 ## Images

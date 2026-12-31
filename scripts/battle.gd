@@ -421,7 +421,7 @@ func _hit(target, dmg: int, timed := false, fx := "a_hit") -> void:
 	if countered:
 		_float_text("สวนกลับ!", target.global_position + Vector2(60, 14), Color(1, 0.55, 0.3, 1))
 	_float_text(str(dmg), target.global_position + Vector2(95, 90), Color(1, 0.9, 0.3, 1))
-	await _wait(0.7)
+	await _wait(maxf(0.7, target.change_time_left() + 0.2))
 
 func _restore(hp_amount: int, mp_amount: int, text: String) -> void:
 	var healed := mini(hp_amount, _max_hp - _hp)

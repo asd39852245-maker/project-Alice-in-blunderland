@@ -25,5 +25,12 @@
   "fear": "res://player/manner/grace_fear.png",
   "cry": "res://player/manner/grace_cry.png",
   "jumpscare": "res://player/manner/grace_jumpscare.png"
+ },
+ "alice_white": {
+  "talk": "res://player/manner/wiltshire_talk.png",
+  "blank": "res://player/manner/wiltshire_blank.png",
+  "smile": "res://player/manner/wiltshire_smile.png",
+  "annoyed": "res://player/manner/wiltshire_annoyed.png",
+  "shock": "res://player/manner/wiltshire_shock.png"
  }
 }

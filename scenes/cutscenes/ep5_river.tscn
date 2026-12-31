@@ -1,0 +1,202 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ep5_river.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/river_sky.png" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/river_water.png" id="water"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/river_bank.png" id="bank"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/river_willow.png" id="willow"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/river_plants.png" id="plants"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/river_front.png" id="front"]
+[ext_resource type="Texture2D" path="res://assets/props/gallery/fx_shadow_36x6.png" id="shadow"]
+[ext_resource type="Texture2D" path="res://assets/props/ep5/ep5_roses.png" id="roses"]
+[ext_resource type="Shader" path="res://shaders/river_glitter.gdshader" id="glitter"]
+[ext_resource type="Shader" path="res://shaders/river_sway.gdshader" id="sway"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/ep5/wiltshire_crown_frames.tres" id="girl"]
+
+[sub_resource type="ShaderMaterial" id="Mat_water"]
+shader = ExtResource("glitter")
+shader_parameter/spark = Color(1, 0.88, 0.68, 1)
+shader_parameter/power = 0.9
+shader_parameter/light_x = 197.0
+
+[sub_resource type="ShaderMaterial" id="Mat_willow"]
+shader = ExtResource("sway")
+shader_parameter/pin_y = 10.0
+shader_parameter/reach = 62.0
+shader_parameter/amp = 2.4
+shader_parameter/hang = true
+
+[sub_resource type="ShaderMaterial" id="Mat_plants"]
+shader = ExtResource("sway")
+shader_parameter/pin_y = 100.0
+shader_parameter/reach = 26.0
+shader_parameter/amp = 1.3
+shader_parameter/hang = false
+
+[sub_resource type="ShaderMaterial" id="Mat_front"]
+shader = ExtResource("sway")
+shader_parameter/pin_y = 158.0
+shader_parameter/reach = 34.0
+shader_parameter/amp = 1.7
+shader_parameter/hang = false
+
+[sub_resource type="StyleBoxFlat" id="Style_skip_bg"]
+bg_color = Color(0.1, 0.08, 0.14, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.38, 0.52, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_skip_fill"]
+bg_color = Color(0.98, 0.82, 0.42, 1)
+
+[node name="Ep5River" type="Node2D"]
+texture_filter = 1
+process_mode = 3
+script = ExtResource("script")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Sky" type="Sprite2D" parent="World"]
+position = Vector2(0, 0)
+scale = Vector2(4, 4)
+texture = ExtResource("sky")
+centered = false
+
+[node name="Water" type="Sprite2D" parent="World"]
+position = Vector2(0, 200)
+scale = Vector2(4, 4)
+texture = ExtResource("water")
+centered = false
+vframes = 8
+material = SubResource("Mat_water")
+
+[node name="Bank" type="Sprite2D" parent="World"]
+position = Vector2(0, 0)
+scale = Vector2(4, 4)
+texture = ExtResource("bank")
+centered = false
+
+[node name="Willow" type="Sprite2D" parent="World"]
+position = Vector2(0, 0)
+scale = Vector2(4, 4)
+texture = ExtResource("willow")
+centered = false
+material = SubResource("Mat_willow")
+
+[node name="Plants" type="Sprite2D" parent="World"]
+position = Vector2(0, 0)
+scale = Vector2(4, 4)
+texture = ExtResource("plants")
+centered = false
+material = SubResource("Mat_plants")
+
+[node name="Girl" type="Node2D" parent="World"]
+position = Vector2(150, 472)
+
+[node name="Shadow" type="Sprite2D" parent="World/Girl"]
+scale = Vector2(2.3, 3)
+texture = ExtResource("shadow")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="World/Girl"]
+position = Vector2(0, -60)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("girl")
+animation = &"stand_side"
+autoplay = "stand_side"
+
+[node name="Roses" type="Sprite2D" parent="World/Girl"]
+position = Vector2(34, -38)
+scale = Vector2(3, 3)
+texture = ExtResource("roses")
+
+[node name="Front" type="Sprite2D" parent="World"]
+position = Vector2(0, 0)
+scale = Vector2(4, 4)
+texture = ExtResource("front")
+centered = false
+material = SubResource("Mat_front")
+
+[node name="Pollen" type="CPUParticles2D" parent="World"]
+position = Vector2(640, 330)
+amount = 26
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(700, 170)
+direction = Vector2(1, -0.25)
+spread = 25.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 8.0
+initial_velocity_max = 22.0
+scale_amount_min = 3.0
+scale_amount_max = 4.0
+color = Color(1, 0.9, 0.68, 0.7)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(480, 300)
+
+[node name="FadeLayer" type="CanvasLayer" parent="."]
+layer = 94
+
+[node name="Fade" type="ColorRect" parent="FadeLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flash" type="ColorRect" parent="FadeLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.97, 0.94, 0)
+
+[node name="SkipLayer" type="CanvasLayer" parent="."]
+layer = 115
+
+[node name="Hint" type="Label" parent="SkipLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -280.0
+offset_top = 14.0
+offset_right = -24.0
+offset_bottom = 30.0
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.82, 0.9, 0.75)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "กด [Esc] ค้างเพื่อข้าม"
+horizontal_alignment = 2
+
+[node name="SkipBar" type="ProgressBar" parent="SkipLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -144.0
+offset_top = 32.0
+offset_right = -24.0
+offset_bottom = 38.0
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_skip_bg")
+theme_override_styles/fill = SubResource("Style_skip_fill")
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
