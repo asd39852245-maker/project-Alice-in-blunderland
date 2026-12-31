@@ -97,7 +97,7 @@ bell_path = NodePath("../../SchoolBell")
 sprite_scale = 1.82
 
 [node name="StudentWhisper" parent="WorldSort" instance=ExtResource("student")]
-position = Vector2(800, 855)
+position = Vector2(795, 845)
 look = ExtResource("st_whisper")
 dialogue_id = "student_whisper"
 
@@ -107,7 +107,7 @@ look = ExtResource("st_ponytail")
 dialogue_id = "student_ponytail"
 
 [node name="StudentHeadphones" parent="WorldSort" instance=ExtResource("student")]
-position = Vector2(415, 585)
+position = Vector2(420, 625)
 look = ExtResource("st_headphones")
 dialogue_id = "student_headphones"
 

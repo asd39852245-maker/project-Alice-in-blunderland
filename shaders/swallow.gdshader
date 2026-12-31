@@ -14,8 +14,9 @@ float hash(vec2 p) {
 
 void fragment() {
 	vec4 own = COLOR;
+	float solid = texture(TEXTURE, UV).a; // ความทึบของภาพเอง ไม่ขึ้นกับตอนอลิซโปร่ง
 	vec2 px = floor(UV / TEXTURE_PIXEL_SIZE);
-	if (hands > 0.0 && own.a > 0.6 && px.y >= 35.0 && px.y <= 41.0) {
+	if (hands > 0.0 && solid > 0.6 && px.y >= 35.0 && px.y <= 41.0) {
 		vec3 raw = texture(TEXTURE, UV).rgb;
 		// เริ่มแถว 36 ไม่ให้โดนคาง เฉดที่สามเป็นเงาบนมือ เทียบแคบไว้ไม่ให้ติดสีผม
 		bool skin = px.y >= 36.0 && (distance(raw, vec3(1.0, 0.953, 0.914)) < 0.06 || distance(raw, vec3(0.737, 0.682, 0.584)) < 0.06 || distance(raw, vec3(0.922, 0.824, 0.741)) < 0.03
@@ -30,7 +31,7 @@ void fragment() {
 			own.rgb = mix(own.rgb, INK, hands);
 		}
 	}
-	if (level > 0.0 && own.a > 0.6) {
+	if (level > 0.0 && solid > 0.6) {
 		// ขอบเรียบ ขยับทีละพิกเซลช้า ๆ เหมือนน้ำหมึกซึมขึ้นผ้า
 		float edge = floor(mix(FEET, TOP, level) + 0.5);
 		edge += step(0.6, hash(vec2(px.x, floor(TIME * 1.2 + hash(vec2(px.x, 3.0)))))) ;

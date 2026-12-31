@@ -7,6 +7,7 @@ extends CharacterBody2D
 ##   จุดที่ป้ายชี้: เมธอด get_prompt_anchor() ของของชิ้นนั้น หรือ metadata "prompt_at" (ระยะจากจุดกลางของ Area2D)
 ##   metadata "prompt_under": ป้ายอยู่ใต้จุดนั้นและลูกศรชี้ขึ้น (ระยะลงมาจากจุด) ใช้กับขั้นบันไดทางออกด้านหน้าห้องและของเตี้ยบนพื้น
 ##   ที่จุดนั้นมีประกายทองเล็กๆ (_glint) ให้เห็นว่ากดกับของชิ้นไหน แม้ป้ายจะต้องหลบไปที่อื่น
+## - ยืนด้านหน้าคนอื่นจนบังหน้าเขา อลิซจะโปร่งลงชั่วคราว ให้ยังเห็นว่าเป็นใคร (_see_through)
 ## - ระหว่างอ่านกล่องข้อความ ตัวละครจะหยุดเดิน
 ## ฮิตบล็อก กล้อง และสไปรต์ อยู่ในโหนดของฉาก แก้ในหน้า 2D ได้เลย
 
@@ -25,8 +26,12 @@ var _prompt_pointer := true  # ลูกศรใต้ป้าย ซ่อน
 var _prompt_clock := 0.0
 var _prompt_below := false  # ป้ายอยู่ใต้จุดที่ชี้
 var _prompt_pop := 0.0  # 0 ถึง 1 ตอนป้ายเด้งขึ้นมา
+var _prompt_side := -1  # ช่องหลบที่ใช้อยู่ ไม่สลับข้างไปมาตอนเดิน
+var _prompt_shift := Vector2.ZERO  # ระยะหลบบนจอตอนนี้ (ไหลไปหาที่ใหม่ ไม่กระโดด)
 var _glint: Node2D
 var _glint_tween: Tween
+var _covering := false  # อลิซบังหน้าคนอื่นอยู่
+var _boxes := {}  # กรอบภาพส่วนที่ไม่โปร่งใส จำไว้ตามท่า
 var _glint_burst := 1.0  # 0 ถึง 1 วงแสงตอนกด E
 
 const PROMPT_MARGIN := 6.0  # ระยะห่างจากขอบจอและกล่อง HUD (พิกเซลจอ)
@@ -37,6 +42,11 @@ const PROMPT_GOLD := Color(0.86, 0.69, 0.36)
 const PROMPT_DARK := Color(0.07, 0.05, 0.11)
 const PROMPT_GAP := 9.0  # ระยะจากปลายลูกศรถึงประกาย
 const PROMPT_POP_TIME := 0.16
+const PROMPT_KEEP := 30.0  # อยู่ช่องหลบเดิมต่อ ถ้าช่องใหม่ใกล้กว่าไม่ถึงเท่านี้ (พิกเซลจอ)
+const BODY_RECT := Rect2(-10, -17, 20, 31)  # หัวถึงเท้าของตัวละครในเฟรม 64x64 วัดจากกลางเฟรม
+const SEE_ALPHA := 0.4  # ความทึบของอลิซตอนบังหน้าคนอื่น
+const SEE_ON := 0.1  # เริ่มโปร่งเมื่อบังหน้าเกินสัดส่วนนี้
+const SEE_OFF := 0.03  # กลับมาทึบเมื่อบังน้อยกว่านี้ (ห่างจาก SEE_ON ไม่ให้กะพริบ)
 const GLINT_GOLD := Color(1.0, 0.82, 0.45)
 
 func _ready() -> void:
@@ -199,20 +209,22 @@ func _process(delta: float) -> void:
 	_glint_burst = minf(_glint_burst + delta / 0.25, 1.0)
 	if prompt_label.visible:
 		_prompt_pop = minf(_prompt_pop + delta / PROMPT_POP_TIME, 1.0)
-		_keep_prompt_on_screen()
+		_keep_prompt_on_screen(delta)
 	_clear_hud_over_glint(delta)
+	_see_through(delta)
 	if _glint.visible:
 		_glint.queue_redraw()
 
-## วางป้ายที่ของ แล้วเลื่อนเท่าที่จำเป็น ไม่ให้ตกขอบจอหรือหลบใต้กล่อง HUD (กลุ่ม hud_block)
-## ขนาดบนจอคงที่ทุกห้อง ไม่ขึ้นกับระยะซูมของกล้อง
-func _keep_prompt_on_screen() -> void:
+## วางป้ายที่ของ แล้วเลื่อนเท่าที่จำเป็น ไม่ให้ตกขอบจอ หลบใต้กล่อง HUD (กลุ่ม hud_block) หรือทับตัวละครผู้เล่น
+## ขนาดบนจอคงที่ทุกห้อง ไม่ขึ้นกับระยะซูมของกล้อง (ไม่ใส่ delta = ไปที่ใหม่ทันที)
+func _keep_prompt_on_screen(delta := INF) -> void:
 	var canvas := get_viewport().get_canvas_transform()
 	var unit := Vector2.ONE / canvas.get_scale()
 	prompt_label.scale = unit
 	prompt_label.reset_size()
 	var box_size := prompt_label.size * unit
-	var away := (PROMPT_TIP + PROMPT_GAP + 2.0 * sin(_prompt_clock * 3.6)) * unit.y
+	var away := (PROMPT_TIP + PROMPT_GAP) * unit.y
+	var bob := Vector2(0, 2.0 * sin(_prompt_clock * 3.6) * unit.y)
 	var anchor := _prompt_anchor()
 	var under := float(_target.get_meta("prompt_under", 0.0)) if is_instance_valid(_target) else 0.0
 	if under > 0.0: # ของเตี้ยบนพื้น: ป้ายอยู่ใต้เท้าเสมอ ไม่ทับตัวอลิซ
@@ -226,7 +238,6 @@ func _keep_prompt_on_screen() -> void:
 		_prompt_home = anchor + Vector2(-box_size.x / 2.0, under + away - PROMPT_GAP * unit.y)
 	else:
 		_prompt_home = anchor - Vector2(box_size.x / 2.0, box_size.y + away)
-	prompt_label.position = _prompt_home
 	var home := (canvas * Rect2(_prompt_home, box_size)).grow(PROMPT_MARGIN)
 	var screen := get_viewport_rect()
 	var blocks: Array[Rect2] = []
@@ -234,25 +245,29 @@ func _keep_prompt_on_screen() -> void:
 		var box := node as Control
 		if box and box.is_visible_in_tree():
 			blocks.append(box.get_global_rect())
-	# จุดที่ลองวาง: ที่เดิม และชิดข้าง/ใต้กล่องแต่ละอัน แล้วเลือกที่ว่างที่ใกล้ที่เดิมที่สุด
 	var start := _fit(home, screen)
-	var spots: Array[Rect2] = [start]
-	for box in blocks:
-		spots.append(_fit(Rect2(Vector2(box.end.x, start.position.y), home.size), screen))
-		spots.append(_fit(Rect2(Vector2(box.position.x - home.size.x, start.position.y), home.size), screen))
-		spots.append(_fit(Rect2(Vector2(start.position.x, box.end.y), home.size), screen))
-	var best := start
-	var best_dist := INF
-	for spot in spots:
-		var dist := spot.position.distance_squared_to(home.position)
-		if dist < best_dist and not blocks.any(func(b: Rect2) -> bool: return b.intersects(spot)):
-			best = spot
-			best_dist = dist
-	var shift := best.position - home.position
-	if not shift.is_zero_approx():
-		prompt_label.position = _prompt_home + canvas.affine_inverse().basis_xform(shift)
-	if _prompt_pointer != shift.is_zero_approx():
-		_prompt_pointer = shift.is_zero_approx()
+	var walls := blocks.duplicate()
+	if sprite.is_visible_in_tree():
+		walls.append(canvas * (sprite.global_transform * BODY_RECT))
+	var best := _free_spot(start, home, screen, walls)
+	if best.size == Vector2.ZERO: # จอแน่นจริงๆ: ยอมทับตัวละคร แต่ไม่หลบใต้กล่อง HUD
+		best = _free_spot(start, home, screen, blocks)
+	var shift := best.position - home.position if best.size != Vector2.ZERO else start.position - home.position
+	if _prompt_pop <= 0.0 or delta == INF:
+		_prompt_shift = shift
+	else:
+		_prompt_shift = _prompt_shift.lerp(shift, 1.0 - exp(-16.0 * delta))
+		if _prompt_shift.distance_squared_to(shift) < 0.25:
+			_prompt_shift = shift
+	_prompt_home += bob if _prompt_below else -bob
+	prompt_label.position = _prompt_home
+	if not _prompt_shift.is_zero_approx():
+		prompt_label.position += canvas.affine_inverse().basis_xform(_prompt_shift)
+	# ลูกศรยังชี้ถูกที่ ถ้าป้ายแค่เลื่อนห่างออกไปในแนวตรงนิดเดียว
+	var out := shift.y if _prompt_below else -shift.y
+	var points := absf(shift.x) < 1.0 and out > -1.0 and out < 24.0
+	if _prompt_pointer != points:
+		_prompt_pointer = points
 		prompt_label.queue_redraw()
 	# เด้งขึ้นจากจุดที่ชี้
 	prompt_label.modulate.a = _prompt_pop
@@ -260,6 +275,91 @@ func _keep_prompt_on_screen() -> void:
 		var grow := lerpf(0.7, 1.0, ease(_prompt_pop, 0.35))
 		prompt_label.scale = unit * grow
 		prompt_label.position += box_size * (1.0 - grow) * Vector2(0.5, 0.0 if _prompt_below else 1.0)
+
+## ที่ว่างที่ใกล้ที่เดิมที่สุด: ที่เดิม หรือชิดซ้าย ขวา บน ใต้ ของกล่องแต่ละอัน (รวมมุม) คืน Rect2() ถ้าไม่มี
+func _free_spot(start: Rect2, home: Rect2, screen: Rect2, walls: Array[Rect2]) -> Rect2:
+	var free := func(spot: Rect2) -> bool: return not walls.any(func(b: Rect2) -> bool: return b.intersects(spot))
+	if free.call(start):
+		_prompt_side = -1
+		return start
+	var xs: Array[float] = [start.position.x]
+	var ys: Array[float] = [start.position.y]
+	for box in walls:
+		xs.append_array([box.end.x, box.position.x - home.size.x])
+		ys.append_array([box.position.y - home.size.y, box.end.y])
+	var best := Rect2()
+	var best_dist := INF
+	var side := -1
+	for i in xs.size() * ys.size():
+		@warning_ignore("integer_division")
+		var spot := _fit(Rect2(Vector2(xs[i % xs.size()], ys[i / xs.size()]), home.size), screen)
+		var dist := spot.position.distance_to(home.position) - (PROMPT_KEEP if i == _prompt_side else 0.0)
+		if dist < best_dist and free.call(spot):
+			best = spot
+			best_dist = dist
+			side = i
+	_prompt_side = side
+	return best
+
+## อลิซวาดทับหน้าคนอื่น: โปร่งลงทีละนิด พ้นแล้วกลับมาทึบ (ใช้ self_modulate จึงไม่ชนกับฉากที่ปรับ modulate)
+## ตอนฉากคุมตัวอลิซเองและไม่มีใครพูด จะไม่เริ่มโปร่งใหม่ แต่ที่โปร่งอยู่ยังโปร่งต่อจนพ้น
+func _see_through(delta: float) -> void:
+	var limit := SEE_OFF if _covering else SEE_ON
+	_covering = (_covering or is_physics_processing() or DialogueBox.active) and _most_covered_face() > limit
+	sprite.self_modulate.a = move_toward(sprite.self_modulate.a, SEE_ALPHA if _covering else 1.0, delta * 4.0)
+	for held in sprite.get_children(): # มีดกับหน้ากากในโรงละครจางตามตัว
+		if held is CanvasItem:
+			(held as CanvasItem).self_modulate.a = sprite.self_modulate.a
+
+## สัดส่วนหน้าที่อลิซบังมากที่สุด (0 ถึง 1) นับเฉพาะคนที่อยู่หลังอลิซในห้องเดียวกัน
+func _most_covered_face() -> float:
+	if not sprite.is_visible_in_tree():
+		return 0.0
+	var own := sprite.global_transform * _body_box(sprite)
+	var most := 0.0
+	for other in get_parent().get_children():
+		var body := other.get_node_or_null("Sprite") as Node2D
+		if other == self or not other is Node2D or body == null or not body.is_visible_in_tree():
+			continue
+		if not (body is AnimatedSprite2D or other.has_node("FootShadow")): # ของตกแต่ง ไม่ใช่คน
+			continue
+		if (other as Node2D).global_position.y > global_position.y or (other as Node2D).modulate.a * body.modulate.a < 0.3:
+			continue
+		var box := _body_box(body)
+		var face := body.global_transform * Rect2(box.position + box.size * Vector2(0.2, 0.0), box.size * Vector2(0.6, 0.6))
+		if face.has_area():
+			most = maxf(most, face.intersection(own).get_area() / face.get_area())
+	return most
+
+## กรอบของตัวละครในภาพ ไม่รวมที่ว่างรอบตัว
+func _body_box(body: Node2D) -> Rect2:
+	var still := body as Sprite2D
+	var moving := body as AnimatedSprite2D
+	var picture: Texture2D
+	var key: Array
+	if still:
+		picture = still.texture
+		key = [picture, still.hframes, still.vframes]
+	elif moving and moving.sprite_frames and moving.sprite_frames.has_animation(moving.animation):
+		picture = moving.sprite_frames.get_frame_texture(moving.animation, 0)
+		key = [moving.sprite_frames, moving.animation]
+	if picture == null:
+		return Rect2()
+	var cell := picture.get_size()
+	if still:
+		cell /= Vector2(still.hframes, still.vframes)
+	if not _boxes.has(key):
+		var image := picture.get_image()
+		if image and image.is_compressed():
+			image.decompress()
+		_boxes[key] = Rect2(image.get_region(Rect2i(Vector2i.ZERO, Vector2i(cell))).get_used_rect()) if image else Rect2(Vector2.ZERO, cell)
+	var box: Rect2 = _boxes[key]
+	if body.get("flip_h"):
+		box.position.x = cell.x - box.end.x
+	box.position += body.get("offset")
+	if body.get("centered"):
+		box.position -= cell / 2.0
+	return box
 
 ## กล่อง HUD ที่บังจุดกด E จะจางลงชั่วคราว ให้เห็นของชิ้นนั้น
 func _clear_hud_over_glint(delta: float) -> void:

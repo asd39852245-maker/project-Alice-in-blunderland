@@ -23,8 +23,8 @@ radius = 60.0
 [sub_resource type="CircleShape2D" id="Shape_r52"]
 radius = 52.0
 
-[sub_resource type="CircleShape2D" id="Shape_person"]
-radius = 13.0
+[sub_resource type="ConvexPolygonShape2D" id="Shape_person"]
+points = PackedVector2Array(34, 0, 29.4, 16, 17, 27.7, 0, 32, -17, 27.7, -29.4, 16, -34, 0, 0, -66)
 
 [node name="HouseLiving" type="Node2D"]
 script = ExtResource("1")

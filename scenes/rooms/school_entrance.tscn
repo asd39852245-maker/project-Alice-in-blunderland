@@ -217,7 +217,7 @@ polygon = PackedVector2Array(877, 520, 883, 528, 948, 502, 940, 494)
 polygon = PackedVector2Array(1066, 566, 1112, 616, 1121, 608, 1082, 564)
 
 [node name="CryingGirl_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(438, 570, 438, 592, 470, 606, 502, 592, 502, 539)
+polygon = PackedVector2Array(428, 574, 428, 592, 446, 606, 470, 612, 494, 606, 512, 592, 512, 535)
 
 [node name="Walls" type="StaticBody2D" parent="."]
 
