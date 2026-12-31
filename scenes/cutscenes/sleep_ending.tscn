@@ -71,8 +71,8 @@ position = Vector2(606, 560)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="World/Hub/Mommy"]
 texture_filter = 1
-position = Vector2(0, -40.32)
-scale = Vector2(0.72, 0.72)
+position = Vector2(0, -40.92)
+scale = Vector2(1.5, 1.5)
 sprite_frames = ExtResource("3_r")
 animation = &"idle"
 autoplay = "idle"
@@ -94,8 +94,8 @@ position = Vector2(548, 664)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="World/Hub/Daddy"]
 texture_filter = 1
-position = Vector2(0, -44.800000000000004)
-scale = Vector2(0.8, 0.8)
+position = Vector2(0, -45.45)
+scale = Vector2(1.666, 1.666)
 sprite_frames = ExtResource("6_r")
 animation = &"idle"
 autoplay = "idle"

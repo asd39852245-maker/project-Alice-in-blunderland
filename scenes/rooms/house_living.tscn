@@ -97,8 +97,8 @@ texture = ExtResource("5")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="WorldSort/Mother"]
 texture_filter = 1
-position = Vector2(0, -93)
-scale = Vector2(1.62, 1.62)
+position = Vector2(0, -94.35)
+scale = Vector2(3.375, 3.375)
 sprite_frames = ExtResource("7")
 animation = &"idle"
 autoplay = "idle"
