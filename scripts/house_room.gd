@@ -142,6 +142,10 @@ func _walk(actor: Node2D, path: Array, pace := 165.0, last := "stand_side") -> v
 		var anim := "walk_side"
 		if absf(way.x) < absf(way.y) * 0.6:
 			anim = "walk_down" if way.y > 0.0 else "walk_up"
+		# เร็วเกินเดินปกติ ใช้ท่าวิ่งถ้าตัวนั้นมี
+		var run := anim.replace("walk", "run")
+		if pace >= 250.0 and sprite.sprite_frames.has_animation(run):
+			anim = run
 		if not sprite.sprite_frames.has_animation(anim):
 			anim = "walk"
 		sprite.flip_h = way.x < 0.0

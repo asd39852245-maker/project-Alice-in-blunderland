@@ -3,8 +3,13 @@ extends "res://scripts/ep5_room.gd"
 
 const BATTLE := preload("res://scenes/battle/battle_pair.tscn")
 const WON := "ep5_boss_won"
+const SHAKEN: Array[Texture2D] = [
+	preload("res://assets/characters/house/alice_shaken_1.png"),
+	preload("res://assets/characters/house/alice_shaken_2.png"),
+	preload("res://assets/characters/house/alice_shaken_3.png"),
+	preload("res://assets/characters/house/alice_shaken_4.png"),
+]
 const AFTER := "ep5_boss_after"  ## คุยกันหลังสู้จบแล้ว
-const ARM := preload("res://assets/cutscenes/ep5/grace_arm.png")
 
 @onready var grace: Node2D = $WorldSort/Grace
 @onready var mother: Node2D = $WorldSort/Mother
@@ -59,11 +64,12 @@ func _after() -> void:
 	player.global_position = stand
 	grace.global_position = stand + Vector2(130, -8)
 	_face(grace, player.global_position)
-	_face(player, grace.global_position)
+	# อลิซยังมองไปทางที่แม่ล้ม เกรซเดินเข้ามาจากข้างหลัง
+	_face(player, stand + Vector2(-100, 0))
 	await _wait(0.6)
 	await _fade(0.0, 1.0)
 	_zoom(1.25, 0.8, Vector2(58, 0))
-	await _walk(grace, [stand + Vector2(108, 3)], 120.0)
+	await _walk(grace, [stand + Vector2(84, 3)], 120.0)
 	_face(grace, player.global_position)
 	await _grab()
 	await _say("r3_after")
@@ -79,26 +85,47 @@ func _after() -> void:
 	_busy = false
 	Hud.refresh_goal()
 
-## เกรซยื่นแขนมาจับไหล่แล้วเขย่า ยืนห่างกันหนึ่งช่วงแขน
+## เกรซจับไหล่จากข้างหลังแล้วเขย่า อลิซหันกลับมาตอนเกรซปล่อยมือ
+## เฟรมท่า reach: 0 ยกแขน, 1 มือวางบนไหล่, 2-3 ผลัก, 4-5 ดึงกลับ (ภาพหลังของแต่ละคู่ผมแกว่งตามทัน), 6-7 ผมแกว่งจนนิ่ง
 func _grab() -> void:
-	var arm := Sprite2D.new()
-	arm.texture = ARM
-	arm.centered = false
-	arm.position = Vector2(-20, -2)
-	grace.get_node("Sprite").add_child(arm)
+	var hands: AnimatedSprite2D = grace.get_node("Sprite")
+	hands.play("reach")
+	hands.pause()
+	hands.frame = 0
+	await _wait(0.16)
 	AudioManager.play_sfx("footstep")
+	await create_tween().tween_property(grace, "global_position", stand + Vector2(54, 3), 0.16).finished
+	hands.frame = 1
+	await _wait(0.45)
+	var still := hero.sprite_frames
+	var shaken := still.duplicate() as SpriteFrames
+	shaken.add_animation("shaken")
+	for picture: Texture2D in SHAKEN:
+		shaken.add_frame("shaken", picture)
+	hero.sprite_frames = shaken
+	hero.play("shaken")
+	hero.pause()
 	for i in 6:
-		var push := 5.0 if i % 2 == 0 else -5.0
-		var tween := create_tween().set_parallel(true)
-		tween.tween_property(hero, "position:x", -1.96 - push, 0.09)
-		tween.tween_property(grace.get_node("Sprite"), "position:x", -push, 0.09)
-		await tween.finished
+		var pull := i % 2
+		hero.position.x = -1.96 + (4.9 if pull else -4.9)
+		for late in 2:
+			hero.frame = pull * 2 + late
+			hands.frame = 2 + pull * 2 + late
+			await _wait(0.06)
 	hero.position.x = -1.96
-	grace.get_node("Sprite").position.x = 0.0
-	await _wait(0.5)
-	arm.queue_free()
-	# ปล่อยแล้วถอยครึ่งก้าว คุยกันในระยะปกติ
-	await create_tween().tween_property(grace, "global_position", stand + Vector2(132, 1), 0.35).finished
+	hero.sprite_frames = still
+	hero.play("stand_side")
+	for frame: int in [6, 7, 1]:
+		hands.frame = frame
+		await _wait(0.13)
+	await _wait(0.25)
+	hands.frame = 0
+	await _wait(0.12)
+	hands.play("stand_side")
+	# ปล่อยแล้วถอยครึ่งก้าว อลิซหันมาคุยกันในระยะปกติ
+	await create_tween().tween_property(grace, "global_position", stand + Vector2(118, 1), 0.35).finished
+	_face(player, grace.global_position)
+	await _wait(0.25)
 
 func spot_prompt(spot: String) -> String:
 	if _busy:
