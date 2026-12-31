@@ -39,61 +39,54 @@ centered = false
 [node name="WorldSort" type="Node2D" parent="."]
 y_sort_enabled = true
 
-[node name="Planter" type="Node2D" parent="WorldSort"]
-position = Vector2(412, 296)
+[node name="Incinerator" type="Node2D" parent="WorldSort"]
+position = Vector2(652, 140)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(1, 1, 271, 372)
-sort_line = PackedVector2Array(420, 611, 540, 611.27, 552, 605.64, 672, 604)
+region = Rect2(1, 1, 240, 416)
+sort_line = PackedVector2Array(619.2, 497, 795.2, 581.5, 919.2, 522)
+
+[node name="Planter" type="Node2D" parent="WorldSort"]
+position = Vector2(416, 388)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(242, 1, 280, 312)
+sort_line = PackedVector2Array(416, 633, 556, 700.2, 696, 633)
 
 [node name="Statue" type="Node2D" parent="WorldSort"]
-position = Vector2(856, 395)
+position = Vector2(856, 500)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(274, 1, 162, 345)
-sort_line = PackedVector2Array(857, 700, 936, 700.34, 941, 702.67, 1017, 702)
+region = Rect2(523, 1, 128, 236)
+sort_line = PackedVector2Array(856, 725.1, 920, 755.8, 984, 725.1)
 
 [node name="Bench" type="Node2D" parent="WorldSort"]
-position = Vector2(1074, 426)
+position = Vector2(1036, 524)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(160, 375, 189, 176)
-sort_line = PackedVector2Array(1074, 508, 1210, 571.56, 1255, 574)
+region = Rect2(652, 1, 220, 176)
+sort_line = PackedVector2Array(1036, 634.9, 1204, 715.5, 1256, 690.6)
 
-[node name="Incinerator" type="Node2D" parent="WorldSort"]
-position = Vector2(713, 75)
+[node name="Prop_n5" type="Node2D" parent="WorldSort"]
+position = Vector2(1164, 644)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(1, 375, 157, 322)
-sort_line = PackedVector2Array(700, 360, 713, 370.83, 815, 387.35, 872, 383.5)
+region = Rect2(873, 1, 132, 84)
+sort_line = PackedVector2Array(1176, 740.5, 1220, 761.6, 1296, 725.1)
 
-[node name="AshPile" type="Node2D" parent="WorldSort"]
-position = Vector2(756, 356)
+[node name="Prop_n6" type="Node2D" parent="WorldSort"]
+position = Vector2(108, 652)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(1, 867, 161, 82)
-sort_line = PackedVector2Array(765, 415, 820, 408.5, 880, 409.97, 917, 400)
-
-[node name="ThornsLeft" type="Node2D" parent="WorldSort"]
-position = Vector2(60, 562)
-script = ExtResource("3")
-texture = ExtResource("4")
-region = Rect2(179, 699, 202, 140)
-sort_line = PackedVector2Array(100, 663, 130, 655.42, 190, 695.26, 195, 698.5, 240, 700)
-
-[node name="ThornsRight" type="Node2D" parent="WorldSort"]
-position = Vector2(1180, 554)
-script = ExtResource("3")
-texture = ExtResource("4")
-region = Rect2(1, 699, 176, 166)
-sort_line = PackedVector2Array(1185, 700, 1225, 712.54, 1250, 694.33, 1300, 676)
+region = Rect2(1, 418, 128, 68)
+sort_line = PackedVector2Array(104, 725.1, 176, 759.7, 220, 738.6)
 
 [node name="SchoolShadow" type="Node2D" parent="WorldSort"]
-position = Vector2(500, 755)
+position = Vector2(756, 634.9)
 script = ExtResource("5")
 encounter_id = "school_courtyard_shadow_1"
 done_flag = "school_shadow_courtyard_1_done"
-waypoints = PackedVector2Array(730, 640, 500, 755)
+waypoints = PackedVector2Array(756, 634.9, 492, 761.6)
 speed = 52.0
 turn_pause = 0.8
 cone_range = 145.0
@@ -103,11 +96,11 @@ bell_path = NodePath("../../SchoolBell")
 sprite_scale = 1.918
 
 [node name="SchoolShadow2" type="Node2D" parent="WorldSort"]
-position = Vector2(1080, 640)
+position = Vector2(840, 598.4)
 script = ExtResource("5")
 encounter_id = "school_courtyard_shadow_2"
 done_flag = "school_shadow_courtyard_2_done"
-waypoints = PackedVector2Array(760, 480, 1080, 640)
+waypoints = PackedVector2Array(840, 598.4, 1152, 752)
 speed = 52.0
 turn_pause = 0.8
 cone_range = 145.0
@@ -117,22 +110,22 @@ bell_path = NodePath("../../SchoolBell")
 sprite_scale = 1.918
 
 [node name="StudentScissors" parent="WorldSort" instance=ExtResource("student")]
-position = Vector2(722, 526)
+position = Vector2(440, 667.5)
 look = ExtResource("st_scissors")
 dialogue_id = "student_scissors"
 
 [node name="StudentBall" parent="WorldSort" instance=ExtResource("student")]
-position = Vector2(640, 850)
+position = Vector2(638, 851)
 look = ExtResource("st_ball")
 dialogue_id = "student_ball"
 
 [node name="StudentSmall" parent="WorldSort" instance=ExtResource("student")]
-position = Vector2(1140, 700)
+position = Vector2(944, 821.1)
 look = ExtResource("st_small")
 dialogue_id = "student_small"
 
 [node name="Player" parent="WorldSort" instance=ExtResource("6")]
-position = Vector2(270, 650)
+position = Vector2(316, 700.2)
 scale = Vector2(1.125, 1.125)
 
 [node name="Sprite" parent="WorldSort/Player" index="3"]
@@ -157,49 +150,46 @@ texture = ExtResource("7")
 [node name="FrontLayer" type="Sprite2D" parent="."]
 z_index = 1
 texture_filter = 1
-position = Vector2(0, 650)
+position = Vector2(4, 416)
 texture = ExtResource("8")
 centered = false
 
 [node name="PropBlockers" type="StaticBody2D" parent="."]
 collision_mask = 0
 
+[node name="Incinerator_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(619.2, 497, 744, 437.1, 920, 521.6, 795.2, 581.5)
+
 [node name="Planter_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(420, 611, 540, 667, 672, 604, 552, 550)
+polygon = PackedVector2Array(416, 633, 556, 565.8, 696, 633, 556, 700.2)
 
 [node name="Statue_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(857, 700, 941, 739, 1017, 702, 936, 664)
+polygon = PackedVector2Array(856, 725.1, 920, 694.4, 984, 725.1, 920, 755.8)
 
 [node name="Bench_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(1074, 475, 1074, 541, 1210, 602, 1255, 585, 1255, 563)
+polygon = PackedVector2Array(1036, 634.9, 1088, 609.9, 1256, 690.6, 1204, 715.5)
 
-[node name="Incinerator_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(700, 360, 713, 380, 815, 400, 872, 385, 872, 382)
+[node name="Prop_n5_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(1176, 740.5, 1252, 704, 1296, 725.1, 1220, 761.6)
 
-[node name="AshPile_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(765, 415, 820, 437, 880, 435, 917, 412, 917, 388, 820, 380)
-
-[node name="ThornsLeft_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(100, 640, 100, 686, 195, 733, 240, 700, 190, 660, 130, 610)
-
-[node name="ThornsRight_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(1185, 700, 1225, 762, 1300, 722, 1300, 630, 1250, 640)
+[node name="Prop_n6_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(104, 725.1, 148, 704, 220, 738.6, 176, 759.7)
 
 [node name="Walls" type="StaticBody2D" parent="."]
 
 [node name="Wall_Back" type="CollisionPolygon2D" parent="Walls"]
-polygon = PackedVector2Array(100, 640, 150, 590, 290, 517, 450, 455, 690, 362, 700, 360, 917, 388, 1074, 475, 1300, 585, 1326, 653.5, 2000, 653.5, 2000, -600, -600, -600, -600, 662.5, 74, 662.5)
+polygon = PackedVector2Array(82, 716.5, 700, 419.8, 1318, 716.5, 2496, 1281.9, 4300, 416, 700, -1312, -1722, -149.4)
 
 [node name="Wall_Front" type="CollisionPolygon2D" parent="Walls"]
-polygon = PackedVector2Array(100, 685, 276, 772.5, 276.4, 755, 310, 738, 343.6, 755, 344, 808.4, 428, 852.8, 428.4, 832.3, 462.5, 815, 496.6, 832.3, 497, 888.7, 688, 985.5, 688.4, 954.5, 723, 937, 757.6, 954.5, 758, 985.5, 1062, 843.7, 1062.4, 790.3, 1096.5, 773, 1130.6, 790.3, 1131, 809.3, 1300, 722, 1326, 653.5, 2000, 653.5, 2000, 1800, -600, 1800, -600, 662.5, 74, 662.5)
+polygon = PackedVector2Array(-1722, -149.4, 700, 1013.1, 1318, 716.5, 2496, 1281.9, 700, 2144, -2900, 416)
 
 [node name="Spawns" type="Node2D" parent="."]
 
 [node name="Spawn_Default" type="Marker2D" parent="Spawns"]
-position = Vector2(270, 650)
+position = Vector2(316, 700.2)
 
 [node name="Spawn_FromCorridor" type="Marker2D" parent="Spawns"]
-position = Vector2(270, 650)
+position = Vector2(316, 700.2)
 
 [node name="SafeZones" type="Node2D" parent="."]
 
@@ -220,25 +210,25 @@ polygon = PackedVector2Array(785, 690, 905, 630, 920, 665, 857, 700, 856, 715, 8
 [node name="Interactables" type="Node2D" parent="."]
 
 [node name="Rabbit_Piece3" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(830, 450)
+position = Vector2(720, 540.8)
 script = ExtResource("9")
 dialogue_id = "school_piece_3"
-metadata/prompt_at = Vector2(5, -60)
+metadata/prompt_at = Vector2(2, -129.8)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Rabbit_Piece3"]
 shape = SubResource("Shape_r55")
 
 [node name="Statue_Look" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(910, 740)
+position = Vector2(852, 757.8)
 script = ExtResource("9")
 dialogue_id = "school_courtyard_statue"
-metadata/prompt_at = Vector2(22, -190)
+metadata/prompt_at = Vector2(68, -268.6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Statue_Look"]
 shape = SubResource("Shape_r45")
 
 [node name="Exit_ToCorridor" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(230, 590)
+position = Vector2(268, 673.3)
 script = ExtResource("10")
 destination = "res://scenes/rooms/school_corridor.tscn"
 spawn_name = "Spawn_FromCourtyard"
@@ -253,11 +243,11 @@ player_path = NodePath("../WorldSort/Player")
 
 [node name="Gloom" type="Node2D" parent="."]
 script = ExtResource("12")
-darkness = Color(0.5, 0.53, 0.66, 1)
-vignette_strength = 0.5
-light_positions = PackedVector2Array(790, 330, 300, 560, 700, 720)
-light_colors = PackedColorArray(0.9, 0.55, 0.35, 1, 0.55, 0.65, 0.9, 1, 0.6, 0.7, 0.95, 1)
-light_energy = 0.85
+darkness = Color(0.86, 0.78, 0.84, 1)
+vignette_strength = 0.34
+light_positions = PackedVector2Array(788, 331, 298, 561, 698, 721)
+light_colors = PackedColorArray(1, 0.76, 0.5, 1, 1, 0.76, 0.5, 1, 1, 0.76, 0.5, 1)
+light_energy = 0.4
 light_radius = 320.0
 dust_area = Rect2(150, 360, 1120, 580)
 dust_amount = 20

@@ -37,26 +37,25 @@ centered = false
 y_sort_enabled = true
 
 [node name="Prop_glass" type="Node2D" parent="WorldSort"]
-position = Vector2(368, 309)
+position = Vector2(380, 348)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(1, 1, 660, 603)
-sort_line = PackedVector2Array(367.2, 932.4, 383.2, 940.1, 1028.8, 630.2)
-cover_alpha = 1
-
-[node name="Prop_chairA" type="Node2D" parent="WorldSort"]
-position = Vector2(462, 571)
-script = ExtResource("3")
-texture = ExtResource("4")
-region = Rect2(662, 1, 128, 168)
-sort_line = PackedVector2Array(466, 710.2, 526, 739, 586, 710.2)
+region = Rect2(1, 1, 620, 544)
+sort_line = PackedVector2Array(390, 899.4, 398, 903.2, 990, 619)
 
 [node name="Prop_chairB" type="Node2D" parent="WorldSort"]
-position = Vector2(782, 733)
+position = Vector2(804, 756)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(791, 1, 128, 159)
-sort_line = PackedVector2Array(786, 863.8, 846, 892.6, 906, 863.8)
+region = Rect2(622, 1, 88, 124)
+sort_line = PackedVector2Array(804, 860, 848, 881.1, 892, 860)
+
+[node name="Prop_chairA" type="Node2D" parent="WorldSort"]
+position = Vector2(480, 600)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(711, 1, 72, 120)
+sort_line = PackedVector2Array(480, 700.6, 524, 721.8, 568, 700.6)
 
 [node name="Patient" type="Node2D" parent="WorldSort"]
 position = Vector2(490, 739)
@@ -110,7 +109,7 @@ region_rect = Rect2(849, 1, 70, 159)
 [node name="FrontLayer" type="Sprite2D" parent="."]
 z_index = 1
 texture_filter = 1
-position = Vector2(54, 739)
+position = Vector2(4, 404)
 texture = ExtResource("7")
 centered = false
 
@@ -190,4 +189,3 @@ theme_override_styles/fill = SubResource("Style_skip_fill")
 max_value = 1.0
 step = 0.0
 show_percentage = false
-

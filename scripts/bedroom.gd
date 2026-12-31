@@ -15,7 +15,7 @@ const MISTAKES_MAX := 3
 const PUSH_SECONDS := 3.6
 const GRACE_DOOR := Vector2(1150, 704)
 const GRACE_BOX := Vector2(1068, 740)
-const GRACE_DONE := Vector2(720, 700)
+const GRACE_DONE := Vector2(840, 734)
 const PLAYER_BOX := Vector2(1206, 772)
 
 var night := 1
@@ -62,7 +62,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _shake_left > 0.0:
 		_shake_left -= delta
-		door_leaf.position.x = 1160.0 + (randf_range(-2.0, 2.0) if _shake_left > 0.0 else 0.0)
+		door_leaf.position.x = 1164.0 + (randf_range(-2.0, 2.0) if _shake_left > 0.0 else 0.0)
 	door_leaf.visible = _shake_left > 0.0
 
 ## ข้อความเป้าหมายบนจอ (hud.gd): บอกว่าขั้นนี้ต้องทำอะไร ว่าง = ใช้เป้าหมายของภารกิจ
@@ -465,7 +465,9 @@ func _set_box(at_door: bool) -> void:
 	$Events/GiftFloor.visible = at_door
 	$PropBlockers/Gift_Footprint.set_deferred("disabled", at_door)
 	$PropBlockers/GiftDoor_Footprint.set_deferred("disabled", not at_door)
-	$Interactables/Gift_Look.position = Vector2(1130, 780) if at_door else Vector2(940, 866)
+	var look: Node2D = $Interactables/Gift_Look
+	look.position = Vector2(1128, 780) if at_door else Vector2(780, 901)
+	look.set_meta("prompt_at", (Vector2(1182, 653) if at_door else Vector2(740, 828)) - look.position)
 
 func _place_grace(at: Vector2) -> void:
 	grace.position = at

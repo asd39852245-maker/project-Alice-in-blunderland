@@ -318,6 +318,8 @@ func _apply_position_later() -> void:
 		var blocked: bool = await _is_position_blocked(player, pos)
 		if serial != _load_serial or not is_instance_valid(player):
 			return
+		if not blocked and _is_shut_in(player, pos):
+			blocked = true
 		if blocked:
 			push_warning("ตำแหน่งในเซฟถูกสิ่งของทับ ใช้จุดเกิดของห้องแทน")
 		else:
@@ -345,6 +347,50 @@ func _is_position_blocked(player: Node2D, pos: Vector2) -> bool:
 	query.exclude = [body.get_rid()]
 	query.collide_with_areas = false
 	return not player.get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+## จุดในเซฟว่างอยู่ แต่เป็นช่องปิดเล็ก ๆ ที่เดินออกไปหาจุดเกิดของห้องไม่ได้ (เช่น ในกระบะทราย)
+## ไล่เดินทีละ 4 พิกเซลจากจุดในเซฟ ถ้าถึงจุดเกิดหรือพื้นที่กว้างพอแล้วถือว่าไม่ติด
+const SHUT_STEP := 4.0
+const SHUT_CELLS := 3000
+
+func _is_shut_in(player: Node2D, pos: Vector2) -> bool:
+	var body := player as CollisionObject2D
+	var col := player.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if body == null or col == null or col.shape == null or not player.is_inside_tree():
+		return false
+	var space := player.get_world_2d().direct_space_state
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = _shrunk_shape(col.shape, 0.5)
+	query.collision_mask = body.collision_mask
+	query.exclude = [body.get_rid()]
+	var xform := col.global_transform
+	var offset := col.global_position - player.global_position
+	var goal := Vector2i(((player.global_position - pos) / SHUT_STEP).round())
+	var seen := {}
+	var queue: Array[Vector2i] = []
+	# เริ่มจากรอบตัวด้วย เพราะยืนชิดของอาจจมเข้าไปนิดเดียว
+	for y in range(-1, 2):
+		for x in range(-1, 2):
+			queue.append(Vector2i(x, y))
+			seen[Vector2i(x, y)] = true
+	var i := 0
+	var open := 0
+	while i < queue.size():
+		var cell := queue[i]
+		i += 1
+		xform.origin = pos + Vector2(cell) * SHUT_STEP + offset
+		query.transform = xform
+		if not space.intersect_shape(query, 1).is_empty():
+			continue
+		open += 1
+		if open >= SHUT_CELLS or (cell - goal).length_squared() <= 2:
+			return false
+		for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var next := cell + step
+			if not seen.has(next):
+				seen[next] = true
+				queue.append(next)
+	return true
 
 func _shrunk_shape(shape: Shape2D, by: float) -> Shape2D:
 	if shape is CircleShape2D:

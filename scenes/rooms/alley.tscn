@@ -72,112 +72,112 @@ z_index = -9
 [node name="FloorWinOff" type="Sprite2D" parent="Events"]
 visible = false
 texture_filter = 1
-position = Vector2(150, 560)
+position = Vector2(452, 620)
 texture = ExtResource("15")
 centered = false
 
 [node name="FloorLampOff" type="Sprite2D" parent="Events"]
 visible = false
 texture_filter = 1
-position = Vector2(520, 470)
+position = Vector2(464, 452)
 texture = ExtResource("16")
 centered = false
 
 [node name="Who0" type="Sprite2D" parent="Events"]
 visible = false
 texture_filter = 1
-position = Vector2(190, 330)
+position = Vector2(204, 376)
 texture = ExtResource("17")
 centered = false
 
 [node name="Win0" type="Sprite2D" parent="Events"]
 visible = false
 texture_filter = 1
-position = Vector2(190, 330)
+position = Vector2(184, 344)
 texture = ExtResource("18")
 centered = false
 
 [node name="Who1" type="Sprite2D" parent="Events"]
 visible = false
 texture_filter = 1
-position = Vector2(350, 258)
+position = Vector2(360, 308)
 texture = ExtResource("19")
 centered = false
 
 [node name="Win1" type="Sprite2D" parent="Events"]
 visible = false
 texture_filter = 1
-position = Vector2(350, 258)
+position = Vector2(344, 268)
 texture = ExtResource("20")
 centered = false
 
 [node name="Who2" type="Sprite2D" parent="Events"]
 visible = false
 texture_filter = 1
-position = Vector2(514, 182)
+position = Vector2(512, 224)
 texture = ExtResource("21")
 centered = false
 
 [node name="Win2" type="Sprite2D" parent="Events"]
 visible = false
 texture_filter = 1
-position = Vector2(514, 182)
+position = Vector2(504, 188)
 texture = ExtResource("22")
 centered = false
 
 [node name="Who3" type="Sprite2D" parent="Events"]
 visible = false
 texture_filter = 1
-position = Vector2(834, 192)
+position = Vector2(820, 220)
 texture = ExtResource("23")
 centered = false
 
 [node name="Win3" type="Sprite2D" parent="Events"]
 visible = false
 texture_filter = 1
-position = Vector2(834, 192)
+position = Vector2(816, 192)
 texture = ExtResource("24")
 centered = false
 
 [node name="Who4" type="Sprite2D" parent="Events"]
 visible = false
 texture_filter = 1
-position = Vector2(836, 324)
+position = Vector2(824, 328)
 texture = ExtResource("25")
 centered = false
 
 [node name="Win4" type="Sprite2D" parent="Events"]
 visible = false
 texture_filter = 1
-position = Vector2(836, 324)
+position = Vector2(816, 304)
 texture = ExtResource("26")
 centered = false
 
 [node name="Who5" type="Sprite2D" parent="Events"]
 visible = false
 texture_filter = 1
-position = Vector2(946, 246)
+position = Vector2(944, 272)
 texture = ExtResource("27")
 centered = false
 
 [node name="Win5" type="Sprite2D" parent="Events"]
 visible = false
 texture_filter = 1
-position = Vector2(946, 246)
+position = Vector2(932, 248)
 texture = ExtResource("28")
 centered = false
 
 [node name="Who6" type="Sprite2D" parent="Events"]
 visible = false
 texture_filter = 1
-position = Vector2(1054, 298)
+position = Vector2(1040, 328)
 texture = ExtResource("29")
 centered = false
 
 [node name="Win6" type="Sprite2D" parent="Events"]
 visible = false
 texture_filter = 1
-position = Vector2(1054, 298)
+position = Vector2(1040, 300)
 texture = ExtResource("30")
 centered = false
 
@@ -185,36 +185,78 @@ centered = false
 y_sort_enabled = true
 
 [node name="Lamp" type="Node2D" parent="WorldSort"]
-position = Vector2(690, 194)
+position = Vector2(672, 220)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(1, 1, 119, 339)
-sort_line = PackedVector2Array(692, 514, 718, 515, 746, 514)
+region = Rect2(1, 1, 80, 320)
+sort_line = PackedVector2Array(674.8, 516, 698.8, 527.5, 702.8, 526.8, 722.8, 517.2)
 
 [node name="Bin" type="Node2D" parent="WorldSort"]
-position = Vector2(760, 391)
+position = Vector2(732, 392)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(122, 1, 82, 126)
-sort_line = PackedVector2Array(764, 490, 800, 492.36, 820, 502.79, 838, 500)
+region = Rect2(82, 1, 124, 136)
+sort_line = PackedVector2Array(732, 517.9, 796, 548.6, 856, 519.8)
 
 [node name="Crate" type="Node2D" parent="WorldSort"]
-position = Vector2(1168, 640)
+position = Vector2(1132, 640)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(206, 1, 99, 108)
-sort_line = PackedVector2Array(1172, 722, 1218, 725, 1222, 726.74, 1264, 722)
+region = Rect2(207, 1, 120, 112)
+sort_line = PackedVector2Array(1132, 731, 1192, 759.8, 1252, 731)
+
+[node name="Prop_n4" type="Node2D" parent="WorldSort"]
+position = Vector2(480, 532)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(328, 1, 52, 28)
+sort_line = PackedVector2Array(488, 556.3, 504, 564, 520, 556.3)
+
+[node name="Prop_n5" type="Node2D" parent="WorldSort"]
+position = Vector2(1080, 636)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(381, 1, 52, 28)
+sort_line = PackedVector2Array(1088, 660, 1104, 667.7, 1120, 660)
+
+[node name="Prop_n6" type="Node2D" parent="WorldSort"]
+position = Vector2(992, 588)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(434, 1, 52, 28)
+sort_line = PackedVector2Array(1000, 613.9, 1016, 621.6, 1032, 613.9)
+
+[node name="Prop_n7" type="Node2D" parent="WorldSort"]
+position = Vector2(364, 592)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(487, 1, 52, 24)
+sort_line = PackedVector2Array(372, 615.8, 388, 623.5, 404, 615.8)
+
+[node name="Prop_n8" type="Node2D" parent="WorldSort"]
+position = Vector2(1084, 704)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(540, 1, 48, 24)
+sort_line = PackedVector2Array(1092, 727.2, 1108, 734.9, 1124, 727.2)
+
+[node name="Prop_n9" type="Node2D" parent="WorldSort"]
+position = Vector2(148, 704)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(589, 1, 40, 20)
+sort_line = PackedVector2Array(144, 729.1, 160, 736.8, 176, 729.1)
 
 [node name="LampOff" type="Sprite2D" parent="WorldSort"]
 visible = false
 texture_filter = 1
-position = Vector2(690, 519)
+position = Vector2(676, 530)
 texture = ExtResource("5")
 centered = false
-offset = Vector2(0, -325)
+offset = Vector2(0, -306)
 
 [node name="TheBoy" type="Node2D" parent="WorldSort"]
-position = Vector2(395, 868)
+position = Vector2(393, 869)
 
 [node name="FootShadow" type="Sprite2D" parent="WorldSort/TheBoy"]
 texture_filter = 1
@@ -240,7 +282,7 @@ shape = SubResource("Shape_person")
 
 [node name="Grace" type="Node2D" parent="WorldSort"]
 visible = false
-position = Vector2(850, 612)
+position = Vector2(848, 613)
 metadata/prompt_at = Vector2(0, -175)
 
 [node name="FootShadow" type="Sprite2D" parent="WorldSort/Grace"]
@@ -275,12 +317,12 @@ disabled = true
 shape = SubResource("Shape_person")
 
 [node name="Cheshire" parent="WorldSort" instance=ExtResource("10")]
-position = Vector2(770, 580)
+position = Vector2(768, 581)
 start_hidden = true
 player_path = NodePath("../Player")
 
 [node name="Player" parent="WorldSort" instance=ExtResource("11")]
-position = Vector2(455, 930)
+position = Vector2(496, 878.9)
 scale = Vector2(1.125, 1.125)
 
 [node name="Sprite" parent="WorldSort/Player" index="3"]
@@ -305,7 +347,7 @@ texture = ExtResource("6")
 [node name="FrontLayer" type="Sprite2D" parent="."]
 z_index = 1
 texture_filter = 1
-position = Vector2(0, 322)
+position = Vector2(4, 336)
 texture = ExtResource("12")
 centered = false
 
@@ -313,37 +355,37 @@ centered = false
 collision_mask = 0
 
 [node name="Lamp_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(692, 514, 718, 500, 746, 514, 718, 530)
+polygon = PackedVector2Array(674.8, 516, 700, 503.9, 725.2, 516, 700, 528.1)
 
 [node name="Bin_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(764, 490, 800, 478, 838, 500, 820, 516)
+polygon = PackedVector2Array(732, 517.9, 792, 489.1, 856, 519.8, 796, 548.6)
 
 [node name="Crate_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(1172, 722, 1218, 705, 1264, 722, 1222, 747)
+polygon = PackedVector2Array(1132, 731, 1192, 702.2, 1252, 731, 1192, 759.8)
 
 [node name="Walls" type="StaticBody2D" parent="."]
 
 [node name="Wall_Back" type="CollisionPolygon2D" parent="Walls"]
-polygon = PackedVector2Array(118, 706, 250, 650, 503, 546, 692, 470, 745, 470, 870, 524, 1000, 582, 1131, 634, 1160, 646, 1300, 706, 1340, 710, 2000, 710, 2000, -600, -600, -600, -600, 702, 66, 702)
+polygon = PackedVector2Array(82, 720.5, 700, 423.8, 1318, 720.5, 2496, 1285.9, 4300, 420, 700, -1308, -1722, -145.4)
 
 [node name="Wall_Front" type="CollisionPolygon2D" parent="Walls"]
-polygon = PackedVector2Array(100, 698, 300, 788, 332, 778, 363, 795, 363, 905, 373, 906, 374, 926, 527, 1000, 527, 990, 532, 985, 532, 908, 563, 893, 597, 912, 597, 932, 712, 986, 712, 972, 748, 955, 783, 972, 783, 984, 1330, 714, 1340, 710, 2000, 710, 2000, 1800, -600, 1800, -600, 702, 66, 702)
+polygon = PackedVector2Array(-1722, -145.4, 360, 853.9, 332, 867.4, 520, 957.6, 548, 944.2, 700, 1017.1, 1318, 720.5, 2496, 1285.9, 700, 2148, -2900, 420)
 
 [node name="Spawns" type="Node2D" parent="."]
 
 [node name="Spawn_Default" type="Marker2D" parent="Spawns"]
-position = Vector2(505, 935)
+position = Vector2(496, 878.9)
 
 [node name="Cheshire_Lamp" type="Marker2D" parent="Spawns"]
-position = Vector2(806, 592)
+position = Vector2(804, 593)
 
 [node name="Cheshire_Choice" type="Marker2D" parent="Spawns"]
-position = Vector2(1070, 700)
+position = Vector2(1068, 701)
 
 [node name="Interactables" type="Node2D" parent="."]
 
 [node name="Window_0" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(262, 690)
+position = Vector2(260, 691)
 script = ExtResource("13")
 metadata/prompt_at = Vector2(-22, -277)
 
@@ -351,7 +393,7 @@ metadata/prompt_at = Vector2(-22, -277)
 shape = SubResource("Shape_r46")
 
 [node name="Window_1" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(410, 625)
+position = Vector2(408, 626)
 script = ExtResource("13")
 metadata/prompt_at = Vector2(-11, -285)
 
@@ -359,7 +401,7 @@ metadata/prompt_at = Vector2(-11, -285)
 shape = SubResource("Shape_r46")
 
 [node name="Window_2" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(565, 560)
+position = Vector2(563, 561)
 script = ExtResource("13")
 metadata/prompt_at = Vector2(-5, -296)
 
@@ -367,7 +409,7 @@ metadata/prompt_at = Vector2(-5, -296)
 shape = SubResource("Shape_r46")
 
 [node name="Window_3" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(880, 565)
+position = Vector2(878, 566)
 script = ExtResource("13")
 metadata/prompt_at = Vector2(-10, -300)
 
@@ -375,7 +417,7 @@ metadata/prompt_at = Vector2(-10, -300)
 shape = SubResource("Shape_r46")
 
 [node name="Window_4" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(975, 615)
+position = Vector2(973, 616)
 script = ExtResource("13")
 metadata/prompt_at = Vector2(-105, -228)
 
@@ -383,7 +425,7 @@ metadata/prompt_at = Vector2(-105, -228)
 shape = SubResource("Shape_r40")
 
 [node name="Window_5" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(1060, 650)
+position = Vector2(1058, 651)
 script = ExtResource("13")
 metadata/prompt_at = Vector2(-79, -331)
 
@@ -391,7 +433,7 @@ metadata/prompt_at = Vector2(-79, -331)
 shape = SubResource("Shape_r40")
 
 [node name="Window_6" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(1150, 690)
+position = Vector2(1148, 691)
 script = ExtResource("13")
 metadata/prompt_at = Vector2(-61, -323)
 
@@ -399,7 +441,7 @@ metadata/prompt_at = Vector2(-61, -323)
 shape = SubResource("Shape_r40")
 
 [node name="Boy" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(395, 880)
+position = Vector2(393, 881)
 script = ExtResource("13")
 metadata/prompt_at = Vector2(0, -170.8)
 
@@ -407,7 +449,7 @@ metadata/prompt_at = Vector2(0, -170.8)
 shape = SubResource("Shape_r58")
 
 [node name="Light" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(718, 585)
+position = Vector2(716, 586)
 script = ExtResource("13")
 metadata/prompt_at = Vector2(0, -110)
 
@@ -415,7 +457,7 @@ metadata/prompt_at = Vector2(0, -110)
 shape = SubResource("Shape_r62")
 
 [node name="Grace" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(850, 625)
+position = Vector2(848, 626)
 script = ExtResource("13")
 metadata/prompt_at = Vector2(0, -189)
 
@@ -423,7 +465,7 @@ metadata/prompt_at = Vector2(0, -189)
 shape = SubResource("Shape_r44")
 
 [node name="Sleep" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(1070, 715)
+position = Vector2(1068, 716)
 script = ExtResource("13")
 metadata/prompt_at = Vector2(0, -110)
 
@@ -434,7 +476,7 @@ shape = SubResource("Shape_r56")
 script = ExtResource("14")
 darkness = Color(0.6, 0.6, 0.78, 1)
 vignette_strength = 0.55
-light_positions = PackedVector2Array(240, 430, 470, 330, 870, 330, 1030, 370, 790, 290, 718, 590)
+light_positions = PackedVector2Array(238, 431, 468, 331, 868, 331, 1028, 371, 788, 291, 716, 591)
 light_colors = PackedColorArray(1, 0.78, 0.45, 1, 1, 0.78, 0.45, 1, 1, 0.78, 0.45, 1, 1, 0.78, 0.45, 1, 1, 0.86, 0.58, 1, 1, 0.86, 0.58, 1)
 light_energy = 0.7
 light_radius = 250.0

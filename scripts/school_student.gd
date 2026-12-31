@@ -3,17 +3,19 @@ extends "res://scripts/interactable.gd"
 ## - ยืนหายใจและกะพริบตาเอง ขนาดพิกเซลและสีเท่าอลิซในห้องนั้น
 ## - ตอนกริ่งดัง ทุกคนหยุดนิ่งพร้อมกัน แล้วคนที่ยืนอยู่หันไปทางอลิซ
 ## - Look = แผ่นภาพ 3 เฟรม (ยืน, หายใจ, กะพริบตา) ใน assets/characters/students/
-## - Seated = นั่งหันหลังบนเก้าอี้ที่วาดอยู่ในภาพพื้นหลัง ตำแหน่งโหนด = มุมซ้ายบนของพนักเก้าอี้ + (0, 100)
+## - Seated = นั่งหันหลังบนเก้าอี้ที่วาดอยู่ในภาพพื้นหลัง ตำแหน่งโหนด = มุมซ้ายบนของพนักเก้าอี้ + (0, CHAIR_H)
 
 const FRAME := Vector2(45, 48)
 const FEET := 22.0  # จากกลางภาพถึงเท้า (พิกเซลของภาพ)
-const SEAT := Vector2(32, -48)
+const SEAT := Vector2(39, -68)
 const SEAT_HIPS := 18.0
+const CHAIR_H := 124.0
 ## ส่วนของเก้าอี้ที่ต้องบังคนนั่ง (นับจากมุมซ้ายบนของพนัก)
 const CHAIR_FRONT := [
-	[Vector2(0, 1), Vector2(6, -1), Vector2(47, 12), Vector2(47, 45), Vector2(0, 34)],
-	[Vector2(0, 30), Vector2(8, 32), Vector2(8, 84), Vector2(0, 84)],
-	[Vector2(33, 40), Vector2(43, 42), Vector2(43, 100), Vector2(33, 100)],
+	[Vector2(0, 0), Vector2(8, 0), Vector2(48, 20), Vector2(48, 60), Vector2(40, 64), Vector2(0, 44)],
+	[Vector2(0, 40), Vector2(12, 48), Vector2(12, 108), Vector2(0, 104)],
+	[Vector2(32, 58), Vector2(48, 58), Vector2(48, 124), Vector2(32, 124)],
+	[Vector2(0, 58), Vector2(48, 78), Vector2(48, 88), Vector2(0, 68)],
 ]
 
 @export var look: Texture2D
@@ -68,7 +70,7 @@ func _draw_chair_front() -> void:
 		var shape := PackedVector2Array()
 		var uv := PackedVector2Array()
 		for corner: Vector2 in part:
-			var at := corner - Vector2(0, 100)
+			var at := corner - Vector2(0, CHAIR_H)
 			shape.append(at)
 			uv.append(bg.to_local(to_global(at)))
 		var cover := Polygon2D.new()

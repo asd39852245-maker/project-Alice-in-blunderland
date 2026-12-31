@@ -42,77 +42,86 @@ centered = false
 modulate = Color(1, 1, 1, 0.7)
 z_index = -9
 texture_filter = 1
-position = Vector2(525, 468)
+position = Vector2(272, 408)
 texture = ExtResource("7_sofa")
 centered = false
 script = ExtResource("9_occ")
-front_line = PackedVector2Array(391, 661, 572, 572, 640, 538)
+front_line = PackedVector2Array(254, 612.2, 354, 660.2, 358, 660.2, 602, 543)
 player_path = NodePath("../../Player")
 
 [node name="ChairLeft" type="Sprite2D" parent="Props" unique_id=2134676756]
 modulate = Color(1, 1, 1, 0.7)
 z_index = -9
 texture_filter = 1
-position = Vector2(502, 563)
+position = Vector2(484, 544)
 texture = ExtResource("13_chairl")
 centered = false
 script = ExtResource("9_occ")
-front_line = PackedVector2Array(440, 738, 510, 738, 567, 765, 634, 732, 660, 719)
+front_line = PackedVector2Array(466, 704.3, 566, 752.3, 570, 752.3, 682, 698.6)
 player_path = NodePath("../../Player")
 
 [node name="ChairRight" type="Sprite2D" parent="Props" unique_id=878987192]
 modulate = Color(1, 1, 1, 0.7)
 z_index = -9
 texture_filter = 1
-position = Vector2(834, 542)
+position = Vector2(768, 536)
 texture = ExtResource("14_chairr")
 centered = false
 script = ExtResource("9_occ")
-front_line = PackedVector2Array(815, 714, 838, 726, 905, 752, 958, 727, 1028, 727)
+front_line = PackedVector2Array(756, 686.1, 872, 741.8, 972, 693.8)
 player_path = NodePath("../../Player")
 
 [node name="TeaTable" type="Sprite2D" parent="Props" unique_id=377212010]
 modulate = Color(1, 1, 1, 0.7)
 z_index = -9
 texture_filter = 1
-position = Vector2(648, 629)
+position = Vector2(620, 636)
 texture = ExtResource("12_table")
 centered = false
 script = ExtResource("9_occ")
-front_line = PackedVector2Array(590, 757, 656, 757, 690, 778, 732, 787, 774, 778, 808, 757, 872, 757)
+front_line = PackedVector2Array(626.4, 761, 714.4, 803.2, 718.4, 802.8, 802.4, 762.5)
 player_path = NodePath("../../Player")
 
 [node name="PropBodies" type="StaticBody2D" parent="." unique_id=354921189]
 
-[node name="Table_Footprint" type="CollisionPolygon2D" parent="PropBodies" unique_id=1191254449]
-polygon = PackedVector2Array(662, 745, 676, 718, 704, 702, 760, 702, 788, 718, 802, 745, 802, 762, 774, 778, 732, 786, 690, 778, 662, 762)
+[node name="Clock_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(690, 441.3, 738, 418.2, 814, 454.7, 766, 477.8)
 
-[node name="ChairLeft_Footprint" type="CollisionPolygon2D" parent="PropBodies" unique_id=551791953]
-polygon = PackedVector2Array(508, 738, 577, 703, 636, 732, 567, 766)
+[node name="Sofa_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(254, 612.2, 502, 493.1, 604, 542.1, 356, 661.1)
 
-[node name="ChairRight_Footprint" type="CollisionPolygon2D" parent="PropBodies" unique_id=46541842]
-polygon = PackedVector2Array(836, 726, 890, 700, 960, 727, 905, 753)
+[node name="ChairLeft_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(466, 704.3, 582, 648.6, 684, 697.6, 568, 753.3)
+
+[node name="ChairRight_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(756, 686.1, 858, 637.1, 974, 692.8, 872, 741.8)
+
+[node name="TeaTable_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(626.4, 761, 716, 718, 805.6, 761, 716, 804)
+
+[node name="Corner0_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(652, 423, 700, 400, 740, 419.2, 692, 442.2)
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=288509936]
 
-[node name="Wall_Back" type="CollisionPolygon2D" parent="Walls" unique_id=1204417733]
-polygon = PackedVector2Array(158, 676, 200, 654, 260, 630, 314, 604, 316, 624, 328, 632, 391, 661, 572, 572, 574, 478, 700, 421, 707, 452, 712, 458, 789, 486, 817, 470, 822, 465, 955, 530, 977, 542, 1000, 542, 1091, 588, 1091, 600, 1112, 608, 1126, 602, 1268, 675, 2000, 675, 2000, -600, -600, -600, -600, 676)
+[node name="Wall_Back" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(82, 700.5, 700, 403.8, 1318, 700.5, 2496, 1265.9, 4300, 400, 700, -1328, -1722, -165.4)
 
-[node name="Wall_Front" type="CollisionPolygon2D" parent="Walls" unique_id=884120967]
-polygon = PackedVector2Array(158, 676, 174, 686, 280, 739, 660, 930, 661, 926, 705, 905, 748, 926, 750, 934, 918, 861, 918, 817, 950, 804, 982, 820, 983, 876, 1058, 840, 1057, 751, 1089, 734, 1121, 751, 1268, 675, 2000, 675, 2000, 1800, -600, 1800, -600, 676)
+[node name="Wall_Front" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(-1722, -165.4, 700, 997.1, 944, 880, 972, 893.4, 1092, 835.8, 1064, 822.4, 1318, 700.5, 2496, 1265.9, 700, 2128, -2900, 400)
 
 [node name="Spawns" type="Node2D" parent="." unique_id=215416203]
 
 [node name="Spawn_Default" type="Marker2D" parent="Spawns" unique_id=1562458549]
-position = Vector2(1008, 606)
+position = Vector2(908, 572.8)
 
 [node name="Spawn_FromKitchen" type="Marker2D" parent="Spawns" unique_id=1217434052]
-position = Vector2(990, 795)
+position = Vector2(968, 809)
 
 [node name="Exits" type="Node2D" parent="." unique_id=1422285849]
 
 [node name="Exit_ToChecker" type="Area2D" parent="Exits" unique_id=177452690 groups=["interactable"]]
-position = Vector2(1043, 566)
+position = Vector2(972, 542.1)
 script = ExtResource("3_exit")
 destination = "res://scenes/part2/checker_room.tscn"
 exit_name = "ห้องหมากรุก"
@@ -122,7 +131,7 @@ metadata/prompt_at = Vector2(2, -150)
 shape = SubResource("Shape_exit_checker")
 
 [node name="Exit_ToKitchen" type="Area2D" parent="Exits" unique_id=221251398 groups=["interactable"]]
-position = Vector2(1021, 856)
+position = Vector2(1006, 852.2)
 script = ExtResource("3_exit")
 destination = "res://scenes/rooms/kitchen_room.tscn"
 exit_name = "ห้องครัว"
@@ -133,10 +142,10 @@ metadata/prompt_under = 72.0
 shape = SubResource("Shape_exit_kitchen")
 
 [node name="TheBoy" type="Area2D" parent="." unique_id=1164868447 groups=["interactable"]]
-position = Vector2(858, 800)
+position = Vector2(880, 793.6)
 script = ExtResource("10_boy")
 walk_speed = 100.0
-exit_path = PackedVector2Array(1006, 796, 1020, 852)
+exit_path = PackedVector2Array(962, 831, 1018, 857.9)
 metadata/prompt_at = Vector2(0, -198)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="TheBoy" unique_id=1067556466]
@@ -167,19 +176,19 @@ shape = SubResource("Shape_boy_body")
 [node name="FrontLayer" type="Sprite2D" parent="." unique_id=1650238814]
 z_index = 1
 texture_filter = 1
-position = Vector2(90, 652)
+position = Vector2(4, 356)
 texture = ExtResource("5_front")
 centered = false
 
 [node name="Gloom" type="Node2D" parent="." unique_id=1469409375]
 script = ExtResource("15_gloom")
 darkness = Color(0.8, 0.76, 0.88, 1)
-light_positions = PackedVector2Array(922, 305, 1150, 428, 250, 450, 566, 300)
+light_positions = PackedVector2Array(920, 304, 1148, 427, 248, 449, 564, 299)
 light_colors = PackedColorArray(1, 0.68, 0.38, 1, 1, 0.68, 0.38, 1, 0.5, 0.62, 1, 1, 0.5, 0.62, 1, 1)
 dust_area = Rect2(250, 300, 900, 520)
 
 [node name="Player" parent="." unique_id=998323892 instance=ExtResource("4_player")]
-position = Vector2(1008, 606)
+position = Vector2(908, 572.8)
 scale = Vector2(1.125, 1.125)
 
 [node name="Sprite" parent="Player" index="3"]

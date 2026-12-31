@@ -13,7 +13,7 @@ const BATTLE_SCENE := "res://scenes/battle/battle.tscn"
 const HUB_SCENE := "res://scenes/part2/checker_room.tscn"
 ## เซฟเก่าที่ค้างอยู่ในตรอก: ทั้งสองทางไปต่อที่ Ep 5
 const NEXT_SCENE := "res://scenes/rooms/ep5_wake.tscn"
-const LAMP := Vector2(718, 545)
+const LAMP := Vector2(700, 520)
 const LAPS := 3
 const CLOSE_ORDER: Array[int] = [0, 6, 5, 1, 4, 2, 3]
 const WINDOW_LIGHT: Array[int] = [0, 1, 1, 2, 2, 3, 3]  # หน้าต่างบานไหนใช้ไฟดวงไหนใน Gloom

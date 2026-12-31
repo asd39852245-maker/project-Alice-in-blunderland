@@ -39,60 +39,53 @@ centered = false
 y_sort_enabled = true
 
 [node name="Prop_porch" type="Node2D" parent="WorldSort"]
-position = Vector2(266, 332)
+position = Vector2(0, 0)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(1, 1, 287, 399)
-sort_line = PackedVector2Array(274, 632, 544, 632, 566, 621.9)
+region = Rect2(1, 1, 764, 728)
+sort_line = PackedVector2Array(276, 679.5, 376, 727.5, 564, 637.3)
 
 [node name="Prop_fence" type="Node2D" parent="WorldSort"]
-position = Vector2(823, 409)
+position = Vector2(800, 420)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(289, 1, 475, 352)
-sort_line = PackedVector2Array(829.7, 547, 1323.6, 784.1, 1327.9, 782)
+region = Rect2(1, 730, 496, 364)
+sort_line = PackedVector2Array(800, 550.9, 1176, 731.4, 1180, 777.1, 1220, 796.3, 1260, 777.1, 1264, 773.6, 1288, 785.1, 1296, 781.3)
 
 [node name="Prop_lamp" type="Node2D" parent="WorldSort"]
-position = Vector2(848, 314)
+position = Vector2(836, 300)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(765, 1, 44, 317)
-sort_line = PackedVector2Array(842, 621.9, 870, 635.4, 898, 621.9)
+region = Rect2(498, 730, 64, 336)
+sort_line = PackedVector2Array(845.6, 618.1, 865.6, 627.7, 869.6, 628.1, 889.6, 618.5)
 
 [node name="Prop_bench" type="Node2D" parent="WorldSort"]
-position = Vector2(522, 449)
+position = Vector2(512, 444)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(810, 1, 196, 188)
-sort_line = PackedVector2Array(524, 615.2, 570, 637.3, 710, 570.1)
+region = Rect2(563, 730, 200, 176)
+sort_line = PackedVector2Array(514, 599.8, 566, 624.8, 710, 555.7)
 
 [node name="Prop_bush3" type="Node2D" parent="WorldSort"]
-position = Vector2(120, 709)
+position = Vector2(136, 688)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(1, 401, 117, 90)
-sort_line = PackedVector2Array(106.7, 781.8, 184.4, 819.1, 263.7, 781)
-
-[node name="Prop_bush1" type="Node2D" parent="WorldSort"]
-position = Vector2(666, 457)
-script = ExtResource("3")
-texture = ExtResource("4")
-region = Rect2(119, 401, 165, 82)
-sort_line = PackedVector2Array(641.9, 523.8, 712.6, 557.7, 784.7, 523.1)
+region = Rect2(764, 730, 124, 92)
+sort_line = PackedVector2Array(148, 764, 196, 787, 244, 764)
 
 [node name="Prop_bush2" type="Node2D" parent="WorldSort"]
-position = Vector2(221, 677)
+position = Vector2(220, 656)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(285, 401, 101, 78)
-sort_line = PackedVector2Array(209.5, 740.4, 276.6, 772.6, 345.1, 739.7)
+region = Rect2(889, 730, 108, 76)
+sort_line = PackedVector2Array(231.2, 723.7, 271.2, 742.9, 275.2, 741.7, 311.2, 724.4)
 
-[node name="Prop_bush4" type="Node2D" parent="WorldSort"]
-position = Vector2(1166, 725)
+[node name="Prop_bush1" type="Node2D" parent="WorldSort"]
+position = Vector2(660, 444)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(387, 401, 105, 78)
-sort_line = PackedVector2Array(1153.9, 792.6, 1224.6, 826.5, 1296.7, 791.9)
+region = Rect2(1, 1095, 108, 76)
+sort_line = PackedVector2Array(671.2, 508.6, 711.2, 527.8, 715.2, 526.7, 751.2, 509.4)
 
 [node name="Grace" type="Node2D" parent="WorldSort"]
 visible = false
@@ -185,33 +178,39 @@ texture = ExtResource("5")
 [node name="FrontLayer" type="Sprite2D" parent="."]
 z_index = 1
 texture_filter = 1
-position = Vector2(54, 753)
+position = Vector2(4, 512)
 texture = ExtResource("10")
 centered = false
 
 [node name="PropBlockers" type="StaticBody2D" parent="."]
 collision_mask = 0
 
-[node name="Porch_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(446, 595, 534, 637.3, 354, 723.7, 266, 681.4)
+[node name="Prop_porch_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(276, 679.5, 464, 589.3, 564, 637.3, 376, 727.5)
 
-[node name="Lamp_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(870, 604.6, 906, 621.9, 870, 639.2, 834, 621.9)
+[node name="Prop_fence_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(800, 550.9, 808, 547, 1296, 781.3, 1288, 785.1)
 
-[node name="Bench_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(664, 544.2, 718, 570.1, 570, 641.1, 516, 615.2)
+[node name="Prop_fence_1_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(1176.8, 775.5, 1220, 754.8, 1263.2, 775.5, 1220, 796.3)
 
-[node name="Bush3_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(186, 739.8, 271.8, 781, 184.4, 822.9, 98.6, 781.8)
+[node name="Prop_lamp_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(845.6, 618.1, 868, 607.3, 890.4, 618.1, 868, 628.8)
 
-[node name="Bush1_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(714, 485.4, 792.6, 523.1, 712.6, 561.5, 634, 523.8)
+[node name="Prop_bench_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(514, 599.8, 658, 530.7, 710, 555.7, 566, 624.8)
 
-[node name="Bush2_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(278, 703.7, 353, 739.7, 276.6, 776.4, 201.6, 740.4)
+[node name="Prop_bush3_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(148, 764, 196, 741, 244, 764, 196, 787)
 
-[node name="Bush4_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(1226, 754.2, 1304.6, 791.9, 1224.6, 830.3, 1146, 792.6)
+[node name="Prop_bush2_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(231.2, 723.7, 272, 704.1, 312.8, 723.7, 272, 743.3)
+
+[node name="Prop_bush1_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(671.2, 508.6, 712, 489.1, 752.8, 508.6, 712, 528.2)
+
+[node name="Corner0_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(260, 687.2, 464, 589.3, 578, 644, 374, 741.9)
 
 [node name="Walls" type="StaticBody2D" parent="."]
 

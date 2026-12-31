@@ -35,43 +35,43 @@ centered = false
 [node name="WorldSort" type="Node2D" parent="."]
 y_sort_enabled = true
 
-[node name="AidShelf" type="Node2D" parent="WorldSort"]
-position = Vector2(142, 374)
-script = ExtResource("3")
-texture = ExtResource("4")
-region = Rect2(328, 1, 135, 309)
-sort_line = PackedVector2Array(143, 660, 145, 663.15, 180, 665.01, 277, 628)
-
 [node name="Bed" type="Node2D" parent="WorldSort"]
-position = Vector2(297, 278)
+position = Vector2(312, 424)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(1, 1, 325, 404)
-sort_line = PackedVector2Array(300, 598, 306, 598.09, 323, 598.99, 506, 598.74, 512, 596.13, 560, 627.68, 620, 630)
+region = Rect2(1, 1, 376, 284)
+sort_line = PackedVector2Array(306, 596.6, 686, 635)
 
 [node name="Cabinet" type="Node2D" parent="WorldSort"]
-position = Vector2(668, 212)
+position = Vector2(676, 204)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(1, 407, 150, 280)
-sort_line = PackedVector2Array(671, 443, 672, 444.78, 700, 444.62, 775, 469.01, 817, 463)
+region = Rect2(378, 1, 160, 284)
+sort_line = PackedVector2Array(676, 442.1, 776, 490.1, 836, 461.3)
+
+[node name="AidShelf" type="Node2D" parent="WorldSort"]
+position = Vector2(164, 432)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(539, 1, 148, 248)
+sort_line = PackedVector2Array(164, 653.3, 220, 680.2, 312, 636)
 
 [node name="Desk" type="Node2D" parent="WorldSort"]
-position = Vector2(793, 360)
+position = Vector2(768, 376)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(153, 407, 230, 200)
-sort_line = PackedVector2Array(801, 455, 802, 478.5, 817, 481.37, 956, 528.01, 1015, 524.7, 1016, 537)
+region = Rect2(688, 1, 256, 220)
+sort_line = PackedVector2Array(768, 518.9, 940, 601.4, 1024, 561.1)
 
 [node name="Stool" type="Node2D" parent="WorldSort"]
-position = Vector2(827, 478)
+position = Vector2(732, 488)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(385, 407, 63, 83)
-sort_line = PackedVector2Array(830, 546, 858, 545.24, 859, 545.78, 887, 546)
+region = Rect2(945, 1, 72, 88)
+sort_line = PackedVector2Array(737.2, 559.2, 765.2, 572.6, 769.2, 573.4, 797.2, 560)
 
 [node name="Player" parent="WorldSort" instance=ExtResource("5")]
-position = Vector2(400, 785)
+position = Vector2(440, 816.5)
 scale = Vector2(1.125, 1.125)
 
 [node name="Sprite" parent="WorldSort/Player" index="3"]
@@ -96,78 +96,81 @@ texture = ExtResource("6")
 [node name="FrontLayer" type="Sprite2D" parent="."]
 z_index = 1
 texture_filter = 1
-position = Vector2(0, 664)
+position = Vector2(4, 344)
 texture = ExtResource("7")
 centered = false
 
 [node name="PropBlockers" type="StaticBody2D" parent="."]
 collision_mask = 0
 
-[node name="AidShelf_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(143, 660, 145, 667, 180, 683, 277, 643, 277, 613)
-
 [node name="Bed_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(300, 598, 306, 600, 506, 682, 620, 630, 560, 598, 512, 560, 512, 513, 323, 591)
+polygon = PackedVector2Array(306, 596.6, 458, 523.7, 688, 634.1, 536, 707)
 
 [node name="Cabinet_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(671, 443, 672, 447, 775, 492, 817, 471, 817, 455, 700, 430)
+polygon = PackedVector2Array(676, 442.1, 736, 413.3, 836, 461.3, 776, 490.1)
+
+[node name="AidShelf_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(164, 653.3, 256, 609.1, 312, 636, 220, 680.2)
 
 [node name="Desk_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(801, 455, 802, 502, 956, 561, 1016, 537, 1015, 512, 817, 455)
+polygon = PackedVector2Array(768, 518.9, 852, 478.6, 1024, 561.1, 940, 601.4)
 
 [node name="Stool_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
-polygon = PackedVector2Array(830, 546, 858, 530, 887, 546, 859, 561)
+polygon = PackedVector2Array(737.2, 559.2, 768, 544.4, 798.8, 559.2, 768, 574)
+
+[node name="Corner0_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(608, 440.2, 700, 396, 740, 415.2, 648, 459.4)
 
 [node name="Walls" type="StaticBody2D" parent="."]
 
 [node name="Wall_Back" type="CollisionPolygon2D" parent="Walls"]
-polygon = PackedVector2Array(118, 664, 280, 612, 323, 591, 506, 513, 672, 443, 700, 430, 817, 455, 1015, 512, 1090, 557, 1107, 565, 1255, 632, 1292, 652, 1318, 673, 2000, 673, 2000, -600, -600, -600, -600, 664, 92, 664)
+polygon = PackedVector2Array(82, 696.5, 700, 399.8, 1318, 696.5, 2496, 1261.9, 4300, 396, 700, -1332, -1722, -169.4)
 
 [node name="Wall_Front" type="CollisionPolygon2D" parent="Walls"]
-polygon = PackedVector2Array(118, 664, 271, 745.5, 271.4, 744.5, 306, 727, 340.6, 744.5, 341, 780.8, 338, 833, 411, 865, 411, 816.2, 411.4, 811, 447, 793, 482.6, 811, 483, 852.5, 669, 944.5, 669.4, 944.5, 708.5, 925, 747.6, 944.8, 748, 950, 928, 869.4, 928.4, 838.5, 959, 823, 989.6, 838.5, 990, 841.9, 1129, 780, 1292, 694, 1318, 673, 2000, 673, 2000, 1800, -600, 1800, -600, 664, 92, 664)
+polygon = PackedVector2Array(-1722, -169.4, 328, 814.6, 300, 828, 416, 883.7, 444, 870.2, 700, 993.1, 1318, 696.5, 2496, 1261.9, 700, 2124, -2900, 396)
 
 [node name="Spawns" type="Node2D" parent="."]
 
 [node name="Spawn_Default" type="Marker2D" parent="Spawns"]
-position = Vector2(400, 785)
+position = Vector2(440, 816.5)
 
 [node name="Spawn_FromCorridor" type="Marker2D" parent="Spawns"]
-position = Vector2(400, 785)
+position = Vector2(440, 816.5)
 
 [node name="Spawn_FromAuditorium" type="Marker2D" parent="Spawns"]
-position = Vector2(1130, 630)
+position = Vector2(1100, 657.1)
 
 [node name="Interactables" type="Node2D" parent="."]
 
 [node name="Rest_Bed" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(560, 680)
+position = Vector2(632, 682.1)
 script = ExtResource("8")
 dialogue_id = "school_infirmary_bed"
-metadata/prompt_at = Vector2(-90, -150)
+metadata/prompt_at = Vector2(-122, -172.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Rest_Bed"]
 shape = SubResource("Shape_r55")
 
 [node name="Lore_Diary" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(860, 560)
+position = Vector2(848, 582.2)
 script = ExtResource("9")
 dialogue_id = "school_infirmary_diary"
-metadata/prompt_at = Vector2(20, -135)
+metadata/prompt_at = Vector2(48, -186.2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Lore_Diary"]
 shape = SubResource("Shape_r50")
 
 [node name="Aid_Shelf" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(225, 690)
+position = Vector2(296, 674.4)
 script = ExtResource("10")
 dialogue_id = "school_infirmary_shelf"
-metadata/prompt_at = Vector2(-15, -94)
+metadata/prompt_at = Vector2(-30, -168.3)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Aid_Shelf"]
 shape = SubResource("Shape_r55")
 
 [node name="Exit_ToCorridor" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(385, 845)
+position = Vector2(384, 843.4)
 script = ExtResource("11")
 destination = "res://scenes/rooms/school_corridor.tscn"
 spawn_name = "Spawn_FromInfirmary"
@@ -179,25 +182,25 @@ metadata/prompt_under = 68.0
 shape = SubResource("Shape_r58")
 
 [node name="Exit_ToAuditorium" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(1175, 610)
+position = Vector2(1160, 628.3)
 script = ExtResource("11")
 destination = "res://scenes/rooms/school_auditorium.tscn"
 spawn_name = "Spawn_FromInfirmary"
 exit_name = "ห้องปกครอง"
 required_flag = "school_auditorium_open"
 locked_dialogue_id = "school_need_pieces"
-metadata/prompt_at = Vector2(5, -125)
+metadata/prompt_at = Vector2(12, -137.8)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Exit_ToAuditorium"]
 shape = SubResource("Shape_r58")
 
 [node name="Gloom" type="Node2D" parent="."]
 script = ExtResource("12")
-darkness = Color(0.62, 0.62, 0.7, 1)
-vignette_strength = 0.4
-light_positions = PackedVector2Array(880, 400, 450, 620, 1000, 650)
-light_colors = PackedColorArray(1, 0.85, 0.6, 1, 0.65, 0.72, 0.9, 1, 0.65, 0.72, 0.9, 1)
-light_energy = 0.9
+darkness = Color(0.9, 0.85, 0.88, 1)
+vignette_strength = 0.34
+light_positions = PackedVector2Array(878, 401, 448, 621, 998, 651)
+light_colors = PackedColorArray(1, 0.76, 0.5, 1, 1, 0.76, 0.5, 1, 1, 0.76, 0.5, 1)
+light_energy = 0.4
 light_radius = 320.0
 dust_area = Rect2(150, 400, 1100, 520)
 dust_amount = 12

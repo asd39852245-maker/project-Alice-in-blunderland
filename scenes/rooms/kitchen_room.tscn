@@ -38,36 +38,47 @@ z_index = -8
 
 [node name="Shards" type="Sprite2D" parent="Floor"]
 texture_filter = 1
-position = Vector2(628, 826)
+position = Vector2(626, 826)
 texture = ExtResource("r_shards")
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=2085113814]
 
-[node name="Wall_Back" type="CollisionPolygon2D" parent="Walls" unique_id=655795680]
-polygon = PackedVector2Array(154, 637, 383, 530, 383, 518, 457, 553, 700, 440, 812, 505, 975, 578, 1108, 638, 1127, 648, 1205, 674, 2000, 674, 2000, -600, -600, -600, -600, 637)
+[node name="Wall_Back" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(82, 660.5, 700, 363.8, 1318, 660.5, 2496, 1225.9, 4300, 360, 700, -1368, -1722, -205.4)
 
-[node name="Wall_Front" type="CollisionPolygon2D" parent="Walls" unique_id=1746041015]
-polygon = PackedVector2Array(154, 637, 165, 650, 640, 894, 655, 872, 697, 855, 738, 872, 752, 892, 906, 818, 914, 775, 950, 757, 988, 775, 990, 810, 1062, 774, 1062, 712, 1097, 692, 1136, 714, 1205, 674, 2000, 674, 2000, 1800, -600, 1800, -600, 637)
+[node name="Wall_Front" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(-1722, -205.4, 700, 957.1, 936, 843.8, 964, 857.3, 1108, 788.2, 1080, 774.7, 1318, 660.5, 2496, 1225.9, 700, 2088, -2900, 360)
+
+[node name="PropBodies" type="StaticBody2D" parent="."]
+
+[node name="Counter0_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(692, 448.3, 788, 402.2, 1312, 653.8, 1216, 699.8)
+
+[node name="Counter1_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(364, 521.3, 700, 360, 794, 405.1, 458, 566.4)
+
+[node name="Counter2_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(1204, 694.1, 1300, 648, 1332, 663.4, 1236, 709.4)
 
 [node name="FrontLayer" type="Sprite2D" parent="." unique_id=1480758328]
 z_index = 1
 texture_filter = 1
-position = Vector2(90, 623)
+position = Vector2(4, 360)
 texture = ExtResource("9_front")
 centered = false
 
 [node name="Spawns" type="Node2D" parent="." unique_id=1430693390]
 
 [node name="Spawn_Default" type="Marker2D" parent="Spawns" unique_id=803986569]
-position = Vector2(300, 640)
+position = Vector2(288, 634.6)
 
 [node name="Spawn_FromParlor" type="Marker2D" parent="Spawns" unique_id=527902228]
-position = Vector2(1000, 745)
+position = Vector2(950, 781.4)
 
 [node name="Exits" type="Node2D" parent="." unique_id=6421203]
 
 [node name="Exit_ToVacant" type="Area2D" parent="Exits" unique_id=815806793 groups=["interactable"]]
-position = Vector2(236, 580)
+position = Vector2(220, 601.9)
 script = ExtResource("8_parlor_exit")
 destination = "res://scenes/rooms/vacant_room.tscn"
 spawn_name = "Spawn_FromKitchen"
@@ -78,7 +89,7 @@ metadata/prompt_at = Vector2(-10, -88)
 shape = SubResource("Shape_exit_vacant")
 
 [node name="Exit_ToParlor" type="Area2D" parent="Exits" unique_id=383429114 groups=["interactable"]]
-position = Vector2(1026, 796)
+position = Vector2(1010, 810.2)
 script = ExtResource("8_parlor_exit")
 destination = "res://scenes/rooms/memory_parlor.tscn"
 spawn_name = "Spawn_FromKitchen"
@@ -92,7 +103,7 @@ metadata/prompt_under = 74.0
 shape = SubResource("Shape_exit_vacant")
 
 [node name="BattleTrigger" type="Area2D" parent="." unique_id=964557933]
-position = Vector2(775, 620)
+position = Vector2(773, 620)
 script = ExtResource("5_battle")
 encounter_id = "kitchen_parents"
 done_flag = "kitchen_battle_done"
@@ -104,7 +115,7 @@ vanish_target = NodePath("../ShadowFamily")
 shape = SubResource("Shape_battle")
 
 [node name="Player" parent="." unique_id=754341578 instance=ExtResource("4_player")]
-position = Vector2(300, 640)
+position = Vector2(288, 634.6)
 scale = Vector2(1.125, 1.125)
 
 [node name="Sprite" parent="Player" index="3"]
@@ -127,7 +138,7 @@ scale = Vector2(2.633, 3.159)
 texture = ExtResource("10_shadow")
 
 [node name="DinnerTable" type="Sprite2D" parent="."]
-position = Vector2(540, 742)
+position = Vector2(538, 742)
 texture = ExtResource("r_table")
 centered = false
 offset = Vector2(-103, -131)
@@ -137,7 +148,7 @@ base_radius = 68.0
 player_path = NodePath("../Player")
 
 [node name="FallenChair" type="Sprite2D" parent="."]
-position = Vector2(706, 790)
+position = Vector2(704, 790)
 texture = ExtResource("r_chair_down")
 centered = false
 offset = Vector2(-76, -81)
@@ -147,14 +158,14 @@ base_radius = 35.0
 player_path = NodePath("../Player")
 
 [node name="ShadowFamily" parent="." unique_id=2012450987 instance=ExtResource("6_caoi4")]
-position = Vector2(729, 455)
+position = Vector2(656, 488.6)
 scale = Vector2(1.45, 1.45)
 
 [node name="daddy" parent="ShadowFamily" index="1"]
 position = Vector2(-31, 0)
 
 [node name="Look_Table" type="Area2D" parent="Exits" groups=["interactable"]]
-position = Vector2(560, 745)
+position = Vector2(558, 745)
 script = ExtResource("r_spot")
 dialogue_id = "room_dinner_table"
 flag = "kitchen_battle_done"
@@ -166,9 +177,10 @@ shape = SubResource("Shape_look")
 [node name="Gloom" type="Node2D" parent="." unique_id=1145177791]
 script = ExtResource("7_gloom")
 darkness = Color(0.8, 0.76, 0.88, 1)
-light_positions = PackedVector2Array(628, 205, 1113, 380, 890, 490, 235, 490)
+light_positions = PackedVector2Array(626, 205, 1111, 380, 888, 490, 233, 490)
 light_colors = PackedColorArray(1, 0.68, 0.38, 1, 1, 0.68, 0.38, 1, 1, 0.5, 0.25, 1, 0.55, 0.65, 1, 1)
 dust_area = Rect2(250, 300, 900, 520)
 
 [editable path="Player"]
+
 [editable path="ShadowFamily"]

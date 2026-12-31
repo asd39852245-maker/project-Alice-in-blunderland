@@ -49,7 +49,7 @@ script = ExtResource("9")
 y_sort_enabled = true
 
 [node name="Shadow" type="Node2D" parent="WorldSort"]
-position = Vector2(860, 742)
+position = Vector2(858, 743)
 
 [node name="FootShadow" type="Sprite2D" parent="WorldSort/Shadow"]
 texture_filter = 1
@@ -70,7 +70,7 @@ shape = SubResource("Shape_r30")
 disabled = true
 
 [node name="Player" parent="WorldSort" instance=ExtResource("5")]
-position = Vector2(712, 745)
+position = Vector2(710, 746)
 scale = Vector2(1.125, 1.125)
 
 [node name="Sprite" parent="WorldSort/Player" index="3"]
@@ -95,30 +95,30 @@ texture = ExtResource("7")
 [node name="FrontLayer" type="Sprite2D" parent="."]
 z_index = 1
 texture_filter = 1
-position = Vector2(30, 330)
+position = Vector2(4, 340)
 texture = ExtResource("8")
 centered = false
 
 [node name="Walls" type="StaticBody2D" parent="."]
 
 [node name="Wall_Back" type="CollisionPolygon2D" parent="Walls"]
-polygon = PackedVector2Array(140, 738, 347, 642, 640, 505, 664, 497, 684, 502, 712, 507, 742, 500, 762, 478, 860, 524, 1130, 644, 1306, 712, 1340, 727, 2000, 727, 2000, -600, -600, -600, -600, 729, 85, 729)
+polygon = PackedVector2Array(82, 720.5, 700, 423.8, 1318, 720.5, 2496, 1285.9, 4300, 420, 700, -1308, -1722, -145.4)
 
 [node name="Wall_Front" type="CollisionPolygon2D" parent="Walls"]
-polygon = PackedVector2Array(105, 720, 272, 800, 273, 795, 307, 780, 344, 796, 345, 887, 360, 892, 446, 931, 447, 876, 481, 862, 516, 877, 517, 910, 715, 1000, 716, 985, 752, 970, 789, 985, 790, 998, 860, 963, 1307, 742, 1340, 727, 2000, 727, 2000, 1800, -600, 1800, -600, 729, 85, 729)
+polygon = PackedVector2Array(-1722, -145.4, 332, 840.5, 304, 853.9, 452, 925, 480, 911.5, 700, 1017.1, 1318, 720.5, 2496, 1285.9, 700, 2148, -2900, 420)
 
 [node name="Spawns" type="Node2D" parent="."]
 
 [node name="Spawn_Default" type="Marker2D" parent="Spawns"]
-position = Vector2(712, 745)
+position = Vector2(710, 746)
 
 [node name="Spawn_Door" type="Marker2D" parent="Spawns"]
-position = Vector2(410, 862)
+position = Vector2(432, 863.5)
 
 [node name="Interactables" type="Node2D" parent="."]
 
 [node name="Exit" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(392, 908)
+position = Vector2(404, 877)
 script = ExtResource("6")
 metadata/prompt_at = Vector2(-32, 25)
 metadata/prompt_under = 66.0
@@ -127,7 +127,7 @@ metadata/prompt_under = 66.0
 shape = SubResource("Shape_r54")
 
 [node name="Victim" type="Area2D" parent="Interactables" groups=["interactable"]]
-position = Vector2(860, 742)
+position = Vector2(858, 743)
 script = ExtResource("6")
 metadata/prompt_at = Vector2(0, -135.7)
 
@@ -141,7 +141,7 @@ layer = 4
 script = ExtResource("10")
 darkness = Color(0.6, 0.55, 0.68, 1)
 vignette_strength = 0.55
-light_positions = PackedVector2Array(712, 720, 330, 560, 1090, 560, 392, 890)
+light_positions = PackedVector2Array(710, 721, 328, 561, 1088, 561, 390, 891)
 light_colors = PackedColorArray(1.35, 1.2, 0.98, 1, 0.8, 0.4, 0.42, 1, 0.8, 0.4, 0.42, 1, 0.5, 0.58, 0.95, 1)
 light_energy = 0.55
 light_radius = 300.0

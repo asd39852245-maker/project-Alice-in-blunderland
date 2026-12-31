@@ -22,31 +22,32 @@ const DOOR_TIME := 0.38
 const ARRIVE_TIME := 0.55
 ## ประตูระหว่างห้อง: ห้อง -> ห้องถัดไป -> จุดกลางธรณีประตูในภาพห้อง (ไม่นับทางไปห้องหมากรุก)
 const DOORS := {
-	"vacant_room": {"kitchen_room": Vector2(1083, 905)},
-	"kitchen_room": {"vacant_room": Vector2(235, 562), "memory_parlor": Vector2(1086, 857)},
-	"memory_parlor": {"kitchen_room": Vector2(221, 627)},
-	"school_entrance": {"school_corridor": Vector2(1010, 528)},
-	"school_corridor": {"school_entrance": Vector2(317, 896), "school_courtyard": Vector2(1086, 904),
-		"school_classroom": Vector2(211, 597), "school_infirmary": Vector2(1041, 495)},
-	"school_classroom": {"school_corridor": Vector2(1088, 912)},
-	"school_infirmary": {"school_corridor": Vector2(310, 894), "school_auditorium": Vector2(1183, 590)},
-	"school_courtyard": {"school_corridor": Vector2(218, 545)},
-	"school_auditorium": {"school_infirmary": Vector2(312, 911)},
+	"vacant_room": {"kitchen_room": Vector2(1014, 856)},
+	"kitchen_room": {"vacant_room": Vector2(208, 596.2), "memory_parlor": Vector2(1018, 814.1)},
+	"memory_parlor": {"kitchen_room": Vector2(212, 658.2)},
+	"school_entrance": {"school_corridor": Vector2(1008, 535.8)},
+	"school_corridor": {"school_classroom": Vector2(210, 627.2), "school_infirmary": Vector2(1040, 555.2), "school_courtyard": Vector2(1028, 841.3), "school_entrance": Vector2(380, 845.1)},
+	"school_classroom": {"school_corridor": Vector2(1026, 846.2)},
+	"school_infirmary": {"school_auditorium": Vector2(1172, 622.6), "school_corridor": Vector2(376, 847.2)},
+	"school_courtyard": {"school_corridor": Vector2(210, 651.2)},
+	"school_auditorium": {"school_infirmary": Vector2(380, 877.1)},
 	"alley": {},
 }
-const HUB_DOOR := {"vacant_room": {"checker_room": Vector2(1048, 556)}}  # ประตูไปห้องหมากรุก: มีแค่ประตู ไม่มีห้องราง ๆ
+const HUB_DOOR := {"vacant_room": {"checker_room": Vector2(1044, 565.1)}}  # ประตูไปห้องหมากรุก: มีแค่ประตู ไม่มีห้องราง ๆ
 ## ทางเชื่อมหน้าประตู: ห้อง -> [ชื่อภาพ, มุมซ้ายบนของภาพ, ขนาดก้าวต่อแผ่นหิน, ห้องปลายทาง, มุมซ้ายบนของซุ้มเสา] ปลายทางว่าง = หายไปในความมืด
 const PATHS := {
-	"vacant_room": [["vacant_room", Vector2(956, 841), Vector2(76, 39), "kitchen_room", Vector2(896, 654)]],
-	"kitchen_room": [["kitchen_room", Vector2(959, 791), Vector2(76, 41), "memory_parlor", Vector2(898, 609)]],
-	"school_corridor": [["school_corridor_se", Vector2(963, 841), Vector2(74, 39), "school_courtyard", Vector2(894, 653)],
-		["school_corridor_sw", Vector2(72, 831), Vector2(-76, 40), "school_entrance", Vector2(-175, 647)]],
-	"school_classroom": [["school_classroom", Vector2(955, 846), Vector2(80, 40), "school_corridor", Vector2(908, 662)]],
-	"school_infirmary": [["school_infirmary", Vector2(56, 831), Vector2(-79, 38), "school_corridor", Vector2(-188, 640)]],
-	"school_auditorium": [["school_auditorium", Vector2(31, 843), Vector2(-88, 42), "school_infirmary", Vector2(-204, 666)]],
-	"school_entrance": [["school_entrance", Vector2(99, 816), Vector2(-78, 40), ""]],
-	"alley": [["alley", Vector2(202, 924), Vector2(-75, 38), ""]],
+	"vacant_room": [["vacant_room", Vector2(980, 824), Vector2(80, 38.4), "kitchen_room", Vector2(968, 772)]],
+	"kitchen_room": [["kitchen_room", Vector2(972, 776), Vector2(80, 38.4), "memory_parlor", Vector2(972, 728)]],
+	"school_corridor": [["school_corridor_se", Vector2(996, 808), Vector2(80, 38.4), "school_courtyard", Vector2(980, 756)],
+		["school_corridor_sw", Vector2(164, 812), Vector2(-80, 38.4), "school_entrance", Vector2(12, 760)]],
+	"school_classroom": [["school_classroom", Vector2(992, 812), Vector2(80, 38.4), "school_corridor", Vector2(980, 760)]],
+	"school_infirmary": [["school_infirmary", Vector2(160, 816), Vector2(-80, 38.4), "school_corridor", Vector2(8, 760)]],
+	"school_auditorium": [["school_auditorium", Vector2(156, 840), Vector2(-80, 38.4), "school_infirmary", Vector2(12, 792)]],
+	"school_entrance": [["school_entrance", Vector2(156, 804), Vector2(-80, 38.4), ""]],
+	"alley": [["alley", Vector2(192, 856), Vector2(-80, 38.4), ""]],
 }
+## ประตูที่เปิดค้างอยู่ในภาพห้อง: อลิซเดินผ่านได้เลย ไม่มีบานให้เปิดปิด
+const OPEN := {"school_entrance": ["school_corridor"]}
 const CUT_SHADER := """
 shader_type canvas_item;
 uniform sampler2D mask : filter_nearest;
@@ -196,7 +197,7 @@ func _hang_doors(id: String, background: Sprite2D) -> void:
 	for other: String in sills:
 		var gate := _steps.has(other)
 		var key := "%s_%s" % ([other, id] if gate else [id, other])
-		if not FarDoor.known(key):
+		if not FarDoor.known(key) or (not gate and other in OPEN.get(id, [])):
 			continue
 		var door := FarDoor.new()
 		door.name = "Door_" + other
@@ -214,7 +215,7 @@ func _step_from(room: String, to: String) -> Vector2:
 	for path: Array in PATHS.get(room, []):
 		if path[3] == to:
 			return path[2]
-	return Vector2(76, 39)
+	return Vector2(80, 38.4)
 
 ## ตัดพื้นดำรอบห้องออก ให้เห็นห้องข้างหลัง (ภาพต้นฉบับไม่เปลี่ยน)
 func _cut(sprite: Sprite2D, mask: Texture2D, part: Rect2) -> void:
@@ -269,7 +270,7 @@ func leave(destination: String) -> void:
 	var time := LEAVE_TIME
 	if _steps.has(name_):
 		time = _walk_out(name_, door)
-	elif door:
+	elif door or name_ in OPEN.get(get_parent().scene_file_path.get_file().get_basename(), []):
 		time = _walk_in(name_, door)
 	var tween := create_tween().set_parallel()
 	if not _steps.has(name_):
@@ -314,7 +315,8 @@ func _walk_in(other: String, door: FarDoor) -> float:
 	var sill: Vector2 = HUB_DOOR[id][other] if hub else DOORS[id][other]
 	var way: Vector2 = _ways.get(other, Vector2(0.89, -0.45))
 	var player := _start_walk("walk_up", false)
-	door.swing(1.0, DOOR_TIME)
+	if door:
+		door.swing(1.0, DOOR_TIME)
 	var walk := create_tween()
 	walk.tween_interval(0.16)
 	walk.tween_property(player, "global_position", sill - way * 6.0, 0.24)

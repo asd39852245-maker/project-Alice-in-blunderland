@@ -10,6 +10,9 @@
 [ext_resource type="Texture2D" path="res://assets/minigame/tea_duel/cup_rose.png" id="tea_2"]
 [ext_resource type="Script" path="res://scripts/hub_void.gd" id="h_void"]
 [ext_resource type="Script" path="res://scripts/gloom.gd" id="h_gloom"]
+[ext_resource type="Texture2D" path="res://assets/maps/checker_hall_front.png" id="h_front"]
+[ext_resource type="Texture2D" path="res://assets/maps/checker_hall_table.png" id="h_table"]
+[ext_resource type="Script" uid="uid://503jqv0uijky" path="res://scripts/occluder.gd" id="h_occ"]
 
 [sub_resource type="CircleShape2D" id="Shape_tea"]
 radius = 62.0
@@ -94,13 +97,27 @@ polygon = PackedVector2Array(339, 839, 307, 819, 278, 797, 252, 775, 229, 750, 2
 position = Vector2(702, 610)
 
 [node name="Footprint" type="CollisionPolygon2D" parent="TableBody" unique_id=473164029]
-polygon = PackedVector2Array(-116, -10, -104, -62, -80, -65, -58, -75, -34, -88, -12, -70, 33, -85, 48, -90, 76, -66, 82, -58, 110, -38, 110, 22, 80, 30, 66, 80, 38, 82, -34, 85, -62, 80, -106, 45, -118, 30)
+polygon = PackedVector2Array(106, 0, 101, 15, 86, 28, 62, 39, 33, 46, 0, 48, -33, 46, -62, 39, -86, 28, -101, 15, -106, 0, -101, -15, -86, -28, -62, -39, -33, -46, 0, -48, 33, -46, 62, -39, 86, -28, 101, -15)
+
+[node name="Table" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(584, 456)
+texture = ExtResource("h_table")
+centered = false
+script = ExtResource("h_occ")
+front_line = PackedVector2Array(540, 610, 866, 610)
+
+[node name="FrontLayer" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+texture = ExtResource("h_front")
+centered = false
 
 [node name="Gloom" type="Node2D" parent="."]
 script = ExtResource("h_gloom")
 darkness = Color(0.7, 0.65, 0.78, 1)
 vignette_strength = 0.5
-light_positions = PackedVector2Array(327, 277, 579, 194, 821, 194, 1075, 277, 184, 367, 1216, 367, 105, 600, 1296, 600, 578, 956, 824, 956, 772, 535)
+light_positions = PackedVector2Array(330, 285, 581, 200, 821, 200, 1078, 285, 184, 367, 1216, 367, 130, 592, 1274, 592, 602, 868, 802, 868, 705, 480)
 light_energy = 0.5
 light_radius = 230.0
 dust_area = Rect2(200, 300, 1000, 600)
@@ -129,13 +146,13 @@ shape = SubResource("Shape_tea")
 
 [node name="Light" type="Sprite2D" parent="Interactables/TeaArch"]
 material = SubResource("Mat_tea")
-position = Vector2(24, -96)
+position = Vector2(-6, -100)
 scale = Vector2(1.5, 2.4)
 texture = SubResource("Tex_tea")
 
 [node name="Cup" type="Sprite2D" parent="Interactables/TeaArch"]
 texture_filter = 1
-position = Vector2(20, -62)
+position = Vector2(-8, -66)
 scale = Vector2(0.250, 0.250)
 texture = ExtResource("tea_2")
 

@@ -72,12 +72,24 @@ texture = ExtResource("6")
 [node name="FrontLayer" type="Sprite2D" parent="."]
 z_index = 1
 texture_filter = 1
-position = Vector2(30, 735)
+position = Vector2(12, 572)
 texture = ExtResource("7")
 centered = false
 
 [node name="PropBlockers" type="StaticBody2D" parent="."]
 collision_mask = 0
+
+[node name="Prop_n1_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(418, 977.7, 449.2, 962.7, 683.2, 1075, 652, 1090)
+
+[node name="Prop_n2_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(716.8, 1075, 950.8, 962.7, 982, 977.7, 748, 1090)
+
+[node name="Prop_n3_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(52.8, 802.4, 84, 787.4, 243.2, 863.8, 212, 878.8)
+
+[node name="Prop_n4_Footprint" type="CollisionPolygon2D" parent="PropBlockers"]
+polygon = PackedVector2Array(1156.8, 863.8, 1316, 787.4, 1347.2, 802.4, 1188, 878.8)
 
 [node name="Walls" type="StaticBody2D" parent="."]
 

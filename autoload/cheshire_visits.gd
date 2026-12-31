@@ -30,6 +30,7 @@ const FOOT_RADIUS := 15.0
 
 var visits: Array = []
 var busy := false
+var _pictures := {} # ภาพเฟอร์นิเจอร์ของห้องนี้ ใช้ดูว่าบังตัวจริงไหม
 
 var _scene: Node
 var _calm := 0.0
@@ -55,6 +56,7 @@ func _physics_process(delta: float) -> void:
 		_scene = scene
 		_calm = 0.0
 		_seen_here = false
+		_pictures.clear()
 		busy = false
 		_frozen.clear()
 		_closed.clear()
@@ -163,7 +165,7 @@ func _body_factor() -> float:
 func _is_covered(foot: Vector2, size: float) -> bool:
 	var body := Rect2(foot + Vector2(-20, -52) * size, Vector2(40, 48) * size)
 	for prop in _player.get_parent().get_children():
-		if prop.has_method("line_y") and prop.line_y(foot.x) > foot.y and Rect2(prop.global_position, prop.region.size).intersects(body):
+		if prop.has_method("line_y") and prop.line_y(foot.x) > foot.y and _hides(prop, body):
 			return true
 	# ห้องรุ่นแรก (occluder.gd): ของจะทับทุกตัวเมื่อผู้เล่นอยู่ข้างหลังมัน จึงต้องเลี่ยงทั้งสองกรณี
 	for prop: Sprite2D in get_tree().current_scene.find_children("*", "Sprite2D", true, false):
@@ -172,6 +174,29 @@ func _is_covered(foot: Vector2, size: float) -> bool:
 		if (prop._is_behind(foot) or prop._is_behind(_player.global_position)) and (prop.get_global_transform() * prop.get_rect()).intersects(body):
 			return true
 	return false
+
+## ภาพของชิ้นนี้ทับตัวเกิน 1 ใน 10 ไหม (นับเฉพาะพิกเซลที่ทึบ มุมว่างของภาพไม่นับ)
+func _hides(prop: Node2D, body: Rect2) -> bool:
+	var shared := Rect2(prop.global_position, prop.region.size).intersection(body)
+	if not shared.has_area() or prop.texture == null:
+		return false
+	var key: int = prop.texture.get_instance_id()
+	if not _pictures.has(key):
+		var picture: Image = prop.texture.get_image()
+		if picture == null:
+			return false
+		if picture.is_compressed():
+			picture.decompress()
+		_pictures[key] = picture
+	var image: Image = _pictures[key]
+	var start: Vector2 = shared.position - prop.global_position + prop.region.position
+	var solid := 0
+	for x in range(0, int(shared.size.x), 6):
+		for y in range(0, int(shared.size.y), 6):
+			var at := Vector2i(start) + Vector2i(x, y)
+			if at.x >= 0 and at.y >= 0 and at.x < image.get_width() and at.y < image.get_height() and image.get_pixelv(at).a > 0.5:
+				solid += 1
+	return solid * 36.0 > body.get_area() * 0.1
 
 # ---------------------------------------------------------------- ฉาก
 

@@ -14,7 +14,6 @@
 [ext_resource type="Script" uid="uid://cd6qyyxlr7j4c" path="res://scripts/parlor_interactable.gd" id="12"]
 [ext_resource type="Script" uid="uid://7yn3mrsxjufn" path="res://scripts/room_exit.gd" id="13"]
 [ext_resource type="Script" uid="uid://cc1do6cucsvmh" path="res://scripts/gloom.gd" id="14"]
-
 [ext_resource type="Texture2D" path="res://assets/props/man/man_parlor.png" id="man_tex"]
 [ext_resource type="Script" path="res://scripts/man_glimpse.gd" id="man_script"]
 
@@ -43,12 +42,12 @@ centered = false
 [node name="ManGlimpse" type="Sprite2D" parent="."]
 z_index = -9
 texture_filter = 1
-position = Vector2(528, 205)
+position = Vector2(532, 300)
 texture = ExtResource("man_tex")
 centered = false
 script = ExtResource("man_script")
 seen_flag = "man_seen_parlor"
-watch_point = Vector2(520, 520)
+watch_point = Vector2(632, 533.4)
 near = 190.0
 over_flag = "south_arc_cleared"
 
@@ -56,62 +55,62 @@ over_flag = "south_arc_cleared"
 y_sort_enabled = true
 
 [node name="Clock" type="Node2D" parent="WorldSort"]
-position = Vector2(715, 157)
+position = Vector2(680, 164)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(1, 1, 123, 338)
-sort_line = PackedVector2Array(700, 400, 712, 426.09, 717, 439.17, 780, 461.94, 836, 466.56, 840, 455)
+region = Rect2(1, 1, 140, 336)
+sort_line = PackedVector2Array(690, 465.3, 766, 501.8, 814, 478.7)
 
 [node name="SupplyDrawer" type="Node2D" parent="WorldSort"]
-position = Vector2(956, 414)
+position = Vector2(904, 440)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(1, 341, 161, 190)
-sort_line = PackedVector2Array(958, 512, 961, 532.19, 1070, 582.82, 1112, 584.5)
-
-[node name="SideTable" type="Node2D" parent="WorldSort"]
-position = Vector2(489, 429)
-script = ExtResource("3")
-texture = ExtResource("4")
-region = Rect2(336, 341, 88, 116)
-sort_line = PackedVector2Array(484, 507, 498, 520.21, 533, 529.5, 569, 530)
+region = Rect2(142, 1, 216, 200)
+sort_line = PackedVector2Array(916, 589.1, 1108, 623.7)
 
 [node name="ChairLeft" type="Node2D" parent="WorldSort"]
-position = Vector2(446, 574)
+position = Vector2(484, 568)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(268, 1, 140, 201)
-sort_line = PackedVector2Array(455, 750, 514, 749.88, 520, 747.17, 584, 746)
+region = Rect2(359, 1, 188, 196)
+sort_line = PackedVector2Array(466, 728.3, 566, 776.3, 570, 776.3, 682, 722.6)
 
 [node name="ChairRight" type="Node2D" parent="WorldSort"]
-position = Vector2(831, 574)
+position = Vector2(764, 560)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(126, 1, 140, 203)
-sort_line = PackedVector2Array(832, 749, 894, 747.6, 903, 751.55, 962, 751)
+region = Rect2(548, 1, 188, 196)
+sort_line = PackedVector2Array(752, 712, 868, 767.7, 968, 719.7)
 
 [node name="CenterTable" type="Node2D" parent="WorldSort"]
-position = Vector2(617, 647)
+position = Vector2(612, 664)
 script = ExtResource("3")
 texture = ExtResource("4")
-region = Rect2(164, 341, 170, 162)
-sort_line = PackedVector2Array(626, 770, 640, 770, 668, 770.38, 672, 769.78, 704, 770.5, 736, 769.78, 740, 770.38, 768, 770, 782, 770)
+region = Rect2(737, 1, 200, 164)
+sort_line = PackedVector2Array(619.6, 790.7, 711.6, 834.9, 715.6, 833.3, 803.6, 791.1)
+
+[node name="SideTable" type="Node2D" parent="WorldSort"]
+position = Vector2(484, 452)
+script = ExtResource("3")
+texture = ExtResource("4")
+region = Rect2(1, 338, 104, 128)
+sort_line = PackedVector2Array(488.4, 560.3, 532.4, 581.4, 536.4, 583, 580.4, 561.9)
 
 [node name="CenterTableAnchor" type="Node2D" parent="WorldSort" unique_id=1561702054]
-position = Vector2(703, 772)
+position = Vector2(708, 836.4)
 
 [node name="PandoraBox" type="Sprite2D" parent="WorldSort/CenterTableAnchor" unique_id=563997302]
 texture_filter = 1
-position = Vector2(0, -80)
+position = Vector2(0, -123.4)
 texture = ExtResource("5")
 offset = Vector2(0, -22)
 
 [node name="PhotoTableAnchor" type="Node2D" parent="WorldSort" unique_id=621686731]
-position = Vector2(533, 532)
+position = Vector2(534, 584.6)
 
 [node name="ScratchedPhoto" type="Sprite2D" parent="WorldSort/PhotoTableAnchor" unique_id=1791988467]
 texture_filter = 1
-position = Vector2(0, -76)
+position = Vector2(0, -98)
 scale = Vector2(0.85, 0.85)
 texture = ExtResource("6")
 offset = Vector2(0, -28)
@@ -120,7 +119,7 @@ offset = Vector2(0, -28)
 visible = false
 z_index = -1
 texture_filter = 1
-position = Vector2(888, 489)
+position = Vector2(886, 491)
 rotation = 0.4394
 scale = Vector2(1.105, 1)
 skew = -0.4394
@@ -128,7 +127,7 @@ texture = ExtResource("7")
 offset = Vector2(0, -75)
 
 [node name="Player" parent="WorldSort" unique_id=360429970 instance=ExtResource("8")]
-position = Vector2(270, 690)
+position = Vector2(328, 667.8)
 scale = Vector2(1.125, 1.125)
 
 [node name="Sprite" parent="WorldSort/Player" index="3"]
@@ -153,89 +152,95 @@ texture = ExtResource("9")
 [node name="FrontLayer" type="Sprite2D" parent="."]
 z_index = 1
 texture_filter = 1
-position = Vector2(0, 688)
+position = Vector2(4, 344)
 texture = ExtResource("10")
 centered = false
 
 [node name="PropBodies" type="StaticBody2D" parent="." unique_id=689969853]
 
 [node name="Clock_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(700, 400, 717, 481, 780, 497, 836, 480, 840, 455, 712, 395)
+polygon = PackedVector2Array(690, 465.3, 738, 442.2, 814, 478.7, 766, 501.8)
 
 [node name="SupplyDrawer_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(958, 512, 961, 551, 1070, 602, 1112, 586, 1112, 583)
-
-[node name="SideTable_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(484, 507, 533, 512, 569, 530, 533, 547, 498, 532)
+polygon = PackedVector2Array(916, 589.1, 976, 560.3, 1108, 623.7, 1048, 652.5)
 
 [node name="ChairLeft_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(455, 750, 520, 720, 584, 746, 514, 777)
+polygon = PackedVector2Array(466, 728.3, 582, 672.6, 684, 721.6, 568, 777.3)
 
 [node name="ChairRight_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(832, 749, 894, 720, 962, 751, 903, 779)
+polygon = PackedVector2Array(752, 712, 854, 663, 970, 718.7, 868, 767.7)
 
 [node name="CenterTable_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
-polygon = PackedVector2Array(626, 770, 640, 749, 672, 735, 704, 732, 736, 735, 768, 749, 782, 770, 768, 791, 740, 804, 704, 809, 668, 804, 640, 791)
+polygon = PackedVector2Array(619.6, 790.7, 712, 746.4, 804.4, 790.7, 712, 835.1)
+
+[node name="SideTable_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(488.4, 560.3, 536, 537.5, 583.6, 560.3, 536, 583.2)
+
+[node name="Corner0_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(652, 447, 700, 424, 740, 443.2, 692, 466.2)
+
+[node name="Corner1_Footprint" type="CollisionPolygon2D" parent="PropBodies"]
+polygon = PackedVector2Array(424, 556.5, 528, 506.6, 584, 533.4, 480, 583.4)
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=52738053]
 
 [node name="Wall_Back" type="CollisionPolygon2D" parent="Walls"]
-polygon = PackedVector2Array(95, 688, 300, 593, 700, 400, 712, 395, 840, 455, 960, 512, 1130, 592, 1295, 675, 1321, 687.5, 2000, 687.5, 2000, -600, -600, -600, -600, 688, 69, 688)
+polygon = PackedVector2Array(82, 724.5, 700, 427.8, 1318, 724.5, 2496, 1289.9, 4300, 424, 700, -1304, -1722, -141.4)
 
 [node name="Wall_Front" type="CollisionPolygon2D" parent="Walls"]
-polygon = PackedVector2Array(95, 688, 296, 787, 430, 857.6, 430.4, 857.6, 464.5, 848, 498.6, 865.3, 499, 893.9, 670, 983.9, 670.4, 965, 706, 947, 741.6, 965, 742, 973, 918, 887, 918.4, 856.5, 951, 840, 983.6, 856.5, 984, 859.4, 1142, 777, 1295, 700, 1321, 687.5, 2000, 687.5, 2000, 1800, -600, 1800, -600, 688, 69, 688)
+polygon = PackedVector2Array(-1722, -141.4, 700, 1021.1, 1318, 724.5, 2496, 1289.9, 700, 2152, -2900, 424)
 
 [node name="Spawns" type="Node2D" parent="." unique_id=786691539]
 
 [node name="Spawn_Default" type="Marker2D" parent="Spawns" unique_id=19235004]
-position = Vector2(270, 690)
+position = Vector2(328, 667.8)
 
 [node name="Spawn_FromKitchen" type="Marker2D" parent="Spawns" unique_id=2030978113]
-position = Vector2(270, 690)
+position = Vector2(328, 667.8)
 
 [node name="Interactables" type="Node2D" parent="." unique_id=1626474789]
 
 [node name="Clue_Window" type="Area2D" parent="Interactables" unique_id=455746902 groups=["interactable"]]
-position = Vector2(430, 590)
+position = Vector2(428, 596.8)
 script = ExtResource("11")
 dialogue_id = "parlor_clue_window"
-metadata/prompt_at = Vector2(-35, -150)
+metadata/prompt_at = Vector2(-42, -222.1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Clue_Window" unique_id=363925762]
 shape = SubResource("Shape_r58")
 
 [node name="Clue_Photo" type="Area2D" parent="Interactables" unique_id=973902205 groups=["interactable"]]
-position = Vector2(533, 548)
+position = Vector2(584, 583.4)
 script = ExtResource("11")
 dialogue_id = "parlor_clue_photo"
-metadata/prompt_at = Vector2(0, -117)
+metadata/prompt_at = Vector2(-48, -187)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Clue_Photo" unique_id=346004587]
 shape = SubResource("Shape_r58")
 
 [node name="Clue_Clock" type="Area2D" parent="Interactables" unique_id=1982142568 groups=["interactable"]]
-position = Vector2(780, 505)
+position = Vector2(764, 523.8)
 script = ExtResource("11")
 dialogue_id = "parlor_clue_clock"
-metadata/prompt_at = Vector2(-5, -140)
+metadata/prompt_at = Vector2(-36, -264.3)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Clue_Clock" unique_id=1773756444]
 shape = SubResource("Shape_r58")
 
 [node name="Drawer_Supply" type="Area2D" parent="Interactables" unique_id=894530741 groups=["interactable"]]
-position = Vector2(1030, 600)
+position = Vector2(954, 634.2)
 script = ExtResource("12")
 action_id = "supply"
-metadata/prompt_at = Vector2(0, -150)
+metadata/prompt_at = Vector2(52, -197)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Drawer_Supply" unique_id=1654544403]
 shape = SubResource("Shape_r58")
 
 [node name="MemoryAltar" type="Area2D" parent="Interactables" unique_id=433998759 groups=["interactable"]]
-position = Vector2(704, 775)
+position = Vector2(708, 792.6)
 script = ExtResource("12")
 action_id = "altar"
-metadata/prompt_at = Vector2(-5, -120)
+metadata/prompt_at = Vector2(0, -144)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/MemoryAltar" unique_id=244801292]
 shape = SubResource("Shape_r72")
@@ -243,7 +248,7 @@ shape = SubResource("Shape_r72")
 [node name="Exits" type="Node2D" parent="." unique_id=1643683721]
 
 [node name="Exit_ToKitchen" type="Area2D" parent="Exits" unique_id=108315866 groups=["interactable"]]
-position = Vector2(215, 655)
+position = Vector2(284, 631.4)
 script = ExtResource("13")
 destination = "res://scenes/rooms/kitchen_room.tscn"
 spawn_name = "Spawn_FromParlor"
@@ -254,7 +259,7 @@ metadata/prompt_at = Vector2(-5, -94)
 shape = SubResource("Shape_r60")
 
 [node name="Exit_ToCheckerShortcut" type="Area2D" parent="Exits" unique_id=1813652293 groups=["interactable"]]
-position = Vector2(895, 520)
+position = Vector2(893, 522)
 script = ExtResource("13")
 destination = "res://scenes/part2/checker_room.tscn"
 spawn_name = "Spawn_FromSouthClear"
@@ -271,9 +276,9 @@ shape = SubResource("Shape_r48")
 script = ExtResource("14")
 darkness = Color(0.88, 0.79, 0.77, 1)
 vignette_strength = 0.28
-light_positions = PackedVector2Array(400, 520, 700, 560, 1000, 560, 704, 700)
+light_positions = PackedVector2Array(398, 522, 698, 562, 998, 562, 702, 702)
 light_colors = PackedColorArray(1, 0.86, 0.7, 1, 1, 0.83, 0.67, 1, 1, 0.86, 0.7, 1, 1, 0.78, 0.62, 1)
-light_energy = 0.45
+light_energy = 0.32
 dust_area = Rect2(150, 380, 1100, 560)
 
 [editable path="WorldSort/Player"]

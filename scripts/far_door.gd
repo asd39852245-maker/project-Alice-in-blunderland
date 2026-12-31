@@ -6,33 +6,32 @@ extends Node2D
 
 const FOLDER := "res://assets/maps/far/"
 const GATE_TINT := Color(0.84, 0.82, 0.94)  # อยู่ไกลออกไปในความมืด
-const GATE_LIFT := {"school_courtyard_school_corridor": 1.45, "school_entrance_school_corridor": 1.45, "school_corridor_school_classroom": 1.4, "school_infirmary_school_auditorium": 1.25}  # ภาพเดิมมืดมาก ยกให้พอเห็นเป็นประตู
 const SEE_THROUGH := 0.4  # ตอนอลิซยืนอยู่หลังประตูปลายทาง
 const FAR_ANGLE := 1.85  # บานฝั่งไกล (เรเดียน)
 const NEAR_ANGLE := 2.7  # บานฝั่งใกล้ เปิดแนบกำแพง ไม่บังช่องประตู
 const ART := {
-	"school_corridor_school_classroom": {"at": Vector2(160, 373), "leaves": [
-		{"at": Vector2(172, 396), "hinge": "r", "quad": [Vector2(173, 434), Vector2(249, 397), Vector2(249, 588), Vector2(173, 624)]}]},
-	"school_corridor_school_infirmary": {"at": Vector2(987, 283), "leaves": [
-		{"at": Vector2(1003, 307), "hinge": "r", "quad": [Vector2(1004, 308), Vector2(1075, 342), Vector2(1075, 528), Vector2(1004, 496)]}], "fill": Vector2(989, 460)},
-	"school_infirmary_school_auditorium": {"at": Vector2(1087, 301), "leaves": [
-		{"at": Vector2(1117, 369), "hinge": "l", "quad": [Vector2(1118, 370), Vector2(1187, 402), Vector2(1187, 597), Vector2(1118, 564)]},
-		{"at": Vector2(1186, 401), "hinge": "r", "quad": [Vector2(1187, 402), Vector2(1253, 430), Vector2(1253, 630), Vector2(1187, 597)]}]},
-	"school_courtyard_school_corridor": {"at": Vector2(136, 280), "leaves": [
-		{"at": Vector2(147, 356), "hinge": "l", "quad": [Vector2(148, 382), Vector2(214.5, 357), Vector2(214.5, 541), Vector2(148, 565)]},
-		{"at": Vector2(213, 332), "hinge": "r", "quad": [Vector2(214.5, 357), Vector2(280, 333), Vector2(280, 518), Vector2(214.5, 541)]}]},
-	"kitchen_room_vacant_room": {"at": Vector2(161, 327), "leaves": [
-		{"at": Vector2(192, 375), "hinge": "r", "quad": [Vector2(193, 411), Vector2(274.5, 376), Vector2(274.5, 553), Vector2(193, 590)]}]},
-	"memory_parlor_kitchen_room": {"at": Vector2(130, 324), "leaves": [
-		{"at": Vector2(162, 417), "hinge": "l", "quad": [Vector2(163, 444), Vector2(218.5, 418), Vector2(218.5, 625), Vector2(163, 652)]},
-		{"at": Vector2(217, 390), "hinge": "r", "quad": [Vector2(218.5, 418), Vector2(275.5, 391), Vector2(275.5, 600), Vector2(218.5, 625)]}]},
-	"school_entrance_school_corridor": {"at": Vector2(915, 294), "leaves": [
-		{"at": Vector2(953, 326), "hinge": "l", "quad": [Vector2(954.5, 327), Vector2(1011, 354), Vector2(1011, 522), Vector2(954.5, 495)]},
-		{"at": Vector2(1010, 353), "hinge": "r", "quad": [Vector2(1011, 354), Vector2(1068, 384), Vector2(1068, 550), Vector2(1011, 522)]}], "patch": Vector2(872, 300)},
-	"vacant_room_checker_room": {"at": Vector2(956, 261), "leaves": [
-		{"at": Vector2(1001, 330), "hinge": "r", "quad": [Vector2(1002, 331), Vector2(1093.5, 371), Vector2(1093.5, 577), Vector2(1002, 535)]}]},
+	"school_corridor_school_classroom": {"at": Vector2(156, 408), "leaves": [
+		{"at": Vector2(160, 420), "hinge": "r", "quad": [Vector2(164, 469.3), Vector2(256, 425.1), Vector2(256, 605.1), Vector2(164, 649.3)]}]},
+	"school_corridor_school_infirmary": {"at": Vector2(980, 312), "leaves": [
+		{"at": Vector2(988, 324), "hinge": "l", "quad": [Vector2(992, 328.2), Vector2(1088, 374.2), Vector2(1088, 578.2), Vector2(992, 532.2)]}]},
+	"school_infirmary_school_auditorium": {"at": Vector2(1080, 360), "leaves": [
+		{"at": Vector2(1088, 372), "hinge": "l", "quad": [Vector2(1092, 376.2), Vector2(1172, 414.6), Vector2(1172, 622.6), Vector2(1092, 584.2)]},
+		{"at": Vector2(1168, 408), "hinge": "r", "quad": [Vector2(1172, 414.6), Vector2(1252, 453), Vector2(1252, 661), Vector2(1172, 622.6)]}]},
+	"school_courtyard_school_corridor": {"at": Vector2(136, 396), "leaves": [
+		{"at": Vector2(140, 436), "hinge": "l", "quad": [Vector2(144, 474.9), Vector2(210, 443.2), Vector2(210, 633.2), Vector2(144, 664.9)]},
+		{"at": Vector2(204, 408), "hinge": "r", "quad": [Vector2(210, 443.2), Vector2(276, 411.5), Vector2(276, 601.5), Vector2(210, 633.2)]}]},
+	"kitchen_room_vacant_room": {"at": Vector2(148, 384), "leaves": [
+		{"at": Vector2(160, 400), "hinge": "r", "quad": [Vector2(164, 445.3), Vector2(252, 403), Vector2(252, 575), Vector2(164, 617.3)]}]},
+	"memory_parlor_kitchen_room": {"at": Vector2(132, 364), "leaves": [
+		{"at": Vector2(144, 420), "hinge": "l", "quad": [Vector2(148, 457), Vector2(212, 426.2), Vector2(212, 658.2), Vector2(148, 689)]},
+		{"at": Vector2(208, 392), "hinge": "r", "quad": [Vector2(212, 426.2), Vector2(276, 395.5), Vector2(276, 627.5), Vector2(212, 658.2)]}]},
+	"school_entrance_school_corridor": {"at": Vector2(924, 288), "leaves": [
+		{"at": Vector2(928, 296), "hinge": "l", "quad": [Vector2(934, 302.3), Vector2(1008, 337.8), Vector2(1008, 535.8), Vector2(934, 500.3)]},
+		{"at": Vector2(1004, 332), "hinge": "r", "quad": [Vector2(1008, 337.8), Vector2(1082, 373.4), Vector2(1082, 571.4), Vector2(1008, 535.8)]}]},
+	"vacant_room_checker_room": {"at": Vector2(972, 296), "leaves": [
+		{"at": Vector2(980, 308), "hinge": "l", "quad": [Vector2(984, 312.3), Vector2(1104, 369.9), Vector2(1104, 593.9), Vector2(984, 536.3)]}]},
 }
-const ALWAYS := ["kitchen_room_vacant_room", "school_entrance_school_corridor"]  # ในภาพห้องเป็นช่องเปิดค้าง ต้องวาดบานปิดทับเสมอ
+const ALWAYS := ["kitchen_room_vacant_room"]  # ในภาพห้องเป็นช่องเปิด ต้องวาดบานปิดทับเสมอ
 
 var openness := 0.0:
 	set(value):
@@ -45,7 +44,7 @@ var _hole: Polygon2D
 var _frame: Array[Sprite2D] = []
 var _leaves: Array[Dictionary] = []
 var _tween: Tween
-var _box := Rect2()
+var _leaf_shapes: Array[PackedVector2Array] = []  ## รูปบานประตูจริง ใช้ดูว่าบังอลิซอยู่ไหม
 
 static func known(key: String) -> bool:
 	return ART.has(key)
@@ -69,7 +68,7 @@ func setup(key: String, origin: Vector2, gate := false, wall := 0.0) -> void:
 		var base := sill(key)
 		var skew_ := wall - (right.y - left.y) / (right.x - left.x)
 		transform = Transform2D(Vector2(1.0, skew_), Vector2(0.0, 1.0), origin - Vector2(base.x, base.y + skew_ * base.x))
-		modulate = GATE_TINT * float(GATE_LIFT.get(key, 1.0))
+		modulate = GATE_TINT
 		modulate.a = 1.0
 	else:
 		position = origin
@@ -78,14 +77,10 @@ func setup(key: String, origin: Vector2, gate := false, wall := 0.0) -> void:
 		_hole.polygon = points
 		_hole.vertex_colors = PackedColorArray([Color(0.02, 0.01, 0.04), Color(0.02, 0.01, 0.04), Color(0.13, 0.1, 0.21), Color(0.13, 0.1, 0.21)])
 		_layer(_hole, -9)
-	if art.has("patch") and not gate:
-		_picture("patch", art["patch"], -9)
 	_frame.append(_picture("", art["at"], 4 if gate else -7))
-	if gate and art.has("fill"):
-		_frame.append(_picture("fill", art["fill"], 4))
-	_box = Rect2(art["at"], _frame[0].texture.get_size())
 	for i in leaves.size():
 		var quad: Array = leaves[i]["quad"]
+		_leaf_shapes.append(PackedVector2Array(quad))
 		var right_hinge: bool = leaves[i]["hinge"] == "r"
 		var hinge := [quad[1], quad[2]] if right_hinge else [quad[0], quad[3]]
 		var free := [quad[0], quad[3]] if right_hinge else [quad[1], quad[2]]
@@ -160,5 +155,9 @@ func _process(delta: float) -> void:
 	var hidden_ := false
 	if player and not get_tree().paused:
 		var here := get_global_transform().affine_inverse() * player.global_position
-		hidden_ = _box.grow(12.0).intersects(Rect2(here.x - 22.0, here.y - 120.0, 44.0, 120.0))
+		var body := PackedVector2Array([here + Vector2(-22, -120), here + Vector2(22, -120), here + Vector2(22, 0), here + Vector2(-22, 0)])
+		for shape in _leaf_shapes:
+			if not Geometry2D.intersect_polygons(shape, body).is_empty():
+				hidden_ = true
+				break
 	modulate.a = move_toward(modulate.a, SEE_THROUGH if hidden_ else 1.0, delta * 5.0)
