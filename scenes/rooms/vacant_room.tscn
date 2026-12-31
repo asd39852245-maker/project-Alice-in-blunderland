@@ -146,21 +146,21 @@ position = Vector2(880, 793.6)
 script = ExtResource("10_boy")
 walk_speed = 100.0
 exit_path = PackedVector2Array(962, 831, 1018, 857.9)
-metadata/prompt_at = Vector2(0, -198)
+metadata/prompt_at = Vector2(0, -278)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="TheBoy" unique_id=1067556466]
 modulate = Color(0.82, 0.78, 0.84, 1)
 texture_filter = 1
 position = Vector2(0, 0)
-scale = Vector2(2.13, 2.13)
+scale = Vector2(5.25, 5.25)
 sprite_frames = ExtResource("11_boyframes")
 animation = &"rabbit_pl_stand"
-offset = Vector2(0, -39)
+offset = Vector2(0, -25)
 
 [node name="FootShadow" type="Sprite2D" parent="TheBoy/Sprite" unique_id=1398240577]
 show_behind_parent = true
 texture_filter = 1
-scale = Vector2(1.04, 1.65)
+scale = Vector2(0.62, 0.7)
 texture = ExtResource("16_shadow")
 
 [node name="TalkArea" type="CollisionShape2D" parent="TheBoy" unique_id=2107978517]

@@ -77,7 +77,7 @@ func _walk_out() -> void:
 	for target in exit_path:
 		var diff := target - global_position
 		if absf(diff.x) >= absf(diff.y):
-			# ผ้าพันตาอยู่ข้างเดียว หันซ้ายจึงใช้ภาพของตัวเอง ไม่กลับด้านภาพ
+			# แว่นอยู่ข้างเดียว หันซ้ายจึงใช้ภาพของตัวเอง ไม่กลับด้านภาพ
 			sprite.play("walk_left" if diff.x < 0.0 else "walk_right")
 		else:
 			sprite.play("walk_down")

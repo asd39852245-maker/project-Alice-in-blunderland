@@ -13,7 +13,7 @@ const WIDE := Vector2(752, 270)
 const FRAME := {"stand": 0, "run": 1, "kneel": 5, "hug": 7}
 ## ชื่อ: [เฟรม, ท่า, ขยาย, ระยะจากกลางภาพถึงเท้า, จุดยืนบนน้ำ, ดอกไม้]
 const CAST := {
-	"boy": ["res://assets/characters/the_boy/the_boy_frames.tres", "rabbit_pl_stand", 2.0, 39.0, Vector2(622, 372), 0],
+	"boy": ["res://assets/characters/the_boy/the_boy_frames.tres", "rabbit_pl_stand", 4.0, 25.0, Vector2(622, 372), 0],
 	"grace": ["res://assets/characters/house/grace_frames.tres", "stand_down", 4.0, 15.0, Vector2(742, 350), 1],
 	"alice": ["", "stand_down", 4.0, 13.5, Vector2(906, 350), 3],
 	"cat": ["res://assets/characters/cheshire/cheshire_frames.tres", "idle", 2.0, 27.5, Vector2(1022, 372), 2],
