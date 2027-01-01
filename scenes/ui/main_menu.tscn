@@ -1,8 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/school_ending/bedroom.png" id="2_bg"]
-[ext_resource type="Shader" path="res://shaders/menu_bg_soft.gdshader" id="6_soft"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/sky_night.png" id="2_sky"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/sea_night.png" id="2_sea"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/ep5/sand_night.png" id="2_sand"]
+[ext_resource type="Shader" path="res://shaders/sea_glitter.gdshader" id="6_glitter"]
 [ext_resource type="Texture2D" path="res://player/manner/alice_smile.png" id="3_alice"]
 [ext_resource type="Shader" path="res://shaders/menu_crt.gdshader" id="4_crt"]
 [ext_resource type="Texture2D" path="res://assets/menu/rabbit/rabbit_walk_right_0.png" id="5_rab0"]
@@ -12,32 +14,29 @@
 [ext_resource type="Texture2D" path="res://assets/menu/rabbit/rabbit_walk_right_4.png" id="5_rab4"]
 [ext_resource type="Texture2D" path="res://assets/menu/rabbit/rabbit_walk_right_5.png" id="5_rab5"]
 
-[sub_resource type="AtlasTexture" id="Bg_room"]
-atlas = ExtResource("2_bg")
-region = Rect2(20, 20, 920, 496)
-
-[sub_resource type="ShaderMaterial" id="Bg_soft"]
-shader = ExtResource("6_soft")
-shader_parameter/blur_px = 1.2
+[sub_resource type="ShaderMaterial" id="Mat_sea"]
+shader = ExtResource("6_glitter")
+shader_parameter/spark = Color(1, 0.96, 0.82, 1)
+shader_parameter/power = 1.0
 
 [sub_resource type="CanvasItemMaterial" id="Add_blend"]
 blend_mode = 1
 
 [sub_resource type="Gradient" id="Grad_glow"]
 offsets = PackedFloat32Array(0, 0.5, 1)
-colors = PackedColorArray(1, 0.78, 0.4, 0.3, 1, 0.7, 0.3, 0.1, 1, 0.6, 0.2, 0)
+colors = PackedColorArray(0.72, 0.8, 1, 0.12, 0.6, 0.68, 1, 0.08, 0.5, 0.58, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="Tex_glow"]
 gradient = SubResource("Grad_glow")
 width = 256
 height = 144
 fill = 1
-fill_from = Vector2(0.74, 0.52)
-fill_to = Vector2(1.16, 0.52)
+fill_from = Vector2(0.446, 0.14)
+fill_to = Vector2(0.9, 0.14)
 
 [sub_resource type="Gradient" id="Grad_floor"]
 offsets = PackedFloat32Array(0, 1)
-colors = PackedColorArray(1, 0.7, 0.3, 0, 1, 0.66, 0.26, 0.16)
+colors = PackedColorArray(0.6, 0.68, 1, 0, 0.6, 0.68, 1, 0.1)
 
 [sub_resource type="GradientTexture2D" id="Tex_floor"]
 gradient = SubResource("Grad_floor")
@@ -48,7 +47,7 @@ fill_to = Vector2(0, 1)
 
 [sub_resource type="Gradient" id="Dust_ramp"]
 offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
-colors = PackedColorArray(1, 0.86, 0.55, 0, 1, 0.86, 0.55, 0.75, 1, 0.86, 0.55, 0.75, 1, 0.86, 0.55, 0)
+colors = PackedColorArray(0.8, 0.88, 1, 0, 0.8, 0.88, 1, 0.6, 0.8, 0.88, 1, 0.6, 0.8, 0.88, 1, 0)
 
 [sub_resource type="Gradient" id="Grad_left"]
 offsets = PackedFloat32Array(0, 0.55)
@@ -147,10 +146,9 @@ grow_vertical = 2
 theme = SubResource("Menu_theme")
 script = ExtResource("1_script")
 
-[node name="Background" type="TextureRect" parent="."]
-modulate = Color(1.62, 1.5, 1.42, 1)
-texture_filter = 2
-material = SubResource("Bg_soft")
+[node name="Background" type="Control" parent="."]
+modulate = Color(1, 1, 1, 1)
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -162,9 +160,39 @@ offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = SubResource("Bg_room")
-expand_mode = 1
-stretch_mode = 6
+
+[node name="World" type="Node2D" parent="Background"]
+
+[node name="Sky" type="Sprite2D" parent="Background/World"]
+position = Vector2(0, 0)
+scale = Vector2(4, 4)
+texture = ExtResource("2_sky")
+centered = false
+flip_h = true
+
+[node name="Sand" type="Sprite2D" parent="Background/World"]
+position = Vector2(0, 384)
+scale = Vector2(4, 4)
+texture = ExtResource("2_sand")
+centered = false
+flip_h = true
+
+[node name="SandNear" type="Sprite2D" parent="Background/World"]
+position = Vector2(0, 540)
+scale = Vector2(4, 4)
+texture = ExtResource("2_sand")
+centered = false
+flip_h = true
+flip_v = true
+
+[node name="Sea" type="Sprite2D" parent="Background/World"]
+position = Vector2(0, 232)
+scale = Vector2(4, 4)
+texture = ExtResource("2_sea")
+centered = false
+flip_h = true
+vframes = 8
+material = SubResource("Mat_sea")
 
 [node name="FloorGlow" type="TextureRect" parent="."]
 material = SubResource("Add_blend")
@@ -178,7 +206,7 @@ mouse_filter = 2
 texture = SubResource("Tex_floor")
 expand_mode = 1
 
-[node name="WarmGlow" type="TextureRect" parent="."]
+[node name="MoonGlow" type="TextureRect" parent="."]
 material = SubResource("Add_blend")
 layout_mode = 1
 anchors_preset = 15

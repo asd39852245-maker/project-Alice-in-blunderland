@@ -7,8 +7,9 @@ const ContentNote := preload("res://scripts/content_note.gd")
 ## ควบคุม: W/S หรือลูกศร เลือก  E หรือ Enter ยืนยัน  คลิกเมาส์ได้  Esc ปิดหน้าต่าง
 ## หน้าตา: ปุ่มเป็นตัวหนังสือขาว มีแถบสีเหลืองทองเลื่อนตามปุ่มที่เลือก
 ##         ฟิลเตอร์จอ CRT (เส้นสแกน ขอบมืดโค้ง เม็ดฟิล์ม) จาก shaders/menu_crt.gdshader
-## ฉากหลัง: ห้องนอนอลิซ (เบลอนิด ๆ ด้วย shaders/menu_bg_soft.gdshader) แสงอุ่นหลังตัวละคร ฝุ่นลอย
-## เอฟเฟกต์: พื้นหลังกับอลิซขยับช้า ๆ ตามเมาส์ อลิซหายใจ แสงไฟห้องกะพริบเบา ๆ
+## ฉากหลัง: ทะเลคืนพระจันทร์ (ภาพชุดเดียวกับฉาก ep5_sea กลับซ้ายขวา) คลื่นขยับ 8 เฟรม
+##           ประกายแสงบนน้ำจาก shaders/sea_glitter.gdshader แสงจันทร์นวล ละอองลอย
+## เอฟเฟกต์: พื้นหลังกับอลิซขยับช้า ๆ ตามเมาส์ อลิซหายใจ แสงจันทร์สว่างหรี่ช้า ๆ
 ##           กระต่ายขาววิ่งผ่านจอเป็นระยะ จอกระตุก (glitch) นาน ๆ ครั้ง
 ##           ภาพอลิซกระตุกเป็นหน้า jumpscare แว้บ ๆ (แบบ FNAF)
 ##           ยิ่งปล่อยเมนูทิ้งไว้นาน จอยิ่งมืด แดง และกระตุกถี่ขึ้น
@@ -31,11 +32,13 @@ const HOVER_INDENT := "   "
 const GLITCH_CHARS := "#%&@?!/|<>*=~$"
 const BG_BASE := Vector4(-32, -24, 32, 24)  # left, top, right, bottom (เผื่อขอบไว้ให้ขยับ)
 const PORTRAIT_BASE := Vector4(-470, 0, -20, 60)  # ใหญ่ขึ้นและล้นขอบล่างนิด ๆ ให้ตัวละครเป็นจุดเด่น
-const TINT_CALM := Color(1.0, 0.97, 0.88, 1)  # โทนอุ่นออกเหลืองแสงเทียน
+const SEA_SIZE := Vector2(1280, 696)  # ขนาดภาพทะเลทั้งผืน จอกว้างกว่านี้จะขยายให้เต็ม
+const SEA_FPS := 4.5
+const TINT_CALM := Color(1.0, 0.98, 0.96, 1)  # เกือบขาว ให้สีน้ำเงินของทะเลไม่เพี้ยน
 const TINT_SCARED := Color(1.0, 0.74, 0.78, 1)
 
 var _busy := false
-var _base_bg := Color(1.62, 1.5, 1.42, 1)
+var _base_bg := Color(1, 1, 1, 1)
 var _idle := 0.0
 var _time := 0.0
 var _glitch := 0.0         # จอกระตุกจาก glitch loop (ใช้ tween)
@@ -46,7 +49,9 @@ var _title_text := ""
 var _hl_button: Button = null
 var _hl_width := 1.0  # 0..1 ความยาวแถบไฮไลต์ (เด้งตอนเปลี่ยนปุ่ม)
 
-@onready var background: TextureRect = $Background
+@onready var background: Control = $Background
+@onready var sea_world: Node2D = $Background/World
+@onready var sea: Sprite2D = $Background/World/Sea
 @onready var title: Label = $Left/Title
 @onready var buttons: VBoxContainer = $Left/Buttons
 @onready var btn_new: Button = $Left/Buttons/NewGame
@@ -97,7 +102,7 @@ func _ready() -> void:
 	(btn_continue if not btn_continue.disabled else btn_new).grab_focus()
 
 	_title_glow()
-	_candle_flicker()
+	_moon_shimmer()
 	rabbit.hide()
 	_rabbit_loop()
 	_scare_loop()
@@ -290,6 +295,9 @@ func _process(delta: float) -> void:
 	background.offset_right = BG_BASE.z + bg_off.x
 	background.offset_top = BG_BASE.y + bg_off.y
 	background.offset_bottom = BG_BASE.w + bg_off.y
+	var cover := background.size / SEA_SIZE
+	sea_world.scale = Vector2.ONE * maxf(1.0, maxf(cover.x, cover.y))
+	sea.frame = int(_time * SEA_FPS) % sea.vframes
 
 	# อลิซ: เอนตามเมาส์ + หายใจ + สั่นตอน jumpscare
 	var lean := _mouse * Vector2(6, 3) + _scare_jitter
@@ -335,11 +343,11 @@ func _title_glow() -> void:
 	tw.tween_property(title, "modulate", Color(1.12, 1.07, 0.96, 1), 1.6).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(title, "modulate", Color(0.9, 0.87, 0.8, 1), 1.6).set_trans(Tween.TRANS_SINE)
 
-func _candle_flicker() -> void:
+func _moon_shimmer() -> void:
 	while is_inside_tree():
-		var k := randf_range(0.92, 1.06)
+		var k := randf_range(0.93, 1.06)
 		var tw := create_tween()
-		tw.tween_property(background, "modulate", Color(_base_bg.r * k * 1.05, _base_bg.g * k, _base_bg.b * k * 0.9, 1), randf_range(0.08, 0.25))
+		tw.tween_property(background, "modulate", Color(_base_bg.r * k, _base_bg.g * k, _base_bg.b * k, 1), randf_range(1.2, 2.4)).set_trans(Tween.TRANS_SINE)
 		await tw.finished
 
 func _rabbit_loop() -> void:
