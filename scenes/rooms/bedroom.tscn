@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/bedroom/lamp_off.png" id="5"]
 [ext_resource type="Texture2D" path="res://assets/props/bedroom/gift_box.png" id="6"]
 [ext_resource type="Texture2D" path="res://assets/props/gallery/fx_shadow_36x6.png" id="7"]
-[ext_resource type="SpriteFrames" path="res://assets/cutscenes/prologue/alice_school_frames.tres" id="8"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/house/grace_frames.tres" id="8"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="9"]
 [ext_resource type="Texture2D" path="res://assets/maps/bedroom_iso_front.png" id="10"]
 [ext_resource type="Script" path="res://scripts/bedroom_spot.gd" id="11"]
@@ -177,7 +177,7 @@ texture = ExtResource("7")
 [node name="Sprite" type="AnimatedSprite2D" parent="WorldSort/Grace"]
 modulate = Color(0.82, 0.78, 0.84, 1)
 texture_filter = 1
-position = Vector2(11.55, -80.85)
+position = Vector2(0, -80.85)
 scale = Vector2(5.775, 5.775)
 sprite_frames = ExtResource("8")
 animation = &"stand_side"

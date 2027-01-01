@@ -24,6 +24,7 @@
   {"type": "wait", "seconds": 0.6},
 
   {"id": "beat4", "type": "tween", "seconds": 3.0, "tracks": [{"node": "Camera2D", "property": "position", "to": [760, 270]}]},
+  {"type": "tween", "seconds": 0.02, "tracks": [{"node": "Actors/Alice/Sprite", "property": "speed_scale", "to": 0.36}]},
   {"type": "walk", "node": "Actors/Alice", "to_x": 760, "seconds": 5.0, "anim": "walk_side", "camera_x": 760, "footstep": 0.95},
   {"type": "wait", "seconds": 0.4},
   {"type": "flip", "node": "Actors/Alice", "flip_h": true},
@@ -41,6 +42,7 @@
   {"type": "dialogue", "entry": "prologue_beat5"},
   {"type": "wait", "seconds": 1.0},
 
+  {"type": "tween", "seconds": 0.02, "tracks": [{"node": "Actors/Alice/Sprite", "property": "speed_scale", "to": 0.56}]},
   {"id": "beat6", "type": "walk", "node": "Actors/Alice", "to_x": 870, "seconds": 4.5, "anim": "walk_side", "footstep": 0.6},
   {"type": "wait", "seconds": 1.5},
   {"type": "anim", "node": "Actors/Rabbit", "name": "walk_left"},

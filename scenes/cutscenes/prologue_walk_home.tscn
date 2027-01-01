@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" path="res://assets/cutscenes/prologue/streetlight.png" id="8_lamp"]
 [ext_resource type="Texture2D" path="res://assets/cutscenes/prologue/bush.png" id="9_bush"]
 [ext_resource type="Texture2D" path="res://assets/cutscenes/prologue/rabbit_lunge.png" id="10_lunge"]
-[ext_resource type="SpriteFrames" path="res://assets/cutscenes/prologue/alice_school_frames.tres" id="11_alice_school"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/house/grace_frames.tres" id="11_alice_school"]
 
 [sub_resource type="Gradient" id="Gradient_dusk"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -132,6 +132,7 @@ scale = Vector2(1.6, 1.6)
 sprite_frames = ExtResource("11_alice_school")
 animation = &"stand_side"
 autoplay = "stand_side"
+speed_scale = 0.7
 
 [node name="Rabbit" type="AnimatedSprite2D" parent="Actors"]
 z_index = 2
