@@ -146,7 +146,7 @@ position = Vector2(880, 793.6)
 script = ExtResource("10_boy")
 walk_speed = 100.0
 exit_path = PackedVector2Array(962, 831, 1018, 857.9)
-metadata/prompt_at = Vector2(0, -278)
+metadata/prompt_at = Vector2(0, -252)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="TheBoy" unique_id=1067556466]
 modulate = Color(0.82, 0.78, 0.84, 1)
