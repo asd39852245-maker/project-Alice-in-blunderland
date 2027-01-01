@@ -264,6 +264,8 @@ func _walk(step: Dictionary) -> void:
 	var seconds := maxf(float(step.get("seconds", 1.0)), 0.01)
 	var start_x := actor.position.x
 	var target_x := float(step.get("to_x", start_x))
+	var start_y := actor.position.y
+	var target_y := float(step.get("to_y", start_y))
 	var camera_target = step.get("camera_x", null)
 	var camera_start := camera.position.x
 	var footstep := float(step.get("footstep", 0.0))
@@ -278,7 +280,7 @@ func _walk(step: Dictionary) -> void:
 		var d := get_process_delta_time()
 		elapsed += d
 		var k := clampf(elapsed / seconds, 0.0, 1.0)
-		actor.position.x = lerpf(start_x, target_x, k)
+		actor.position = Vector2(lerpf(start_x, target_x, k), lerpf(start_y, target_y, k))
 		if camera_target != null:
 			camera.position.x = lerpf(camera_start, float(camera_target), k)
 		if footstep > 0.0:
@@ -286,7 +288,7 @@ func _walk(step: Dictionary) -> void:
 			if foot_acc >= footstep:
 				foot_acc = 0.0
 				_play_sfx("footstep")
-	actor.position.x = target_x
+	actor.position = Vector2(target_x, target_y)
 	if camera_target != null:
 		camera.position.x = float(camera_target)
 	var stand_name := str(step.get("stand", ""))
