@@ -1,7 +1,8 @@
 extends Node2D
 ## ทางเชื่อมและห้องข้างเคียงที่เห็นราง ๆ ในความมืด ให้แมพดูต่อกันในระดับพื้นเดียวกัน
 ## - room_base.gd เรียก attach() ให้เองตอนเข้าห้อง ห้องที่ไม่มีใน DOORS จะไม่มีอะไรเปลี่ยน
-## - ประตูด้านหน้าห้อง: ทางเดินหิน (path_*.png) ทอดจากขั้นประตูไปถึงซุ้มเสาของห้องถัดไป (gate_*.png) เลยซุ้มไปเห็นพื้นห้องนั้นจาง ๆ ในระดับเดียวกัน
+## - ประตูด้านหน้าห้อง: บานประตูตั้งอยู่ในช่องกำแพงเตี้ยของห้องนี้เลย เปิดแล้วถึงอีกห้องทันที เลยประตูไปเห็นพื้นห้องนั้นจาง ๆ ในระดับเดียวกัน
+## - ทางเดินหิน (path_*.png) เหลือเฉพาะทางที่หายไปในความมืด ไม่มีห้องปลายทาง
 ## - ประตูที่ผนังด้านหลัง: เห็นห้องถัดไปจาง ๆ เหนือกำแพง ทุกห้องจางหายตรงขอบกำแพงห้องนี้ ไม่มีรอยต่อที่มุมห้อง
 ## - ภาพใน assets/maps/far/ เป็นภาพห้องย่อครึ่ง พื้นนอกห้องโปร่งใส ส่วน _edge คือเงาห้องแบบฟุ้ง (1 จุด = 8 px)
 ## - ประตูระหว่างห้อง (far_door.gd): ตอนออก ประตูเปิดแล้วอลิซเดินผ่านไป พอถึงห้องใหม่ ประตูที่เพิ่งผ่านมาปิดลงข้างหลัง
@@ -12,7 +13,9 @@ const VIEW_MORE := Vector2(210, 150)  # กล้องเลื่อนเล�
 const TINT := Color(0.72, 0.7, 0.92, 0.95)  # สีและความชัดของห้องข้าง ๆ
 const GLOW := 430.0  # ประตูที่ผนังด้านหลัง: เห็นไกลเท่านี้แล้วมืดสนิท
 const WALL_AHEAD := 400.0  # ต้องไกลกว่านี้ถึงพ้นกำแพง
-const PATH_TILES := 2.0  # ทางเชื่อมยาวกี่แผ่นหิน (ตรงกับ path_*.png)
+const ROOM_GAP := 1.1  # ห้องถัดไปห่างจากธรณีประตูหน้าห้องกี่แผ่นหิน (เท่าขั้นบันไดในภาพห้อง)
+const DOOR_IN := 0.2  # ประตูหน้าห้องอยู่กลางความหนาของกำแพงเตี้ย (แผ่นหิน)
+const DOOR_ASIDE := Vector2(-10, 4.8)  # กึ่งกลางระหว่างเสาสองต้น เทียบกับจุดใน DOORS (ทางซ้ายล่างกลับด้าน x)
 const NO_PILLARS := ["school_corridor"]  # มองผ่านซุ้มใช้ภาพพื้นไม่มีเสา
 const EDGE_PAD := 128.0
 const LEAN := 150.0
@@ -34,15 +37,15 @@ const DOORS := {
 	"alley": {},
 }
 const HUB_DOOR := {"vacant_room": {"checker_room": Vector2(1044, 565.1)}}  # ประตูไปห้องหมากรุก: มีแค่ประตู ไม่มีห้องราง ๆ
-## ทางเชื่อมหน้าประตู: ห้อง -> [ชื่อภาพ, มุมซ้ายบนของภาพ, ขนาดก้าวต่อแผ่นหิน, ห้องปลายทาง, มุมซ้ายบนของซุ้มเสา] ปลายทางว่าง = หายไปในความมืด
+## ทางออกด้านหน้าห้อง: ห้อง -> [ชื่อ, มุมซ้ายบนของภาพทางเดิน, ขนาดก้าวต่อแผ่นหิน, ห้องปลายทาง, ความกว้างช่องระหว่างเสา] ปลายทางว่าง = ทางเดินหายไปในความมืด ไม่มีประตู
 const PATHS := {
-	"vacant_room": [["vacant_room", Vector2(980, 824), Vector2(80, 38.4), "kitchen_room", Vector2(968, 772)]],
-	"kitchen_room": [["kitchen_room", Vector2(972, 776), Vector2(80, 38.4), "memory_parlor", Vector2(972, 728)]],
-	"school_corridor": [["school_corridor_se", Vector2(996, 808), Vector2(80, 38.4), "school_courtyard", Vector2(980, 756)],
-		["school_corridor_sw", Vector2(164, 812), Vector2(-80, 38.4), "school_entrance", Vector2(12, 760)]],
-	"school_classroom": [["school_classroom", Vector2(992, 812), Vector2(80, 38.4), "school_corridor", Vector2(980, 760)]],
-	"school_infirmary": [["school_infirmary", Vector2(160, 816), Vector2(-80, 38.4), "school_corridor", Vector2(8, 760)]],
-	"school_auditorium": [["school_auditorium", Vector2(156, 840), Vector2(-80, 38.4), "school_infirmary", Vector2(12, 792)]],
+	"vacant_room": [["vacant_room", Vector2(980, 824), Vector2(80, 38.4), "kitchen_room", 128.0]],
+	"kitchen_room": [["kitchen_room", Vector2(972, 776), Vector2(80, 38.4), "memory_parlor", 152.0]],
+	"school_corridor": [["school_corridor_se", Vector2(996, 808), Vector2(80, 38.4), "school_courtyard", 124.0],
+		["school_corridor_sw", Vector2(164, 812), Vector2(-80, 38.4), "school_entrance", 124.0]],
+	"school_classroom": [["school_classroom", Vector2(992, 812), Vector2(80, 38.4), "school_corridor", 128.0]],
+	"school_infirmary": [["school_infirmary", Vector2(160, 816), Vector2(-80, 38.4), "school_corridor", 124.0]],
+	"school_auditorium": [["school_auditorium", Vector2(156, 840), Vector2(-80, 38.4), "school_infirmary", 140.0]],
 	"school_entrance": [["school_entrance", Vector2(156, 804), Vector2(-80, 38.4), ""]],
 	"alley": [["alley", Vector2(192, 856), Vector2(-80, 38.4), ""]],
 }
@@ -59,7 +62,7 @@ shader_type canvas_item;
 uniform vec2 door;
 uniform vec4 tint;
 uniform float glow;
-uniform vec2 onward = vec2(0.0);  // ไม่ใช่ศูนย์ = ประตูปลายทางเชื่อม
+uniform vec2 onward = vec2(0.0);  // ไม่ใช่ศูนย์ = ประตูหน้าห้อง
 uniform sampler2D edge : filter_linear, repeat_disable;
 uniform vec4 edge_box;
 varying vec2 world;
@@ -70,10 +73,10 @@ void fragment() {
 	vec4 soft = (texture(TEXTURE, UV + s) + texture(TEXTURE, UV - s) + texture(TEXTURE, UV + vec2(s.x, -s.y)) + texture(TEXTURE, UV + vec2(-s.x, s.y))) * 0.25;
 	float far = 1.0 - smoothstep(0.0, 1.0, length((world - door) * vec2(1.0, 1.35)) / glow);
 	if (gate) {
-		// พื้นห้องถัดไปเท่านั้น: ตัดกำแพงหลังของห้องนั้นตรงแนวซุ้มเสา ไม่ให้บังทางเดิน
+		// พื้นห้องถัดไปเท่านั้น: ตัดกำแพงหลังของห้องนั้นออก ไม่ให้บังประตู
 		vec2 inward = normalize(vec2(onward.y, onward.x) * sign(onward.x));
 		float ground = 1.0 - smoothstep(0.15, 1.0, length((world - door - onward * 90.0) / vec2(330.0, 175.0)));
-		far = ground * 1.1 * step(26.0, dot(world - door, inward));  // 26 = ใต้ธรณีของทางเดิน
+		far = ground * 1.1 * step(26.0, dot(world - door, inward));  // 26 = ใต้ขั้นบันได
 	}
 	float wall = 1.0 - smoothstep(0.03, 0.5, texture(edge, (world - edge_box.xy) / edge_box.zw).a);
 	COLOR = vec4(soft.rgb * tint.rgb * max(far, 1.0), soft.a * min(far, 1.0) * wall * tint.a);
@@ -84,7 +87,8 @@ static var _arrive_from := Vector2.ZERO  # ทิศที่เดินมา�
 static var _came_from := ""  # ห้องก่อนหน้า ประตูบานนั้นปิดลงตอนมาถึง ใช้ครั้งเดียว
 
 var _ways := {}  # ชื่อห้อง -> ทิศบนจอ
-var _steps := {}  # ชื่อห้องที่มีทางเชื่อมไปถึง -> ก้าวต่อแผ่นหิน
+var _steps := {}  # ชื่อห้องที่ประตูอยู่ด้านหน้า -> ก้าวต่อแผ่นหิน
+var _widths := {}  # ชื่อห้องที่ประตูอยู่ด้านหน้า -> ความกว้างช่องประตู
 var _doors := {}  # ชื่อห้อง -> ประตู (far_door.gd)
 var _camera: Camera2D
 var _veil: ColorRect
@@ -120,6 +124,10 @@ func _build(id: String, background: Sprite2D, camera: Camera2D) -> void:
 	var box := Rect2(background.global_position - Vector2.ONE * EDGE_PAD, Vector2(1664, 1384))
 	var seen := Rect2(Vector2.ZERO, size)
 	for path: Array in PATHS.get(id, []):
+		if path[3] != "":
+			_steps[path[3]] = path[2]
+			_widths[path[3]] = path[4]
+			continue
 		var stones := Sprite2D.new()
 		stones.name = "Path_" + str(path[0])
 		stones.texture = load(FOLDER + "path_%s.png" % path[0])
@@ -128,27 +136,16 @@ func _build(id: String, background: Sprite2D, camera: Camera2D) -> void:
 		stones.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		stones.z_index = 2 - z_index  # เหนือ FrontLayer (1) เพราะบางห้องมีขั้นบันไดอยู่ในภาพนั้นด้วย
 		add_child(stones)
-		if path.size() > 4:
-			var gate := Sprite2D.new()
-			gate.name = "Gate_" + str(path[3])
-			gate.texture = load(FOLDER + "gate_%s.png" % path[0])
-			gate.centered = false
-			gate.position = background.position + (path[4] as Vector2)
-			gate.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			gate.z_index = stones.z_index
-			add_child(gate)
 		seen = seen.merge(Rect2(path[1], stones.texture.get_size()))
-		if path[3] != "":
-			_steps[path[3]] = path[2]
 	for other: String in DOORS[id]:
 		var here: Vector2 = DOORS[id][other]
 		var front_door := _steps.has(other)
 		var step: Vector2 = _steps[other] if front_door else -_step_from(other, id)
-		var shift: Vector2 = here + step * PATH_TILES - DOORS[other][id]
+		var shift: Vector2 = here + step * ROOM_GAP - DOORS[other][id]
 		var way := step.normalized()
 		_ways[other] = way
 		var fog := _material(FAR_SHADER)
-		fog.set_shader_parameter("door", background.global_position + here + (step * PATH_TILES if front_door else way * WALL_AHEAD))
+		fog.set_shader_parameter("door", background.global_position + here + (step * ROOM_GAP if front_door else way * WALL_AHEAD))
 		fog.set_shader_parameter("onward", way if front_door else Vector2.ZERO)
 		fog.set_shader_parameter("tint", TINT)
 		fog.set_shader_parameter("glow", GLOW)
@@ -166,17 +163,6 @@ func _build(id: String, background: Sprite2D, camera: Camera2D) -> void:
 		if not front_door:
 			ghost.z_index = -1  # หลังกำแพงห้องนี้
 		add_child(ghost)
-		for path: Array in PATHS.get(other, []):
-			if front_door or path[3] != id: continue
-			var link := Sprite2D.new()  # ทางเชื่อมที่ทอดจากห้องนั้นมาหาประตูนี้
-			link.name = "Link_" + other
-			link.texture = load(FOLDER + "path_%s.png" % path[0])
-			link.centered = false
-			link.position = ghost.position + (path[1] as Vector2)
-			link.z_index = -1
-			link.light_mask = 0
-			link.material = fog
-			add_child(link)
 		seen = seen.merge(Rect2(shift, size))
 	_hang_doors(id, background)
 	camera.limit_left = int(maxf(seen.position.x, -VIEW_MORE.x))
@@ -205,12 +191,30 @@ func _hang_doors(id: String, background: Sprite2D) -> void:
 		add_child(door)
 		if gate:
 			var step: Vector2 = _steps[other]
-			door.setup(key, background.position + (sills[other] as Vector2) + step * PATH_TILES, true, -step.y / step.x)
+			door.setup(key, background.position + _door_at(sills[other], step), true, -step.y / step.x, _widths[other])
 		else:
 			door.setup(key, background.position)
 		_doors[other] = door
 
-## ก้าวของทางเชื่อมที่ออกจากห้อง room ไปห้อง to
+## จุดกลางขอบล่างของประตูหน้าห้อง: กลางช่องระหว่างเสาสองต้น
+func _door_at(sill: Vector2, step: Vector2) -> Vector2:
+	return sill + step * DOOR_IN + Vector2(DOOR_ASIDE.x * signf(step.x), DOOR_ASIDE.y)
+
+## ให้ตัวละครอื่น (เช่น The boy) เดินออกประตูหน้าที่ใกล้จุด near ที่สุด: เปิดประตู คืน [ประตู, จุดยืนบนขั้นบันไดนอกประตู] ไม่มีประตู = []
+func open_gate_near(near: Vector2) -> Array:
+	var best := []
+	for other: String in _doors:
+		var door: FarDoor = _doors[other]
+		if not door.is_gate:
+			continue
+		var at: Vector2 = door.foot
+		if at.distance_to(near) < 60.0:
+			best = [door, at + _steps[other] * 0.8]
+	if not best.is_empty():
+		best[0].swing(1.0, DOOR_TIME)
+	return best
+
+## ก้าวที่ออกจากประตูหน้าของห้อง room ไปห้อง to
 func _step_from(room: String, to: String) -> Vector2:
 	for path: Array in PATHS.get(room, []):
 		if path[3] == to:
@@ -291,22 +295,18 @@ func _start_walk(animation: String, left: bool) -> Node2D:
 		sprite.play(animation)
 	return player
 
-## ประตูหน้าห้อง: เดินไปตามทางเชื่อม ผ่านประตูปลายทาง (ภาพเท่านั้น ห้องกำลังจะเปลี่ยน) คืนเวลาที่ใช้
+## ประตูหน้าห้อง: ประตูเปิด อลิซก้าวผ่านไปอีกฝั่ง (ภาพเท่านั้น ห้องกำลังจะเปลี่ยน) คืนเวลาที่ใช้
 func _walk_out(other: String, door: FarDoor) -> float:
 	var step: Vector2 = _steps[other]
 	var player := _start_walk("walk_side", step.x < 0.0)
-	var sill: Vector2 = DOORS[get_parent().scene_file_path.get_file().get_basename()][other]
+	var at := _door_at(DOORS[get_parent().scene_file_path.get_file().get_basename()][other], step)
+	door.swing(1.0, DOOR_TIME)
 	var walk := create_tween()
-	walk.tween_property(player, "global_position", sill - step * 0.45, 0.18)
-	walk.tween_callback(player.set.bind("z_index", 3))  # พ้นเสาประตูห้องนี้ แต่ยังอยู่หลังประตูปลายทาง
-	if door == null:
-		walk.tween_property(player, "global_position", sill + step * 0.9, 1.35 / PACE)
-		return 0.18 + 1.35 / PACE
-	door.swing(1.0, DOOR_TIME, 0.1)
-	walk.tween_property(player, "global_position", sill + step * (PATH_TILES + 0.1), (PATH_TILES + 0.55) / PACE)
+	walk.tween_property(player, "global_position", at - step * 0.45, 0.24)
+	walk.tween_property(player, "global_position", at + step * 0.1, 0.55 / PACE)
 	walk.tween_callback(player.set.bind("z_index", 5))  # ข้ามธรณีแล้ว อยู่หน้ากรอบประตู
-	walk.tween_property(player, "global_position", sill + step * (PATH_TILES + 1.0), 0.9 / PACE)
-	return 0.18 + (PATH_TILES + 1.45) / PACE
+	walk.tween_property(player, "global_position", at + step * 1.1, 1.0 / PACE)
+	return 0.24 + 1.55 / PACE
 
 ## ประตูที่ผนังด้านหลัง: ประตูเปิดเข้าหาเรา อลิซเดินเข้าไปในความมืด ทางไปห้องหมากรุกปิดให้เห็นตรงนี้เลย
 func _walk_in(other: String, door: FarDoor) -> float:

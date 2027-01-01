@@ -1,12 +1,11 @@
 extends Node2D
 ## ประตูหนึ่งบานระหว่างห้อง เปิดปิดได้ (far_rooms.gd สร้างให้)
 ## - ประตูที่ผนังด้านหลังของห้อง: ตอนปิดอยู่ใช้ภาพห้องเดิม ตอนเปิดค่อยวาดช่องมืด กรอบ และบานประตูทับ
-## - ประตูปลายทางเดินหิน (gate): ภาพเดียวกับประตูในห้องถัดไป วางไว้ตรงแนวกำแพงเตี้ย เห็นตลอด
+## - ประตูหน้าห้อง (gate): ภาพเดียวกับประตูในห้องถัดไป ตั้งอยู่ในช่องกำแพงเตี้ยของห้องนี้ เห็นตลอด
 ## - ภาพอยู่ใน assets/maps/far/door_*.png ชื่อคือ ห้องที่มีประตูบนผนัง_ห้องอีกฝั่ง พิกัดเป็นจุดในภาพห้องนั้น
 
 const FOLDER := "res://assets/maps/far/"
-const GATE_TINT := Color(0.84, 0.82, 0.94)  # อยู่ไกลออกไปในความมืด
-const SEE_THROUGH := 0.4  # ตอนอลิซยืนอยู่หลังประตูปลายทาง
+const SEE_THROUGH := 0.4  # ตอนมีคนอยู่หลังประตูหน้าห้อง
 const FAR_ANGLE := 1.85  # บานฝั่งไกล (เรเดียน)
 const NEAR_ANGLE := 2.7  # บานฝั่งใกล้ เปิดแนบกำแพง ไม่บังช่องประตู
 const ART := {
@@ -38,6 +37,7 @@ var openness := 0.0:
 		openness = value
 		_pose()
 var is_gate := false
+var foot := Vector2.ZERO  # จุดกลางธรณีประตูหน้าห้อง
 var player: Node2D
 var _key := ""
 var _hole: Polygon2D
@@ -54,8 +54,8 @@ static func sill(key: String) -> Vector2:
 	var leaves: Array = ART[key]["leaves"]
 	return ((leaves[0]["quad"][3] as Vector2) + (leaves[-1]["quad"][2] as Vector2)) * 0.5
 
-## origin = มุมซ้ายบนของภาพห้องนี้ (ประตูผนังหลัง) หรือจุดปลายทางเดินหิน (gate)  wall = ความเอียงของกำแพงเตี้ย
-func setup(key: String, origin: Vector2, gate := false, wall := 0.0) -> void:
+## origin = มุมซ้ายบนของภาพห้องนี้ (ประตูผนังหลัง) หรือจุดกลางธรณีประตูหน้าห้อง (gate)  wall = ความเอียงของกำแพงเตี้ย  width = ช่องระหว่างเสา ประตูยืดหดให้พอดี
+func setup(key: String, origin: Vector2, gate := false, wall := 0.0, width := 0.0) -> void:
 	_key = key
 	is_gate = gate
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -65,11 +65,13 @@ func setup(key: String, origin: Vector2, gate := false, wall := 0.0) -> void:
 	var left: Vector2 = leaves[0]["quad"][3]
 	var right: Vector2 = leaves[-1]["quad"][2]
 	if gate:
+		foot = origin
 		var base := sill(key)
-		var skew_ := wall - (right.y - left.y) / (right.x - left.x)
-		transform = Transform2D(Vector2(1.0, skew_), Vector2(0.0, 1.0), origin - Vector2(base.x, base.y + skew_ * base.x))
-		modulate = GATE_TINT
-		modulate.a = 1.0
+		var fit := 1.0
+		if width > 0.0:
+			fit = width / (load(FOLDER + "door_%s.png" % key) as Texture2D).get_width()
+		var skew_ := wall * fit - (right.y - left.y) / (right.x - left.x)
+		transform = Transform2D(Vector2(fit, skew_), Vector2(0.0, 1.0), origin - Vector2(base.x * fit, base.y + skew_ * base.x))
 	else:
 		position = origin
 		var points := PackedVector2Array([leaves[0]["quad"][0], leaves[-1]["quad"][1], right, left])
@@ -148,16 +150,21 @@ func swing(to: float, time: float, delay := 0.0) -> void:
 	if to < 0.5:
 		_tween.tween_callback(AudioManager.play_sfx.bind("door_thud", -9.0))
 
-## ประตูปลายทางสูงกว่ากำแพงเตี้ย: จางลงเมื่ออลิซอยู่ข้างหลังพอดี
+## ประตูหน้าห้องสูงกว่ากำแพงเตี้ย: จางลงเมื่ออลิซหรือเงาที่ไล่จับอยู่ข้างหลังพอดี
 func _process(delta: float) -> void:
 	if not is_gate:
 		return
 	var hidden_ := false
-	if player and not get_tree().paused:
-		var here := get_global_transform().affine_inverse() * player.global_position
-		var body := PackedVector2Array([here + Vector2(-22, -120), here + Vector2(22, -120), here + Vector2(22, 0), here + Vector2(-22, 0)])
-		for shape in _leaf_shapes:
-			if not Geometry2D.intersect_polygons(shape, body).is_empty():
-				hidden_ = true
-				break
+	if not get_tree().paused:
+		hidden_ = player != null and _covers(player)
+		for shadow: Node in get_tree().get_nodes_in_group("school_shadow"):
+			hidden_ = hidden_ or (shadow is Node2D and (shadow as Node2D).is_visible_in_tree() and _covers(shadow))
 	modulate.a = move_toward(modulate.a, SEE_THROUGH if hidden_ else 1.0, delta * 5.0)
+
+func _covers(who: Node2D) -> bool:
+	var here := get_global_transform().affine_inverse() * who.global_position
+	var body := PackedVector2Array([here + Vector2(-22, -120), here + Vector2(22, -120), here + Vector2(22, 0), here + Vector2(-22, 0)])
+	for shape in _leaf_shapes:
+		if not Geometry2D.intersect_polygons(shape, body).is_empty():
+			return true
+	return false

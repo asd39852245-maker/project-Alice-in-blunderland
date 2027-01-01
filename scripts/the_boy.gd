@@ -74,7 +74,16 @@ func _walk_out() -> void:
 	for shape in body.get_children():
 		if shape is CollisionShape2D or shape is CollisionPolygon2D:
 			shape.set_deferred("disabled", true)
-	for target in exit_path:
+	# ประตูหน้าห้องเปิดให้ แล้วเดินข้ามธรณีไปยืนบนขั้นบันไดก่อนหายไป
+	var far := get_tree().get_first_node_in_group("far_rooms")
+	var gate: Array = far.open_gate_near(exit_path[-1]) if far and not exit_path.is_empty() else []
+	var stops := exit_path.duplicate()
+	if not gate.is_empty():
+		stops.append(gate[1])
+	for i in stops.size():
+		var target := stops[i]
+		if i == exit_path.size():
+			z_index = 5  # พ้นประตูแล้ว อยู่หน้ากรอบประตู
 		var diff := target - global_position
 		if absf(diff.x) >= absf(diff.y):
 			# แว่นอยู่ข้างเดียว หันซ้ายจึงใช้ภาพของตัวเอง ไม่กลับด้านภาพ
@@ -87,4 +96,6 @@ func _walk_out() -> void:
 	var fade := create_tween()
 	fade.tween_property(sprite, "modulate:a", 0.0, 0.35)
 	await fade.finished
+	if not gate.is_empty():
+		gate[0].swing(0.0, 0.42)
 	hide()
